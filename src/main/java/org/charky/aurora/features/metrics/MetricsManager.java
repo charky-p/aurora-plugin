@@ -61,6 +61,7 @@ public class MetricsManager implements Listener {
     private final List<MetricStore.Event> events = new ArrayList<>();
     private final List<MetricStore.GauntletRunRow> runs = new ArrayList<>();
     private final List<MetricStore.GauntletFloorRow> floors = new ArrayList<>();
+    private final List<MetricStore.PlayerSeen> seen = new ArrayList<>();
     // The zone each player last did something in, for what names no zone (a death) and
     // to pick between the zones a mob lives in
     private final Map<UUID, String> lastZone = new HashMap<>();
@@ -145,6 +146,7 @@ public class MetricsManager implements Listener {
         Player player = event.getPlayer();
         joinedAt.put(player.getUniqueId(), System.currentTimeMillis());
         lastMoved.put(player.getUniqueId(), System.currentTimeMillis());
+        seen.add(seen(player, true));
         // The profile is still loading here, so the level is only on the quit
         event(player, "join", null, player.hasPlayedBefore() ? "" : "first");
     }
@@ -158,6 +160,7 @@ public class MetricsManager implements Listener {
         long seconds = joined == null ? 0 : (System.currentTimeMillis() - joined) / 1000;
         PlayerData data = players.get(player);
         lastMoved.remove(uuid);
+        seen.add(seen(player, false));
         event(player, "quit", lastZone.remove(uuid), "seconds=" + seconds + " level=" + (data == null ? 0 : data.getLevel())
                 + " essence=" + (data == null ? 0 : data.getEssence()) + " world=" + player.getWorld().getName());
     }
@@ -197,7 +200,8 @@ public class MetricsManager implements Listener {
             it.remove();
         }
         store.writeAsync(new MetricStore.Batch(rows, new ArrayList<>(events), new ArrayList<>(runs), new ArrayList<>(floors),
-                all ? List.of() : presence(minute - 1)));
+                all ? List.of() : presence(minute - 1), new ArrayList<>(seen)));
+        seen.clear();
         events.clear();
         runs.clear();
         floors.clear();
@@ -291,6 +295,14 @@ public class MetricsManager implements Listener {
     // rows leave the Gauntlet out
     public void record(UUID uuid, String kind, String zone, String detail) {
         events.add(new MetricStore.Event(System.currentTimeMillis(), uuid, kind, zone, detail == null ? "" : detail));
+    }
+
+    // Who a player is for metric_players. Bedrock players come through Floodgate with IDs
+    // whose first half is zeros
+    private static MetricStore.PlayerSeen seen(Player player, boolean joined) {
+        UUID uuid = player.getUniqueId();
+        return new MetricStore.PlayerSeen(uuid, player.getName(), System.currentTimeMillis(), joined,
+                uuid.getMostSignificantBits() == 0, player.getClientBrandName());
     }
 
     // The zone a player last did something in, null with none

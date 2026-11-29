@@ -215,6 +215,41 @@ def presence_report(db_path, since_ms):
     print(f"Players in the main game {len(main)}, in the Gauntlet {len(gauntlet)}, both {len(main & gauntlet)}")
 
 
+def players_report(db_path, since_ms):
+    """Each player by name: joins, first and last seen, Bedrock or Java, client, online
+    minutes and how they split between the main game and the Gauntlet."""
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    if not table_exists(conn, "metric_players"):
+        conn.close()
+        return
+    players = conn.execute("SELECT uuid, name, first_seen, last_seen, joins, bedrock, brand FROM metric_players "
+                           "WHERE last_seen >= ? ORDER BY last_seen DESC", (since_ms,)).fetchall()
+    online = defaultdict(lambda: [0, 0, 0])
+    if table_exists(conn, "metric_presence"):
+        for uuid, mode, n in conn.execute("SELECT uuid, mode, COUNT(*) FROM metric_presence WHERE minute * 60000 >= ? "
+                                          "GROUP BY uuid, mode", (since_ms,)):
+            online[uuid][0] += n
+            if mode == "main":
+                online[uuid][1] += n
+            elif mode.startswith("gauntlet"):
+                online[uuid][2] += n
+    conn.close()
+    if not players:
+        return
+
+    def day(ms):
+        return time.strftime("%Y-%m-%d %H:%M", time.localtime(ms / 1000))
+
+    print(f"\nPlayers ({len(players)})")
+    print(f"{'Name':<18}{'Joins':>6}  {'First seen':<17} {'Last seen':<17}{'Online':>7}{'Main':>6}{'Gauntlet':>9}  Client")
+    for uuid, name, first, last, joins, bedrock, brand in players:
+        total, main, gauntlet = online[uuid]
+        client = ("Bedrock" if bedrock else "Java") + (f" ({brand})" if brand else "")
+        print(f"{name or uuid[:8]:<18}{joins:>6}  {day(first):<17} {day(last):<17}{total:>7}{main:>6}{gauntlet:>9}  {client}")
+    bedrock = sum(1 for p in players if p[5])
+    print(f"Java {len(players) - bedrock}, Bedrock {bedrock}")
+
+
 def gauntlet_report(db_path, since_ms):
     """Runs: how far, how they end and what ends them; floors: how long each theme takes."""
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
@@ -276,6 +311,7 @@ def main():
     zone_report(minutes, events, zones)
     stop_report(minutes, events, now_ms)
     presence_report(args.db, since_ms)
+    players_report(args.db, since_ms)
     gauntlet_report(args.db, since_ms)
     kinds = defaultdict(int)
     for event in events:

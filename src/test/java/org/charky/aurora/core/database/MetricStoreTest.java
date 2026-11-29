@@ -111,6 +111,31 @@ class MetricStoreTest {
     }
 
     @Test
+    void playersKeepTheirNameJoinsAndFirstSeen() throws Exception {
+        UUID uuid = UUID.randomUUID();
+        MetricStore store = new MetricStore(dir, Logger.getLogger("MetricStoreTest"));
+        store.open();
+        store.writeAsync(new MetricStore.Batch(List.of(), List.of(), List.of(), List.of(), List.of(),
+                List.of(new MetricStore.PlayerSeen(uuid, "OldName", 1000, true, false, "vanilla"),
+                        new MetricStore.PlayerSeen(uuid, "OldName", 5000, false, false, null))));
+        store.writeAsync(new MetricStore.Batch(List.of(), List.of(), List.of(), List.of(), List.of(),
+                List.of(new MetricStore.PlayerSeen(uuid, "NewName", 9000, true, false, null))));
+        store.close();
+
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + new File(dir, "metrics.db").getAbsolutePath());
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery("SELECT * FROM metric_players")) {
+            assertTrue(rs.next());
+            assertEquals("NewName", rs.getString("name"));
+            assertEquals(1000, rs.getLong("first_seen"));
+            assertEquals(9000, rs.getLong("last_seen"));
+            assertEquals(2, rs.getInt("joins"));
+            assertEquals("vanilla", rs.getString("brand"));
+            assertFalse(rs.next());
+        }
+    }
+
+    @Test
     void detailsAreKeyValuePairs() {
         assertEquals("tool=pick level=3 name=Rot_King", org.charky.aurora.features.metrics.Metrics.kv("tool", "pick", "level", 3, "name", "Rot King"));
     }

@@ -127,6 +127,17 @@ public class MetricStore {
                     "afk INTEGER, " +
                     "PRIMARY KEY (uuid, minute))",
 
+            // Who each ID is: the name they last joined with, when they were first and last
+            // seen, how many times they joined, Bedrock or Java, and their client's brand
+            "CREATE TABLE IF NOT EXISTS metric_players (" +
+                    "uuid TEXT PRIMARY KEY, " +
+                    "name TEXT, " +
+                    "first_seen INTEGER, " +
+                    "last_seen INTEGER, " +
+                    "joins INTEGER, " +
+                    "bedrock INTEGER, " +
+                    "brand TEXT)",
+
             "CREATE INDEX IF NOT EXISTS metric_events_kind ON metric_events (kind, time)",
             "CREATE INDEX IF NOT EXISTS metric_events_player ON metric_events (uuid, time)",
             "CREATE INDEX IF NOT EXISTS gauntlet_runs_player ON gauntlet_runs (uuid, ended)"
@@ -161,15 +172,25 @@ public class MetricStore {
     public record Presence(UUID uuid, long minute, String mode, String world, String zone, boolean afk) {
     }
 
+    // A player seen now: joined adds a join, brand may be null until the client sends it
+    public record PlayerSeen(UUID uuid, String name, long time, boolean joined, boolean bedrock, String brand) {
+    }
+
     // Everything one flush writes, in one transaction
     public record Batch(List<Minute> minutes, List<Event> events, List<GauntletRunRow> runs, List<GauntletFloorRow> floors,
-                        List<Presence> presence) {
+                        List<Presence> presence, List<PlayerSeen> players) {
         public Batch(List<Minute> minutes, List<Event> events, List<GauntletRunRow> runs, List<GauntletFloorRow> floors) {
-            this(minutes, events, runs, floors, List.of());
+            this(minutes, events, runs, floors, List.of(), List.of());
+        }
+
+        public Batch(List<Minute> minutes, List<Event> events, List<GauntletRunRow> runs, List<GauntletFloorRow> floors,
+                     List<Presence> presence) {
+            this(minutes, events, runs, floors, presence, List.of());
         }
 
         boolean isEmpty() {
-            return minutes.isEmpty() && events.isEmpty() && runs.isEmpty() && floors.isEmpty() && presence.isEmpty();
+            return minutes.isEmpty() && events.isEmpty() && runs.isEmpty() && floors.isEmpty() && presence.isEmpty()
+                    && players.isEmpty();
         }
     }
 
@@ -289,6 +310,26 @@ public class MetricStore {
                     pst.setString(i++, r.talents());
                     pst.setString(i++, r.abilities());
                     pst.setString(i, r.infusions());
+                });
+            }
+            for (PlayerSeen seen : batch.players()) {
+                Database.execute(conn, """
+                        INSERT INTO metric_players (uuid, name, first_seen, last_seen, joins, bedrock, brand)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                        ON CONFLICT (uuid) DO UPDATE SET
+                            name = excluded.name,
+                            last_seen = MAX(last_seen, excluded.last_seen),
+                            joins = joins + excluded.joins,
+                            bedrock = excluded.bedrock,
+                            brand = COALESCE(excluded.brand, brand)
+                        """, pst -> {
+                    pst.setString(1, seen.uuid().toString());
+                    pst.setString(2, seen.name());
+                    pst.setLong(3, seen.time());
+                    pst.setLong(4, seen.time());
+                    pst.setInt(5, seen.joined() ? 1 : 0);
+                    pst.setInt(6, seen.bedrock() ? 1 : 0);
+                    pst.setString(7, seen.brand());
                 });
             }
             for (Presence p : batch.presence()) {

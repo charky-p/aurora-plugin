@@ -29,8 +29,9 @@
 #           shards (percent more for the floor), affix (every mob but an elite carries it, from affix_from)}
 # challenges: the daily challenge pool {description ({goal} is filled in), stat, goal, shards, cores,
 #             scale (the goal rises to the player's best floor, rounded down to 5)}
-# bosses: a boss's abilities and their cooldown in seconds {g_rot_king: [{type: summon, cooldown: 14}, ...]}
-#         (slam, volley, charge, leap, summon, fireball, blink or sonic, see GauntletBossAbilities)
+# bosses: a boss's abilities, their cooldown in seconds and the phase they come in (1 from the start,
+#         2 below two thirds of its health, 3 below a third) {g_rot_king: [{type: summon, cooldown: 14, phase: 1}, ...]}
+#         (slam, volley, charge, leap, summon, fireball, blink, sonic, pools, nova, meteor or pull, see GauntletBossAbilities)
 # perks: what gear unlocks at a level, in runs only [{gear, level, name, description, stat, amount}]
 #        (gear armor_set: every armour piece at the level)
 # affixes: what an elite can roll from affix_from on {name, colour, description} (see GauntletRuns)
@@ -2653,65 +2654,151 @@ bosses:
   g_rot_king:
     - type: summon
       cooldown: 14
+      phase: 1
     - type: slam
       cooldown: 9
+      phase: 1
+    - type: leap
+      cooldown: 12
+      phase: 2
+    - type: pools
+      cooldown: 14
+      phase: 3
   g_bone_tyrant:
     - type: volley
       cooldown: 6
+      phase: 1
     - type: leap
       cooldown: 11
+      phase: 1
+    - type: charge
+      cooldown: 9
+      phase: 2
+    - type: nova
+      cooldown: 12
+      phase: 3
   g_ironhorn:
     - type: charge
       cooldown: 7
+      phase: 1
     - type: slam
       cooldown: 12
+      phase: 1
+    - type: leap
+      cooldown: 10
+      phase: 2
+    - type: pull
+      cooldown: 13
+      phase: 3
   g_blight_matriarch:
     - type: charge
       cooldown: 6
+      phase: 1
     - type: summon
       cooldown: 15
+      phase: 1
+    - type: pools
+      cooldown: 12
+      phase: 2
+    - type: nova
+      cooldown: 14
+      phase: 3
   g_tower_warden:
     - type: slam
       cooldown: 8
+      phase: 1
     - type: volley
       cooldown: 10
+      phase: 1
     - type: leap
       cooldown: 13
+      phase: 1
+    - type: pull
+      cooldown: 12
+      phase: 2
+    - type: nova
+      cooldown: 13
+      phase: 3
   g_infernal_lord:
     - type: fireball
       cooldown: 5
+      phase: 1
     - type: summon
       cooldown: 14
+      phase: 1
     - type: slam
       cooldown: 10
+      phase: 1
+    - type: charge
+      cooldown: 9
+      phase: 2
+    - type: meteor
+      cooldown: 12
+      phase: 3
   g_void_king:
     - type: blink
       cooldown: 6
+      phase: 1
     - type: summon
       cooldown: 15
+      phase: 1
     - type: slam
       cooldown: 11
+      phase: 1
+    - type: sonic
+      cooldown: 10
+      phase: 2
+    - type: nova
+      cooldown: 12
+      phase: 3
   g_hexed_ravager:
     - type: charge
       cooldown: 6
+      phase: 1
     - type: leap
       cooldown: 10
+      phase: 1
     - type: summon
       cooldown: 16
+      phase: 1
+    - type: pools
+      cooldown: 12
+      phase: 2
+    - type: pull
+      cooldown: 12
+      phase: 3
   g_molten_titan:
     - type: slam
       cooldown: 7
+      phase: 1
     - type: fireball
       cooldown: 8
+      phase: 1
     - type: leap
       cooldown: 12
+      phase: 1
+    - type: charge
+      cooldown: 9
+      phase: 2
+    - type: meteor
+      cooldown: 11
+      phase: 3
   g_deep_one:
     - type: sonic
       cooldown: 7
+      phase: 1
     - type: slam
       cooldown: 9
+      phase: 1
     - type: summon
       cooldown: 18
+      phase: 1
+    - type: pull
+      cooldown: 11
+      phase: 2
+    - type: nova
+      cooldown: 12
+      phase: 3
 perks:
   - gear: sword
     level: 10
@@ -3133,6 +3220,7 @@ settings:
   prestige_max: 10.0
   prestige_shards: 10.0
   prestige_damage: 5.0
+  boss_phase3_cooldown: 70.0
 themes:
   - floor: 1
     name: The Rot

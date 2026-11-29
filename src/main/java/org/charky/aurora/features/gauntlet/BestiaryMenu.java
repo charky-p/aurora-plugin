@@ -67,7 +67,10 @@ public class BestiaryMenu extends PagedMenu {
         lines.add("<gray>There: <red>" + Math.round(there.health()) + " health <gray>and <white>" + Math.round(there.attack()) + " attack");
         List<GauntletData.BossAbility> abilities = data.bosses().getOrDefault(id, List.of());
         if (!abilities.isEmpty()) {
-            lines.add("<gray>Abilities: <gold>" + String.join(", ", abilities.stream().map(GauntletData.BossAbility::type).toList()));
+            lines.add("<gray>Abilities: <gold>" + String.join(", ", abilities.stream().filter(a -> a.phase() == 1)
+                    .map(GauntletData.BossAbility::type).toList()));
+            List<String> later = abilities.stream().filter(a -> a.phase() > 1).map(a -> a.type() + " (phase " + a.phase() + ")").toList();
+            if (!later.isEmpty()) lines.add("<gray>Later: <red>" + String.join(", ", later));
         }
         lines.add("");
         lines.add("<gray>You have killed <white>" + slain);

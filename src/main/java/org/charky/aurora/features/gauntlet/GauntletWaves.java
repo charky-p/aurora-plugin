@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
@@ -22,6 +23,7 @@ import org.charky.aurora.features.combat.MobDamage;
 import org.charky.aurora.features.spawner.MobData;
 import org.charky.aurora.features.spawner.SpawnerManager;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -227,6 +229,7 @@ final class GauntletWaves {
         while (run.bossPhase < 2 && left <= (2 - run.bossPhase) / 3.0) {
             run.bossPhase++;
             callAdds(run, boss, (int) data().setting("boss_adds", 2) + run.statFloor() / 10);
+            announcePhase(run, boss);
             if (run.bossPhase == 2) {
                 AttributeInstance speed = boss.getAttribute(Attribute.MOVEMENT_SPEED);
                 if (speed != null) {
@@ -241,6 +244,21 @@ final class GauntletWaves {
         }
     }
 
+    // A boss entering its second or third phase: a title, a sound, and what it gains
+    private void announcePhase(GauntletRun run, LivingEntity boss) {
+        int phase = run.bossPhase + 1;
+        String mobId = boss.getPersistentDataContainer().get(DataKeys.MOB_KEY, PersistentDataType.STRING);
+        List<String> gained = data().bosses().getOrDefault(GauntletData.baseMobId(mobId), List.of()).stream()
+                .filter(ability -> ability.phase() == phase).map(GauntletData.BossAbility::type).toList();
+        Title title = Title.title(TextUtils.parse("<dark_red><b>PHASE " + phase),
+                TextUtils.parse(gained.isEmpty() ? "<gray>The boss grows stronger"
+                        : "<gray>New: <gold>" + String.join(", ", gained) + (phase == 3 ? " <gray>- faster abilities" : "")),
+                Title.Times.times(Duration.ofMillis(150), Duration.ofMillis(1500), Duration.ofMillis(300)));
+        for (Player player : run.online()) player.showTitle(title);
+        run.sound(Sound.ENTITY_WITHER_AMBIENT, 0.7f, phase == 3 ? 0.6f : 0.9f);
+        boss.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME, boss.getLocation().add(0, 1, 0), 40, 0.8, 1, 0.8, 0.05);
+    }
+
     // The boss's own abilities (bosses.csv), at the player standing nearest it
     void bossAbilities(GauntletRun run) {
         if (run.boss == null || !(Bukkit.getEntity(run.boss) instanceof LivingEntity boss) || !boss.isValid()) return;
@@ -248,6 +266,8 @@ final class GauntletWaves {
         if (target == null) return;
         String mobId = boss.getPersistentDataContainer().get(DataKeys.MOB_KEY, PersistentDataType.STRING);
         List<GauntletData.BossAbility> list = data().bosses().getOrDefault(GauntletData.baseMobId(mobId), List.of());
+        int phase = run.bossPhase + 1;
+        double phaseThree = data().setting("boss_phase3_cooldown", 70) / 100;
         abilities.tick(target, boss, list, run.statFloor(), new GauntletBossAbilities.Fight() {
             @Override
             public boolean on() {
@@ -263,7 +283,7 @@ final class GauntletWaves {
             public double incoming(Player victim, double damage) {
                 return combat.incoming(victim, boss, damage);
             }
-        });
+        }, phase, phaseThree);
     }
 
     // A boss killed, or left behind by a run that ended: its abilities' state goes

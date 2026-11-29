@@ -1110,8 +1110,9 @@ GAUNTLET_HEADER = """# =========================================================
 #           shards (percent more for the floor), affix (every mob but an elite carries it, from affix_from)}
 # challenges: the daily challenge pool {description ({goal} is filled in), stat, goal, shards, cores,
 #             scale (the goal rises to the player's best floor, rounded down to 5)}
-# bosses: a boss's abilities and their cooldown in seconds {g_rot_king: [{type: summon, cooldown: 14}, ...]}
-#         (slam, volley, charge, leap, summon, fireball, blink or sonic, see GauntletBossAbilities)
+# bosses: a boss's abilities, their cooldown in seconds and the phase they come in (1 from the start,
+#         2 below two thirds of its health, 3 below a third) {g_rot_king: [{type: summon, cooldown: 14, phase: 1}, ...]}
+#         (slam, volley, charge, leap, summon, fireball, blink, sonic, pools, nova, meteor or pull, see GauntletBossAbilities)
 # perks: what gear unlocks at a level, in runs only [{gear, level, name, description, stat, amount}]
 #        (gear armor_set: every armour piece at the level)
 # affixes: what an elite can roll from affix_from on {name, colour, description} (see GauntletRuns)
@@ -1150,7 +1151,7 @@ GAUNTLET_CUSTOM_ENCHANTS = {"restock"}
 GAUNTLET_TALENT_STATS = {"health", "shards", "care", "reroll", "insight", "revive", "double_jump",
                          "damage", "guard", "luck", "killheal", "haggle", "recovery", "petxp"}
 GAUNTLET_CHALLENGE_STATS = {"floor", "kills", "elite_kills", "fast_clears", "boss_kills", "pvp_kills", "runs"}
-GAUNTLET_BOSS_ABILITIES = {"slam", "volley", "charge", "leap", "summon", "fireball", "blink", "sonic"}
+GAUNTLET_BOSS_ABILITIES = {"slam", "volley", "charge", "leap", "summon", "fireball", "blink", "sonic", "pools", "nova", "meteor", "pull"}
 GAUNTLET_WEAPON_PERK_STATS = {"damage", "crit", "firststrike", "execute", "slayer", "cleave", "killheal"}
 GAUNTLET_SET_PERK_STATS = {"health", "guard", "absorb"}
 GAUNTLET_AFFIXES = {"vampiric", "explosive", "shielded", "swift", "frenzied", "summoner"}
@@ -1297,11 +1298,13 @@ def gauntlet_text(mobs, cosmetics):
         if row["id"] not in mobs:
             errors.append(f"gauntlet boss '{row['id']}': no such mob in mobs_gauntlet.csv")
         abilities = []
-        for part in [p for p in (row["abilities"] or "").split(LIST_SEP) if p.strip()]:
-            kind, _, cooldown = part.strip().partition(PART_SEP)
-            if kind not in GAUNTLET_BOSS_ABILITIES:
-                errors.append(f"gauntlet boss '{row['id']}': unknown ability '{kind}'")
-            abilities.append(OrderedDict(type=kind, cooldown=int(cooldown or 10)))
+        # Its abilities from the start, and the ones it gains at two thirds and one third of its health
+        for phase, column in ((1, "abilities"), (2, "phase2"), (3, "phase3")):
+            for part in [p for p in (row.get(column) or "").split(LIST_SEP) if p.strip()]:
+                kind, _, cooldown = part.strip().partition(PART_SEP)
+                if kind not in GAUNTLET_BOSS_ABILITIES:
+                    errors.append(f"gauntlet boss '{row['id']}': unknown ability '{kind}'")
+                abilities.append(OrderedDict(type=kind, cooldown=int(cooldown or 10), phase=phase))
         bosses[row["id"]] = abilities
 
     perks = []

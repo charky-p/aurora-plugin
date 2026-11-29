@@ -101,3 +101,4 @@ prestige_floor,50,The best floor needed to prestige
 prestige_max,10,The highest prestige
 prestige_shards,10,Percent more Shards each prestige gives
 prestige_damage,5,Percent more damage in runs each prestige gives
+boss_phase3_cooldown,70,In a boss's third phase (below a third of its health) its cooldowns are this percent of what they were

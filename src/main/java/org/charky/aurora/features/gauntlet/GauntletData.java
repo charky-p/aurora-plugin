@@ -186,7 +186,12 @@ public record GauntletData(List<Floor> floors, Map<String, Gear> gear, List<Gear
     }
 
     // One of a boss's abilities (see GauntletBossAbilities) and how often, in seconds
-    public record BossAbility(String type, int cooldown) {
+    // phase: 1 from the start, 2 below two thirds of the boss's health, 3 below a third
+    public record BossAbility(String type, int cooldown, int phase) {
+        public BossAbility(String type, int cooldown) {
+            this(type, cooldown, 1);
+        }
+
     }
 
     // What can change a floor: its mobs' health, hits, speed, how many there are, how
@@ -341,7 +346,8 @@ public record GauntletData(List<Floor> floors, Map<String, Gear> gear, List<Gear
                 Boolean.TRUE.equals(row.get("scale"))));
         Map<String, List<BossAbility>> bosses = new LinkedHashMap<>();
         ((Map<String, Object>) root.getOrDefault("bosses", Map.of())).forEach((id, value) -> bosses.put(id, list(value).stream()
-                .map(ability -> new BossAbility(str(ability.get("type")), Math.max(1, num(ability.get("cooldown")).intValue()))).toList()));
+                .map(ability -> new BossAbility(str(ability.get("type")), Math.max(1, num(ability.get("cooldown")).intValue()),
+                        ability.get("phase") == null ? 1 : Math.max(1, num(ability.get("phase")).intValue()))).toList()));
         List<Perk> perks = rows(root, "perks", row -> new Perk(str(row.get("gear")), num(row.get("level")).intValue(),
                 str(row.get("name")), str(row.get("description")), str(row.get("stat")), num(row.get("amount")).doubleValue()));
         Map<String, Affix> affixes = byId(root, "affixes", (id, row) -> new Affix(id, str(row.get("name")), str(row.get("colour")),

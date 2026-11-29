@@ -73,6 +73,7 @@ public class GauntletRuns implements Listener {
     private final Aurora plugin;
     private final GauntletManager manager;
     private final GauntletBonuses bonuses;
+    private final GauntletMerchant merchant;
     private final GauntletWaves waves;
     private final GauntletCarePackage care;
     // Every player in a run, to the run they share
@@ -88,6 +89,7 @@ public class GauntletRuns implements Listener {
         GauntletRunCombat combat = new GauntletRunCombat(manager, this, bonuses);
         this.waves = new GauntletWaves(plugin, manager, spawners, combat);
         this.care = new GauntletCarePackage(manager, bonuses);
+        this.merchant = new GauntletMerchant(manager, bonuses);
     }
 
     public void start() {
@@ -605,7 +607,8 @@ public class GauntletRuns implements Listener {
     private String status(GauntletRun run, Member member) {
         return switch (run.state) {
             case FIGHTING -> fightStatus(run, member);
-            case CHOOSING -> member.choosing() ? (member.altar ? "<light_purple>Choose at the altar" : "<gold>Pick a boon")
+            case CHOOSING -> member.choosing() ? (member.altar ? "<light_purple>Choose at the altar"
+                    : member.offered.isEmpty() ? "<green>Visit the merchant" : "<gold>Pick a boon")
                     + " <dark_gray>| <yellow>/gauntlet boon"
                     : "<gray>Waiting for the party to choose";
             case STARTING -> "<red>Floor " + run.floor;
@@ -860,6 +863,12 @@ public class GauntletRuns implements Listener {
                     player.closeInventory();
                     TextUtils.send(player, "<gray>Out of time, a boon was picked for you");
                 }
+            } else if (member.merchant) {
+                member.merchant = false;
+                if (player != null) {
+                    player.closeInventory();
+                    TextUtils.send(player, "<gray>Out of time, the merchant moves on");
+                }
             }
         }
         choicesDone(run);
@@ -873,7 +882,8 @@ public class GauntletRuns implements Listener {
             Member member = run.members.get(player.getUniqueId());
             int choices = (int) data().setting("boon_choices", 3) + (int) bonuses.talentTotal(manager.profile(player), "insight");
             member.offered = List.copyOf(bonuses.pickBoons(member, choices, null));
-            if (!member.offered.isEmpty()) choosing.add(player);
+            boolean shop = merchant.comes(run.floor) && merchant.stock(member);
+            if (!member.offered.isEmpty() || shop) choosing.add(player);
         }
         if (choosing.isEmpty()) {
             nextFloor(run);
@@ -882,6 +892,14 @@ public class GauntletRuns implements Listener {
         run.state = State.CHOOSING;
         run.choosingSince = System.currentTimeMillis();
         for (Player player : choosing) {
+            Member member = run.members.get(player.getUniqueId());
+            if (member.merchant) {
+                TextUtils.send(player, "<green><b>MERCHANT</b> <gray>A wandering merchant has wares for this run's Shards, after your boon");
+            }
+            if (member.offered.isEmpty()) {
+                openMerchant(player);
+                continue;
+            }
             TextUtils.send(player, "<gold><b>BOON</b> <gray>Pick an upgrade for this run. Loot the care package first if you like: "
                     + "<yellow><click:run_command:'/gauntlet boon'>[Choose]</click>");
             new BoonMenu(manager.registry(), this, player).open(player);
@@ -894,8 +912,36 @@ public class GauntletRuns implements Listener {
         Member member = memberOf(player);
         if (run == null || member == null || run.state != State.CHOOSING || !member.choosing()) return "There is no boon to pick right now";
         if (member.altar) new AltarMenu(manager, this).open(player);
-        else new BoonMenu(manager.registry(), this, player).open(player);
+        else if (!member.offered.isEmpty()) new BoonMenu(manager.registry(), this, player).open(player);
+        else openMerchant(player);
         return null;
+    }
+
+    // ---- The merchant ----
+
+    // Its menu, and the choice's clock starts over so there is time to shop
+    private void openMerchant(Player player) {
+        GauntletRun run = runOf(player);
+        Member member = memberOf(player);
+        if (run == null || member == null || !member.merchant) return;
+        run.choosingSince = System.currentTimeMillis();
+        new MerchantMenu(manager, this, merchant).open(player);
+    }
+
+    // Walked on from the merchant: the next floor once nobody is choosing
+    void merchantDone(Player player) {
+        GauntletRun run = runOf(player);
+        Member member = memberOf(player);
+        if (run == null || member == null || !member.merchant) return;
+        member.merchant = false;
+        player.closeInventory();
+        if (run.anyChoosing()) TextUtils.send(player, "<gray>Waiting for the rest of the party");
+        choicesDone(run);
+    }
+
+    // A boon bought from the merchant, taken as a picked one is
+    void giveBoon(Player player, Member member, String boonId) {
+        take(player, member, boonId);
     }
 
     List<GauntletData.Boon> offered(Player player) {
@@ -934,6 +980,11 @@ public class GauntletRuns implements Listener {
         member.offered = List.of();
         take(player, member, boonId);
         player.closeInventory();
+        if (member.merchant) {
+            // A tick later, a menu can't open while the one clicked is still closing
+            Bukkit.getScheduler().runTask(plugin, () -> openMerchant(player));
+            return;
+        }
         if (run.anyChoosing()) TextUtils.send(player, "<gray>Waiting for the rest of the party to choose");
         choicesDone(run);
     }
@@ -979,6 +1030,8 @@ public class GauntletRuns implements Listener {
             if (event.getInventory().isEmpty()) care.closedEmpty(run, chest);
         } else if (event.getInventory().getHolder(false) instanceof AltarMenu && member.altar) {
             TextUtils.send(player, "<gray>The altar waits: <yellow><click:run_command:'/gauntlet boon'>[Choose]</click> <gray>or /gauntlet boon");
+        } else if (event.getInventory().getHolder(false) instanceof MerchantMenu && member.merchant && member.offered.isEmpty()) {
+            TextUtils.send(player, "<gray>The merchant waits: <yellow><click:run_command:'/gauntlet boon'>[Shop]</click> <gray>or /gauntlet boon");
         } else if (event.getInventory().getHolder(false) instanceof BoonMenu && !member.offered.isEmpty()) {
             TextUtils.send(player, "<gray>Your boon is waiting: <yellow><click:run_command:'/gauntlet boon'>[Choose]</click> <gray>or /gauntlet boon");
         }

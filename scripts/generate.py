@@ -1122,6 +1122,14 @@ GAUNTLET_HEADER = """# =========================================================
 #   quiver: {name, item (as care loot), amount (a level), max, shards, cores (level n costs n times), description}
 #   the item can be the main game's: TOOL@grapple (amount levels of each upgrade for every level after
 #   the first) or ITEM@dash_feather
+# merchant: what the wandering merchant can offer after a boss floor {name, icon, description,
+#           kind: heal | reroll | boon:<rarity> | item:<MATERIAL>:<amount>, price (percent of the
+#           Shards a run has made by that floor), weight (how often it is offered)}
+# abilities: each weapon's sneak + right click ability {gear: {kind, name, description, damage (%
+#            of a hit), cooldown (seconds), radius}}; ability_ranks: [{rank, shards, cores}]
+# pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
+#        boss (the boss that can drop it), chance (percent a kill)}
+# relics: one a boss {name, boss, icon, description, stat, amount}
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ==========================================================="""
@@ -1146,6 +1154,10 @@ GAUNTLET_BOSS_ABILITIES = {"slam", "volley", "charge", "leap", "summon", "fireba
 GAUNTLET_WEAPON_PERK_STATS = {"damage", "crit", "firststrike", "execute", "slayer", "cleave", "killheal"}
 GAUNTLET_SET_PERK_STATS = {"health", "guard", "absorb"}
 GAUNTLET_AFFIXES = {"vampiric", "explosive", "shielded", "swift", "frenzied", "summoner"}
+GAUNTLET_MERCHANT_KINDS = {"heal", "reroll", "boon", "item"}
+GAUNTLET_ABILITY_KINDS = {"dash", "whirl", "javelin", "pound", "rain", "blast", "thunder", "bulwark"}
+GAUNTLET_PET_STATS = {"shards", "damage", "crit", "petregen", "clearheal", "rerollchance"}
+GAUNTLET_RELIC_STATS = {"orb", "refund", "knock", "killheal", "guard", "damage", "dodge", "crit", "shards", "lastbreath"}
 GAUNTLET_ACHIEVEMENT_STATS = {"kills", "elite_kills", "boss_kills", "hoarders", "fast_clears", "best_combo", "runs",
                               "best", "pvp_kills", "duel_wins", "party_runs", "discovered",
                               "tower_wins"}
@@ -1357,9 +1369,52 @@ def gauntlet_text(mobs, cosmetics):
                                   description=Quoted(row["description"])))
     if themes and themes[0]["floor"] != 1:
         errors.append("gauntlet themes: the first theme has to start on floor 1")
+    merchant = OrderedDict()
+    for row in _gauntlet_rows("merchant.csv") or []:
+        kind = row["kind"].split(":")[0]
+        if kind not in GAUNTLET_MERCHANT_KINDS:
+            errors.append(f"gauntlet merchant '{row['id']}': unknown kind '{row['kind']}'")
+        elif kind == "boon" and row["kind"].split(":")[1:] and row["kind"].split(":")[1] not in GAUNTLET_RARITIES:
+            errors.append(f"gauntlet merchant '{row['id']}': unknown rarity in '{row['kind']}'")
+        merchant[row["id"]] = OrderedDict(name=row["name"], icon=row["icon"], description=Quoted(row["description"]),
+                                          kind=row["kind"], price=float(row["price"]), weight=float(row["weight"]))
+
+    abilities = OrderedDict()
+    for row in _gauntlet_rows("abilities.csv") or []:
+        if row["gear"] not in gear:
+            errors.append(f"gauntlet ability: no gear '{row['gear']}' in gear.csv")
+        if row["kind"] not in GAUNTLET_ABILITY_KINDS:
+            errors.append(f"gauntlet ability on {row['gear']}: unknown kind '{row['kind']}'")
+        abilities[row["gear"]] = OrderedDict(kind=row["kind"], name=row["name"], description=Quoted(row["description"]),
+                                             damage=float(row["damage"]), cooldown=float(row["cooldown"]),
+                                             radius=float(row["radius"]))
+    ability_ranks = [OrderedDict(rank=int(row["rank"]), shards=int(row["shards"]), cores=int(row["cores"] or 0))
+                     for row in _gauntlet_rows("ability_ranks.csv") or []]
+
+    pets = OrderedDict()
+    for row in _gauntlet_rows("pets.csv") or []:
+        if row["stat"] not in GAUNTLET_PET_STATS:
+            errors.append(f"gauntlet pet '{row['id']}': unknown stat '{row['stat']}'")
+        boss = (row.get("boss") or "").strip()
+        if boss and boss not in bosses:
+            errors.append(f"gauntlet pet '{row['id']}': no boss '{boss}' in bosses.csv")
+        pets[row["id"]] = OrderedDict(name=row["name"], entity=row["entity"], description=Quoted(row["description"]),
+                                      stat=row["stat"], base=float(row["base"]), per_level=float(row["per_level"]),
+                                      shards=int(row["shards"] or 0), boss=boss, chance=float(row["chance"] or 0))
+
+    relics = OrderedDict()
+    for row in _gauntlet_rows("relics.csv") or []:
+        if row["stat"] not in GAUNTLET_RELIC_STATS:
+            errors.append(f"gauntlet relic '{row['id']}': unknown stat '{row['stat']}'")
+        if row["boss"] not in bosses:
+            errors.append(f"gauntlet relic '{row['id']}': no boss '{row['boss']}' in bosses.csv")
+        relics[row["id"]] = OrderedDict(name=row["name"], boss=row["boss"], icon=row["icon"],
+                                        description=Quoted(row["description"]), stat=row["stat"], amount=float(row["amount"]))
+
     data = OrderedDict(floors=floors, gear=gear, levels=levels, boons=boons, care=care, milestones=milestones, setup=setup,
                        talents=talents, mutators=mutators, challenges=challenges, bosses=bosses, perks=perks,
-                       affixes=affixes, achievements=achievements, shop=shop, settings=settings, themes=themes)
+                       affixes=affixes, achievements=achievements, shop=shop, settings=settings, themes=themes,
+                       merchant=merchant, abilities=abilities, ability_ranks=ability_ranks, pets=pets, relics=relics)
     body = yaml.dump(data, Dumper=_Dumper, sort_keys=False, default_flow_style=False, allow_unicode=True,
                      width=10 ** 6, indent=2)
     return GAUNTLET_HEADER + "\n" + body, len(floors), errors

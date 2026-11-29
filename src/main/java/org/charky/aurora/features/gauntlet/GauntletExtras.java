@@ -1,0 +1,103 @@
+package org.charky.aurora.features.gauntlet;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+// The parts of gauntlet.yml for the merchant, weapon abilities, pets and relics
+// (merchant.csv, abilities.csv, ability_ranks.csv, pets.csv, relics.csv)
+public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> abilities, List<AbilityRank> abilityRanks,
+                             Map<String, Pet> pets, Map<String, Relic> relics) {
+    public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of());
+
+    // A merchant offer. kind is heal, reroll, boon:<rarity> or item:<MATERIAL>:<amount>;
+    // price is a percent of the Shards a run has made by the floor it is offered on
+    public record Ware(String id, String name, String icon, String description, String kind, double price, double weight) {
+        public String type() {
+            return kind.split(":")[0];
+        }
+
+        // The part after the type: a boon's rarity, an item's material
+        public String arg(int index) {
+            String[] parts = kind.split(":");
+            return parts.length > index + 1 ? parts[index + 1] : "";
+        }
+    }
+
+    // A weapon's sneak + right click ability: damage is a percent of the weapon's hit
+    public record Ability(String gear, String kind, String name, String description, double damage, double cooldown,
+                          double radius) {
+    }
+
+    // What a rank of an ability costs, the first one free with the weapon
+    public record AbilityRank(int rank, int shards, int cores) {
+    }
+
+    // A pet: its bonus to stat is base at level 1 and per_level more a level after.
+    // Sold for shards when that is above 0, dropped by boss at chance percent a kill
+    public record Pet(String id, String name, String entity, String description, String stat, double base, double perLevel,
+                      int shards, String boss, double chance) {
+        public double bonus(int level) {
+            return base + perLevel * Math.max(0, level - 1);
+        }
+    }
+
+    // A boss's relic: equipped, it adds amount to stat in runs
+    public record Relic(String id, String name, String boss, String icon, String description, String stat, double amount) {
+    }
+
+    public int maxAbilityRank() {
+        return abilityRanks.stream().mapToInt(AbilityRank::rank).max().orElse(1);
+    }
+
+    public AbilityRank abilityRank(int rank) {
+        return abilityRanks.stream().filter(r -> r.rank() == rank).findFirst().orElse(null);
+    }
+
+    @SuppressWarnings("unchecked")
+    static GauntletExtras parse(Map<String, Object> root) {
+        Map<String, Ware> merchant = new LinkedHashMap<>();
+        section(root, "merchant").forEach((id, row) -> merchant.put(id, new Ware(id, str(row.get("name")), str(row.get("icon")),
+                str(row.get("description")), str(row.get("kind")), num(row.get("price")), num(row.get("weight")))));
+        Map<String, Ability> abilities = new LinkedHashMap<>();
+        section(root, "abilities").forEach((gear, row) -> abilities.put(gear, new Ability(gear, str(row.get("kind")),
+                str(row.get("name")), str(row.get("description")), num(row.get("damage")), num(row.get("cooldown")),
+                num(row.get("radius")))));
+        List<AbilityRank> ranks = new ArrayList<>();
+        if (root.get("ability_ranks") instanceof List<?> list) {
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> row) {
+                    ranks.add(new AbilityRank((int) num(row.get("rank")), (int) num(row.get("shards")), (int) num(row.get("cores"))));
+                }
+            }
+        }
+        Map<String, Pet> pets = new LinkedHashMap<>();
+        section(root, "pets").forEach((id, row) -> pets.put(id, new Pet(id, str(row.get("name")), str(row.get("entity")),
+                str(row.get("description")), str(row.get("stat")), num(row.get("base")), num(row.get("per_level")),
+                (int) num(row.get("shards")), str(row.get("boss")), num(row.get("chance")))));
+        Map<String, Relic> relics = new LinkedHashMap<>();
+        section(root, "relics").forEach((id, row) -> relics.put(id, new Relic(id, str(row.get("name")), str(row.get("boss")),
+                str(row.get("icon")), str(row.get("description")), str(row.get("stat")), num(row.get("amount")))));
+        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Map<String, Object>> section(Map<String, Object> root, String key) {
+        Map<String, Map<String, Object>> out = new LinkedHashMap<>();
+        if (root.get(key) instanceof Map<?, ?> map) {
+            map.forEach((id, row) -> {
+                if (row instanceof Map<?, ?> fields) out.put(String.valueOf(id), (Map<String, Object>) fields);
+            });
+        }
+        return out;
+    }
+
+    private static String str(Object value) {
+        return value == null ? "" : String.valueOf(value);
+    }
+
+    private static double num(Object value) {
+        return value instanceof Number number ? number.doubleValue() : 0;
+    }
+}

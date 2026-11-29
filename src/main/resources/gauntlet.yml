@@ -41,6 +41,14 @@
 #   quiver: {name, item (as care loot), amount (a level), max, shards, cores (level n costs n times), description}
 #   the item can be the main game's: TOOL@grapple (amount levels of each upgrade for every level after
 #   the first) or ITEM@dash_feather
+# merchant: what the wandering merchant can offer after a boss floor {name, icon, description,
+#           kind: heal | reroll | boon:<rarity> | item:<MATERIAL>:<amount>, price (percent of the
+#           Shards a run has made by that floor), weight (how often it is offered)}
+# abilities: each weapon's sneak + right click ability {gear: {kind, name, description, damage (%
+#            of a hit), cooldown (seconds), radius}}; ability_ranks: [{rank, shards, cores}]
+# pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
+#        boss (the boss that can drop it), chance (percent a kill)}
+# relics: one a boss {name, boss, icon, description, stat, amount}
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ===========================================================
@@ -3112,6 +3120,19 @@ settings:
   restock_cap: 128.0
   burn_share: 15.0
   gale_jump_seconds: 8.0
+  merchant_every: 10.0
+  merchant_wares: 4.0
+  ability_rank_damage: 25.0
+  ability_rank_cooldown: 8.0
+  pet_max_level: 25.0
+  pet_xp_per_level: 20.0
+  relic_drop_chance: 5.0
+  relic_slots: 1.0
+  relic_slots_prestige: 3.0
+  prestige_floor: 50.0
+  prestige_max: 10.0
+  prestige_shards: 10.0
+  prestige_damage: 5.0
 themes:
   - floor: 1
     name: The Rot
@@ -3153,3 +3174,261 @@ themes:
     name: The Deep
     colour: dark_aqua
     description: "What the tower was built over"
+merchant:
+  heal:
+    name: Full Heal
+    icon: GLISTERING_MELON_SLICE
+    description: "Heal to full health"
+    kind: heal
+    price: 15.0
+    weight: 30.0
+  common_boon:
+    name: Common Boon
+    icon: BOOK
+    description: "A common boon of the merchant's"
+    kind: boon:common
+    price: 25.0
+    weight: 30.0
+  rare_boon:
+    name: Rare Boon
+    icon: ENCHANTED_BOOK
+    description: "A rare boon of the merchant's"
+    kind: boon:rare
+    price: 40.0
+    weight: 20.0
+  epic_boon:
+    name: Epic Boon
+    icon: KNOWLEDGE_BOOK
+    description: "An epic boon of the merchant's"
+    kind: boon:epic
+    price: 70.0
+    weight: 8.0
+  reroll:
+    name: Reroll Token
+    icon: ENDER_EYE
+    description: "One more boon reroll this run"
+    kind: reroll
+    price: 10.0
+    weight: 20.0
+  apples:
+    name: Golden Apples
+    icon: GOLDEN_APPLE
+    description: "Two golden apples"
+    kind: item:GOLDEN_APPLE:2
+    price: 12.0
+    weight: 20.0
+  totem:
+    name: Totem of Undying
+    icon: TOTEM_OF_UNDYING
+    description: "Cheat death once (hold it in a hand)"
+    kind: item:TOTEM_OF_UNDYING:1
+    price: 90.0
+    weight: 3.0
+abilities:
+  sword:
+    kind: dash
+    name: Blade Dash
+    description: "Dash forward and cut every mob you pass"
+    damage: 150.0
+    cooldown: 12.0
+    radius: 6.0
+  axe:
+    kind: whirl
+    name: Whirlwind
+    description: "Spin and hit everything around you"
+    damage: 120.0
+    cooldown: 10.0
+    radius: 4.0
+  spear:
+    kind: javelin
+    name: Javelin
+    description: "Throw a piercing spear where you look"
+    damage: 200.0
+    cooldown: 10.0
+    radius: 20.0
+  mace:
+    kind: pound
+    name: Ground Pound
+    description: "Leap and slam down, knocking mobs up"
+    damage: 200.0
+    cooldown: 14.0
+    radius: 5.0
+  bow:
+    kind: rain
+    name: Arrow Rain
+    description: "Arrows fall where you look"
+    damage: 60.0
+    cooldown: 15.0
+    radius: 4.0
+  crossbow:
+    kind: blast
+    name: Blast Bolt
+    description: "Your next bolt explodes where it lands"
+    damage: 180.0
+    cooldown: 12.0
+    radius: 3.0
+  trident:
+    kind: thunder
+    name: Thunder
+    description: "Lightning strikes where you look and slows"
+    damage: 250.0
+    cooldown: 16.0
+    radius: 3.0
+  shield:
+    kind: bulwark
+    name: Bulwark
+    description: "Take half damage for 4 seconds and draw nearby mobs to you"
+    damage: 0.0
+    cooldown: 20.0
+    radius: 8.0
+ability_ranks:
+  - rank: 1
+    shards: 0
+    cores: 0
+  - rank: 2
+    shards: 500
+    cores: 0
+  - rank: 3
+    shards: 1500
+    cores: 0
+  - rank: 4
+    shards: 4000
+    cores: 1
+  - rank: 5
+    shards: 10000
+    cores: 2
+  - rank: 6
+    shards: 25000
+    cores: 3
+pets:
+  fox:
+    name: Fox
+    entity: FOX
+    description: "More Shards from runs"
+    stat: shards
+    base: 2.0
+    per_level: 0.42
+    shards: 3000
+    boss: ''
+    chance: 0.0
+  wolf:
+    name: Wolf
+    entity: WOLF
+    description: "More damage in runs"
+    stat: damage
+    base: 2.0
+    per_level: 0.34
+    shards: 3000
+    boss: ''
+    chance: 0.0
+  parrot:
+    name: Parrot
+    entity: PARROT
+    description: "More chance to hit for double"
+    stat: crit
+    base: 2.0
+    per_level: 0.25
+    shards: 0
+    boss: g_bone_tyrant
+    chance: 4.0
+  allay:
+    name: Allay
+    entity: ALLAY
+    description: "Heals you a little every 5 seconds"
+    stat: petregen
+    base: 0.5
+    per_level: 0.0625
+    shards: 0
+    boss: g_tower_warden
+    chance: 4.0
+  axolotl:
+    name: Axolotl
+    entity: AXOLOTL
+    description: "Heals you when a floor is cleared"
+    stat: clearheal
+    base: 2.0
+    per_level: 0.17
+    shards: 0
+    boss: g_blight_matriarch
+    chance: 4.0
+  bee:
+    name: Bee
+    entity: BEE
+    description: "A chance for a free reroll at every boon pick"
+    stat: rerollchance
+    base: 5.0
+    per_level: 0.84
+    shards: 0
+    boss: g_hexed_ravager
+    chance: 4.0
+relics:
+  rot_crown:
+    name: Rot King's Crown
+    boss: g_rot_king
+    icon: GOLDEN_HELMET
+    description: "1 kill in 10 heals you a heart"
+    stat: orb
+    amount: 10.0
+  bone_quiver:
+    name: Bone Tyrant's Quiver
+    boss: g_bone_tyrant
+    icon: ARROW
+    description: "1 bow or crossbow hit in 4 gives the arrow back"
+    stat: refund
+    amount: 25.0
+  iron_horn:
+    name: Ironhorn's Horn
+    boss: g_ironhorn
+    icon: GOAT_HORN
+    description: "Melee hits knock 30% harder and 1 in 7 stuns for a second"
+    stat: knock
+    amount: 30.0
+  matriarch_fang:
+    name: Matriarch's Fang
+    boss: g_blight_matriarch
+    icon: SPIDER_EYE
+    description: "Every kill heals half a heart"
+    stat: killheal
+    amount: 1.0
+  warden_bulwark:
+    name: Warden's Bulwark
+    boss: g_tower_warden
+    icon: SHIELD
+    description: "Take 8% less damage"
+    stat: guard
+    amount: 8.0
+  infernal_brand:
+    name: Infernal Brand
+    boss: g_infernal_lord
+    icon: BLAZE_POWDER
+    description: "+12% damage"
+    stat: damage
+    amount: 12.0
+  void_eye:
+    name: Void King's Eye
+    boss: g_void_king
+    icon: ENDER_EYE
+    description: "10% chance to dodge a hit"
+    stat: dodge
+    amount: 10.0
+  hex_charm:
+    name: Hex Charm
+    boss: g_hexed_ravager
+    icon: AMETHYST_CLUSTER
+    description: "+10% chance to hit for double"
+    stat: crit
+    amount: 10.0
+  titan_ember:
+    name: Titan's Ember
+    boss: g_molten_titan
+    icon: MAGMA_CREAM
+    description: "+20% Shards from runs"
+    stat: shards
+    amount: 20.0
+  deep_heart:
+    name: Deep One's Heart
+    boss: g_deep_one
+    icon: HEART_OF_THE_SEA
+    description: "Once a floor survive a killing blow at 1 heart"
+    stat: lastbreath
+    amount: 1.0

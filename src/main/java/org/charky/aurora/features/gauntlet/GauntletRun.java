@@ -47,6 +47,13 @@ final class GauntletRun {
         int bestCombo;
         // Cores from boss floors cleared for the first time, theirs alone
         int cores;
+        // The merchant waiting for this player after a boss floor: what it offers (a boon
+        // offer's boon by offer), what they bought, and the Shards they spent this run
+        boolean merchant;
+        List<String> wares = List.of();
+        final Map<String, String> wareBoons = new HashMap<>();
+        final Set<String> bought = new HashSet<>();
+        int spent;
 
         Member(UUID id) {
             this.id = id;
@@ -57,7 +64,7 @@ final class GauntletRun {
         }
 
         boolean choosing() {
-            return altar || !offered.isEmpty();
+            return altar || merchant || !offered.isEmpty();
         }
     }
 
@@ -68,6 +75,8 @@ final class GauntletRun {
     int heat;
     int floor;
     int shards;
+    // Shards the party spent at the merchant this run
+    int merchantSpent;
     State state = State.STARTING;
     long choosingSince;
     boolean over;

@@ -88,3 +88,16 @@ restock_seconds_4,30,Seconds between Restock IV's arrows
 restock_cap,128,Restock gives no arrows past this many carried
 burn_share,15,Percent of the hit that lit it a Fire Aspect or Flame burn tick deals a mob (about one a second while it burns)
 gale_jump_seconds,8,Seconds a Gale (breeze) waits between leaps; one sooner is stopped
+merchant_every,10,The wandering merchant comes after every floor that is a multiple of this (the boss floors)
+merchant_wares,4,How many offers the merchant has
+ability_rank_damage,25,Percent more ability damage a rank past the first
+ability_rank_cooldown,8,Percent shorter ability cooldown a rank past the first
+pet_max_level,25,The highest level a pet reaches
+pet_xp_per_level,20,Kills a pet needs to reach its next level: this times its level
+relic_drop_chance,5,Percent chance a boss drops its relic again after the first kill (the first kill always does)
+relic_slots,1,Relics a player can equip
+relic_slots_prestige,3,At this prestige a second relic slot opens
+prestige_floor,50,The best floor needed to prestige
+prestige_max,10,The highest prestige
+prestige_shards,10,Percent more Shards each prestige gives
+prestige_damage,5,Percent more damage in runs each prestige gives

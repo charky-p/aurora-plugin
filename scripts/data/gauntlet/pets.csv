@@ -1,0 +1,7 @@
+id,name,entity,description,stat,base,per_level,shards,boss,chance
+fox,Fox,FOX,More Shards from runs,shards,2,0.42,3000,,0
+wolf,Wolf,WOLF,More damage in runs,damage,2,0.34,3000,,0
+parrot,Parrot,PARROT,More chance to hit for double,crit,2,0.25,0,g_bone_tyrant,4
+allay,Allay,ALLAY,Heals you a little every 5 seconds,petregen,0.5,0.0625,0,g_tower_warden,4
+axolotl,Axolotl,AXOLOTL,Heals you when a floor is cleared,clearheal,2,0.17,0,g_blight_matriarch,4
+bee,Bee,BEE,A chance for a free reroll at every boon pick,rerollchance,5,0.84,0,g_hexed_ravager,4

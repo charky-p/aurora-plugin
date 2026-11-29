@@ -1,0 +1,9 @@
+gear,kind,name,description,damage,cooldown,radius
+sword,dash,Blade Dash,Dash forward and cut every mob you pass,150,12,6
+axe,whirl,Whirlwind,Spin and hit everything around you,120,10,4
+spear,javelin,Javelin,Throw a piercing spear where you look,200,10,20
+mace,pound,Ground Pound,"Leap and slam down, knocking mobs up",200,14,5
+bow,rain,Arrow Rain,Arrows fall where you look,60,15,4
+crossbow,blast,Blast Bolt,Your next bolt explodes where it lands,180,12,3
+trident,thunder,Thunder,Lightning strikes where you look and slows,250,16,3
+shield,bulwark,Bulwark,Take half damage for 4 seconds and draw nearby mobs to you,0,20,8

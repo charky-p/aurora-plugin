@@ -1,0 +1,11 @@
+id,name,boss,icon,description,stat,amount
+rot_crown,Rot King's Crown,g_rot_king,GOLDEN_HELMET,1 kill in 10 heals you a heart,orb,10
+bone_quiver,Bone Tyrant's Quiver,g_bone_tyrant,ARROW,1 bow or crossbow hit in 4 gives the arrow back,refund,25
+iron_horn,Ironhorn's Horn,g_ironhorn,GOAT_HORN,Melee hits knock 30% harder and 1 in 7 stuns for a second,knock,30
+matriarch_fang,Matriarch's Fang,g_blight_matriarch,SPIDER_EYE,Every kill heals half a heart,killheal,1
+warden_bulwark,Warden's Bulwark,g_tower_warden,SHIELD,Take 8% less damage,guard,8
+infernal_brand,Infernal Brand,g_infernal_lord,BLAZE_POWDER,+12% damage,damage,12
+void_eye,Void King's Eye,g_void_king,ENDER_EYE,10% chance to dodge a hit,dodge,10
+hex_charm,Hex Charm,g_hexed_ravager,AMETHYST_CLUSTER,+10% chance to hit for double,crit,10
+titan_ember,Titan's Ember,g_molten_titan,MAGMA_CREAM,+20% Shards from runs,shards,20
+deep_heart,Deep One's Heart,g_deep_one,HEART_OF_THE_SEA,Once a floor survive a killing blow at 1 heart,lastbreath,1

@@ -27,14 +27,29 @@ public record GauntletData(List<Floor> floors, Map<String, Gear> gear, List<Gear
                            Map<String, Challenge> challenges, Map<String, List<BossAbility>> bosses,
                            List<Perk> perks, Map<String, Affix> affixes, List<Achievement> achievements,
                            List<ShopItem> shop, Map<String, Double> settings,
-                           List<Theme> themes) {
+                           List<Theme> themes, GauntletExtras extras) {
     // Without themes, for data put together by hand
     public GauntletData(List<Floor> floors, Map<String, Gear> gear, List<GearLevel> levels, Map<String, Boon> boons, List<CareLevel> care,
                         List<Milestone> milestones, Map<String, SetupItem> setup, Map<String, Talent> talents, Map<String, Mutator> mutators,
                         Map<String, Challenge> challenges, Map<String, List<BossAbility>> bosses, List<Perk> perks, Map<String, Affix> affixes,
                         List<Achievement> achievements, List<ShopItem> shop, Map<String, Double> settings) {
         this(floors, gear, levels, boons, care, milestones, setup, talents, mutators, challenges, bosses, perks, affixes, achievements,
-                shop, settings, List.of());
+                shop, settings, List.of(), GauntletExtras.EMPTY);
+    }
+
+    // The Shards a run from floor 1 has made by the end of a floor, before any bonus:
+    // every kill and every clear bonus. The merchant prices from it
+    public int expectedPot(int floor) {
+        double total = 0;
+        for (int f = 1; f <= floor; f++) {
+            Floor at = floor(f);
+            if (at == null) break;
+            total += at.shards();
+            for (Map.Entry<String, Integer> mob : at.mobs().entrySet()) {
+                total += at.kill() * mob.getValue() * (at.isBoss(mob.getKey()) ? BOSS_KILLS : 1);
+            }
+        }
+        return (int) Math.round(total);
     }
 
     // The gear a perk belongs to when it is for the whole armour set
@@ -340,7 +355,7 @@ public record GauntletData(List<Floor> floors, Map<String, Gear> gear, List<Gear
         List<Theme> themes = rows(root, "themes", row -> new Theme(num(row.get("floor")).intValue(), str(row.get("name")),
                 str(row.get("colour")), str(row.get("description"))));
         return new GauntletData(floors, gear, levels, boons, care, milestones, setup, talents, mutators, challenges, bosses, perks,
-                affixes, achievements, shop, settings, themes);
+                affixes, achievements, shop, settings, themes, GauntletExtras.parse(root));
     }
 
     // A boon's stats and what a stack adds to each; a file from before effects has one

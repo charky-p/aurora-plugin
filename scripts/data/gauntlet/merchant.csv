@@ -1,0 +1,8 @@
+id,name,icon,description,kind,price,weight
+heal,Full Heal,GLISTERING_MELON_SLICE,Heal to full health,heal,15,30
+common_boon,Common Boon,BOOK,A common boon of the merchant's,boon:common,25,30
+rare_boon,Rare Boon,ENCHANTED_BOOK,A rare boon of the merchant's,boon:rare,40,20
+epic_boon,Epic Boon,KNOWLEDGE_BOOK,An epic boon of the merchant's,boon:epic,70,8
+reroll,Reroll Token,ENDER_EYE,One more boon reroll this run,reroll,10,20
+apples,Golden Apples,GOLDEN_APPLE,Two golden apples,item:GOLDEN_APPLE:2,12,20
+totem,Totem of Undying,TOTEM_OF_UNDYING,Cheat death once (hold it in a hand),item:TOTEM_OF_UNDYING:1,90,3

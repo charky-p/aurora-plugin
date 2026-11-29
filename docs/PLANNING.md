@@ -43,6 +43,62 @@ After that, new ores need another family: stained glass with concrete powder is 
 
 Released: Origin Isles, Gormak, Verdant Groves. Every line ends somewhere in stages 5-7, so the next regions below continue each line, then two new worlds (Nether, End) join the lines together.
 
+## Prefabs for the built regions — idea
+
+Decoration to build with Axiom for each island, on top of what the setup in [MAP.md](MAP.md) needs.
+
+**On every island**, since that is where the setup goes: a landing spot or teleport pad where players arrive, a trader stall facing the path in, a rim around the 9 x 9 x 5 mine with a clear spot beside it for its teleport point, a fenced pen in zones with mobs, a sign or arch with the zone's name, and a bridge to the next island. Once a region: an angler hut by the fishing spot, and at the end a boss arena and a portal gate with its gate trader.
+
+### Origin Isles
+
+| Zone | Prefabs |
+|---|---|
+| Spawn | Plaza with a fountain, a row of starter shops, a notice board |
+| Cobblestone Quarry | Wooden crane, stone piles, short minecart track |
+| Coal Seam | Timbered mine-shaft entrance, coal carts, lantern posts |
+| Copper Vein | Chicken coop, weathered copper lightning-rod tower |
+| Iron Deposit | Sheep pen, smithy with an anvil and a blast furnace |
+| Gold Reef | Cow barn, gold-trimmed vault, coral along the shore; Gormak gate at the end |
+
+### Gormak
+
+| Zone | Prefabs |
+|---|---|
+| Abandoned City | Ruined houses, broken walls, market stalls with torn awnings |
+| The Dunes | Half-buried pillars, a giant bone skeleton, a well or small oasis, nomad tents |
+| Sun Temple | Obelisks, sun-disc altar, stepped temple front |
+| Royal Tomb | Pillared hall with sarcophagi, boss chamber |
+
+### Verdant Groves
+
+| Zone | Prefabs |
+|---|---|
+| Oak Grove | Horse paddock and stable, woodcutter's hut with log piles |
+| Birch Hollow | Fox dens, fallen hollow logs, mushroom clusters |
+| Spruce Ridge | Lookout tower, sawmill, rocky wolf den |
+| Dark Oak Thicket | Giant trees, overgrown ruins, sniffer nest with eggs; Elderwood gate at the end |
+
+### Sunken Marsh
+
+| Zone | Prefabs |
+|---|---|
+| Mudflats | Boardwalks, stilt huts, lily pads for the frogs |
+| Slime Hollow | Slime pools, an arch of mangrove roots |
+| The Fens | Mossy stone circle, witch hut |
+| Sunken Ruins | Half-sunken temple, drowned pillars, archer towers |
+| Glowmire | Giant glowing mushrooms, froglight lanterns, a lair pool for the hydra |
+
+### Emerald Peaks
+
+| Zone | Prefabs |
+|---|---|
+| Foothills | Windmill, pumpkin patch, pig pen |
+| Stony Crags | Melon terraces, goat ledges, rope ladders up calcite cliffs |
+| Frozen Slopes | Ice spikes, frozen lake, ski lodge or igloo, stray graveyard |
+| Redstone Grotto | Cave mouth, glowing redstone veins, abandoned minecart track, frosted cobwebs |
+| Emerald Depths | Geode crystals, lapis-lined pools, a pillared dwarven hall |
+| Arachne Cave | Webbed cavern, egg sacs, skeleton remains; Cloud Isles gate at the end |
+
 ## Next regions
 
 ### Caverns (overworld, stage 8) — idea

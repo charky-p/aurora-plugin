@@ -282,7 +282,7 @@ public final class Cosmetics {
         crateJoin("celestial", "<gradient:#E0EAFC:#66A6FF><b>Celestial",
                 "<gradient:#E0EAFC:#89F7FE:#66A6FF>The stars align as <b><player></b> arrives</gradient>");
         join("back", "<gray>Back Again", Source.ESSENCE, 400, "<gray><player> is back");
-        join("arrived", "<green>Arrival", Source.ESSENCE, 500, "<dark_gray>[<green>+<dark_gray>] <white><player> <gray>has arrived");
+        join("arrived", "<green>Arrival", Source.ESSENCE, 500, "<white><player> <gray>has arrived");
         join("shift", "<yellow>Another Shift", Source.ESSENCE, 600, "<yellow><player> <gray>clocked in for another shift");
         join("wild", "<green>Wild", Source.ESSENCE, 750, "<green>A wild <white><player> <green>appeared!");
         join("pickaxe", "<aqua>Pickaxe Ready", Source.ESSENCE, 900, "<aqua><player> <gray>picked their pickaxe back up");
@@ -470,7 +470,24 @@ public final class Cosmetics {
 
     private static void join(String name, String display, Source source, long essence, String message) {
         add("join_" + name, Type.JOIN_MESSAGE, display, Material.OAK_SIGN, source, essence,
-                source == Source.GRANT ? DONOR_NOTE : null, message, null);
+                source == Source.GRANT ? DONOR_NOTE : null, joinLine(display, message), null);
+    }
+
+    // Every join message starts "[+]", the + in the cosmetic's own colour: its display's
+    // first colour tag, or a gradient's first colour
+    static String joinLine(String display, String message) {
+        return "<dark_gray>[" + plusColour(display) + "+<dark_gray>] <reset>" + message;
+    }
+
+    private static String plusColour(String display) {
+        java.util.regex.Matcher gradient = java.util.regex.Pattern.compile("<gradient:(#[0-9A-Fa-f]{6})").matcher(display);
+        if (gradient.find()) return "<" + gradient.group(1) + ">";
+        java.util.regex.Matcher tag = java.util.regex.Pattern.compile("<(#[0-9A-Fa-f]{6}|[a-z_]+)>").matcher(display);
+        while (tag.find()) {
+            String name = tag.group(1);
+            if (!name.equals("b") && !name.equals("bold") && !name.equals("i") && !name.equals("italic")) return "<" + name + ">";
+        }
+        return "<green>";
     }
 
     private static void death(String name, String display, Source source, long essence, String killed, String alone) {
@@ -492,7 +509,7 @@ public final class Cosmetics {
     }
 
     private static void crateJoin(String name, String display, String message) {
-        add("join_" + name, Type.JOIN_MESSAGE, display, Material.OAK_SIGN, Source.GRANT, 0, CRATE_NOTE, message, null);
+        add("join_" + name, Type.JOIN_MESSAGE, display, Material.OAK_SIGN, Source.GRANT, 0, CRATE_NOTE, joinLine(display, message), null);
     }
 
     private static void crateDeath(String name, String display, String killed, String alone) {

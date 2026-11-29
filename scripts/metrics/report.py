@@ -65,6 +65,18 @@ def load(db_path, since_ms):
     return minutes, events
 
 
+def real_minutes(zone, zones):
+    """The minutes a zone is meant to take in real play: its target_seconds turned into
+    real time with the price model's pace (as PROGRESSION.md's ladder shows), else its minutes."""
+    known = [z for z in zones if z.get("target_seconds") and z.get("minutes")]
+    model = sum(int(z["target_seconds"]) for z in known)
+    real = sum(float(z["minutes"]) * 60 for z in known)
+    pace = model / real if real else 1.0
+    if zone.get("target_seconds"):
+        return int(zone["target_seconds"]) / 60 / pace
+    return float(zone["minutes"]) if zone.get("minutes") else None
+
+
 def zone_report(minutes, events, zones):
     # Active seconds per player and zone, and the minute rows for income
     active = defaultdict(lambda: defaultdict(int))
@@ -91,7 +103,7 @@ def zone_report(minutes, events, zones):
         zid = zone["id"]
         if zid not in active and zid not in to_max:
             continue
-        target = float(zone["minutes"]) if zone.get("minutes") else None
+        target = real_minutes(zone, zones)
         med_max = median(to_max[zid])
         ratio = med_max / target if med_max is not None and target else None
         in_zone = median([s / 60 for s in active[zid].values()])

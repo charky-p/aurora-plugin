@@ -22,7 +22,9 @@ about half the floor they are on (EXPECTED_LEVEL), and the floor is tuned for th
   shards        = the bonus for clearing a floor, SHARDS_BASE + SHARDS_PER_FLOOR x floor
   cores         = paid on each boss floor (every 10th), every clear: its boss's
                   number, floor / 10
-  gear level L  = costs SHARD_BASE x SHARD_GROWTH^L shards, rounded; every 5th level
+  gear level L  = costs SHARD_BASE x SHARD_GROWTH^L shards, rounded, and past LATE_FROM
+                  each level only LATE_GROWTH times the one before, so the last floors
+                  take about 18 runs a ten, not 56; every 5th level
                   is a new material; from the 10th on it also costs cores (CORES)
 
 Past the last floor in floors.csv the plugin repeats it, health times
@@ -49,6 +51,7 @@ SHARDS_BASE, SHARDS_PER_FLOOR = 1.0, 0.6
 KILL_BASE, KILL_PER_FLOOR = 1.0, 0.08   # KILL_PER_FLOOR is also in GauntletData
 BOSS_KILLS = 5                  # GauntletData.BOSS_KILLS
 SHARD_BASE, SHARD_GROWTH = 10, 1.17
+LATE_FROM, LATE_GROWTH = 30, 1.10
 MAX_LEVEL = 50
 # Which floor of its ten a theme's floors all take their strength from (strength_floor)
 THEME_STEP = 5
@@ -114,10 +117,17 @@ def nice(value):
     return int(50 * round(value / 50))
 
 
+def level_cost(level):
+    """The shards a gear level costs before rounding."""
+    if level <= LATE_FROM:
+        return SHARD_BASE * SHARD_GROWTH ** level
+    return SHARD_BASE * SHARD_GROWTH ** LATE_FROM * LATE_GROWTH ** (level - LATE_FROM)
+
+
 def level_rows():
     rows = []
     for level in range(0, MAX_LEVEL + 1):
-        shards = 0 if level == 0 else nice(SHARD_BASE * SHARD_GROWTH ** level)
+        shards = 0 if level == 0 else nice(level_cost(level))
         rows.append({
             "level": level,
             "shards": shards,

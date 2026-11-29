@@ -1424,7 +1424,7 @@ levels:
     protection: 60
     deflection: 93
   - level: 31
-    shards: 1300
+    shards: 1200
     cores: 0
     material: 6
     melee: 62
@@ -1433,7 +1433,7 @@ levels:
     protection: 62
     deflection: 96
   - level: 32
-    shards: 1500
+    shards: 1350
     cores: 0
     material: 6
     melee: 64
@@ -1442,7 +1442,7 @@ levels:
     protection: 64
     deflection: 99
   - level: 33
-    shards: 1800
+    shards: 1500
     cores: 0
     material: 6
     melee: 66
@@ -1451,7 +1451,7 @@ levels:
     protection: 66
     deflection: 103
   - level: 34
-    shards: 2100
+    shards: 1650
     cores: 0
     material: 6
     melee: 68
@@ -1460,7 +1460,7 @@ levels:
     protection: 68
     deflection: 106
   - level: 35
-    shards: 2450
+    shards: 1800
     cores: 3
     material: 7
     melee: 70
@@ -1469,7 +1469,7 @@ levels:
     protection: 70
     deflection: 109
   - level: 36
-    shards: 2850
+    shards: 1950
     cores: 0
     material: 7
     melee: 72
@@ -1478,7 +1478,7 @@ levels:
     protection: 72
     deflection: 113
   - level: 37
-    shards: 3350
+    shards: 2150
     cores: 0
     material: 7
     melee: 74
@@ -1487,7 +1487,7 @@ levels:
     protection: 74
     deflection: 116
   - level: 38
-    shards: 3900
+    shards: 2400
     cores: 0
     material: 7
     melee: 76
@@ -1496,7 +1496,7 @@ levels:
     protection: 76
     deflection: 119
   - level: 39
-    shards: 4550
+    shards: 2600
     cores: 0
     material: 7
     melee: 78
@@ -1505,7 +1505,7 @@ levels:
     protection: 78
     deflection: 122
   - level: 40
-    shards: 5350
+    shards: 2900
     cores: 4
     material: 8
     melee: 80
@@ -1514,7 +1514,7 @@ levels:
     protection: 80
     deflection: 126
   - level: 41
-    shards: 6250
+    shards: 3150
     cores: 0
     material: 8
     melee: 82
@@ -1523,7 +1523,7 @@ levels:
     protection: 82
     deflection: 129
   - level: 42
-    shards: 7300
+    shards: 3500
     cores: 0
     material: 8
     melee: 84
@@ -1532,7 +1532,7 @@ levels:
     protection: 84
     deflection: 132
   - level: 43
-    shards: 8550
+    shards: 3850
     cores: 0
     material: 8
     melee: 86
@@ -1541,7 +1541,7 @@ levels:
     protection: 86
     deflection: 136
   - level: 44
-    shards: 10000
+    shards: 4200
     cores: 0
     material: 8
     melee: 88
@@ -1550,7 +1550,7 @@ levels:
     protection: 88
     deflection: 139
   - level: 45
-    shards: 11700
+    shards: 4650
     cores: 4
     material: 9
     melee: 90
@@ -1559,7 +1559,7 @@ levels:
     protection: 90
     deflection: 142
   - level: 46
-    shards: 13700
+    shards: 5100
     cores: 0
     material: 9
     melee: 92
@@ -1568,7 +1568,7 @@ levels:
     protection: 92
     deflection: 146
   - level: 47
-    shards: 16000
+    shards: 5600
     cores: 0
     material: 9
     melee: 94
@@ -1577,7 +1577,7 @@ levels:
     protection: 94
     deflection: 149
   - level: 48
-    shards: 18750
+    shards: 6200
     cores: 0
     material: 9
     melee: 96
@@ -1586,7 +1586,7 @@ levels:
     protection: 96
     deflection: 152
   - level: 49
-    shards: 21950
+    shards: 6800
     cores: 0
     material: 9
     melee: 98
@@ -1595,7 +1595,7 @@ levels:
     protection: 98
     deflection: 155
   - level: 50
-    shards: 25650
+    shards: 7450
     cores: 5
     material: 10
     melee: 100

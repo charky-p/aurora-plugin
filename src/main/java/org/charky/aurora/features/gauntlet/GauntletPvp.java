@@ -80,6 +80,7 @@ public class GauntletPvp implements Listener {
         this.plugin = plugin;
         this.manager = manager;
         plugin.getServer().getPluginManager().registerEvents(new GauntletPvpElytra(plugin, manager, this), plugin);
+        plugin.getServer().getPluginManager().registerEvents(new GauntletPvpPackages(plugin, manager, this), plugin);
     }
 
     public boolean inZone(Player player) {
@@ -245,6 +246,10 @@ public class GauntletPvp implements Listener {
             loot.editMeta(meta -> meta.getPersistentDataContainer().set(LOOT_KEY, PersistentDataType.BYTE, (byte) 1));
             at.getWorld().dropItemNaturally(at, loot, drop -> drop.setTicksLived(Math.max(1, ITEM_LIFETIME_TICKS - lies)));
         }
+    }
+
+    static NamespacedKey lootKey() {
+        return LOOT_KEY;
     }
 
     static boolean isLoot(ItemStack item) {

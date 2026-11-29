@@ -41,6 +41,10 @@ final class GauntletPvpElytra implements Listener {
     private UUID holder;
     private UUID item;
     private long droppedAt;
+    // When the holder was first seen without it: a moment on the cursor or in a menu is
+    // not losing it, MISSING_MS of it is
+    private long missingSince;
+    private static final long MISSING_MS = 5000;
 
     GauntletPvpElytra(Plugin plugin, GauntletManager manager, GauntletPvp pvp) {
         this.plugin = plugin;
@@ -73,7 +77,19 @@ final class GauntletPvpElytra implements Listener {
         if (spawn == null || spawn.getWorld() == null) return;
         if (holder != null) {
             Player player = Bukkit.getPlayer(holder);
-            if (player == null || !pvp.inZone(player) || !carries(player)) holder = null;
+            boolean lost = player == null || !pvp.inZone(player);
+            if (!lost && !carries(player)) {
+                if (missingSince == 0) missingSince = System.currentTimeMillis();
+                lost = System.currentTimeMillis() - missingSince > MISSING_MS;
+            } else if (!lost) {
+                missingSince = 0;
+            }
+            if (lost) {
+                // Whatever copy they may still have goes, there is only ever one
+                if (player != null) removeFrom(player);
+                holder = null;
+                missingSince = 0;
+            }
         }
         if (item != null) {
             Entity entity = Bukkit.getEntity(item);
@@ -110,9 +126,19 @@ final class GauntletPvpElytra implements Listener {
         droppedAt = dropped ? System.currentTimeMillis() : 0;
     }
 
+    // In the inventory, worn, on the cursor (of the player's own inventory or any menu
+    // open) or put in whatever they have open
     private static boolean carries(Player player) {
         for (ItemStack stack : player.getInventory().getContents()) if (isElytra(stack)) return true;
-        return isElytra(player.getItemOnCursor());
+        if (isElytra(player.getItemOnCursor()) || isElytra(player.getOpenInventory().getCursor())) return true;
+        for (ItemStack stack : player.getOpenInventory().getTopInventory().getContents()) if (isElytra(stack)) return true;
+        return false;
+    }
+
+    private static void removeFrom(Player player) {
+        org.bukkit.inventory.PlayerInventory inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getSize(); slot++) if (isElytra(inventory.getItem(slot))) inventory.setItem(slot, null);
+        if (isElytra(player.getItemOnCursor())) player.setItemOnCursor(null);
     }
 
     private void tellZone(String message) {
@@ -131,6 +157,7 @@ final class GauntletPvpElytra implements Listener {
         }
         holder = player.getUniqueId();
         item = null;
+        missingSince = 0;
         int rockets = (int) manager.data().setting("pvp_elytra_rockets", 8);
         if (rockets > 0) {
             ItemStack fireworks = new ItemStack(Material.FIREWORK_ROCKET, rockets);

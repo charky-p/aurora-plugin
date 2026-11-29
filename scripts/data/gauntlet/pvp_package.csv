@@ -1,0 +1,4 @@
+item,min,max,chance
+WIND_CHARGE,2,4,100
+FIREWORK_ROCKET,2,4,70
+ARROW,8,16,80

@@ -9,8 +9,13 @@ import java.util.Map;
 // charms (merchant.csv, abilities.csv, ability_ranks.csv, pets.csv, relics.csv, charms.csv)
 public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> abilities, List<AbilityRank> abilityRanks,
                              Map<String, Pet> pets, Map<String, Relic> relics, Map<String, Charm> charms,
-                             Map<String, DuelMode> duelModes) {
-    public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of(), Map.of(), Map.of());
+                             Map<String, DuelMode> duelModes, List<PackageLoot> pvpPackage) {
+    public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of(), Map.of(), Map.of(),
+            List.of());
+
+    // One thing a PvP zone care package can hold: chance percent of min to max of it
+    public record PackageLoot(String item, int min, int max, double chance) {
+    }
 
     // A kind of duel (duel_modes.csv): weapons is all, bow or sword (only that weapon and
     // the armour), items are handed out on top (item as care loot names it), build lets
@@ -106,7 +111,16 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
             duelModes.put(id, new DuelMode(id, str(row.get("name")), str(row.get("icon")), str(row.get("description")),
                     str(row.get("weapons")), List.copyOf(items), Boolean.TRUE.equals(row.get("build")), Boolean.TRUE.equals(row.get("ranked"))));
         });
-        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics, charms, duelModes);
+        List<PackageLoot> pvpPackage = new ArrayList<>();
+        if (root.get("pvp_package") instanceof List<?> list) {
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> row) {
+                    pvpPackage.add(new PackageLoot(str(row.get("item")), (int) num(row.get("min")), (int) num(row.get("max")),
+                            num(row.get("chance"))));
+                }
+            }
+        }
+        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics, charms, duelModes, List.copyOf(pvpPackage));
     }
 
     @SuppressWarnings("unchecked")

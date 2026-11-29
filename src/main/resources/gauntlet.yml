@@ -50,6 +50,7 @@
 # pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
+# pvp_package: what a PvP zone care package can hold [{item, min, max, chance (percent)}]
 # duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
 #             armour kept), items: [{item, amount}] (on top), build (blocks can be placed and broken),
 #             ranked (changes the rating)}
@@ -3950,6 +3951,8 @@ settings:
   grapple_cooldown: 30.0
   pvp_elytra_despawn: 300.0
   pvp_elytra_rockets: 8.0
+  pvp_package_minutes: 3.0
+  pvp_package_seconds: 120.0
 themes:
   - floor: 1
     name: The Rot
@@ -4395,3 +4398,16 @@ duel_modes:
         amount: 2
     build: false
     ranked: false
+pvp_package:
+  - item: WIND_CHARGE
+    min: 2
+    max: 4
+    chance: 100.0
+  - item: FIREWORK_ROCKET
+    min: 2
+    max: 4
+    chance: 70.0
+  - item: ARROW
+    min: 8
+    max: 16
+    chance: 80.0

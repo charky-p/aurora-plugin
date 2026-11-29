@@ -1248,6 +1248,7 @@ GAUNTLET_HEADER = """# =========================================================
 # pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
+# pvp_package: what a PvP zone care package can hold [{item, min, max, chance (percent)}]
 # duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
 #             armour kept), items: [{item, amount}] (on top), build (blocks can be placed and broken),
 #             ranked (changes the rating)}
@@ -1557,6 +1558,10 @@ def gauntlet_text(mobs, cosmetics):
         charms[row["id"]] = OrderedDict(name=row["name"], icon=row["icon"], description=Quoted(row["description"]),
                                         kind=row["kind"], amount=float(row["amount"] or 0), cores=int(row["cores"]))
 
+    # The PvP zone's care packages: movement and ammunition only
+    pvp_package = [OrderedDict(item=row["item"], min=int(row["min"]), max=int(row["max"]), chance=float(row["chance"]))
+                   for row in _gauntlet_rows("pvp_package.csv") or []]
+
     duel_modes = OrderedDict()
     for row in _gauntlet_rows("duel_modes.csv") or []:
         if row["weapons"] not in GAUNTLET_DUEL_WEAPONS:
@@ -1571,7 +1576,7 @@ def gauntlet_text(mobs, cosmetics):
                        talents=talents, mutators=mutators, challenges=challenges, bosses=bosses, perks=perks,
                        affixes=affixes, achievements=achievements, shop=shop, settings=settings, themes=themes,
                        merchant=merchant, abilities=abilities, ability_ranks=ability_ranks, pets=pets, relics=relics,
-                       charms=charms, duel_modes=duel_modes)
+                       charms=charms, duel_modes=duel_modes, pvp_package=pvp_package)
     body = yaml.dump(data, Dumper=_Dumper, sort_keys=False, default_flow_style=False, allow_unicode=True,
                      width=10 ** 6, indent=2)
     return GAUNTLET_HEADER + "\n" + body, len(floors), errors

@@ -161,6 +161,23 @@ public class GauntletArena {
         set(MOB + (mobSpawns().size() + 1), location);
     }
 
+    // Where the PvP zone's care packages can land
+    static final String PVP_PACKAGE = "pvp_package_";
+
+    public void addPvpPackage(Location location) {
+        set(PVP_PACKAGE + (pvpPackages().size() + 1), location);
+    }
+
+    public void clearPvpPackages() {
+        places.keySet().removeIf(name -> name.startsWith(PVP_PACKAGE));
+        db.async(() -> store.removePlaces(PVP_PACKAGE));
+    }
+
+    public List<Location> pvpPackages() {
+        return places.entrySet().stream().filter(entry -> entry.getKey().startsWith(PVP_PACKAGE))
+                .map(entry -> entry.getValue().clone()).toList();
+    }
+
     public void clearMobSpawns() {
         places.keySet().removeIf(name -> name.startsWith(MOB));
         db.async(() -> store.removePlaces(MOB));

@@ -17,4 +17,5 @@ Paper 26.3 sky-mining RPG plugin (Java 25, Maven, SQLite).
 - Claude implements the code, core systems included. Match my style; explain non-obvious changes.
 - Local commits are fine without asking, keep them small and tell me what was committed.
 - Never push, tag, delete, or rewrite history that is already pushed without my go-ahead.
+- Never touch the Minefort server without my approval in that message: no deploys, power changes (start, stop, restart, sleep), console commands, or file transfers, reads included. Develop and test locally.
 - Claude's commits: prefix the subject with `[C] `. No Co-Authored-By or other trailers.

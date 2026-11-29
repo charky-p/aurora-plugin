@@ -24,7 +24,8 @@ about half the floor they are on (EXPECTED_LEVEL), and the floor is tuned for th
                   number, floor / 10
   gear level L  = costs SHARD_BASE x SHARD_GROWTH^L shards, rounded, and past LATE_FROM
                   each level only LATE_GROWTH times the one before, so the last floors
-                  take about 18 runs a ten, not 56; every 5th level
+                  take about 18 runs a ten, not 56, and past TOP_FROM (to level 75, for
+                  floors 101-150) TOP_GROWTH times; every 5th level
                   is a new material; from the 10th on it also costs cores (CORES)
 
 Past the last floor in floors.csv the plugin repeats it, health times
@@ -52,11 +53,12 @@ KILL_BASE, KILL_PER_FLOOR = 1.0, 0.08   # KILL_PER_FLOOR is also in GauntletData
 BOSS_KILLS = 5                  # GauntletData.BOSS_KILLS
 SHARD_BASE, SHARD_GROWTH = 10, 1.17
 LATE_FROM, LATE_GROWTH = 30, 1.10
-MAX_LEVEL = 50
+TOP_FROM, TOP_GROWTH = 50, 1.05
+MAX_LEVEL = 75
 # Which floor of its ten a theme's floors all take their strength from (strength_floor)
 THEME_STEP = 5
 LEVELS_PER_MATERIAL = 5
-CORES = {10: 1, 15: 1, 20: 2, 25: 2, 30: 3, 35: 3, 40: 4, 45: 4, 50: 5}
+CORES = {10: 1, 15: 1, 20: 2, 25: 2, 30: 3, 35: 3, 40: 4, 45: 4, 50: 5, 55: 5, 60: 6, 65: 6, 70: 7, 75: 7}
 
 # CombatFormulas.sharpnessBonus
 BRACKET_SIZE = 5
@@ -121,7 +123,9 @@ def level_cost(level):
     """The shards a gear level costs before rounding."""
     if level <= LATE_FROM:
         return SHARD_BASE * SHARD_GROWTH ** level
-    return SHARD_BASE * SHARD_GROWTH ** LATE_FROM * LATE_GROWTH ** (level - LATE_FROM)
+    if level <= TOP_FROM:
+        return SHARD_BASE * SHARD_GROWTH ** LATE_FROM * LATE_GROWTH ** (level - LATE_FROM)
+    return SHARD_BASE * SHARD_GROWTH ** LATE_FROM * LATE_GROWTH ** (TOP_FROM - LATE_FROM) * TOP_GROWTH ** (level - TOP_FROM)
 
 
 def level_rows():

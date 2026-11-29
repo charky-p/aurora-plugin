@@ -33,3 +33,18 @@ g_void_king,<dark_purple><b>The Void King,ENDERMAN,1400,0,0,1,4.2,,,,SCALE:1.5|K
 g_hexed_ravager,<dark_red><b>The Hexed Ravager,RAVAGER,1500,0,0,1.5,4.4,,,,SCALE:1.2|KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:64,,,,true
 g_molten_titan,<red><b>The Molten Titan,MAGMA_CUBE,1600,0,0,1.5,4.6,,,,SCALE:3|KNOCKBACK_RESISTANCE:1|MOVEMENT_SPEED:0.3|FOLLOW_RANGE:64,,,,true
 g_deep_one,<dark_aqua><b>The Deep One,WARDEN,2000,0,0,1.5,5,,,,KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:64,,,,true
+g_icebound,<aqua><b>Icebound,STRAY,128,0,0,,2.6,,,hand:BOW,SCALE:1.2|FOLLOW_RANGE:48,,,,
+g_frost_brute,<white><b>Frost Brute,POLAR_BEAR,150,0,0,1.2,2.9,,,,SCALE:1.2|MOVEMENT_SPEED:0.3|KNOCKBACK_RESISTANCE:0.5|FOLLOW_RANGE:48,,,,
+g_tidecaller,<dark_aqua><b>Tidecaller,DROWNED,132,0,0,,2.6,,,hand:TRIDENT|head:TURTLE_HELMET,MOVEMENT_SPEED:0.27|FOLLOW_RANGE:48,,,,
+g_coral_knight,<aqua><b>Coral Knight,ZOMBIE,146,0,0,1,2.85,,,head:DIAMOND_HELMET|chest:DIAMOND_CHESTPLATE|hand:DIAMOND_SWORD,SCALE:1.1|MOVEMENT_SPEED:0.27|KNOCKBACK_RESISTANCE:0.4|FOLLOW_RANGE:48,,,,
+g_pale_sentinel,<white><b>Pale Sentinel,SKELETON,130,0,0,,2.6,,,hand:BOW|head:CARVED_PUMPKIN,SCALE:1.15|FOLLOW_RANGE:48,,,,
+g_pale_crawler,<gray><b>Pale Crawler,CAVE_SPIDER,118,0,0,,2.5,,,,SCALE:1.5|MOVEMENT_SPEED:0.38|FOLLOW_RANGE:48,,,,
+g_storm_caller,<yellow><b>Storm Caller,WITCH,124,0,0,,2.55,,,,MOVEMENT_SPEED:0.28|FOLLOW_RANGE:48,,,,
+g_thunder_knight,<gold><b>Thunder Knight,VINDICATOR,152,0,0,1.2,2.95,,,hand:NETHERITE_AXE,SCALE:1.2|MOVEMENT_SPEED:0.31|FOLLOW_RANGE:48,,,,
+g_executioner,<dark_red><b>Executioner,WITHER_SKELETON,158,0,0,1,3,,,hand:NETHERITE_AXE|head:NETHERITE_HELMET,SCALE:1.3|MOVEMENT_SPEED:0.29|FOLLOW_RANGE:48,,,,
+g_crown_archer,<gold><b>Crown Archer,SKELETON,136,0,0,,2.7,,,hand:BOW|head:GOLDEN_HELMET|chest:GOLDEN_CHESTPLATE,FOLLOW_RANGE:48,,,,
+g_glacial_tyrant,<aqua><b>The Glacial Tyrant,STRAY,2300,0,0,1,5.2,,,hand:BOW|head:DIAMOND_HELMET,SCALE:2.2|KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:64,,,,true
+g_abyssal_king,<dark_aqua><b>The Abyssal King,DROWNED,2500,0,0,1,5.4,,,hand:TRIDENT|head:GOLDEN_HELMET,SCALE:2.4|KNOCKBACK_RESISTANCE:1|MOVEMENT_SPEED:0.28|FOLLOW_RANGE:64,,,,true
+g_pale_archon,<white><b>The Pale Archon,EVOKER,2700,0,0,1,5.6,,,,SCALE:1.8|KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:64,,,,true
+g_tempest,<yellow><b>The Tempest,BREEZE,2900,0,0,3,5.8,,,,SCALE:2.2|KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:64,,,,true
+g_tower_sovereign,<gold><b>The Tower Sovereign,WITHER_SKELETON,3400,0,0,1,6.2,,,hand:NETHERITE_SWORD|head:GOLDEN_HELMET|chest:NETHERITE_CHESTPLATE,SCALE:2.6|KNOCKBACK_RESISTANCE:1|MOVEMENT_SPEED:0.29|FOLLOW_RANGE:64,,,,true

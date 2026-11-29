@@ -880,6 +880,411 @@ floors:
     kill: 9
     shards: 61
     cores: 10
+  - mobs:
+      g_icebound: 4
+      g_frost_brute: 3
+    health: 478.0
+    attack: 231
+    kill: 9
+    shards: 62
+    cores: 0
+  - mobs:
+      g_icebound: 6
+      g_frost_brute: 4
+    health: 478.0
+    attack: 231
+    kill: 9
+    shards: 62
+    cores: 0
+  - mobs:
+      g_icebound: 9
+      g_frost_brute: 5
+    health: 478.0
+    attack: 231
+    kill: 9
+    shards: 63
+    cores: 0
+  - mobs:
+      g_icebound: 11
+      g_frost_brute: 7
+    health: 478.0
+    attack: 231
+    kill: 9
+    shards: 63
+    cores: 0
+  - mobs:
+      g_icebound: 14
+      g_frost_brute: 8
+    health: 478.0
+    attack: 231
+    kill: 9
+    shards: 64
+    cores: 0
+  - mobs:
+      g_icebound: 16
+      g_frost_brute: 10
+    health: 478.0
+    attack: 231
+    kill: 9
+    shards: 65
+    cores: 0
+  - mobs:
+      g_icebound: 18
+      g_frost_brute: 12
+    health: 478.0
+    attack: 231
+    kill: 10
+    shards: 65
+    cores: 0
+  - mobs:
+      g_icebound: 21
+      g_frost_brute: 13
+    health: 478.0
+    attack: 231
+    kill: 10
+    shards: 66
+    cores: 0
+  - mobs:
+      g_icebound: 23
+      g_frost_brute: 14
+    health: 478.0
+    attack: 231
+    kill: 10
+    shards: 66
+    cores: 0
+  - mobs:
+      g_glacial_tyrant: 1
+      g_icebound: 4
+      g_frost_brute: 2
+    health: 528.0
+    attack: 242
+    kill: 10
+    shards: 67
+    cores: 11
+  - mobs:
+      g_tidecaller: 4
+      g_coral_knight: 3
+    health: 580.5
+    attack: 253
+    kill: 10
+    shards: 68
+    cores: 0
+  - mobs:
+      g_tidecaller: 6
+      g_coral_knight: 4
+    health: 580.5
+    attack: 253
+    kill: 10
+    shards: 68
+    cores: 0
+  - mobs:
+      g_tidecaller: 9
+      g_coral_knight: 5
+    health: 580.5
+    attack: 253
+    kill: 10
+    shards: 69
+    cores: 0
+  - mobs:
+      g_tidecaller: 11
+      g_coral_knight: 7
+    health: 580.5
+    attack: 253
+    kill: 10
+    shards: 69
+    cores: 0
+  - mobs:
+      g_tidecaller: 14
+      g_coral_knight: 8
+    health: 580.5
+    attack: 253
+    kill: 10
+    shards: 70
+    cores: 0
+  - mobs:
+      g_tidecaller: 16
+      g_coral_knight: 10
+    health: 580.5
+    attack: 253
+    kill: 10
+    shards: 71
+    cores: 0
+  - mobs:
+      g_tidecaller: 18
+      g_coral_knight: 12
+    health: 580.5
+    attack: 253
+    kill: 10
+    shards: 71
+    cores: 0
+  - mobs:
+      g_tidecaller: 21
+      g_coral_knight: 13
+    health: 580.5
+    attack: 253
+    kill: 10
+    shards: 72
+    cores: 0
+  - mobs:
+      g_tidecaller: 23
+      g_coral_knight: 14
+    health: 580.5
+    attack: 253
+    kill: 11
+    shards: 72
+    cores: 0
+  - mobs:
+      g_abyssal_king: 1
+      g_tidecaller: 4
+      g_coral_knight: 2
+    health: 635.5
+    attack: 264
+    kill: 11
+    shards: 73
+    cores: 12
+  - mobs:
+      g_pale_sentinel: 4
+      g_pale_crawler: 3
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 74
+    cores: 0
+  - mobs:
+      g_pale_sentinel: 6
+      g_pale_crawler: 4
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 74
+    cores: 0
+  - mobs:
+      g_pale_sentinel: 9
+      g_pale_crawler: 5
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 75
+    cores: 0
+  - mobs:
+      g_pale_sentinel: 11
+      g_pale_crawler: 7
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 75
+    cores: 0
+  - mobs:
+      g_pale_sentinel: 14
+      g_pale_crawler: 8
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 76
+    cores: 0
+  - mobs:
+      g_pale_sentinel: 16
+      g_pale_crawler: 10
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 77
+    cores: 0
+  - mobs:
+      g_pale_sentinel: 18
+      g_pale_crawler: 12
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 77
+    cores: 0
+  - mobs:
+      g_pale_sentinel: 21
+      g_pale_crawler: 13
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 78
+    cores: 0
+  - mobs:
+      g_pale_sentinel: 23
+      g_pale_crawler: 14
+    health: 693.0
+    attack: 275
+    kill: 11
+    shards: 78
+    cores: 0
+  - mobs:
+      g_pale_archon: 1
+      g_pale_sentinel: 4
+      g_pale_crawler: 2
+    health: 753.0
+    attack: 286
+    kill: 11
+    shards: 79
+    cores: 13
+  - mobs:
+      g_storm_caller: 4
+      g_thunder_knight: 3
+    health: 815.5
+    attack: 297
+    kill: 11
+    shards: 80
+    cores: 0
+  - mobs:
+      g_storm_caller: 6
+      g_thunder_knight: 4
+    health: 815.5
+    attack: 297
+    kill: 12
+    shards: 80
+    cores: 0
+  - mobs:
+      g_storm_caller: 9
+      g_thunder_knight: 5
+    health: 815.5
+    attack: 297
+    kill: 12
+    shards: 81
+    cores: 0
+  - mobs:
+      g_storm_caller: 11
+      g_thunder_knight: 7
+    health: 815.5
+    attack: 297
+    kill: 12
+    shards: 81
+    cores: 0
+  - mobs:
+      g_storm_caller: 14
+      g_thunder_knight: 8
+    health: 815.5
+    attack: 297
+    kill: 12
+    shards: 82
+    cores: 0
+  - mobs:
+      g_storm_caller: 16
+      g_thunder_knight: 10
+    health: 815.5
+    attack: 297
+    kill: 12
+    shards: 83
+    cores: 0
+  - mobs:
+      g_storm_caller: 18
+      g_thunder_knight: 12
+    health: 815.5
+    attack: 297
+    kill: 12
+    shards: 83
+    cores: 0
+  - mobs:
+      g_storm_caller: 21
+      g_thunder_knight: 13
+    health: 815.5
+    attack: 297
+    kill: 12
+    shards: 84
+    cores: 0
+  - mobs:
+      g_storm_caller: 23
+      g_thunder_knight: 14
+    health: 815.5
+    attack: 297
+    kill: 12
+    shards: 84
+    cores: 0
+  - mobs:
+      g_tempest: 1
+      g_storm_caller: 4
+      g_thunder_knight: 2
+    health: 880.5
+    attack: 308
+    kill: 12
+    shards: 85
+    cores: 14
+  - mobs:
+      g_executioner: 4
+      g_crown_archer: 3
+    health: 948.0
+    attack: 319
+    kill: 12
+    shards: 86
+    cores: 0
+  - mobs:
+      g_executioner: 6
+      g_crown_archer: 4
+    health: 948.0
+    attack: 319
+    kill: 12
+    shards: 86
+    cores: 0
+  - mobs:
+      g_executioner: 9
+      g_crown_archer: 5
+    health: 948.0
+    attack: 319
+    kill: 12
+    shards: 87
+    cores: 0
+  - mobs:
+      g_executioner: 11
+      g_crown_archer: 7
+    health: 948.0
+    attack: 319
+    kill: 13
+    shards: 87
+    cores: 0
+  - mobs:
+      g_executioner: 14
+      g_crown_archer: 8
+    health: 948.0
+    attack: 319
+    kill: 13
+    shards: 88
+    cores: 0
+  - mobs:
+      g_executioner: 16
+      g_crown_archer: 10
+    health: 948.0
+    attack: 319
+    kill: 13
+    shards: 89
+    cores: 0
+  - mobs:
+      g_executioner: 18
+      g_crown_archer: 12
+    health: 948.0
+    attack: 319
+    kill: 13
+    shards: 89
+    cores: 0
+  - mobs:
+      g_executioner: 21
+      g_crown_archer: 13
+    health: 948.0
+    attack: 319
+    kill: 13
+    shards: 90
+    cores: 0
+  - mobs:
+      g_executioner: 23
+      g_crown_archer: 14
+    health: 948.0
+    attack: 319
+    kill: 13
+    shards: 90
+    cores: 0
+  - mobs:
+      g_tower_sovereign: 1
+      g_executioner: 4
+      g_crown_archer: 2
+    health: 1018.0
+    attack: 330
+    kill: 13
+    shards: 91
+    cores: 15
 gear:
   sword:
     name: Sword
@@ -1612,6 +2017,231 @@ levels:
     defence: 50
     protection: 100
     deflection: 159
+  - level: 51
+    shards: 7850
+    cores: 0
+    material: 10
+    melee: 102
+    ranged: 102
+    defence: 51
+    protection: 102
+    deflection: 162
+  - level: 52
+    shards: 8250
+    cores: 0
+    material: 10
+    melee: 104
+    ranged: 104
+    defence: 52
+    protection: 104
+    deflection: 165
+  - level: 53
+    shards: 8650
+    cores: 0
+    material: 10
+    melee: 106
+    ranged: 106
+    defence: 53
+    protection: 106
+    deflection: 169
+  - level: 54
+    shards: 9100
+    cores: 0
+    material: 10
+    melee: 108
+    ranged: 108
+    defence: 54
+    protection: 108
+    deflection: 172
+  - level: 55
+    shards: 9550
+    cores: 5
+    material: 11
+    melee: 110
+    ranged: 110
+    defence: 55
+    protection: 110
+    deflection: 175
+  - level: 56
+    shards: 10000
+    cores: 0
+    material: 11
+    melee: 112
+    ranged: 112
+    defence: 56
+    protection: 112
+    deflection: 179
+  - level: 57
+    shards: 10500
+    cores: 0
+    material: 11
+    melee: 114
+    ranged: 114
+    defence: 57
+    protection: 114
+    deflection: 182
+  - level: 58
+    shards: 11050
+    cores: 0
+    material: 11
+    melee: 116
+    ranged: 116
+    defence: 58
+    protection: 116
+    deflection: 185
+  - level: 59
+    shards: 11600
+    cores: 0
+    material: 11
+    melee: 118
+    ranged: 118
+    defence: 59
+    protection: 118
+    deflection: 188
+  - level: 60
+    shards: 12150
+    cores: 6
+    material: 12
+    melee: 120
+    ranged: 120
+    defence: 60
+    protection: 120
+    deflection: 192
+  - level: 61
+    shards: 12800
+    cores: 0
+    material: 12
+    melee: 122
+    ranged: 122
+    defence: 61
+    protection: 122
+    deflection: 195
+  - level: 62
+    shards: 13400
+    cores: 0
+    material: 12
+    melee: 124
+    ranged: 124
+    defence: 62
+    protection: 124
+    deflection: 198
+  - level: 63
+    shards: 14100
+    cores: 0
+    material: 12
+    melee: 126
+    ranged: 126
+    defence: 63
+    protection: 126
+    deflection: 202
+  - level: 64
+    shards: 14800
+    cores: 0
+    material: 12
+    melee: 128
+    ranged: 128
+    defence: 64
+    protection: 128
+    deflection: 205
+  - level: 65
+    shards: 15550
+    cores: 6
+    material: 13
+    melee: 130
+    ranged: 130
+    defence: 65
+    protection: 130
+    deflection: 208
+  - level: 66
+    shards: 16300
+    cores: 0
+    material: 13
+    melee: 132
+    ranged: 132
+    defence: 66
+    protection: 132
+    deflection: 212
+  - level: 67
+    shards: 17150
+    cores: 0
+    material: 13
+    melee: 134
+    ranged: 134
+    defence: 67
+    protection: 134
+    deflection: 215
+  - level: 68
+    shards: 18000
+    cores: 0
+    material: 13
+    melee: 136
+    ranged: 136
+    defence: 68
+    protection: 136
+    deflection: 218
+  - level: 69
+    shards: 18900
+    cores: 0
+    material: 13
+    melee: 138
+    ranged: 138
+    defence: 69
+    protection: 138
+    deflection: 221
+  - level: 70
+    shards: 19850
+    cores: 7
+    material: 14
+    melee: 140
+    ranged: 140
+    defence: 70
+    protection: 140
+    deflection: 225
+  - level: 71
+    shards: 20800
+    cores: 0
+    material: 14
+    melee: 142
+    ranged: 142
+    defence: 71
+    protection: 142
+    deflection: 228
+  - level: 72
+    shards: 21850
+    cores: 0
+    material: 14
+    melee: 144
+    ranged: 144
+    defence: 72
+    protection: 144
+    deflection: 231
+  - level: 73
+    shards: 22950
+    cores: 0
+    material: 14
+    melee: 146
+    ranged: 146
+    defence: 73
+    protection: 146
+    deflection: 235
+  - level: 74
+    shards: 24100
+    cores: 0
+    material: 14
+    melee: 148
+    ranged: 148
+    defence: 74
+    protection: 148
+    deflection: 238
+  - level: 75
+    shards: 25300
+    cores: 7
+    material: 15
+    melee: 150
+    ranged: 150
+    defence: 75
+    protection: 150
+    deflection: 241
 boons:
   might:
     name: Might
@@ -2227,6 +2857,12 @@ milestones:
   - floor: 100
     essence: 25000
     cosmetic: suffix_tower_lord
+  - floor: 125
+    essence: 15000
+    cosmetic: suffix_stormborn
+  - floor: 150
+    essence: 40000
+    cosmetic: suffix_sovereign
 setup:
   quiver:
     name: Quiver
@@ -2799,6 +3435,92 @@ bosses:
     - type: nova
       cooldown: 12
       phase: 3
+  g_glacial_tyrant:
+    - type: volley
+      cooldown: 6
+      phase: 1
+    - type: leap
+      cooldown: 10
+      phase: 1
+    - type: summon
+      cooldown: 16
+      phase: 1
+    - type: charge
+      cooldown: 9
+      phase: 2
+    - type: nova
+      cooldown: 11
+      phase: 3
+  g_abyssal_king:
+    - type: charge
+      cooldown: 6
+      phase: 1
+    - type: summon
+      cooldown: 15
+      phase: 1
+    - type: slam
+      cooldown: 9
+      phase: 1
+    - type: pull
+      cooldown: 10
+      phase: 2
+    - type: pools
+      cooldown: 11
+      phase: 3
+  g_pale_archon:
+    - type: blink
+      cooldown: 6
+      phase: 1
+    - type: summon
+      cooldown: 14
+      phase: 1
+    - type: volley
+      cooldown: 9
+      phase: 1
+    - type: pools
+      cooldown: 10
+      phase: 2
+    - type: meteor
+      cooldown: 11
+      phase: 3
+  g_tempest:
+    - type: leap
+      cooldown: 6
+      phase: 1
+    - type: pull
+      cooldown: 9
+      phase: 1
+    - type: volley
+      cooldown: 9
+      phase: 1
+    - type: sonic
+      cooldown: 10
+      phase: 2
+    - type: meteor
+      cooldown: 10
+      phase: 3
+  g_tower_sovereign:
+    - type: slam
+      cooldown: 6
+      phase: 1
+    - type: charge
+      cooldown: 8
+      phase: 1
+    - type: summon
+      cooldown: 14
+      phase: 1
+    - type: blink
+      cooldown: 8
+      phase: 2
+    - type: pull
+      cooldown: 10
+      phase: 2
+    - type: nova
+      cooldown: 9
+      phase: 3
+    - type: meteor
+      cooldown: 10
+      phase: 3
 perks:
   - gear: sword
     level: 10
@@ -3262,6 +3984,26 @@ themes:
     name: The Deep
     colour: dark_aqua
     description: "What the tower was built over"
+  - floor: 101
+    name: The Frozen Wastes
+    colour: aqua
+    description: "Ice archers and bears where the tower freezes over"
+  - floor: 111
+    name: The Sunken Court
+    colour: dark_aqua
+    description: "A drowned kingdom and its knights"
+  - floor: 121
+    name: The Pale Grove
+    colour: white
+    description: "A dead forest that grew inside the walls"
+  - floor: 131
+    name: The Storm Spire
+    colour: yellow
+    description: "Witches call down the storm for its knights"
+  - floor: 141
+    name: The Crown
+    colour: gold
+    description: "The tower's own court at the very top"
 merchant:
   heal:
     name: Full Heal
@@ -3520,3 +4262,38 @@ relics:
     description: "Once a floor survive a killing blow at 1 heart"
     stat: lastbreath
     amount: 1.0
+  glacial_shard:
+    name: Glacial Shard
+    boss: g_glacial_tyrant
+    icon: PACKED_ICE
+    description: "Take 12% less damage"
+    stat: guard
+    amount: 12.0
+  abyssal_pearl:
+    name: Abyssal Pearl
+    boss: g_abyssal_king
+    icon: HEART_OF_THE_SEA
+    description: "Every kill heals three quarters of a heart"
+    stat: killheal
+    amount: 1.5
+  pale_lantern:
+    name: Pale Lantern
+    boss: g_pale_archon
+    icon: SOUL_LANTERN
+    description: "14% chance to dodge a hit"
+    stat: dodge
+    amount: 14.0
+  storm_core:
+    name: Storm Core
+    boss: g_tempest
+    icon: BREEZE_ROD
+    description: "+14% chance to hit for double"
+    stat: crit
+    amount: 14.0
+  sovereign_crown:
+    name: Sovereign's Crown
+    boss: g_tower_sovereign
+    icon: GOLDEN_HELMET
+    description: "+18% damage"
+    stat: damage
+    amount: 18.0

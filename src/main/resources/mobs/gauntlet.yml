@@ -495,3 +495,239 @@ items:
       - attr: FOLLOW_RANGE
         value: 64.0
     glowing: true
+
+  g_icebound:
+    display: "<aqua><b>Icebound"
+    entity: STRAY
+    health: 128.0
+    damage: 2.6
+    equip:
+      hand: BOW
+    attributes:
+      - attr: SCALE
+        value: 1.2
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_frost_brute:
+    display: "<white><b>Frost Brute"
+    entity: POLAR_BEAR
+    health: 150.0
+    attack_cooldown: 1.2
+    damage: 2.9
+    attributes:
+      - attr: SCALE
+        value: 1.2
+      - attr: MOVEMENT_SPEED
+        value: 0.3
+      - attr: KNOCKBACK_RESISTANCE
+        value: 0.5
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_tidecaller:
+    display: "<dark_aqua><b>Tidecaller"
+    entity: DROWNED
+    health: 132.0
+    damage: 2.6
+    equip:
+      hand: TRIDENT
+      head: TURTLE_HELMET
+    attributes:
+      - attr: MOVEMENT_SPEED
+        value: 0.27
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_coral_knight:
+    display: "<aqua><b>Coral Knight"
+    entity: ZOMBIE
+    health: 146.0
+    attack_cooldown: 1.0
+    damage: 2.85
+    equip:
+      head: DIAMOND_HELMET
+      chest: DIAMOND_CHESTPLATE
+      hand: DIAMOND_SWORD
+    attributes:
+      - attr: SCALE
+        value: 1.1
+      - attr: MOVEMENT_SPEED
+        value: 0.27
+      - attr: KNOCKBACK_RESISTANCE
+        value: 0.4
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_pale_sentinel:
+    display: "<white><b>Pale Sentinel"
+    entity: SKELETON
+    health: 130.0
+    damage: 2.6
+    equip:
+      hand: BOW
+      head: CARVED_PUMPKIN
+    attributes:
+      - attr: SCALE
+        value: 1.15
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_pale_crawler:
+    display: "<gray><b>Pale Crawler"
+    entity: CAVE_SPIDER
+    health: 118.0
+    damage: 2.5
+    attributes:
+      - attr: SCALE
+        value: 1.5
+      - attr: MOVEMENT_SPEED
+        value: 0.38
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_storm_caller:
+    display: "<yellow><b>Storm Caller"
+    entity: WITCH
+    health: 124.0
+    damage: 2.55
+    attributes:
+      - attr: MOVEMENT_SPEED
+        value: 0.28
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_thunder_knight:
+    display: "<gold><b>Thunder Knight"
+    entity: VINDICATOR
+    health: 152.0
+    attack_cooldown: 1.2
+    damage: 2.95
+    equip:
+      hand: NETHERITE_AXE
+    attributes:
+      - attr: SCALE
+        value: 1.2
+      - attr: MOVEMENT_SPEED
+        value: 0.31
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_executioner:
+    display: "<dark_red><b>Executioner"
+    entity: WITHER_SKELETON
+    health: 158.0
+    attack_cooldown: 1.0
+    damage: 3.0
+    equip:
+      hand: NETHERITE_AXE
+      head: NETHERITE_HELMET
+    attributes:
+      - attr: SCALE
+        value: 1.3
+      - attr: MOVEMENT_SPEED
+        value: 0.29
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_crown_archer:
+    display: "<gold><b>Crown Archer"
+    entity: SKELETON
+    health: 136.0
+    damage: 2.7
+    equip:
+      hand: BOW
+      head: GOLDEN_HELMET
+      chest: GOLDEN_CHESTPLATE
+    attributes:
+      - attr: FOLLOW_RANGE
+        value: 48.0
+
+  g_glacial_tyrant:
+    display: "<aqua><b>The Glacial Tyrant"
+    entity: STRAY
+    health: 2300.0
+    attack_cooldown: 1.0
+    damage: 5.2
+    equip:
+      hand: BOW
+      head: DIAMOND_HELMET
+    attributes:
+      - attr: SCALE
+        value: 2.2
+      - attr: KNOCKBACK_RESISTANCE
+        value: 1.0
+      - attr: FOLLOW_RANGE
+        value: 64.0
+    glowing: true
+
+  g_abyssal_king:
+    display: "<dark_aqua><b>The Abyssal King"
+    entity: DROWNED
+    health: 2500.0
+    attack_cooldown: 1.0
+    damage: 5.4
+    equip:
+      hand: TRIDENT
+      head: GOLDEN_HELMET
+    attributes:
+      - attr: SCALE
+        value: 2.4
+      - attr: KNOCKBACK_RESISTANCE
+        value: 1.0
+      - attr: MOVEMENT_SPEED
+        value: 0.28
+      - attr: FOLLOW_RANGE
+        value: 64.0
+    glowing: true
+
+  g_pale_archon:
+    display: "<white><b>The Pale Archon"
+    entity: EVOKER
+    health: 2700.0
+    attack_cooldown: 1.0
+    damage: 5.6
+    attributes:
+      - attr: SCALE
+        value: 1.8
+      - attr: KNOCKBACK_RESISTANCE
+        value: 1.0
+      - attr: FOLLOW_RANGE
+        value: 64.0
+    glowing: true
+
+  g_tempest:
+    display: "<yellow><b>The Tempest"
+    entity: BREEZE
+    health: 2900.0
+    attack_cooldown: 3.0
+    damage: 5.8
+    attributes:
+      - attr: SCALE
+        value: 2.2
+      - attr: KNOCKBACK_RESISTANCE
+        value: 1.0
+      - attr: FOLLOW_RANGE
+        value: 64.0
+    glowing: true
+
+  g_tower_sovereign:
+    display: "<gold><b>The Tower Sovereign"
+    entity: WITHER_SKELETON
+    health: 3400.0
+    attack_cooldown: 1.0
+    damage: 6.2
+    equip:
+      hand: NETHERITE_SWORD
+      head: GOLDEN_HELMET
+      chest: NETHERITE_CHESTPLATE
+    attributes:
+      - attr: SCALE
+        value: 2.6
+      - attr: KNOCKBACK_RESISTANCE
+        value: 1.0
+      - attr: MOVEMENT_SPEED
+        value: 0.29
+      - attr: FOLLOW_RANGE
+        value: 64.0
+    glowing: true

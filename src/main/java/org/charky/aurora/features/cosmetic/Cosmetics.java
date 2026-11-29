@@ -91,6 +91,8 @@ public final class Cosmetics {
         suffix("duelist", "<gray>[<gold>DUELIST<gray>]", Source.GRANT, 0, "Win 25 Gauntlet duels");
         suffix("voidborn", "<gray>[<dark_purple>VOIDBORN<gray>]", Source.GRANT, 0, "Reach floor 60 of the Gauntlet");
         suffix("tower_lord", "<gray>[<gradient:#FFD200:#F7971E:#FF416C>TOWER LORD</gradient><gray>]", Source.GRANT, 0, "Reach floor 100 of the Gauntlet");
+        suffix("stormborn", "<gray>[<gradient:#F7971E:#FFD200:#FFFFFF>STORMBORN</gradient><gray>]", Source.GRANT, 0, "Reach floor 125 of the Gauntlet");
+        suffix("sovereign", "<gray>[<gradient:#FFD200:#FFFFFF:#FFD200><b>SOVEREIGN</b></gradient><gray>]", Source.GRANT, 0, "Reach floor 150 of the Gauntlet");
         // The Cosmetic Crate's own (scripts/data/shops/crate.csv)
         suffix("lucky", "<gray>[<green>LUCKY<gray>]", Source.GRANT, 0, CRATE_NOTE);
         suffix("gambler", "<gray>[<gold>GAMBLER<gray>]", Source.GRANT, 0, CRATE_NOTE);

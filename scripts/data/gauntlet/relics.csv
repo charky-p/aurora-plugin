@@ -9,3 +9,8 @@ void_eye,Void King's Eye,g_void_king,ENDER_EYE,10% chance to dodge a hit,dodge,1
 hex_charm,Hex Charm,g_hexed_ravager,AMETHYST_CLUSTER,+10% chance to hit for double,crit,10
 titan_ember,Titan's Ember,g_molten_titan,MAGMA_CREAM,+20% Shards from runs,shards,20
 deep_heart,Deep One's Heart,g_deep_one,HEART_OF_THE_SEA,Once a floor survive a killing blow at 1 heart,lastbreath,1
+glacial_shard,Glacial Shard,g_glacial_tyrant,PACKED_ICE,Take 12% less damage,guard,12
+abyssal_pearl,Abyssal Pearl,g_abyssal_king,HEART_OF_THE_SEA,Every kill heals three quarters of a heart,killheal,1.5
+pale_lantern,Pale Lantern,g_pale_archon,SOUL_LANTERN,14% chance to dodge a hit,dodge,14
+storm_core,Storm Core,g_tempest,BREEZE_ROD,+14% chance to hit for double,crit,14
+sovereign_crown,Sovereign's Crown,g_tower_sovereign,GOLDEN_HELMET,+18% damage,damage,18

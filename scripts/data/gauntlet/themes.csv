@@ -9,3 +9,8 @@ from,name,colour,description
 71,The Hex,dark_green,The cursed and the reapers who follow them
 81,The Forge,red,Molten stone and the knights of ash
 91,The Deep,dark_aqua,What the tower was built over
+101,The Frozen Wastes,aqua,Ice archers and bears where the tower freezes over
+111,The Sunken Court,dark_aqua,A drowned kingdom and its knights
+121,The Pale Grove,white,A dead forest that grew inside the walls
+131,The Storm Spire,yellow,Witches call down the storm for its knights
+141,The Crown,gold,The tower's own court at the very top

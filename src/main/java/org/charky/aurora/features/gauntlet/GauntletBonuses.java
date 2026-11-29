@@ -93,11 +93,12 @@ final class GauntletBonuses {
 
     // A talent's stat added up over its levels
     double talentTotal(GauntletProfile profile, String stat) {
-        double total = 0;
-        for (GauntletData.Talent talent : data().talents().values()) {
-            if (talent.stat().equals(stat)) total += talent.amount() * profile.talent(talent.id());
-        }
-        return total;
+        return manager.talentTotal(profile, stat);
+    }
+
+    // Talents, pets, relics and prestige, see GauntletManager.extra
+    double extra(Player player, String stat) {
+        return player == null ? 0 : manager.extra(player, stat);
     }
 
     // Boons not taken to their max, picked by the weight of their rarity, none twice, of
@@ -110,6 +111,8 @@ final class GauntletBonuses {
                     && unlocked(member, boon)) open.add(boon);
         }
         List<String> picked = new ArrayList<>();
+        // The Lucky talent adds its points to the weight of rare and epic boons
+        double luck = extra(org.bukkit.Bukkit.getPlayer(member.id), "luck");
         List<GauntletData.Boon> legendary = open.stream().filter(GauntletData.Boon::legendary).toList();
         if (count > 1 && !legendary.isEmpty()) {
             GauntletData.Boon chosen = legendary.get(ThreadLocalRandom.current().nextInt(legendary.size()));
@@ -118,11 +121,11 @@ final class GauntletBonuses {
         }
         while (picked.size() < count && !open.isEmpty()) {
             double total = 0;
-            for (GauntletData.Boon boon : open) total += rarityWeight(boon);
+            for (GauntletData.Boon boon : open) total += rarityWeight(boon, luck);
             double roll = ThreadLocalRandom.current().nextDouble(total);
             GauntletData.Boon chosen = open.getLast();
             for (GauntletData.Boon boon : open) {
-                roll -= rarityWeight(boon);
+                roll -= rarityWeight(boon, luck);
                 if (roll < 0) {
                     chosen = boon;
                     break;
@@ -148,8 +151,10 @@ final class GauntletBonuses {
         return true;
     }
 
-    private double rarityWeight(GauntletData.Boon boon) {
-        return Math.max(0.01, data().setting("rarity_" + boon.rarity(), boon.rarity().equals("common") ? 60 : 30));
+    private double rarityWeight(GauntletData.Boon boon, double luck) {
+        double weight = data().setting("rarity_" + boon.rarity(), boon.rarity().equals("common") ? 60 : 30);
+        if (boon.rarity().equals("rare") || boon.rarity().equals("epic")) weight += luck;
+        return Math.max(0.01, weight);
     }
 
     // Vitality and the Copper Set's hearts, for the whole run

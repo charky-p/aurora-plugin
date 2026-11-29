@@ -2346,7 +2346,7 @@ talents:
     description: "+1 heart in runs a level"
     stat: health
     amount: 2.0
-    max: 10
+    max: 15
     shards: 150
     growth: 1.35
     cores: 0
@@ -2356,7 +2356,7 @@ talents:
     description: "+5% Shards from runs a level"
     stat: shards
     amount: 5.0
-    max: 10
+    max: 15
     shards: 200
     growth: 1.35
     cores: 0
@@ -2409,6 +2409,76 @@ talents:
     max: 1
     shards: 2000
     growth: 1.0
+    cores: 0
+  might:
+    name: Might
+    icon: IRON_SWORD
+    description: "+2% damage in runs a level"
+    stat: damage
+    amount: 2.0
+    max: 20
+    shards: 300
+    growth: 1.3
+    cores: 0
+  toughness:
+    name: Toughness
+    icon: IRON_CHESTPLATE
+    description: "Take 1% less damage in runs a level"
+    stat: guard
+    amount: 1.0
+    max: 15
+    shards: 300
+    growth: 1.3
+    cores: 0
+  lucky:
+    name: Lucky
+    icon: AMETHYST_SHARD
+    description: "Rare and epic boons come up more often"
+    stat: luck
+    amount: 3.0
+    max: 5
+    shards: 1000
+    growth: 1.6
+    cores: 0
+  lifesteal:
+    name: Lifesteal
+    icon: REDSTONE
+    description: "Every kill heals a quarter heart a level"
+    stat: killheal
+    amount: 0.5
+    max: 4
+    shards: 800
+    growth: 1.6
+    cores: 0
+  haggler:
+    name: Haggler
+    icon: EMERALD
+    description: "5% off the merchant's prices a level"
+    stat: haggle
+    amount: 5.0
+    max: 5
+    shards: 500
+    growth: 1.5
+    cores: 0
+  quick_recovery:
+    name: Quick Recovery
+    icon: CLOCK
+    description: "4% shorter ability cooldowns a level"
+    stat: recovery
+    amount: 4.0
+    max: 10
+    shards: 400
+    growth: 1.3
+    cores: 0
+  pet_trainer:
+    name: Pet Trainer
+    icon: BONE
+    description: "+10% pet experience a level"
+    stat: petxp
+    amount: 10.0
+    max: 5
+    shards: 400
+    growth: 1.4
     cores: 0
 mutators:
   swift:

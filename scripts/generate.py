@@ -1139,7 +1139,8 @@ VANILLA_ENCHANTS = {"protection", "fire_protection", "feather_falling", "blast_p
                     "piercing", "density", "breach", "wind_burst", "lunge", "mending"}
 # The Gauntlet's own enchants, allowed in gear_enchants.csv beside vanilla's (GauntletRestock)
 GAUNTLET_CUSTOM_ENCHANTS = {"restock"}
-GAUNTLET_TALENT_STATS = {"health", "shards", "care", "reroll", "insight", "revive", "double_jump"}
+GAUNTLET_TALENT_STATS = {"health", "shards", "care", "reroll", "insight", "revive", "double_jump",
+                         "damage", "guard", "luck", "killheal", "haggle", "recovery", "petxp"}
 GAUNTLET_CHALLENGE_STATS = {"floor", "kills", "elite_kills", "fast_clears", "boss_kills", "pvp_kills", "runs"}
 GAUNTLET_BOSS_ABILITIES = {"slam", "volley", "charge", "leap", "summon", "fireball", "blink", "sonic"}
 GAUNTLET_WEAPON_PERK_STATS = {"damage", "crit", "firststrike", "execute", "slayer", "cleave", "killheal"}

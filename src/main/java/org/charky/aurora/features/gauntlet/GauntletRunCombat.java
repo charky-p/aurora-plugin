@@ -39,7 +39,7 @@ final class GauntletRunCombat {
         GauntletRun run = runs.runOf(attacker);
         Member member = runs.memberOf(attacker);
         if (run == null || member == null) return 1.0;
-        double percent = bonuses.boonTotal(member, "damage") + bonuses.perkTotal(attacker, "damage");
+        double percent = bonuses.boonTotal(member, "damage") + bonuses.perkTotal(attacker, "damage") + bonuses.extra(attacker, "damage");
         double health = CustomHealth.current(victim) / Math.max(1, CustomHealth.max(victim));
         if (health >= 0.999) percent += bonuses.boonTotal(member, "firststrike") + bonuses.perkTotal(attacker, "firststrike");
         if (health < EXECUTE_BELOW) percent += bonuses.boonTotal(member, "execute") + bonuses.perkTotal(attacker, "execute");
@@ -48,7 +48,8 @@ final class GauntletRunCombat {
         }
         double multiplier = 1 + percent / 100;
         if ("shielded".equals(run.affixes.get(victim.getUniqueId())) && health >= 0.5) multiplier *= 0.5;
-        if (ThreadLocalRandom.current().nextDouble(100) < bonuses.boonTotal(member, "crit") + bonuses.perkTotal(attacker, "crit")) multiplier *= 2;
+        if (ThreadLocalRandom.current().nextDouble(100) < bonuses.boonTotal(member, "crit") + bonuses.perkTotal(attacker, "crit")
+                + bonuses.extra(attacker, "crit")) multiplier *= 2;
         PotionEffect strength = attacker.getPotionEffect(PotionEffectType.STRENGTH);
         if (strength != null) multiplier *= 1 + STRENGTH_PER_LEVEL * (strength.getAmplifier() + 1);
         if (!ranged) {
@@ -89,10 +90,11 @@ final class GauntletRunCombat {
             CustomHealth.heal(source, CustomHealth.max(source) * 0.1, manager.registry());
             source.getWorld().spawnParticle(Particle.HEART, source.getLocation().add(0, source.getHeight(), 0), 2, 0.3, 0.2, 0.3, 0);
         }
-        if (ThreadLocalRandom.current().nextDouble(100) < bonuses.boonTotal(member, "dodge")) {
+        if (ThreadLocalRandom.current().nextDouble(100) < bonuses.boonTotal(member, "dodge") + bonuses.extra(victim, "dodge")) {
             victim.playSound(victim.getLocation(), Sound.ENTITY_BREEZE_JUMP, 0.6f, 1.6f);
             return 0;
         }
-        return damage * (1 - Math.min(0.8, (bonuses.boonTotal(member, "guard") + bonuses.setTotal(manager.profile(victim), "guard")) / 100));
+        return damage * (1 - Math.min(0.8, (bonuses.boonTotal(member, "guard") + bonuses.setTotal(manager.profile(victim), "guard")
+                + bonuses.extra(victim, "guard")) / 100));
     }
 }

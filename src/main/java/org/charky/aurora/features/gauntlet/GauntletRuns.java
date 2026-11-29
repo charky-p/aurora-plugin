@@ -407,7 +407,7 @@ public class GauntletRuns implements Listener {
         GauntletProfile profile = manager.profile(player);
         int cleared = run.cleared();
         boolean record = cleared > member.bestBefore;
-        double greed = bonuses.boonTotal(member, "shards") + bonuses.talentTotal(profile, "shards");
+        double greed = bonuses.boonTotal(member, "shards") + bonuses.extra(player, "shards");
         double daily = member.daily ? data().setting("daily_bonus", 2) : 1;
         // Everyone in a party banks the whole pot, and party_shards more for each of the others
         double party = GauntletRun.partyScale(run.partySize, data().setting("party_shards", 0));
@@ -1101,7 +1101,7 @@ public class GauntletRuns implements Listener {
 
     // Bloodthirst: half a heart a kill a stack, and the trident's Riptide
     private void killHeal(Member member, Player killer) {
-        double heal = bonuses.boonTotal(member, "killheal") + bonuses.perkTotal(killer, "killheal");
+        double heal = bonuses.boonTotal(member, "killheal") + bonuses.perkTotal(killer, "killheal") + bonuses.extra(killer, "killheal");
         if (heal > 0) GauntletPlayers.heal(killer, heal);
     }
 

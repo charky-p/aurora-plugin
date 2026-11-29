@@ -20,6 +20,7 @@ import org.charky.aurora.features.perk.Perk;
 import org.charky.aurora.features.player.PlayerManager;
 import org.charky.aurora.features.player.ScoreboardManager;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -58,6 +59,9 @@ public class GauntletManager {
     private BukkitTask sweep;
     private BukkitTask gales;
     private final GauntletRestock restock = new GauntletRestock(this);
+    // What adds to a player's run stats beside their boons and gear: talents, pets,
+    // relics, prestige. Each says how much it adds to a stat, see extra()
+    private final List<BonusSource> bonusSources = new ArrayList<>();
     private int ticks;
 
     public GauntletManager(Aurora plugin, Database db, GauntletStore store, PlayerManager players,
@@ -74,6 +78,34 @@ public class GauntletManager {
         this.boards = new GauntletBoards(plugin, this);
         this.daily = new GauntletDaily(this, plugin.getDataFolder(), plugin.getLogger());
         profiles.putAll(store.loadAll());
+        addBonusSource((player, stat) -> talentTotal(profile(player), stat));
+    }
+
+    // A talent's stat added up over its levels
+    double talentTotal(GauntletProfile profile, String stat) {
+        double total = 0;
+        for (GauntletData.Talent talent : data().talents().values()) {
+            if (talent.stat().equals(stat)) total += talent.amount() * profile.talent(talent.id());
+        }
+        return total;
+    }
+
+    // How much one source adds to a run stat (damage, guard, crit, dodge, killheal, shards,
+    // luck, haggle, recovery, petxp) for a player, 0 for a stat it has nothing for
+    @FunctionalInterface
+    public interface BonusSource {
+        double bonus(Player player, String stat);
+    }
+
+    public void addBonusSource(BonusSource source) {
+        bonusSources.add(source);
+    }
+
+    // A run stat over every source but boons and gear perks. Runs only: PvP never asks
+    public double extra(Player player, String stat) {
+        double total = 0;
+        for (BonusSource source : bonusSources) total += source.bonus(player, stat);
+        return total;
     }
 
     public void setRuns(GauntletRuns runs) {

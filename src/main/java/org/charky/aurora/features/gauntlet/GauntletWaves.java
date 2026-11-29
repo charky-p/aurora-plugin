@@ -109,6 +109,9 @@ final class GauntletWaves {
                 if (spawnOne(run, entry.getKey(), boss, elite, affix, at) && elite) elites++;
             }
         }
+        if (!floor.boss() && run.floor % 10 == 5 && run.floor >= data().setting("champion_from", 15)) {
+            champion(run, floor, spawns.get(random.nextInt(spawns.size())));
+        }
         run.floorMobs = run.mobs.size();
         run.floorStarted = System.currentTimeMillis();
         if (!floor.boss() && run.floor >= data().setting("hoarder_from", 3)
@@ -121,6 +124,58 @@ final class GauntletWaves {
                 player.sendActionBar(TextUtils.parse("<gold><b>" + elites + " elite" + (elites > 1 ? "s" : "") + "</b> <gray>on this floor"));
             }
         }
+    }
+
+    // A champion: one of the floor's own mobs as an elite with champion_health times the
+    // health, glowing, with a slam and a leap of its own
+    private void champion(GauntletRun run, GauntletData.Floor floor, Location at) {
+        String kind = floor.mobs().keySet().stream().filter(id -> !floor.isBoss(id)).findFirst().orElse(null);
+        if (kind == null) return;
+        java.util.Set<UUID> before = new java.util.HashSet<>(run.mobs);
+        if (!spawnOne(run, kind, false, true, rollAffix(run, ThreadLocalRandom.current()), at)) return;
+        UUID id = run.mobs.stream().filter(mob -> !before.contains(mob)).findFirst().orElse(null);
+        if (id == null || !(Bukkit.getEntity(id) instanceof LivingEntity champion)) return;
+        CustomHealth.scale(champion, data().setting("champion_health", 4), manager.registry());
+        champion.setGlowing(true);
+        run.champion = id;
+        run.sound(Sound.ENTITY_EVOKER_PREPARE_SUMMON, 0.8f, 0.8f);
+        run.tell("<gold><b>CHAMPION</b> <gray>A champion leads this floor: it pays Shards and <light_purple>"
+                + (int) data().setting("champion_cores", 1) + " Core");
+    }
+
+    private static final List<GauntletData.BossAbility> CHAMPION = List.of(
+            new GauntletData.BossAbility("slam", 10), new GauntletData.BossAbility("leap", 13));
+
+    // The champion's slam and leap, at the player standing nearest it
+    void championAbilities(GauntletRun run) {
+        if (run.champion == null || !(Bukkit.getEntity(run.champion) instanceof LivingEntity champion) || !champion.isValid()) return;
+        Player target = nearest(run.standing(), champion.getLocation());
+        if (target == null) return;
+        abilities.tick(target, champion, CHAMPION, run.statFloor(), new GauntletBossAbilities.Fight() {
+            @Override
+            public boolean on() {
+                return !run.over && run.state == GauntletRun.State.FIGHTING;
+            }
+
+            @Override
+            public void summon(int count) {
+            }
+
+            @Override
+            public double incoming(Player victim, double damage) {
+                return combat.incoming(victim, champion, damage);
+            }
+        });
+    }
+
+    // A secret floor's one boss, the Vault Keeper, at the first mob spawn
+    void spawnSecret(GauntletRun run, String bossId) {
+        GauntletArena arena = manager.arena();
+        List<Location> spawns = arena.mobSpawns().stream().map(spawn -> arena.inSlot(run.slot, spawn)).toList();
+        run.floorScale = GauntletRun.partyScale(run.members.size(), data().setting("party_mobs", 50));
+        if (!spawns.isEmpty()) spawnOne(run, bossId, true, false, null, spawns.getFirst());
+        run.floorMobs = run.mobs.size();
+        run.floorStarted = System.currentTimeMillis();
     }
 
     // One of the floor's mobs: an elite with its affix, any other with the mutator's, or

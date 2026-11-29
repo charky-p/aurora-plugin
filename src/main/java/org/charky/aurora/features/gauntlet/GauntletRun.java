@@ -20,7 +20,7 @@ import java.util.UUID;
 // One run up the tower in its own copy of the arena, alone or with a party: the floor
 // it is on, the party's pot of Shards, the floor's mobs, and each player's own part
 final class GauntletRun {
-    enum State { STARTING, FIGHTING, CHOOSING }
+    enum State { STARTING, FIGHTING, CHOOSING, TREASURE }
 
     // What each player of a run has of their own
     static final class Member {
@@ -108,6 +108,13 @@ final class GauntletRun {
     int hardFloor;
     // Where its care packages landed, to clear when it is over
     final Set<Location> packages = new HashSet<>();
+    // A treasure vault: the chests not opened yet, and when it closes
+    final Set<Location> treasure = new HashSet<>();
+    final Set<Location> treasurePlaced = new HashSet<>();
+    long treasureUntil;
+    // On a secret floor, fighting the Vault Keeper; this floor's champion
+    boolean secret;
+    UUID champion;
 
     GauntletRun(int slot) {
         this.slot = slot;

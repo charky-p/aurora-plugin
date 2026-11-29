@@ -102,3 +102,15 @@ prestige_max,10,The highest prestige
 prestige_shards,10,Percent more Shards each prestige gives
 prestige_damage,5,Percent more damage in runs each prestige gives
 boss_phase3_cooldown,70,In a boss's third phase (below a third of its health) its cooldowns are this percent of what they were
+treasure_from,5,The first floor after which a treasure vault can open
+treasure_chance,6,Percent chance a treasure vault opens after a floor with nothing else after it (no boss, boon, altar or merchant)
+treasure_seconds,30,Seconds a treasure vault stays open
+treasure_chests,4,Chests in a treasure vault
+treasure_chest_kills,15,Each treasure chest pays this many of the floor's kills in Shards when first opened
+champion_from,15,The first floor a champion can come on: every theme's 5th floor from here
+champion_health,4,A champion's health times this, on top of being elite
+champion_pay,10,A champion kill pays this many kills' Shards
+champion_cores,1,Cores a champion kill gives each player of the run
+secret_from,30,The first floor after which a secret floor can open
+secret_chance,1.5,Percent chance a secret floor opens after a floor with nothing else after it (rolled before the treasure vault)
+secret_cores,3,Cores the Vault Keeper gives each player of the run

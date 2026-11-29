@@ -41,6 +41,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.UUID;
 
 // Runs up the tower, each in its own copy of the arena, alone or with a party (the
@@ -78,6 +79,9 @@ public class GauntletRuns implements Listener {
     private final GauntletAbilities abilities;
     private final GauntletRelics relics;
     private final GauntletPets pets;
+    private final GauntletTreasure treasure;
+    // The secret floor's boss
+    static final String VAULT_KEEPER = "g_vault_keeper";
     private final GauntletWaves waves;
     private final GauntletCarePackage care;
     // Every player in a run, to the run they share
@@ -94,6 +98,7 @@ public class GauntletRuns implements Listener {
         this.abilities = new GauntletAbilities(plugin, manager, this, bonuses);
         this.relics = new GauntletRelics(manager, this);
         this.pets = new GauntletPets(plugin, manager, this);
+        this.treasure = new GauntletTreasure(manager, this);
         this.waves = new GauntletWaves(plugin, manager, spawners, combat);
         this.care = new GauntletCarePackage(manager, bonuses);
         this.merchant = new GauntletMerchant(manager, bonuses);
@@ -104,6 +109,7 @@ public class GauntletRuns implements Listener {
         plugin.getServer().getPluginManager().registerEvents(abilities, plugin);
         plugin.getServer().getPluginManager().registerEvents(relics, plugin);
         pets.start();
+        plugin.getServer().getPluginManager().registerEvents(treasure, plugin);
     }
 
     GauntletPets pets() {
@@ -525,6 +531,7 @@ public class GauntletRuns implements Listener {
         run.floor++;
         run.state = State.STARTING;
         run.boss = null;
+        run.champion = null;
         run.bossPhase = 0;
         revive(run);
         GauntletData.Floor floor = data().floor(run.floor);
@@ -597,11 +604,14 @@ public class GauntletRuns implements Listener {
                 waves.hunt(run, spawn);
                 waves.bossPhases(run);
                 waves.bossAbilities(run);
+                waves.championAbilities(run);
                 if (run.mobs.isEmpty()) cleared(run);
                 else clock(run);
             } else if (run.state == State.CHOOSING
                     && System.currentTimeMillis() - run.choosingSince > data().setting("choice_seconds", 45) * 1000) {
                 autoChoose(run);
+            } else if (run.state == State.TREASURE) {
+                treasure.tick(run);
             }
             if (run.over || run.members.isEmpty()) continue;
             updateBar(run);
@@ -641,7 +651,8 @@ public class GauntletRuns implements Listener {
                     : member.offered.isEmpty() ? "<green>Visit the merchant" : "<gold>Pick a boon")
                     + " <dark_gray>| <yellow>/gauntlet boon"
                     : "<gray>Waiting for the party to choose";
-            case STARTING -> "<red>Floor " + run.floor;
+            case STARTING -> run.secret ? "<light_purple>A secret floor" : "<red>Floor " + run.floor;
+            case TREASURE -> "<gold>Treasure vault: open the chests! <gray>" + Math.max(0, (run.treasureUntil - System.currentTimeMillis()) / 1000) + "s";
         };
     }
 
@@ -711,6 +722,11 @@ public class GauntletRuns implements Listener {
                 run.bar.name(TextUtils.parse("<red><b>Floor " + run.floor + "</b> <gray>get ready"));
                 run.bar.progress(0f);
             }
+            case TREASURE -> {
+                long left = Math.max(0, run.treasureUntil - System.currentTimeMillis());
+                run.bar.name(TextUtils.parse("<gold><b>Treasure Vault</b> <gray>" + run.treasure.size() + " chests left, " + left / 1000 + "s"));
+                run.bar.progress((float) Math.clamp(left / (data().setting("treasure_seconds", 30) * 1000.0), 0, 1));
+            }
         }
     }
 
@@ -719,6 +735,10 @@ public class GauntletRuns implements Listener {
     private void cleared(GauntletRun run) {
         revive(run);
         pets.floorCleared(run);
+        if (run.secret) {
+            secretCleared(run);
+            return;
+        }
         boolean fast = payClear(run);
         records(run, fast);
         if (altarFloor(run.floor)) {
@@ -726,9 +746,56 @@ public class GauntletRuns implements Listener {
         } else if (run.floor % boonEvery() == 0) {
             care.drop(run);
             offerBoons(run);
+        } else if (run.floor >= data().setting("secret_from", 30) && manager.registry().getMob(VAULT_KEEPER) != null
+                && ThreadLocalRandom.current().nextDouble(100) < data().setting("secret_chance", 1.5)) {
+            secretFloor(run);
+        } else if (treasure.rolls(run)) {
+            treasure.open(run);
         } else {
             nextFloor(run);
         }
+    }
+
+    // ---- Treasure vaults and secret floors ----
+
+    // The vault closed: on to the next floor
+    void treasureOver(GauntletRun run) {
+        if (run.over) return;
+        nextFloor(run);
+    }
+
+    // A secret floor: the Vault Keeper alone, on the same floor number. Beating it the
+    // first time finds its relic, the Keeper's Key, and it always pays secret_cores
+    private void secretFloor(GauntletRun run) {
+        run.secret = true;
+        run.state = State.STARTING;
+        run.boss = null;
+        run.bossPhase = 0;
+        run.mutator = null;
+        Title title = Title.title(TextUtils.parse("<light_purple><b>SECRET FLOOR"), TextUtils.parse("<gold>The Vault Keeper <gray>awaits"),
+                Title.Times.times(Duration.ofMillis(200), Duration.ofMillis(2200), Duration.ofMillis(400)));
+        for (Player player : run.online()) player.showTitle(title);
+        run.sound(Sound.BLOCK_END_PORTAL_SPAWN, 0.6f, 1.2f);
+        manager.announce("<light_purple>✦ <white>" + names(run.online().stream().map(Player::getName).toList())
+                + " <gray>found a <light_purple>secret floor</light_purple> on floor " + run.floor);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (run.over || run.members.isEmpty()) return;
+            waves.spawnSecret(run, VAULT_KEEPER);
+            for (Player player : run.standing()) bonuses.floorAbsorption(player, run.members.get(player.getUniqueId()));
+            run.state = State.FIGHTING;
+        }, FLOOR_DELAY_TICKS);
+    }
+
+    private void secretCleared(GauntletRun run) {
+        run.secret = false;
+        int cores = (int) data().setting("secret_cores", 3);
+        GauntletData.Floor floor = data().floor(run.statFloor());
+        int bonus = floor == null ? 0 : floor.shards() * 3;
+        run.shards += bonus;
+        for (Player player : run.online()) run.members.get(player.getUniqueId()).cores += cores;
+        run.sound(Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1f);
+        run.tell("<light_purple><b>SECRET FLOOR CLEARED</b> <aqua>+" + bonus + " Shards <light_purple>+" + cores + " Cores");
+        nextFloor(run);
     }
 
     // The clear bonus and the floor's Cores, and under its par time a share of the bonus
@@ -1146,6 +1213,7 @@ public class GauntletRuns implements Listener {
                 }
             }
             payKill(run, base, killer, member, elite);
+            if (id.equals(run.champion)) championKilled(run);
             if (member != null) {
                 killHeal(member, killer);
                 relics.onKill(killer);
@@ -1204,6 +1272,18 @@ public class GauntletRuns implements Listener {
         if (member == null) return 1;
         int steps = Math.min(member.combo - 1, (int) data().setting("combo_max", 10));
         return 1 + Math.max(0, steps) * data().setting("combo_step", 5) / 100;
+    }
+
+    // A champion down: champion_pay kills' Shards and champion_cores Cores for everyone
+    private void championKilled(GauntletRun run) {
+        run.champion = null;
+        GauntletData.Floor floor = data().floor(run.statFloor());
+        int paid = floor == null ? 0 : (int) Math.round(floor.kill() * data().setting("champion_pay", 10) * runPay(run));
+        int cores = (int) data().setting("champion_cores", 1);
+        run.shards += paid;
+        for (Player player : run.online()) run.members.get(player.getUniqueId()).cores += cores;
+        run.sound(Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.2f);
+        run.tell("<gold><b>CHAMPION SLAIN</b> <aqua>+" + paid + " Shards <light_purple>+" + cores + " Core" + (cores == 1 ? "" : "s"));
     }
 
     private void caughtHoarder(GauntletRun run) {

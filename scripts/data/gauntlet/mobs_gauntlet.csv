@@ -48,3 +48,4 @@ g_abyssal_king,<dark_aqua><b>The Abyssal King,DROWNED,2500,0,0,1,5.4,,,hand:TRID
 g_pale_archon,<white><b>The Pale Archon,EVOKER,2700,0,0,1,5.6,,,,SCALE:1.8|KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:64,,,,true
 g_tempest,<yellow><b>The Tempest,BREEZE,2900,0,0,3,5.8,,,,SCALE:2.2|KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:64,,,,true
 g_tower_sovereign,<gold><b>The Tower Sovereign,WITHER_SKELETON,3400,0,0,1,6.2,,,hand:NETHERITE_SWORD|head:GOLDEN_HELMET|chest:NETHERITE_CHESTPLATE,SCALE:2.6|KNOCKBACK_RESISTANCE:1|MOVEMENT_SPEED:0.29|FOLLOW_RANGE:64,,,,true
+g_vault_keeper,<gold><b>The Vault Keeper,HUSK,1800,0,0,1,4.6,,,head:GOLDEN_HELMET|chest:GOLDEN_CHESTPLATE|hand:GOLDEN_AXE,SCALE:2|KNOCKBACK_RESISTANCE:1|MOVEMENT_SPEED:0.29|FOLLOW_RANGE:64,,,,true

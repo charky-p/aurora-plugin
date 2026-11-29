@@ -731,3 +731,24 @@ items:
       - attr: FOLLOW_RANGE
         value: 64.0
     glowing: true
+
+  g_vault_keeper:
+    display: "<gold><b>The Vault Keeper"
+    entity: HUSK
+    health: 1800.0
+    attack_cooldown: 1.0
+    damage: 4.6
+    equip:
+      head: GOLDEN_HELMET
+      chest: GOLDEN_CHESTPLATE
+      hand: GOLDEN_AXE
+    attributes:
+      - attr: SCALE
+        value: 2.0
+      - attr: KNOCKBACK_RESISTANCE
+        value: 1.0
+      - attr: MOVEMENT_SPEED
+        value: 0.29
+      - attr: FOLLOW_RANGE
+        value: 64.0
+    glowing: true

@@ -3521,6 +3521,22 @@ bosses:
     - type: meteor
       cooldown: 10
       phase: 3
+  g_vault_keeper:
+    - type: blink
+      cooldown: 7
+      phase: 1
+    - type: slam
+      cooldown: 9
+      phase: 1
+    - type: summon
+      cooldown: 15
+      phase: 1
+    - type: pull
+      cooldown: 10
+      phase: 2
+    - type: meteor
+      cooldown: 10
+      phase: 3
 perks:
   - gear: sword
     level: 10
@@ -3943,6 +3959,18 @@ settings:
   prestige_shards: 10.0
   prestige_damage: 5.0
   boss_phase3_cooldown: 70.0
+  treasure_from: 5.0
+  treasure_chance: 6.0
+  treasure_seconds: 30.0
+  treasure_chests: 4.0
+  treasure_chest_kills: 15.0
+  champion_from: 15.0
+  champion_health: 4.0
+  champion_pay: 10.0
+  champion_cores: 1.0
+  secret_from: 30.0
+  secret_chance: 1.5
+  secret_cores: 3.0
 themes:
   - floor: 1
     name: The Rot
@@ -4297,3 +4325,10 @@ relics:
     description: "+18% damage"
     stat: damage
     amount: 18.0
+  keeper_key:
+    name: Keeper's Key
+    boss: g_vault_keeper
+    icon: TRIAL_KEY
+    description: "+30% Shards from runs (found on a secret floor)"
+    stat: shards
+    amount: 30.0

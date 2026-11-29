@@ -119,3 +119,6 @@ infusion_max,10,The most infusion levels a piece of gear takes
 infusion_cores_step,5,Infusion level n costs this many Cores times n
 infusion_weapon,1,Percent more damage a weapon's infusion level gives while it is held, in runs
 infusion_armor,0.5,Percent less damage each armour or shield infusion level gives, in runs
+grapple_cooldown,30,Seconds the grapple waits between throws in the Gauntlet, whatever its Recharge
+pvp_elytra_despawn,300,Seconds a dropped PvP zone elytra lies before it goes back to its spawn
+pvp_elytra_rockets,8,Firework rockets handed out with the PvP zone elytra when it is picked up

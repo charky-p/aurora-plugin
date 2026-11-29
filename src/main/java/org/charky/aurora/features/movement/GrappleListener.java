@@ -76,8 +76,10 @@ public class GrappleListener implements Listener {
         }
         if (player.hasCooldown(Material.FISHING_ROD)) return;
         int recharge = Enchants.level(rod, "recharge");
-        player.setCooldown(Material.FISHING_ROD,
-                Math.max(MIN_COOLDOWN_TICKS, BASE_COOLDOWN_TICKS - TICKS_PER_RECHARGE * recharge));
+        int cooldown = Math.max(MIN_COOLDOWN_TICKS, BASE_COOLDOWN_TICKS - TICKS_PER_RECHARGE * recharge);
+        // The Gauntlet keeps it for getting out of a spot, not for flying about
+        if (plugin.getGauntletManager() != null) cooldown = Math.max(cooldown, plugin.getGauntletManager().grappleCooldown(player) * 20);
+        player.setCooldown(Material.FISHING_ROD, cooldown);
         double power = power(Enchants.level(rod, "thrust"));
 
         Vector direction = player.getLocation().getDirection().normalize();

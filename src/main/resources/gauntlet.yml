@@ -2925,14 +2925,6 @@ setup:
     shards: 400
     cores: 0
     description: "Right click to be thrown where you look; each level adds Thrust and Recharge"
-  dash:
-    name: Dash Feather
-    item: ITEM@dash_feather
-    amount: 1
-    max: 1
-    shards: 1500
-    cores: 0
-    description: "Right click to dash where you face; twice a second"
   wind_charges:
     name: Wind Charges
     item: WIND_CHARGE
@@ -2957,22 +2949,6 @@ setup:
     shards: 900
     cores: 1
     description: "A potion of regeneration a level"
-  elytra:
-    name: Elytra
-    item: ELYTRA
-    amount: 1
-    max: 1
-    shards: 3000
-    cores: 2
-    description: "Glide over the arena; swap it with your chestplate"
-  rockets:
-    name: Firework Rockets
-    item: FIREWORK_ROCKET
-    amount: 4
-    max: 3
-    shards: 700
-    cores: 0
-    description: "4 rockets a level to fly with the elytra"
   totem:
     name: Totem of Undying
     item: TOTEM_OF_UNDYING
@@ -3050,16 +3026,6 @@ talents:
     shards: 4000
     growth: 1.0
     cores: 3
-  double_jump:
-    name: Double Jump
-    icon: RABBIT_FOOT
-    description: "Jump again in mid-air once until you land; anywhere in the Gauntlet"
-    stat: double_jump
-    amount: 1.0
-    max: 1
-    shards: 2000
-    growth: 1.0
-    cores: 0
   might:
     name: Might
     icon: IRON_SWORD
@@ -3981,6 +3947,9 @@ settings:
   infusion_cores_step: 5.0
   infusion_weapon: 1.0
   infusion_armor: 0.5
+  grapple_cooldown: 30.0
+  pvp_elytra_despawn: 300.0
+  pvp_elytra_rockets: 8.0
 themes:
   - floor: 1
     name: The Rot

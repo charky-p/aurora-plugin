@@ -113,6 +113,7 @@ public class GauntletWorld implements Listener {
     // One who is somewhere else with an inventory still put away gets it back
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onJoin(PlayerJoinEvent event) {
+        manager.refundRemoved(event.getPlayer());
         Player player = event.getPlayer();
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline()) return;

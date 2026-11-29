@@ -5,7 +5,6 @@ scavenger,Scavenger,CHEST,+10% chance for every care package item a level,care,1
 reroll,Reroll,ENDER_EYE,One more boon reroll a run a level,reroll,1,3,600,2,0
 insight,Insight,SPYGLASS,One more boon to pick from,insight,1,1,2000,1,2
 second_wind,Second Wind,TOTEM_OF_UNDYING,Once a run survive a killing blow at half health,revive,1,1,4000,1,3
-double_jump,Double Jump,RABBIT_FOOT,Jump again in mid-air once until you land; anywhere in the Gauntlet,double_jump,1,1,2000,1,0
 might,Might,IRON_SWORD,+2% damage in runs a level,damage,2,20,300,1.3,0
 toughness,Toughness,IRON_CHESTPLATE,Take 1% less damage in runs a level,guard,1,15,300,1.3,0
 lucky,Lucky,AMETHYST_SHARD,Rare and epic boons come up more often,luck,3,5,1000,1.6,0

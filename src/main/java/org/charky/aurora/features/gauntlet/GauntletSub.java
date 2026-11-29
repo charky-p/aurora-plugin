@@ -19,7 +19,7 @@ import java.util.function.BiFunction;
  * the wand, the spawns inside the arena, the care package spot and the PvP zone
  */
 public class GauntletSub implements AuroraSubCommand {
-    private static final List<String> ACTIONS = List.of("lobby", "arena", "spawn", "mobspawn", "clearmobspawns",
+    private static final List<String> ACTIONS = List.of("lobby", "arena", "spawn", "mobspawn", "clearmobspawns", "elytraspawn",
             "package", "pvp", "startportal", "duelarena", "duelspawn", "board", "status", "reset");
 
     private final Aurora plugin;
@@ -79,6 +79,14 @@ public class GauntletSub implements AuroraSubCommand {
             case "board" -> board(player, manager, args);
             case "startportal" -> fromWand(player, "start portal", arena::setStart, "Start portal set, walking into it starts a run");
             case "pvp" -> fromWand(player, "PvP zone", arena::setPvp, "PvP zone set, players can fight inside it");
+            case "elytraspawn" -> {
+                if (!arena.inPvp(here)) {
+                    TextUtils.error(sender, "Stand inside the PvP zone, set it first with /aurora gauntlet pvp");
+                    return;
+                }
+                arena.set(GauntletPvpElytra.PLACE, here);
+                TextUtils.success(sender, "The Arena Elytra lies here, and comes back here whenever it is lost");
+            }
             default -> {
             }
         }

@@ -151,7 +151,7 @@ public class GauntletMenu extends PagedMenu {
 
     private static ItemStack kit() {
         return button(Material.TOTEM_OF_UNDYING, "<yellow><b>Starting Kit", List.of(
-                "<gray>Totems, potions, arrows, an elytra:",
+                "<gray>Totems, potions, arrows, a grapple:",
                 "<gray>bought for good, every run",
                 "<gray>starts with them.",
                 "",

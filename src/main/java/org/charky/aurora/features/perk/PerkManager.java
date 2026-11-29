@@ -77,13 +77,15 @@ public class PerkManager implements Listener, LoadoutData {
         return level(player, perk) > 0;
     }
 
+    // Where a perk does not work: true takes it away there
     public void setGiver(BiPredicate<Player, Perk> giver) {
         this.giver = giver;
     }
 
-    // Whether the player has the perk where they stand: bought here, or given there
+    // Whether the player has the perk where they stand: bought, and not taken away there
+    // (the Gauntlet has no Dash or Double Jump)
     public boolean has(Player player, Perk perk) {
-        return owns(player, perk) || giver.test(player, perk);
+        return owns(player, perk) && !giver.test(player, perk);
     }
 
     // Null if the next level was bought, otherwise why not

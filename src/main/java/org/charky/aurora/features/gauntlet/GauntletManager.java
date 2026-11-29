@@ -329,19 +329,48 @@ public class GauntletManager {
         return arena.isGauntletWorld(player.getWorld()) && !build.isBuildWorld(player.getWorld());
     }
 
-    // Dash and Double Jump of the Gauntlet's own, in its world (PerkManager asks): Dash
-    // with the starting kit's Dash Feather, Double Jump as a talent. Whoever bought them
-    // in the Essence shop has them here as well
+    // Dash and Double Jump are the main game's: in the Gauntlet's world they don't work,
+    // even for whoever bought them in the Essence shop (PerkManager asks)
     public boolean givesPerk(Player player, Perk perk) {
-        if (!isHere(player)) return false;
+        return isHere(player) && (perk == Perk.DASH || perk == Perk.DOUBLE_JUMP);
+    }
+
+    // Seconds the grapple waits between throws in the Gauntlet's world, 0 elsewhere
+    public int grappleCooldown(Player player) {
+        return isHere(player) ? (int) data().setting("grapple_cooldown", 30) : 0;
+    }
+
+    // What was taken out of the starting kit and talents (the Dash Feather, the elytra
+    // and its rockets, Double Jump) is paid back once, Shards and Cores as they cost
+    private static final java.util.Map<String, int[]> REMOVED_SETUP = java.util.Map.of(
+            "dash", new int[]{1500, 0}, "elytra", new int[]{3000, 2}, "rockets", new int[]{700, 0});
+
+    void refundRemoved(Player player) {
         GauntletProfile profile = profile(player);
-        return switch (perk) {
-            case DASH -> data().setup().values().stream()
-                    .anyMatch(item -> DashListener.ITEM.equals(item.mainItem()) && profile.setup.getOrDefault(item.id(), 0) > 0);
-            case DOUBLE_JUMP -> data().talents().values().stream()
-                    .anyMatch(talent -> talent.stat().equals("double_jump") && profile.talent(talent.id()) > 0);
-            default -> false;
-        };
+        UUID uuid = player.getUniqueId();
+        int shards = 0, cores = 0;
+        for (java.util.Map.Entry<String, int[]> removed : REMOVED_SETUP.entrySet()) {
+            int level = profile.setup.getOrDefault(removed.getKey(), 0);
+            if (level <= 0) continue;
+            // Level n cost n times the base
+            int paid = level * (level + 1) / 2;
+            shards += removed.getValue()[0] * paid;
+            cores += removed.getValue()[1] * paid;
+            profile.setup.remove(removed.getKey());
+            String id = removed.getKey();
+            db.async(() -> store.saveSetup(uuid, id, 0));
+        }
+        if (profile.talent("double_jump") > 0) {
+            shards += 2000;
+            profile.talents.remove("double_jump");
+            db.async(() -> store.saveTalent(uuid, "double_jump", 0));
+        }
+        if (shards == 0 && cores == 0) return;
+        profile.shards += shards;
+        profile.cores += cores;
+        save(uuid);
+        TextUtils.send(player, "<gold>The Gauntlet's movement changed: the Dash Feather, elytra and Double Jump are gone from it."
+                + " You got back <aqua>" + shards + " Shards" + (cores > 0 ? " <gray>and <light_purple>" + cores + " Cores" : ""));
     }
 
     // Made on first use, with the starter gear at level 0

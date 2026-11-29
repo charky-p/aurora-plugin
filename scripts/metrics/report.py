@@ -121,7 +121,7 @@ def zone_report(minutes, events, zones):
         print(f"{zone['name'][:21]:<22}{len(active[zid]):>8}{len(to_max[zid]):>7}{fmt(target):>8}{fmt(med_max):>8}"
               f"{fmt(ratio, 2):>7}{fmt(in_zone):>9}{fmt(deaths / total_min * 60 if total_min else None):>9}"
               f"{fmt(gated, 0):>8}  {earned}")
-    print("\nTarget is zones.csv minutes. To max and In zone are medians of active minutes (idle time left out);"
+    print("\nTarget is the zone's real-play minutes (as PROGRESSION.md's ladder). To max and In zone are medians of active minutes (idle time left out);"
           " Ratio is To max / Target, above 1 is slower than planned.")
     others = sorted(z for z in active if z not in {zone["id"] for zone in zones})
     if others:

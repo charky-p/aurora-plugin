@@ -6,6 +6,7 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -41,6 +42,8 @@ final class GauntletPvpElytra implements Listener {
     private UUID holder;
     private UUID item;
     private long droppedAt;
+    // Where the tracked one last lay, to tell an unloaded chunk from it being gone
+    private Location itemAt;
     // When the holder was first seen without it: a moment on the cursor or in a menu is
     // not losing it, MISSING_MS of it is
     private long missingSince;
@@ -91,18 +94,40 @@ final class GauntletPvpElytra implements Listener {
                 missingSince = 0;
             }
         }
+        // Nobody in the zone: it is left as it is. Its chunk may be unloaded, and then the
+        // elytra lying there can't be seen, which is not the same as it being gone
+        boolean anyone = spawn.getWorld().getPlayers().stream().anyMatch(pvp::inZone);
+        if (!anyone) return;
         if (item != null) {
             Entity entity = Bukkit.getEntity(item);
             long lies = (long) (manager.data().setting("pvp_elytra_despawn", 300) * 1000);
             if (entity == null || !entity.isValid()) {
-                item = null;
+                if (itemAt == null || itemAt.isChunkLoaded()) item = null;
             } else if (droppedAt > 0 && System.currentTimeMillis() - droppedAt > lies) {
                 entity.remove();
                 item = null;
                 tellZone("<light_purple>The Arena Elytra <gray>has gone back to its spawn");
+            } else {
+                itemAt = entity.getLocation();
             }
         }
-        if (holder == null && item == null) lay(spawn, false);
+        sweep();
+        if (holder == null && item == null && spawn.isChunkLoaded()) lay(spawn, false);
+    }
+
+    // Only ever one: any other Arena Elytra lying in the world goes. With none tracked,
+    // one already lying about is taken as it instead of dropping a new one
+    private void sweep() {
+        World world = manager.arena().place(PLACE).getWorld();
+        for (Item lying : world.getEntitiesByClass(Item.class)) {
+            if (!isElytra(lying.getItemStack())) continue;
+            if (holder == null && item == null) {
+                prepare(lying, false);
+                itemAt = lying.getLocation();
+            } else if (!lying.getUniqueId().equals(item)) {
+                lying.remove();
+            }
+        }
     }
 
     // The elytra lying at a spot, glowing; dropped ones count down to going back
@@ -122,6 +147,7 @@ final class GauntletPvpElytra implements Listener {
         drop.setPersistent(false);
         drop.setCanMobPickup(false);
         item = drop.getUniqueId();
+        itemAt = drop.getLocation();
         holder = null;
         droppedAt = dropped ? System.currentTimeMillis() : 0;
     }

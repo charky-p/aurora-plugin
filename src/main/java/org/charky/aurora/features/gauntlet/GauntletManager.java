@@ -416,6 +416,8 @@ public class GauntletManager {
         else if (kind.equals(GauntletProfile.RELIC)) profile.relics.remove(id);
         else if (kind.equals(GauntletProfile.PET)) profile.pets.remove(id);
         else if (kind.equals(GauntletProfile.ABILITY)) profile.abilities.remove(id);
+        else if (kind.equals(GauntletProfile.CHARM)) profile.charms.remove(id);
+        else if (kind.equals(GauntletProfile.INFUSION)) profile.infusions.remove(id);
         db.async(() -> store.removeOwned(uuid, kind, id));
     }
 

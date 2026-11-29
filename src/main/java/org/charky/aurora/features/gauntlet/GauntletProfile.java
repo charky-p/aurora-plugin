@@ -33,6 +33,12 @@ public class GauntletProfile {
     public static final String PET = "pet";
     public static final String RELIC = "relic";
     public static final String EQUIPPED = "equipped";
+    public static final String CHARM = "charm";
+    public static final String INFUSION = "infusion";
+    // Charms paid for and waiting for the next run
+    public final Set<String> charms = ConcurrentHashMap.newKeySet();
+    // Core infusion levels, by gear
+    public final Map<String, Integer> infusions = new ConcurrentHashMap<>();
     // Ability ranks bought past the first, by gear
     public final Map<String, Integer> abilities = new ConcurrentHashMap<>();
     // Pets owned and their experience
@@ -64,6 +70,8 @@ public class GauntletProfile {
             case PET -> pets.put(id, value);
             case RELIC -> relics.add(id);
             case EQUIPPED -> equipped.add(id);
+            case CHARM -> charms.add(id);
+            case INFUSION -> infusions.put(id, value);
             default -> { }
         }
     }

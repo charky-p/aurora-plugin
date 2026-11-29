@@ -50,6 +50,8 @@
 # pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
+# charms: one-run buffs bought with Cores before a run {name, icon, description,
+#         kind: rare_boon | epic_boon | shards | revive, amount, cores}
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ===========================================================
@@ -3971,6 +3973,11 @@ settings:
   secret_from: 30.0
   secret_chance: 1.5
   secret_cores: 3.0
+  charm_unlock_floor: 30.0
+  infusion_max: 10.0
+  infusion_cores_step: 5.0
+  infusion_weapon: 1.0
+  infusion_armor: 0.5
 themes:
   - floor: 1
     name: The Rot
@@ -4332,3 +4339,32 @@ relics:
     description: "+30% Shards from runs (found on a secret floor)"
     stat: shards
     amount: 30.0
+charms:
+  rare_start:
+    name: Rare Start
+    icon: ENCHANTED_BOOK
+    description: "Start the run with a random rare boon"
+    kind: rare_boon
+    amount: 1.0
+    cores: 3
+  fortune:
+    name: Fortune
+    icon: GOLD_BLOCK
+    description: "+25% Shards this run"
+    kind: shards
+    amount: 25.0
+    cores: 4
+  last_stand:
+    name: Last Stand
+    icon: TOTEM_OF_UNDYING
+    description: "One more Second Wind this run"
+    kind: revive
+    amount: 1.0
+    cores: 5
+  epic_start:
+    name: Epic Start
+    icon: KNOWLEDGE_BOOK
+    description: "Start the run with a random epic boon"
+    kind: epic_boon
+    amount: 1.0
+    cores: 8

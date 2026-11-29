@@ -5,11 +5,16 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-// The parts of gauntlet.yml for the merchant, weapon abilities, pets and relics
-// (merchant.csv, abilities.csv, ability_ranks.csv, pets.csv, relics.csv)
+// The parts of gauntlet.yml for the merchant, weapon abilities, pets, relics and run
+// charms (merchant.csv, abilities.csv, ability_ranks.csv, pets.csv, relics.csv, charms.csv)
 public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> abilities, List<AbilityRank> abilityRanks,
-                             Map<String, Pet> pets, Map<String, Relic> relics) {
-    public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of());
+                             Map<String, Pet> pets, Map<String, Relic> relics, Map<String, Charm> charms) {
+    public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of(), Map.of());
+
+    // A one-run buff bought with Cores before a run (charms.csv): kind is rare_boon,
+    // epic_boon, shards (amount percent more) or revive (amount more Second Winds)
+    public record Charm(String id, String name, String icon, String description, String kind, double amount, int cores) {
+    }
 
     // A merchant offer. kind is heal, reroll, boon:<rarity> or item:<MATERIAL>:<amount>;
     // price is a percent of the Shards a run has made by the floor it is offered on
@@ -79,7 +84,10 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
         Map<String, Relic> relics = new LinkedHashMap<>();
         section(root, "relics").forEach((id, row) -> relics.put(id, new Relic(id, str(row.get("name")), str(row.get("boss")),
                 str(row.get("icon")), str(row.get("description")), str(row.get("stat")), num(row.get("amount")))));
-        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics);
+        Map<String, Charm> charms = new LinkedHashMap<>();
+        section(root, "charms").forEach((id, row) -> charms.put(id, new Charm(id, str(row.get("name")), str(row.get("icon")),
+                str(row.get("description")), str(row.get("kind")), num(row.get("amount")), (int) num(row.get("cores")))));
+        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics, charms);
     }
 
     @SuppressWarnings("unchecked")

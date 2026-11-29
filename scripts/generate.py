@@ -1248,6 +1248,8 @@ GAUNTLET_HEADER = """# =========================================================
 # pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
+# charms: one-run buffs bought with Cores before a run {name, icon, description,
+#         kind: rare_boon | epic_boon | shards | revive, amount, cores}
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ==========================================================="""
@@ -1276,6 +1278,7 @@ GAUNTLET_MERCHANT_KINDS = {"heal", "reroll", "boon", "item"}
 GAUNTLET_ABILITY_KINDS = {"dash", "whirl", "javelin", "pound", "rain", "blast", "thunder", "bulwark"}
 GAUNTLET_PET_STATS = {"shards", "damage", "crit", "petregen", "clearheal", "rerollchance"}
 GAUNTLET_RELIC_STATS = {"orb", "refund", "knock", "killheal", "guard", "damage", "dodge", "crit", "shards", "lastbreath"}
+GAUNTLET_CHARM_KINDS = {"rare_boon", "epic_boon", "shards", "revive"}
 GAUNTLET_ACHIEVEMENT_STATS = {"kills", "elite_kills", "boss_kills", "hoarders", "fast_clears", "best_combo", "runs",
                               "best", "pvp_kills", "duel_wins", "party_runs", "discovered",
                               "tower_wins"}
@@ -1531,10 +1534,18 @@ def gauntlet_text(mobs, cosmetics):
         relics[row["id"]] = OrderedDict(name=row["name"], boss=row["boss"], icon=row["icon"],
                                         description=Quoted(row["description"]), stat=row["stat"], amount=float(row["amount"]))
 
+    charms = OrderedDict()
+    for row in _gauntlet_rows("charms.csv") or []:
+        if row["kind"] not in GAUNTLET_CHARM_KINDS:
+            errors.append(f"gauntlet charm '{row['id']}': unknown kind '{row['kind']}'")
+        charms[row["id"]] = OrderedDict(name=row["name"], icon=row["icon"], description=Quoted(row["description"]),
+                                        kind=row["kind"], amount=float(row["amount"] or 0), cores=int(row["cores"]))
+
     data = OrderedDict(floors=floors, gear=gear, levels=levels, boons=boons, care=care, milestones=milestones, setup=setup,
                        talents=talents, mutators=mutators, challenges=challenges, bosses=bosses, perks=perks,
                        affixes=affixes, achievements=achievements, shop=shop, settings=settings, themes=themes,
-                       merchant=merchant, abilities=abilities, ability_ranks=ability_ranks, pets=pets, relics=relics)
+                       merchant=merchant, abilities=abilities, ability_ranks=ability_ranks, pets=pets, relics=relics,
+                       charms=charms)
     body = yaml.dump(data, Dumper=_Dumper, sort_keys=False, default_flow_style=False, allow_unicode=True,
                      width=10 ** 6, indent=2)
     return GAUNTLET_HEADER + "\n" + body, len(floors), errors

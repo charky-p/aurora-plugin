@@ -56,6 +56,8 @@ final class GauntletRun {
         int spent;
         // The floor the Deep One's Heart last saved them on
         int lastBreathFloor;
+        // Percent more Shards from a Fortune charm
+        double charmShards;
 
         Member(UUID id) {
             this.id = id;

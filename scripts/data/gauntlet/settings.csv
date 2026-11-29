@@ -114,3 +114,8 @@ champion_cores,1,Cores a champion kill gives each player of the run
 secret_from,30,The first floor after which a secret floor can open
 secret_chance,1.5,Percent chance a secret floor opens after a floor with nothing else after it (rolled before the treasure vault)
 secret_cores,3,Cores the Vault Keeper gives each player of the run
+charm_unlock_floor,30,The best floor (or any prestige) that unlocks run charms
+infusion_max,10,The most infusion levels a piece of gear takes
+infusion_cores_step,5,Infusion level n costs this many Cores times n
+infusion_weapon,1,Percent more damage a weapon's infusion level gives while it is held, in runs
+infusion_armor,0.5,Percent less damage each armour or shield infusion level gives, in runs

@@ -1,0 +1,5 @@
+id,name,icon,description,kind,amount,cores
+rare_start,Rare Start,ENCHANTED_BOOK,Start the run with a random rare boon,rare_boon,1,3
+fortune,Fortune,GOLD_BLOCK,+25% Shards this run,shards,25,4
+last_stand,Last Stand,TOTEM_OF_UNDYING,One more Second Wind this run,revive,1,5
+epic_start,Epic Start,KNOWLEDGE_BOOK,Start the run with a random epic boon,epic_boon,1,8

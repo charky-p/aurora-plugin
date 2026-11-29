@@ -80,6 +80,7 @@ public class GauntletRuns implements Listener {
     private final GauntletRelics relics;
     private final GauntletPets pets;
     private final GauntletTreasure treasure;
+    private final GauntletCores cores;
     // The secret floor's boss
     static final String VAULT_KEEPER = "g_vault_keeper";
     private final GauntletWaves waves;
@@ -99,6 +100,7 @@ public class GauntletRuns implements Listener {
         this.relics = new GauntletRelics(manager, this);
         this.pets = new GauntletPets(plugin, manager, this);
         this.treasure = new GauntletTreasure(manager, this);
+        this.cores = new GauntletCores(manager, this, bonuses);
         this.waves = new GauntletWaves(plugin, manager, spawners, combat);
         this.care = new GauntletCarePackage(manager, bonuses);
         this.merchant = new GauntletMerchant(manager, bonuses);
@@ -114,6 +116,10 @@ public class GauntletRuns implements Listener {
 
     GauntletPets pets() {
         return pets;
+    }
+
+    GauntletCores cores() {
+        return cores;
     }
 
     GauntletRelics relics() {
@@ -349,6 +355,7 @@ public class GauntletRuns implements Listener {
         GauntletPlayers.heal(mate);
         mate.teleport(spawn);
         pets.spawn(mate);
+        cores.applyCharms(mate, member);
         mate.showBossBar(run.bar);
         mate.playSound(mate.getLocation(), Sound.EVENT_RAID_HORN, 0.6f, 1f);
         int gearFloor = bonuses.gearFloor(profile);
@@ -445,7 +452,7 @@ public class GauntletRuns implements Listener {
         GauntletProfile profile = manager.profile(player);
         int cleared = run.cleared();
         boolean record = cleared > member.bestBefore;
-        double greed = bonuses.boonTotal(member, "shards") + bonuses.extra(player, "shards");
+        double greed = bonuses.boonTotal(member, "shards") + bonuses.extra(player, "shards") + member.charmShards;
         double daily = member.daily ? data().setting("daily_bonus", 2) : 1;
         // Everyone in a party banks the whole pot, and party_shards more for each of the others
         double party = GauntletRun.partyScale(run.partySize, data().setting("party_shards", 0));

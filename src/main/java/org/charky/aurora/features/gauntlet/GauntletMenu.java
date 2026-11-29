@@ -89,7 +89,15 @@ public class GauntletMenu extends PagedMenu {
                 new Button(stats(profile), null),
                 new Button(history(profile), viewer -> new HistoryMenu(manager).open(viewer)),
                 new Button(topFloors(profile), null),
-                new Button(week(player), null));
+                new Button(week(player), null),
+                new Button(button(Material.AMETHYST_CLUSTER, "<light_purple><b>Run Charms", List.of(
+                        "<gray>One-run buffs for Cores:", "<gray>a boon to start with, more",
+                        "<gray>Shards, another Second Wind.", "", "<gray>Cores: <light_purple>" + profile.cores)),
+                        viewer -> new CharmsMenu(manager, runs).open(viewer)),
+                new Button(button(Material.BEACON, "<light_purple><b>Core Infusion", List.of(
+                        "<gray>Permanent levels for Cores:", "<gray>weapons hit harder, armour",
+                        "<gray>takes less, in runs.", "", "<gray>Cores: <light_purple>" + profile.cores)),
+                        viewer -> new InfusionMenu(manager, runs).open(viewer)));
         clicks = buttons.stream().map(Button::click).toList();
         return buttons.stream().map(Button::item).toList();
     }

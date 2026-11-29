@@ -33,6 +33,12 @@ public final class GauntletGear {
     private GauntletGear() {
     }
 
+    // A material to show a piece of gear with in a menu: its iron look, or its item alone
+    static String iconOf(GauntletData.Gear gear) {
+        String iron = "IRON_" + gear.item();
+        return Material.matchMaterial(iron) != null ? iron : gear.item();
+    }
+
     public static ItemStack build(DataRegistry registry, GauntletData.Gear gear, GauntletData.GearLevel level) {
         String material = material(gear, level);
 

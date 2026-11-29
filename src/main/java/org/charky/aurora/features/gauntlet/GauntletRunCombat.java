@@ -59,6 +59,12 @@ final class GauntletRunCombat {
         return multiplier;
     }
 
+    // What an ability's hit is multiplied by: the run's bonuses as for a ranged hit,
+    // so the weapon's share is not counted twice
+    double runMultiplier(Player attacker, LivingEntity victim) {
+        return outgoing(attacker, victim, true);
+    }
+
     // Cleave: a share of every melee hit to the run's other mobs close to the one struck
     private void afterHit(Player attacker, LivingEntity victim, double dealt, boolean ranged) {
         GauntletRun run = runs.runOf(attacker);
@@ -94,6 +100,7 @@ final class GauntletRunCombat {
             victim.playSound(victim.getLocation(), Sound.ENTITY_BREEZE_JUMP, 0.6f, 1.6f);
             return 0;
         }
+        damage *= runs.abilities().guard(victim);
         return damage * (1 - Math.min(0.8, (bonuses.boonTotal(member, "guard") + bonuses.setTotal(manager.profile(victim), "guard")
                 + bonuses.extra(victim, "guard")) / 100));
     }

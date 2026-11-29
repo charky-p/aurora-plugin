@@ -54,7 +54,11 @@ public class GauntletMenu extends PagedMenu {
                 new Button(kit(), viewer -> new SetupMenu(manager, runs).open(viewer)),
                 new Button(loadout(), this::openLoadout),
                 new Button(talents(profile), viewer -> new TalentsMenu(manager).open(viewer)),
-                new Button(shop(profile), viewer -> new ShardShopMenu(manager).open(viewer)));
+                new Button(shop(profile), viewer -> new ShardShopMenu(manager).open(viewer)),
+                new Button(button(Material.BLAZE_ROD, "<gold><b>Abilities", List.of(
+                        "<gray>Every weapon has an ability:", "<gray>sneak + right click in a run.",
+                        "<gray>Rank them up for more damage", "<gray>and shorter cooldowns.")),
+                        viewer -> new AbilitiesMenu(manager, runs).open(viewer)));
         row(buttons,
                 new Button(challenges(player, profile), null),
                 new Button(achievements(profile), viewer -> new AchievementsMenu(manager).open(viewer)),

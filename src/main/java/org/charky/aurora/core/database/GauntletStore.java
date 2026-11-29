@@ -52,6 +52,10 @@ public class GauntletStore {
             GauntletProfile profile = profiles.get(UUID.fromString(rs.getString("uuid")));
             if (profile != null) profile.talents.put(rs.getString("talent"), rs.getInt("level"));
         });
+        db.query("SELECT uuid, kind, id, value FROM gauntlet_owned", pst -> {}, rs -> {
+            GauntletProfile profile = profiles.get(UUID.fromString(rs.getString("uuid")));
+            if (profile != null) profile.own(rs.getString("kind"), rs.getString("id"), rs.getInt("value"));
+        });
         db.query("SELECT uuid, stat, value FROM gauntlet_stats", pst -> {}, rs -> {
             GauntletProfile profile = profiles.get(UUID.fromString(rs.getString("uuid")));
             if (profile != null) profile.stats.put(rs.getString("stat"), rs.getInt("value"));
@@ -120,6 +124,25 @@ public class GauntletStore {
         });
     }
 
+    // An ability rank, a pet's experience, a relic or what is equipped
+    public void saveOwned(UUID uuid, String kind, String id, int value) {
+        db.update("INSERT INTO gauntlet_owned (uuid, kind, id, value) VALUES (?, ?, ?, ?) "
+                + "ON CONFLICT(uuid, kind, id) DO UPDATE SET value = excluded.value", pst -> {
+            pst.setString(1, uuid.toString());
+            pst.setString(2, kind);
+            pst.setString(3, id);
+            pst.setInt(4, value);
+        });
+    }
+
+    public void removeOwned(UUID uuid, String kind, String id) {
+        db.update("DELETE FROM gauntlet_owned WHERE uuid = ? AND kind = ? AND id = ?", pst -> {
+            pst.setString(1, uuid.toString());
+            pst.setString(2, kind);
+            pst.setString(3, id);
+        });
+    }
+
     public void saveStat(UUID uuid, String stat, int value) {
         db.update("INSERT INTO gauntlet_stats (uuid, stat, value) VALUES (?, ?, ?) "
                 + "ON CONFLICT(uuid, stat) DO UPDATE SET value = excluded.value", pst -> {
@@ -174,7 +197,7 @@ public class GauntletStore {
     // Every bit of a player's gauntlet progress, the inventory they brought in excepted
     public void reset(UUID uuid) {
         for (String table : new String[]{"gauntlet_players", "gauntlet_gear", "gauntlet_milestones", "gauntlet_setup",
-                "gauntlet_layouts", "gauntlet_talents", "gauntlet_stats", "gauntlet_history"}) {
+                "gauntlet_layouts", "gauntlet_talents", "gauntlet_stats", "gauntlet_history", "gauntlet_owned"}) {
             db.update("DELETE FROM " + table + " WHERE uuid = ?", pst -> pst.setString(1, uuid.toString()));
         }
     }

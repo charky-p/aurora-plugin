@@ -74,6 +74,8 @@ public class GauntletRuns implements Listener {
     private final GauntletManager manager;
     private final GauntletBonuses bonuses;
     private final GauntletMerchant merchant;
+    private final GauntletRunCombat combat;
+    private final GauntletAbilities abilities;
     private final GauntletWaves waves;
     private final GauntletCarePackage care;
     // Every player in a run, to the run they share
@@ -86,7 +88,8 @@ public class GauntletRuns implements Listener {
         this.plugin = plugin;
         this.manager = manager;
         this.bonuses = new GauntletBonuses(manager);
-        GauntletRunCombat combat = new GauntletRunCombat(manager, this, bonuses);
+        this.combat = new GauntletRunCombat(manager, this, bonuses);
+        this.abilities = new GauntletAbilities(plugin, manager, this, bonuses);
         this.waves = new GauntletWaves(plugin, manager, spawners, combat);
         this.care = new GauntletCarePackage(manager, bonuses);
         this.merchant = new GauntletMerchant(manager, bonuses);
@@ -94,6 +97,15 @@ public class GauntletRuns implements Listener {
 
     public void start() {
         task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
+        plugin.getServer().getPluginManager().registerEvents(abilities, plugin);
+    }
+
+    GauntletRunCombat combat() {
+        return combat;
+    }
+
+    GauntletAbilities abilities() {
+        return abilities;
     }
 
     public void shutdown() {
@@ -361,6 +373,7 @@ public class GauntletRuns implements Listener {
         if (run.bar != null) player.hideBossBar(run.bar);
         if (member.down) player.setGameMode(member.mode);
         bonuses.clearBoons(player);
+        abilities.clear(player);
         GauntletCarePackage.takeRunItems(player);
         bank(player, run, member, why);
 

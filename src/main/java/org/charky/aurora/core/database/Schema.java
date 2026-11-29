@@ -179,6 +179,15 @@ public final class Schema {
                     "level INTEGER, " +
                     "PRIMARY KEY (uuid, talent))",
 
+            // Gauntlet things a player has by kind: ability (gear -> rank), pet (pet -> experience),
+            // relic (relic -> 1), equipped ("pet:fox", "relic:rot_crown" -> 1)
+            "CREATE TABLE IF NOT EXISTS gauntlet_owned (" +
+                    "uuid TEXT, " +
+                    "kind TEXT, " +
+                    "id TEXT, " +
+                    "value INTEGER, " +
+                    "PRIMARY KEY (uuid, kind, id))",
+
             // Counted gauntlet stats by name: kills, elites, PvP kills and deaths, best
             // streak, the last day a daily bonus was paid ...
             "CREATE TABLE IF NOT EXISTS gauntlet_stats (" +

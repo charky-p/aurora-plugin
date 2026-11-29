@@ -355,6 +355,22 @@ public class GauntletManager {
         return value;
     }
 
+    // An ability rank, a pet's experience, a relic or something equipped, kept
+    void saveOwned(UUID uuid, String kind, String id, int value) {
+        GauntletProfile profile = profile(uuid);
+        profile.own(kind, id, value);
+        db.async(() -> store.saveOwned(uuid, kind, id, value));
+    }
+
+    void removeOwned(UUID uuid, String kind, String id) {
+        GauntletProfile profile = profile(uuid);
+        if (kind.equals(GauntletProfile.EQUIPPED)) profile.equipped.remove(id);
+        else if (kind.equals(GauntletProfile.RELIC)) profile.relics.remove(id);
+        else if (kind.equals(GauntletProfile.PET)) profile.pets.remove(id);
+        else if (kind.equals(GauntletProfile.ABILITY)) profile.abilities.remove(id);
+        db.async(() -> store.removeOwned(uuid, kind, id));
+    }
+
     public void setStat(UUID uuid, String stat, int value) {
         profile(uuid).stats.put(stat, value);
         db.async(() -> store.saveStat(uuid, stat, value));
@@ -481,6 +497,41 @@ public class GauntletManager {
         TextUtils.send(player, "<green>" + talent.name() + (talent.max() > 1 ? " level " + next : "") + " learned");
         refreshBoard(player);
         return null;
+    }
+
+    // The next rank of a weapon's ability. Null if it worked, otherwise why not
+    public String buyAbilityRank(Player player, String gearId) {
+        GauntletExtras.Ability ability = data().extras().abilities().get(gearId);
+        if (ability == null) return "That gear has no ability";
+        if (inRun(player)) return "Abilities can't be ranked up during a run";
+        GauntletProfile profile = profile(player);
+        if (!profile.owns(gearId)) return "Unlock it in the forge first";
+        int next = profile.abilityRank(gearId) + 1;
+        GauntletExtras.AbilityRank rank = data().extras().abilityRank(next);
+        if (rank == null) return ability.name() + " is at its highest rank";
+        String unpaid = profile.pay(rank.shards(), rank.cores());
+        if (unpaid != null) return unpaid;
+        UUID uuid = player.getUniqueId();
+        saveOwned(uuid, GauntletProfile.ABILITY, gearId, next);
+        save(uuid);
+        afterPurchase(player, "<green>" + ability.name() + " is now rank <white>" + roman(next));
+        return null;
+    }
+
+    static String roman(int number) {
+        return switch (number) {
+            case 1 -> "I";
+            case 2 -> "II";
+            case 3 -> "III";
+            case 4 -> "IV";
+            case 5 -> "V";
+            case 6 -> "VI";
+            case 7 -> "VII";
+            case 8 -> "VIII";
+            case 9 -> "IX";
+            case 10 -> "X";
+            default -> String.valueOf(number);
+        };
     }
 
     public String upgradeCare(Player player) {

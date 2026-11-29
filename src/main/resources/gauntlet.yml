@@ -3953,6 +3953,7 @@ settings:
   pvp_elytra_rockets: 8.0
   pvp_package_minutes: 3.0
   pvp_package_seconds: 120.0
+  pvp_block_seconds: 90.0
 themes:
   - floor: 1
     name: The Rot

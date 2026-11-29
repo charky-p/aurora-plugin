@@ -97,6 +97,27 @@ public class MineListener implements Listener {
         scoreboard.updateBoard(player);
     }
 
+    // Buckets are placing too: no lava, water or anything else poured, and nothing scooped
+    // up, by anyone who can't build there (the Gauntlet's PvP zone lets water in itself)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBucket(org.bukkit.event.player.PlayerBucketEmptyEvent event) {
+        Player player = event.getPlayer();
+        if (!player.hasPermission("aurora.admin") && !build.canBuild(player, player.getWorld())) event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onScoop(org.bukkit.event.player.PlayerBucketFillEvent event) {
+        Player player = event.getPlayer();
+        if (!player.hasPermission("aurora.admin") && !build.canBuild(player, player.getWorld())) event.setCancelled(true);
+    }
+
+    // No fire lit by players who can't build there: flint and steel, fire charges
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onIgnite(org.bukkit.event.block.BlockIgniteEvent event) {
+        Player player = event.getPlayer();
+        if (player != null && !player.hasPermission("aurora.admin") && !build.canBuild(player, player.getWorld())) event.setCancelled(true);
+    }
+
     // Players can't break anything outside a mine, so a placed block would stay for
     // good, and one placed in a mined out spot would pay out that mine's drop
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

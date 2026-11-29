@@ -738,6 +738,7 @@ public class Aurora extends JavaPlugin {
         if (questManager != null) questManager.shutdown();
         if (gauntletSpectate != null) gauntletSpectate.shutdown();
         if (gauntletDuels != null) gauntletDuels.shutdown();
+        if (gauntletPvp != null) gauntletPvp.shutdown();
         if (gauntletRuns != null) gauntletRuns.shutdown();
         if (gauntletManager != null) gauntletManager.shutdown();
         if (mountManager != null) mountManager.shutdown();

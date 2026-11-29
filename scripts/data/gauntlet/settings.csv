@@ -124,3 +124,4 @@ pvp_elytra_despawn,300,Seconds a dropped PvP zone elytra lies before it goes bac
 pvp_elytra_rockets,8,Firework rockets handed out with the PvP zone elytra when it is picked up
 pvp_package_minutes,3,Minutes between care packages in the PvP zone, while someone is in it
 pvp_package_seconds,120,Seconds a PvP zone care package waits to be emptied before it goes
+pvp_block_seconds,90,Seconds a block placed in the PvP zone stays before it goes by itself

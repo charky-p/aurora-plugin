@@ -169,6 +169,23 @@ mvn test
 
 CI runs the data check, build and tests on every push.
 
+## Play metrics
+
+The plugin records how the main game is really played into `plugins/Aurora/metrics.db`, a file of its own that deploys never send or merge. Players see nothing of it, and the Gauntlet is left out (it has `gauntlet_history`).
+
+- `metric_minutes`: one row a player, minute and zone with something done in it: active seconds (5 second slots with a swing, hit, catch or purchase, so idle time is left out), blocks, kills, deaths, gated swings and kills (too little Fortune or Looting), what went into the backpack, and the level and every tool stat the player had.
+- `metric_events`: join (`first` for a new player), quit (session seconds, level, last zone), upgrade (step and cost), zone maxed, death (the mob or cause).
+
+A block or mob is credited to the zone whose mine or mob list in `upgrades.yml` has it (generated from `zones.csv` and `mines.csv`); fishing goes under `fishing_<spot>`.
+
+```bash
+python scripts/metrics/report.py                       # LocalServer's metrics.db
+python scripts/metrics/report.py <copy of metrics.db>  # one downloaded from the host
+python scripts/metrics/report.py --days 7 --csv out/   # last week, plus minutes.csv and upgrades.csv
+```
+
+The report shows each released zone's median active minutes to max against its `minutes` target in `zones.csv`, income per active minute, deaths an hour, the gated share, and where players who stopped coming were last. The CSVs are flat tables for fitting prices later: `upgrades.csv` has the active seconds each step took to afford.
+
 ## Planning
 
 Ideas not built yet are in [DESIGN.md](DESIGN.md).

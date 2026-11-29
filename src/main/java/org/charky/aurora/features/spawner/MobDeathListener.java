@@ -17,6 +17,7 @@ import org.charky.aurora.common.util.DataKeys;
 import org.charky.aurora.common.util.Enchants;
 import org.charky.aurora.features.armory.ArmoryManager;
 import org.charky.aurora.features.player.BackpackManager;
+import org.charky.aurora.features.metrics.MetricsManager;
 import org.charky.aurora.features.collection.CollectionManager;
 import org.charky.aurora.features.player.Essence;
 import org.charky.aurora.features.player.LevelManager;
@@ -35,6 +36,7 @@ public class MobDeathListener implements Listener {
     private final ScoreboardManager scoreboard;
     private final LevelManager levels;
     private final CollectionManager collections;
+    private final MetricsManager metrics;
 
     public MobDeathListener(Aurora plugin) {
         this.registry = plugin.getRegistry();
@@ -44,6 +46,7 @@ public class MobDeathListener implements Listener {
         this.scoreboard = plugin.getScoreboardManager();
         this.levels = plugin.getLevelManager();
         this.collections = plugin.getCollectionManager();
+        this.metrics = plugin.getMetricsManager();
     }
 
     @EventHandler
@@ -94,5 +97,6 @@ public class MobDeathListener implements Listener {
 
         backpackManager.get(killer.getUniqueId()).collect(killer, mobDrops);
         collections.add(killer, mobDrops);
+        metrics.killed(killer, mobId, mobDrops, looting < density);
     }
 }

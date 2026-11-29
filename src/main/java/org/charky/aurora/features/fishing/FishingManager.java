@@ -60,6 +60,12 @@ public class FishingManager implements Listener, LoadoutData {
     private final CollectionManager collections;
     private final Map<UUID, Map<String, Integer>> rods;
     private final Map<String, FishingArea> areas;
+    // Told every fish caught, with the spot. The metrics listen
+    private Caught onCaught = (player, spot, drops) -> {};
+
+    public interface Caught {
+        void accept(Player player, String spot, List<MenuItem> drops);
+    }
 
     public FishingManager(DataRegistry registry, Database db, FishingStore store, BackpackManager backpacks,
                           CollectionManager collections) {
@@ -70,6 +76,10 @@ public class FishingManager implements Listener, LoadoutData {
         this.collections = collections;
         this.rods = new ConcurrentHashMap<>(store.loadRods());
         this.areas = new ConcurrentHashMap<>(store.loadAreas());
+    }
+
+    public void setOnCaught(Caught onCaught) {
+        this.onCaught = onCaught;
     }
 
     public int level(UUID uuid, String stat) {
@@ -209,6 +219,7 @@ public class FishingManager implements Listener, LoadoutData {
         List<MenuItem> drops = List.of(new MenuItem(fish.id, item, amount));
         backpacks.get(uuid).collect(player, drops);
         collections.add(player, drops);
+        onCaught.accept(player, area.spot(), drops);
         if ("rare".equals(fish.tier)) {
             player.sendMessage(TextUtils.parse("<gold><b>RARE CATCH!</b> <gray>You reeled in ").append(item.effectiveName()));
             player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.6f);

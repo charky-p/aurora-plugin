@@ -20,6 +20,7 @@ import org.charky.aurora.core.database.BackpackStore;
 import org.charky.aurora.core.database.CollectionStore;
 import org.charky.aurora.core.database.CosmeticStore;
 import org.charky.aurora.core.database.Database;
+import org.charky.aurora.core.database.MetricStore;
 import org.charky.aurora.core.database.MineStore;
 import org.charky.aurora.core.database.PerkStore;
 import org.charky.aurora.core.database.PlayerStore;
@@ -116,6 +117,7 @@ import org.charky.aurora.features.system.commands.SpawnCommand;
 import org.charky.aurora.features.system.commands.TopCommand;
 import org.charky.aurora.features.tool.ToolManager;
 import org.charky.aurora.features.tool.UpgradeShop;
+import org.charky.aurora.features.metrics.MetricsManager;
 import org.charky.aurora.features.trader.TraderListener;
 import org.charky.aurora.features.warp.WarpMenu;
 import org.charky.aurora.features.trader.TraderManager;
@@ -183,6 +185,8 @@ public class Aurora extends JavaPlugin {
     private MountManager mountManager;
     private ToolManager toolManager;
     private UpgradeShop upgradeShop;
+    private MetricStore metricStore;
+    private MetricsManager metricsManager;
     private SuggestionManager suggestionManager;
     private LoadoutManager loadoutManager;
     private DataRegistry registry;
@@ -234,6 +238,15 @@ public class Aurora extends JavaPlugin {
         backpackManager.startAutosave(this);
         armoryManager.load(db, new UnlockStore(db));
         armoryManager.migrateFrom(backpackManager);
+
+        // Play metrics go in a file of their own, see MetricStore. A metrics file that
+        // will not open leaves the game running, only without metrics written
+        this.metricStore = new MetricStore(getDataFolder(), getLogger());
+        try {
+            metricStore.open();
+        } catch (SQLException e) {
+            getLogger().log(Level.SEVERE, "Could not open metrics.db, play metrics are not recorded", e);
+        }
     }
 
     // Extra worlds first, spawns and portals look worlds up by name
@@ -280,6 +293,9 @@ public class Aurora extends JavaPlugin {
     private void createProgression() {
         this.toolManager = new ToolManager(this, db, new ToolStore(db));
         this.upgradeShop = new UpgradeShop(this, toolManager);
+        this.metricsManager = new MetricsManager(this, registry, metricStore, players, toolManager,
+                player -> gauntletManager != null && gauntletManager.isHere(player));
+        upgradeShop.setOnPurchase(metricsManager::bought);
         armoryManager.setTools(toolManager);
         cosmeticManager.setMaxed((player, cosmetic) -> cosmetic.source() == Cosmetic.Source.ZONE
                 ? upgradeShop.maxed(player, cosmetic.target())
@@ -308,6 +324,7 @@ public class Aurora extends JavaPlugin {
         this.safeZoneManager = new SafeZoneManager(db, new SafeZoneStore(db));
         this.padManager = new PadManager(db, new PadStore(db), accessManager);
         this.fishingManager = new FishingManager(registry, db, new FishingStore(db), backpackManager, collectionManager);
+        fishingManager.setOnCaught(metricsManager::fished);
     }
 
     // The Origin Isles questline after the tutorial, it walks players to the traders
@@ -487,6 +504,7 @@ public class Aurora extends JavaPlugin {
                 new KillStreakListener(player -> gauntletManager != null && gauntletManager.isHere(player)),
                 padManager,
                 fishingManager,
+                metricsManager,
                 staffPermissions,
                 moderationManager,
                 trash,
@@ -569,6 +587,10 @@ public class Aurora extends JavaPlugin {
 
     public ToolManager getToolManager() {
         return toolManager;
+    }
+
+    public MetricsManager getMetricsManager() {
+        return metricsManager;
     }
 
     public UpgradeShop getUpgradeShop() {
@@ -698,6 +720,13 @@ public class Aurora extends JavaPlugin {
         if (gauntletManager != null) gauntletManager.shutdown();
         if (mountManager != null) mountManager.shutdown();
         if (collectionManager != null) collectionManager.shutdown();
+
+        if (metricsManager != null) metricsManager.shutdown();
+        try {
+            if (metricStore != null) metricStore.close();
+        } catch (SQLException e) {
+            getLogger().log(Level.SEVERE, "Could not close metrics.db", e);
+        }
 
         // Last, so the saves above and any still queued finish first
         try {

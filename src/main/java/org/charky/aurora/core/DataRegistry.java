@@ -66,6 +66,7 @@ public class DataRegistry {
     private Realms realms = new Realms(List.of());
     private final Map<String, UpgradeZone> upgradeZones = new LinkedHashMap<>();
     private Regions regions = Regions.none();
+    private ZoneSources zoneSources = ZoneSources.none();
     // item id -> the region column it has in the CSVs, like gormak_city or origin_isles
     private final Map<String, String> itemRegions = new HashMap<>();
 
@@ -159,6 +160,12 @@ public class DataRegistry {
         toolTypes.putAll(progression.tools());
         upgradeZones.putAll(progression.zones());
         regions = progression.regions();
+        zoneSources = progression.sources();
+    }
+
+    // Which zones each block and mob belong to
+    public ZoneSources getZoneSources() {
+        return zoneSources;
     }
 
     // Which region each zone is in and which regions are released

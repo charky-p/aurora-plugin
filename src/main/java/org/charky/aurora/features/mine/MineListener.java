@@ -23,6 +23,7 @@ import org.charky.aurora.features.build.BuildManager;
 import org.charky.aurora.features.tutorial.TutorialManager;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.player.BackpackManager;
+import org.charky.aurora.features.metrics.MetricsManager;
 import org.charky.aurora.features.collection.CollectionManager;
 import org.charky.aurora.features.player.Essence;
 import org.charky.aurora.features.player.LevelManager;
@@ -41,6 +42,7 @@ public class MineListener implements Listener {
     private final PlayerManager players;
     private final ScoreboardManager scoreboard;
     private final BackpackManager backpackManager;
+    private final MetricsManager metrics;
     private final DataRegistry registry;
     private final LevelManager levels;
     private final CollectionManager collections;
@@ -62,6 +64,7 @@ public class MineListener implements Listener {
         this.collections = plugin.getCollectionManager();
         this.perks = plugin.getPerkManager();
         this.build = plugin.getBuildManager();
+        this.metrics = plugin.getMetricsManager();
     }
 
     // HIGH, not MONITOR: this changes the event, and MONITOR is for watching only
@@ -117,6 +120,7 @@ public class MineListener implements Listener {
         // Fortune, Luck and the rest come from the held tool
         int fortune = Enchants.level(pick, "fortune");
         if (fortune < density) {
+            metrics.gatedBlock(player, dropId);
             player.sendActionBar(Component.text("Requires Fortune " + density, NamedTextColor.RED, TextDecoration.BOLD));
             return;
         }
@@ -137,6 +141,7 @@ public class MineListener implements Listener {
         if (blockDrops.isEmpty()) return;
 
         players.addMined(player);
+        metrics.mined(player, dropId, blockDrops);
         // XP follows what the block gave, so Fortune and a rich block are worth more
         long gathered = blockDrops.stream().mapToLong(MenuItem::getAmount).sum();
         levels.addXp(player, gathered * registry.getBlockXp(dropId));

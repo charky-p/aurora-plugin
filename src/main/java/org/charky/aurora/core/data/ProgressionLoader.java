@@ -25,7 +25,7 @@ import java.util.logging.Logger;
 // A step for a tool, material or enchant that does not exist is skipped and logged
 public class ProgressionLoader {
     public record Progression(Realms realms, Map<String, ToolType> tools, Map<String, UpgradeZone> zones,
-                              Regions regions) {
+                              Regions regions, ZoneSources sources) {
     }
 
     private final Logger logger;
@@ -55,6 +55,7 @@ public class ProgressionLoader {
         Map<String, UpgradeZone> zones = new LinkedHashMap<>();
         Map<String, String> zoneRegions = new LinkedHashMap<>();
         Set<String> released = new HashSet<>();
+        ZoneSources.Builder sources = new ZoneSources.Builder();
         upgradeData.forEach((id, model) -> {
             String zoneId = id.toLowerCase();
             List<UpgradeZone.Step> steps = new ArrayList<>();
@@ -72,8 +73,9 @@ public class ProgressionLoader {
             String region = model.region == null ? "" : model.region.toLowerCase();
             zoneRegions.put(zoneId, region);
             if (model.released) released.add(region);
+            sources.add(zoneId, model.blocks, model.mobs);
         });
-        return new Progression(new Realms(realms), tools, zones, new Regions(zoneRegions, released));
+        return new Progression(new Realms(realms), tools, zones, new Regions(zoneRegions, released), sources.build());
     }
 
     private List<MenuItem> costs(String zone, UpgradeModel.StepModel step, Map<String, ItemStack> items) {

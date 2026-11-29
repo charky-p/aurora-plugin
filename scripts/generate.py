@@ -915,6 +915,8 @@ UPGRADE_HEADER = """\
 #   region: origin_isles (The world it is part of, maxing all of a world's zones earns its rank)
 #   released: true (Its region is marked released in regions.csv: hidden from players when false)
 #   before: [cobble, coal] (The zones played before it, a tool's upgrades here wait on all of that tool's there)
+#   blocks: [cobblestone, stone] (The blocks of its mines, so the metrics know which zone a mined block is in)
+#   mobs: [chicken] (Its mobs, for the same)
 #   steps:
 #     - tool: pick
 #       stat: fortune (An enchant, or material)
@@ -960,6 +962,11 @@ def earlier_zones(zones, regions):
     return result
 
 
+def split_ids(column):
+    """A pipe separated CSV column (oak_log|tin) as a list of ids, empty for a blank one."""
+    return [part.strip() for part in (column or "").split("|") if part.strip()]
+
+
 def upgrades_text():
     """upgrades.yml as text, None without zones.csv. Raises on bad data."""
     if not os.path.exists(data_path("zones.csv")):
@@ -973,13 +980,19 @@ def upgrades_text():
     released = {r["id"] for r in regions if (r.get("released") or "").strip().lower() in ("yes", "true", "1")}
     zones = price_zones.price_all()
     before = earlier_zones([zone for zone, _ in zones], regions)
+    # Each mine's block ids, so a zone can list the blocks it is mined for
+    mine_blocks = {m["id"]: [b.split(":")[0].strip() for b in (m.get("blocks") or "").split("|") if b.strip()]
+                   for m in read_rows(data_path("mines.csv")) or []}
     for zone, priced in zones:
+        blocks = [b for mine in split_ids(zone.get("mine")) for b in mine_blocks.get(mine, [])]
         lines.append(f"  {zone['id']}:")
         lines.append(f"    name: \"{zone['name']}\"")
         lines.append(f"    realm: {zone['realm']}")
         lines.append(f"    region: {zone['region']}")
         lines.append(f"    released: {'true' if zone['region'] in released else 'false'}")
         lines.append(f"    before: [{', '.join(before[zone['id']])}]")
+        lines.append(f"    blocks: [{', '.join(blocks)}]")
+        lines.append(f"    mobs: [{', '.join(split_ids(zone.get('mob')))}]")
         lines.append("    steps:")
         for row in priced:
             lines.append(f"      - tool: {row['tool']}")

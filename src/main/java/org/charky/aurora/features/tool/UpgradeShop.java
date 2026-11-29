@@ -25,9 +25,15 @@ public class UpgradeShop {
     // Told when a player opens a zone's upgrades, and when they buy one. The tutorial listens
     private BiConsumer<Player, String> onOpened = (player, zoneId) -> {};
     private BiConsumer<Player, String> onBought = (player, zoneId) -> {};
+    // Told the step bought and whether it maxed the zone. The metrics listen
+    private Purchase onPurchase = (player, zone, step, maxed) -> {};
 
     public interface ZoneMaxed {
         void accept(Player player, String zoneId, String region);
+    }
+
+    public interface Purchase {
+        void accept(Player player, UpgradeZone zone, UpgradeZone.Step step, boolean zoneMaxed);
     }
 
     public UpgradeShop(Aurora plugin, ToolManager tools) {
@@ -46,6 +52,10 @@ public class UpgradeShop {
 
     public void setOnBought(BiConsumer<Player, String> onBought) {
         this.onBought = onBought;
+    }
+
+    public void setOnPurchase(Purchase onPurchase) {
+        this.onPurchase = onPurchase;
     }
 
     public ToolManager tools() {
@@ -171,8 +181,10 @@ public class UpgradeShop {
 
         player.sendMessage(TextUtils.parse("<gold><b>UPGRADED</b> <gray>" + tool.name() + ": <white>").append(bought));
         player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 0.5f, 1.4f);
-        if (maxed(player, zone.id())) onMaxed.accept(player, zone.id(), registry.getRegions().of(zone.id()));
+        boolean zoneMaxed = maxed(player, zone.id());
+        if (zoneMaxed) onMaxed.accept(player, zone.id(), registry.getRegions().of(zone.id()));
         onBought.accept(player, zone.id());
+        onPurchase.accept(player, zone, step, zoneMaxed);
         return null;
     }
 

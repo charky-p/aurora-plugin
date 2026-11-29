@@ -12,6 +12,9 @@ public class UpgradeModel {
     public boolean released;
     // The zones played before this one, worked out from zones.csv and regions.csv
     public List<String> before = new ArrayList<>();
+    // The blocks of its mines and its mobs, so the metrics know which zone something happened in
+    public List<String> blocks = new ArrayList<>();
+    public List<String> mobs = new ArrayList<>();
     public List<StepModel> steps = new ArrayList<>();
 
     public static class StepModel {

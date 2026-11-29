@@ -51,6 +51,8 @@
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
 # pvp_package: what a PvP zone care package can hold [{item, min, max, chance (percent)}]
+# pvp_streaks: what a kill streak in the PvP zone hands out [{streak, reward: item:<ITEM>:<amount> or
+#              effect:<EFFECT>:<level>:<seconds>, description}]
 # duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
 #             armour kept), items: [{item, amount}] (on top), build (blocks can be placed and broken),
 #             ranked (changes the rating)}
@@ -3954,6 +3956,10 @@ settings:
   pvp_package_minutes: 3.0
   pvp_package_seconds: 120.0
   pvp_block_seconds: 90.0
+  koth_goal: 60.0
+  koth_shards: 50.0
+  koth_break: 60.0
+  koth_min_players: 2.0
 themes:
   - floor: 1
     name: The Rot
@@ -4412,3 +4418,21 @@ pvp_package:
     min: 8
     max: 16
     chance: 80.0
+  - item: COBBLESTONE
+    min: 16
+    max: 32
+    chance: 100.0
+  - item: OAK_PLANKS
+    min: 16
+    max: 32
+    chance: 60.0
+pvp_streaks:
+  - streak: 3
+    reward: effect:SPEED:1:20
+    description: "Speed II for 20 seconds"
+  - streak: 5
+    reward: item:GOLDEN_APPLE:1
+    description: "A golden apple"
+  - streak: 10
+    reward: item:TOTEM_OF_UNDYING:1
+    description: "A totem of undying"

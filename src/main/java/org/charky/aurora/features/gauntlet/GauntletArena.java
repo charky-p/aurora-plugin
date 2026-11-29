@@ -220,6 +220,27 @@ public class GauntletArena {
         return a != null && b != null && Box.between(a, b).contains(location);
     }
 
+    // King of the Hill's hill, inside the PvP zone
+    private static final String HILL_A = "hill_a";
+    private static final String HILL_B = "hill_b";
+
+    public String setHill(Location a, Location b) {
+        if (a.getWorld() == null || !a.getWorld().equals(b.getWorld())) return "Both corners have to be in the same world";
+        if (!inPvp(a) || !inPvp(b)) return "The hill has to be inside the PvP zone, set that first with /aurora gauntlet pvp";
+        set(HILL_A, a);
+        set(HILL_B, b);
+        return null;
+    }
+
+    public boolean hasHill() {
+        return places.get(HILL_A) != null && places.get(HILL_B) != null;
+    }
+
+    public boolean inHill(Location location) {
+        Location a = places.get(HILL_A), b = places.get(HILL_B);
+        return a != null && b != null && Box.between(a, b).contains(location);
+    }
+
     public boolean inPvp(Location location) {
         Location a = places.get(PVP_A), b = places.get(PVP_B);
         return a != null && b != null && Box.between(a, b).contains(location);

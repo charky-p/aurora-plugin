@@ -19,7 +19,7 @@ import java.util.function.BiFunction;
  * the wand, the spawns inside the arena, the care package spot and the PvP zone
  */
 public class GauntletSub implements AuroraSubCommand {
-    private static final List<String> ACTIONS = List.of("lobby", "arena", "spawn", "mobspawn", "clearmobspawns", "elytraspawn", "pvppackage", "clearpvppackages",
+    private static final List<String> ACTIONS = List.of("lobby", "arena", "spawn", "mobspawn", "clearmobspawns", "elytraspawn", "pvppackage", "clearpvppackages", "hill",
             "package", "pvp", "startportal", "duelarena", "duelspawn", "board", "status", "reset");
 
     private final Aurora plugin;
@@ -91,6 +91,7 @@ public class GauntletSub implements AuroraSubCommand {
                 arena.clearPvpPackages();
                 TextUtils.success(sender, "Every PvP care package spot is gone");
             }
+            case "hill" -> fromWand(player, "hill", arena::setHill, "King of the Hill's hill is set: alone on it, a player fills their meter");
             case "elytraspawn" -> {
                 if (!arena.inPvp(here)) {
                     TextUtils.error(sender, "Stand inside the PvP zone, set it first with /aurora gauntlet pvp");
@@ -121,6 +122,8 @@ public class GauntletSub implements AuroraSubCommand {
         TextUtils.send(sender, arena.place(GauntletPvpElytra.PLACE) == null
                 ? "<yellow>No Arena Elytra spot, the PvP zone has no elytra (/a gauntlet elytraspawn)"
                 : "<green>The Arena Elytra has its spot");
+        TextUtils.send(sender, arena.hasHill() ? "<green>King of the Hill has its hill"
+                : "<yellow>No hill, no King of the Hill (/a gauntlet hill)");
         int packages = arena.pvpPackages().size();
         TextUtils.send(sender, packages == 0 ? "<yellow>No PvP care package spots, none land there (/a gauntlet pvppackage)"
                 : "<green>" + packages + " PvP care package spot" + (packages == 1 ? "" : "s"));

@@ -15,11 +15,12 @@ import java.util.function.Function;
 // fastest solo runs to sprint_floor, the day's best runs, the week's two boards and the
 // highest prestige. Placed and kept up to date by the shared BoardManager (/aurora board)
 final class GauntletBoards {
-    static final List<String> KINDS = List.of("floors", "pvp", "duels", "week", "sprint", "tower", "prestige");
+    static final List<String> KINDS = List.of("floors", "pvp", "duels", "week", "sprint", "tower", "prestige", "hill");
     private static final Map<String, String> DESCRIPTIONS = Map.of(
             "floors", "Gauntlet: top floors", "pvp", "Gauntlet: PvP kills", "duels", "Gauntlet: duel rating",
             "week", "Gauntlet: this week's best floor and PvP wins", "sprint", "Gauntlet: fastest solo runs to floor 10",
-            "tower", "Gauntlet: today's best runs", "prestige", "Gauntlet: highest prestige");
+            "tower", "Gauntlet: today's best runs", "prestige", "Gauntlet: highest prestige",
+            "hill", "Gauntlet: King of the Hill wins");
     private static final int ROWS = 10;
     private static final String TITLE = "<gradient:#FF416C:#FF4B2B><b>%s</b></gradient>";
 
@@ -55,6 +56,12 @@ final class GauntletBoards {
                 lines.add(TITLE.formatted("FASTEST TO FLOOR " + GauntletRuns.sprintFloor(manager.data())));
                 lines.addAll(rows(manager.lowestBy(GauntletRuns.SPRINT, ROWS), profile -> GauntletRuns.clock(profile.stat(GauntletRuns.SPRINT)),
                         "Nobody has made it yet"));
+            }
+            case "hill" -> {
+                lines.add(TITLE.formatted("KING OF THE HILL"));
+                lines.addAll(rows(manager.topBy(GauntletPvpHill.WINS, ROWS).stream()
+                                .filter(entry -> entry.getValue().stat(GauntletPvpHill.WINS) > 0).toList(),
+                        profile -> profile.stat(GauntletPvpHill.WINS) + " wins", "Nobody has won the hill yet"));
             }
             case "prestige" -> {
                 lines.add(TITLE.formatted("PRESTIGE"));

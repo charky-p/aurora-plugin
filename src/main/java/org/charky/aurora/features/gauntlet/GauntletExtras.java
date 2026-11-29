@@ -9,9 +9,18 @@ import java.util.Map;
 // charms (merchant.csv, abilities.csv, ability_ranks.csv, pets.csv, relics.csv, charms.csv)
 public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> abilities, List<AbilityRank> abilityRanks,
                              Map<String, Pet> pets, Map<String, Relic> relics, Map<String, Charm> charms,
-                             Map<String, DuelMode> duelModes, List<PackageLoot> pvpPackage) {
+                             Map<String, DuelMode> duelModes, List<PackageLoot> pvpPackage, List<StreakReward> pvpStreaks) {
     public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of(), Map.of(), Map.of(),
-            List.of());
+            List.of(), List.of());
+
+    // What a kill streak of this length in the PvP zone hands out: item:<ITEM>:<amount>
+    // or effect:<EFFECT>:<level>:<seconds>
+    public record StreakReward(int streak, String reward, String description) {
+        public String part(int index) {
+            String[] parts = reward.split(":");
+            return parts.length > index ? parts[index] : "";
+        }
+    }
 
     // One thing a PvP zone care package can hold: chance percent of min to max of it
     public record PackageLoot(String item, int min, int max, double chance) {
@@ -120,7 +129,16 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
                 }
             }
         }
-        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics, charms, duelModes, List.copyOf(pvpPackage));
+        List<StreakReward> pvpStreaks = new ArrayList<>();
+        if (root.get("pvp_streaks") instanceof List<?> list) {
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> row) {
+                    pvpStreaks.add(new StreakReward((int) num(row.get("streak")), str(row.get("reward")), str(row.get("description"))));
+                }
+            }
+        }
+        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics, charms, duelModes, List.copyOf(pvpPackage),
+                List.copyOf(pvpStreaks));
     }
 
     @SuppressWarnings("unchecked")

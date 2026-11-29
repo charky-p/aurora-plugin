@@ -92,7 +92,7 @@ Text that floats where you stand, facing whoever looks at it. It is saved with t
 
 ## Floating leaderboards
 
-Leaderboards that float where you stand, in any world, the top ten kept up to date every 30 seconds. Saved with the world like floating text, so deploys carry them. Main game kinds: `level`, `mined`, `kills`, `essence`, `playtime` (as `/leaderboard` ranks them). Gauntlet kinds: `floors`, `pvp`, `duels`, `week`, `sprint`, `tower`, `prestige`.
+Leaderboards that float where you stand, in any world, the top ten kept up to date every 30 seconds. Saved with the world like floating text, so deploys carry them. Main game kinds: `level`, `mined`, `kills`, `essence`, `playtime` (as `/leaderboard` ranks them). Gauntlet kinds: `floors`, `pvp`, `duels`, `week`, `sprint`, `tower`, `prestige`, `hill`.
 
 | Command | Does |
 |---|---|
@@ -228,11 +228,12 @@ A tower mode in a world of its own (`scripts/data/gauntlet/`, see [PROGRESSION.m
 | `/a gauntlet package` | Where care packages land, inside the arena |
 | `/a gauntlet pvp` | The wand selection is the PvP zone |
 | `/a gauntlet pvppackage` | Add a spot inside the PvP zone where its care packages can land; `/a gauntlet clearpvppackages` removes every spot |
+| `/a gauntlet hill` | The wand selection, inside the PvP zone, is King of the Hill's hill |
 | `/a gauntlet elytraspawn` | Where the PvP zone's one elytra lies, and comes back to when it is lost; inside the PvP zone |
 | `/a gauntlet startportal` | The wand selection, in the lobby, starts a run when walked into |
 | `/a gauntlet duelarena` | Save the wand selection as the duel arena template |
 | `/a gauntlet duelspawn <1\|2>` | Where each duelist starts, inside the duel arena |
-| `/a gauntlet board <floors\|pvp\|duels\|week\|sprint\|tower\|prestige\|remove>` | The same as `/a board` for the Gauntlet's kinds (top floors, PvP kills, duel ratings, the week's boards, the fastest solo runs to floor 10, today's best runs, prestige); `remove` takes the nearest board down |
+| `/a gauntlet board <floors\|pvp\|duels\|week\|sprint\|tower\|prestige\|hill\|remove>` | The same as `/a board` for the Gauntlet's kinds (top floors, PvP kills, duel ratings, the week's boards, the fastest solo runs to floor 10, today's best runs, prestige); `remove` takes the nearest board down |
 | `/a gauntlet status` | What is still missing |
 | `/a gauntlet reset <player>` | Wipe a player's Gauntlet progress back to a new player's: Shards, Cores, best floor, runs, gear, care package, starting kit, layout and milestones (so they can be earned again; Essence and cosmetics they already paid are kept). Ends a run in progress. Online players only. `/a reset <player> all` does not touch the Gauntlet |
 

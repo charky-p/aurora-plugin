@@ -84,6 +84,7 @@ public class GauntletPvp implements Listener {
         plugin.getServer().getPluginManager().registerEvents(new GauntletPvpElytra(plugin, manager, this), plugin);
         this.packages = new GauntletPvpPackages(plugin, manager, this);
         plugin.getServer().getPluginManager().registerEvents(packages, plugin);
+        new GauntletPvpHill(plugin, manager, this);
         this.build = new GauntletPvpBuild(plugin, manager, this);
         plugin.getServer().getPluginManager().registerEvents(build, plugin);
     }
@@ -319,11 +320,49 @@ public class GauntletPvp implements Listener {
         if (shutdown > 0) manager.announce("<gold>" + killer.getName() + " <gray>ended <gold>" + victim.getName()
                 + "<gray>'s <white>" + ended + "</white> kill streak" + (ended >= bountyStreak() ? " <gold>and claims the bounty" : "")
                 + " <aqua>+" + shutdown + " Shards");
+        streakReward(killer, streak);
         if (streak == bountyStreak()) {
             manager.announce("<gold><b>BOUNTY</b> <red>" + killer.getName() + " <gray>is on a <white>" + streak
                     + "</white> kill streak and glows in the PvP zone: ending it pays <aqua>" + shutdownPay(streak) + "+ Shards");
         } else if (ANNOUNCED.contains(streak)) {
             manager.announce("<red><b>" + killer.getName() + "</b> <gray>is on a <white>" + streak + "</white> kill streak!");
+        }
+    }
+
+    // A streak of the length pvp_streaks.csv names hands its reward out: an item (PvP
+    // loot like the rest, gone with the setup) or an effect
+    private void streakReward(Player killer, int streak) {
+        for (GauntletExtras.StreakReward reward : manager.data().extras().pvpStreaks()) {
+            if (reward.streak() != streak) continue;
+            if (reward.part(0).equals("item")) {
+                int amount;
+                try {
+                    amount = Integer.parseInt(reward.part(2));
+                } catch (NumberFormatException e) {
+                    amount = 1;
+                }
+                ItemStack item = GauntletCarePackage.lootItem(reward.part(1), amount);
+                if (item == null) continue;
+                GauntletGear.markRunItem(item);
+                killer.getInventory().addItem(item);
+            } else if (reward.part(0).equals("effect")) {
+                org.bukkit.potion.PotionEffectType type = org.bukkit.Registry.EFFECT.get(
+                        org.bukkit.NamespacedKey.minecraft(reward.part(1).toLowerCase()));
+                if (type == null) continue;
+                int level = Math.max(1, parse(reward.part(2), 1));
+                int seconds = Math.max(1, parse(reward.part(3), 10));
+                killer.addPotionEffect(new org.bukkit.potion.PotionEffect(type, seconds * 20, level - 1, true, true));
+            }
+            killer.playSound(killer.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.8f);
+            TextUtils.send(killer, "<gold><b>STREAK " + streak + "</b> <gray>" + reward.description());
+        }
+    }
+
+    private static int parse(String text, int otherwise) {
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e) {
+            return otherwise;
         }
     }
 

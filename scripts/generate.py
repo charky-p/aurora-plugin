@@ -1249,6 +1249,8 @@ GAUNTLET_HEADER = """# =========================================================
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
 # pvp_package: what a PvP zone care package can hold [{item, min, max, chance (percent)}]
+# pvp_streaks: what a kill streak in the PvP zone hands out [{streak, reward: item:<ITEM>:<amount> or
+#              effect:<EFFECT>:<level>:<seconds>, description}]
 # duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
 #             armour kept), items: [{item, amount}] (on top), build (blocks can be placed and broken),
 #             ranked (changes the rating)}
@@ -1562,6 +1564,14 @@ def gauntlet_text(mobs, cosmetics):
     pvp_package = [OrderedDict(item=row["item"], min=int(row["min"]), max=int(row["max"]), chance=float(row["chance"]))
                    for row in _gauntlet_rows("pvp_package.csv") or []]
 
+    # What kill streaks in the PvP zone hand out
+    pvp_streaks = []
+    for row in _gauntlet_rows("pvp_streaks.csv") or []:
+        kind = row["reward"].split(":")[0]
+        if kind not in ("item", "effect"):
+            errors.append(f"gauntlet pvp streak {row['streak']}: unknown reward '{row['reward']}'")
+        pvp_streaks.append(OrderedDict(streak=int(row["streak"]), reward=row["reward"], description=Quoted(row["description"])))
+
     duel_modes = OrderedDict()
     for row in _gauntlet_rows("duel_modes.csv") or []:
         if row["weapons"] not in GAUNTLET_DUEL_WEAPONS:
@@ -1576,7 +1586,7 @@ def gauntlet_text(mobs, cosmetics):
                        talents=talents, mutators=mutators, challenges=challenges, bosses=bosses, perks=perks,
                        affixes=affixes, achievements=achievements, shop=shop, settings=settings, themes=themes,
                        merchant=merchant, abilities=abilities, ability_ranks=ability_ranks, pets=pets, relics=relics,
-                       charms=charms, duel_modes=duel_modes, pvp_package=pvp_package)
+                       charms=charms, duel_modes=duel_modes, pvp_package=pvp_package, pvp_streaks=pvp_streaks)
     body = yaml.dump(data, Dumper=_Dumper, sort_keys=False, default_flow_style=False, allow_unicode=True,
                      width=10 ** 6, indent=2)
     return GAUNTLET_HEADER + "\n" + body, len(floors), errors

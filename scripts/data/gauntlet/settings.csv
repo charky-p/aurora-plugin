@@ -125,3 +125,7 @@ pvp_elytra_rockets,8,Firework rockets handed out with the PvP zone elytra when i
 pvp_package_minutes,3,Minutes between care packages in the PvP zone, while someone is in it
 pvp_package_seconds,120,Seconds a PvP zone care package waits to be emptied before it goes
 pvp_block_seconds,90,Seconds a block placed in the PvP zone stays before it goes by itself
+koth_goal,60,Seconds alone on the hill that win a King of the Hill round
+koth_shards,50,Shards a King of the Hill round pays its winner
+koth_break,60,Seconds between King of the Hill rounds
+koth_min_players,2,Players in the PvP zone a King of the Hill round needs to count

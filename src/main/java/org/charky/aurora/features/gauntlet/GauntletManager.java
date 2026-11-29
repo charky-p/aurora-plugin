@@ -139,6 +139,11 @@ public class GauntletManager {
         return boards;
     }
 
+    // The Gauntlet's kinds on the shared floating boards
+    public void registerBoards(org.charky.aurora.features.board.BoardManager shared) {
+        boards.register(shared);
+    }
+
     GauntletDaily daily() {
         return daily;
     }
@@ -255,7 +260,6 @@ public class GauntletManager {
                 weekly.check();
                 daily.check();
             }
-            if (ticks % 30 == 0) boards.refresh();
             ticks++;
         }, 20L, 20L);
         scoreboard.setOverride(new GauntletSidebar(this)::lines);

@@ -1,5 +1,6 @@
 package org.charky.aurora.features.system.commands;
 
+import org.charky.aurora.features.board.BoardSub;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -61,6 +62,7 @@ public class AuroraCommand implements CommandExecutor, TabCompleter {
         register(new BuilderSub(plugin));
         register(new SafeZoneSub(plugin));
         register(new TextSub(plugin));
+        register(new BoardSub(plugin));
         register(new SuggestionsSub(plugin));
         register(new BreakingSub(plugin));
         register(new GearSub(plugin));

@@ -90,6 +90,18 @@ Text that floats where you stand, facing whoever looks at it. It is saved with t
 | `/a text remove` | Remove the nearest one within 8 blocks |
 | `/a text list` | The ones within 8 blocks |
 
+## Floating leaderboards
+
+Leaderboards that float where you stand, in any world, the top ten kept up to date every 30 seconds. Saved with the world like floating text, so deploys carry them. Main game kinds: `level`, `mined`, `kills`, `essence`, `playtime` (as `/leaderboard` ranks them). Gauntlet kinds: `floors`, `pvp`, `duels`, `week`, `sprint`, `tower`, `prestige`.
+
+| Command | Does |
+|---|---|
+| `/a board <kind> [scale]` | Place one at your eye height; scale 0.5 to 5, 1 for normal size |
+| `/a board remove` | Take down the nearest one within 8 blocks |
+| `/a board removeall <kind\|all>` | Take down every one of a kind, or all of them, in this world |
+| `/a board list` | The ones within 32 blocks, with where they stand |
+| `/a board refresh` | Bring every board up to date now |
+
 ## Portals
 
 A box like a mine. Walking in sends you to its destination, which can be in another world. Arriving inside a portal does not trigger it, step out and back in. Nether portal blocks inside a portal do nothing, so they can be the frame.
@@ -204,7 +216,7 @@ A tower mode in a world of its own (`scripts/data/gauntlet/`, see [PROGRESSION.m
 6. Select the start portal in the lobby with the wand (a doorway players walk through, with `/a text add <red><b>START A RUN` above it), `/a gauntlet startportal`. Walking in starts a run. New players are told so on arrival, in a title and clickable buttons, and on the action bar until their first run.
 7. In the lobby, `/a trader create gauntlet_forge`: the Gauntlet Forge opens the forge, the same as Forge in the `/gauntlet` menu. `/a trader create gauntlet_kit` and `/a trader create gauntlet_talents` place the Starting Kit and Talents traders, which open those menus.
 8. `/a gauntlet status` says what is missing, for runs and for duels.
-9. Leaderboards in the lobby, if you like: stand where one goes and `/a gauntlet board floors` (or `pvp`, `duels`, `week`, `sprint`, `tower`). They are saved with the world and update every 30 seconds; `/a gauntlet board remove` takes the nearest one down.
+9. Leaderboards in the lobby, if you like: stand where one goes and `/a board floors` (or `pvp`, `duels`, `week`, `sprint`, `tower`, `prestige`, see Floating leaderboards). They are saved with the world and update every 30 seconds; `/a board remove` takes the nearest one down.
 
 | Command | Does |
 |---|---|
@@ -218,7 +230,7 @@ A tower mode in a world of its own (`scripts/data/gauntlet/`, see [PROGRESSION.m
 | `/a gauntlet startportal` | The wand selection, in the lobby, starts a run when walked into |
 | `/a gauntlet duelarena` | Save the wand selection as the duel arena template |
 | `/a gauntlet duelspawn <1\|2>` | Where each duelist starts, inside the duel arena |
-| `/a gauntlet board <floors\|pvp\|duels\|week\|sprint\|tower\|remove>` | A leaderboard where you stand (top floors, PvP kills, duel ratings, the week's boards, the fastest solo runs to floor 10, today's Daily Tower), kept up to date; `remove` takes the nearest one down |
+| `/a gauntlet board <floors\|pvp\|duels\|week\|sprint\|tower\|prestige\|remove>` | The same as `/a board` for the Gauntlet's kinds (top floors, PvP kills, duel ratings, the week's boards, the fastest solo runs to floor 10, today's best runs, prestige); `remove` takes the nearest board down |
 | `/a gauntlet status` | What is still missing |
 | `/a gauntlet reset <player>` | Wipe a player's Gauntlet progress back to a new player's: Shards, Cores, best floor, runs, gear, care package, starting kit, layout and milestones (so they can be earned again; Essence and cosmetics they already paid are kept). Ends a run in progress. Online players only. `/a reset <player> all` does not touch the Gauntlet |
 

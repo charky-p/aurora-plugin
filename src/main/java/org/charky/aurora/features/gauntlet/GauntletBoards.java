@@ -1,77 +1,37 @@
 package org.charky.aurora.features.gauntlet;
 
 import net.kyori.adventure.text.Component;
-import org.bukkit.Color;
-import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
-import org.bukkit.entity.Display;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.entity.TextDisplay;
-import org.bukkit.persistence.PersistentDataType;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.Aurora;
+import org.charky.aurora.features.board.BoardManager;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Function;
 
-// Leaderboards standing in the lobby: the top floors, PvP kills, duel ratings, the
-// fastest solo runs to sprint_floor, the day's best runs, or the week's two boards. Each is a text display saved with the world (so deploys carry it),
-// placed with /a gauntlet board and brought up to date every half minute
+// The Gauntlet's floating leaderboards: the top floors, PvP kills, duel ratings, the
+// fastest solo runs to sprint_floor, the day's best runs, the week's two boards and the
+// highest prestige. Placed and kept up to date by the shared BoardManager (/aurora board)
 final class GauntletBoards {
-    static final List<String> KINDS = List.of("floors", "pvp", "duels", "week", "sprint", "tower");
+    static final List<String> KINDS = List.of("floors", "pvp", "duels", "week", "sprint", "tower", "prestige");
+    private static final Map<String, String> DESCRIPTIONS = Map.of(
+            "floors", "Gauntlet: top floors", "pvp", "Gauntlet: PvP kills", "duels", "Gauntlet: duel rating",
+            "week", "Gauntlet: this week's best floor and PvP wins", "sprint", "Gauntlet: fastest solo runs to floor 10",
+            "tower", "Gauntlet: today's best runs", "prestige", "Gauntlet: highest prestige");
     private static final int ROWS = 10;
-    // How far /a gauntlet board remove looks
-    private static final double REACH = 8;
     private static final String TITLE = "<gradient:#FF416C:#FF4B2B><b>%s</b></gradient>";
 
     private final GauntletManager manager;
-    private final NamespacedKey key;
 
     GauntletBoards(Aurora plugin, GauntletManager manager) {
         this.manager = manager;
-        this.key = new NamespacedKey(plugin, "gauntlet_board");
     }
 
-    // A board of this kind at the player's eyes
-    void place(Player player, String kind) {
-        player.getWorld().spawn(player.getEyeLocation(), TextDisplay.class, display -> {
-            display.setBillboard(Display.Billboard.CENTER);
-            display.setShadowed(true);
-            display.setLineWidth(250);
-            display.setBackgroundColor(Color.fromARGB(110, 0, 0, 0));
-            display.setPersistent(true);
-            display.getPersistentDataContainer().set(key, PersistentDataType.STRING, kind);
-            display.text(text(kind));
-        });
-    }
-
-    // The nearest board within reach, gone. Its kind, or null without one
-    String removeNearest(Player player) {
-        Location at = player.getLocation();
-        TextDisplay nearest = player.getNearbyEntities(REACH, REACH, REACH).stream()
-                .filter(entity -> entity instanceof TextDisplay && entity.getPersistentDataContainer().has(key, PersistentDataType.STRING))
-                .map(entity -> (TextDisplay) entity)
-                .min(Comparator.comparingDouble((Entity entity) -> entity.getLocation().distanceSquared(at)))
-                .orElse(null);
-        if (nearest == null) return null;
-        String kind = nearest.getPersistentDataContainer().get(key, PersistentDataType.STRING);
-        nearest.remove();
-        return kind;
-    }
-
-    // Every board in the Gauntlet's world, while its chunks are loaded
-    void refresh() {
-        Location lobby = manager.arena().lobby();
-        if (lobby == null || lobby.getWorld() == null) return;
-        for (TextDisplay display : lobby.getWorld().getEntitiesByClass(TextDisplay.class)) {
-            String kind = display.getPersistentDataContainer().get(key, PersistentDataType.STRING);
-            if (kind != null) display.text(text(kind));
-        }
+    // Each kind on the shared floating boards (/aurora board), named as it always was
+    void register(BoardManager boards) {
+        for (String kind : KINDS) boards.register(kind, DESCRIPTIONS.get(kind), then -> then.accept(text(kind)));
     }
 
     private Component text(String kind) {
@@ -95,6 +55,12 @@ final class GauntletBoards {
                 lines.add(TITLE.formatted("FASTEST TO FLOOR " + GauntletRuns.sprintFloor(manager.data())));
                 lines.addAll(rows(manager.lowestBy(GauntletRuns.SPRINT, ROWS), profile -> GauntletRuns.clock(profile.stat(GauntletRuns.SPRINT)),
                         "Nobody has made it yet"));
+            }
+            case "prestige" -> {
+                lines.add(TITLE.formatted("PRESTIGE"));
+                lines.addAll(rows(manager.topBy(GauntletPrestige.STAT, ROWS).stream()
+                                .filter(entry -> entry.getValue().stat(GauntletPrestige.STAT) > 0).toList(),
+                        profile -> "prestige " + profile.stat(GauntletPrestige.STAT), "Nobody has prestiged yet"));
             }
             case "duels" -> {
                 lines.add(TITLE.formatted("DUEL RATING"));

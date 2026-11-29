@@ -4,6 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.charky.aurora.common.util.TextUtils;
+import org.charky.aurora.features.board.BoardManager;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.features.system.WandManager;
 import org.charky.aurora.features.system.commands.AuroraSubCommand;
@@ -133,12 +134,14 @@ public class GauntletSub implements AuroraSubCommand {
         TextUtils.success(player, "Duelist " + args[1] + " starts here");
     }
 
-    // A leaderboard standing in the lobby, or the nearest one taken down
-    private static void board(Player player, GauntletManager manager, String[] args) {
+    // A Gauntlet leaderboard where you stand, or the nearest board taken down. The
+    // shared /aurora board does the same for every kind, the main game's too
+    private void board(Player player, GauntletManager manager, String[] args) {
         String kind = args.length < 2 ? "" : args[1].toLowerCase();
+        BoardManager boards = plugin.getBoardManager();
         if (kind.equals("remove")) {
-            String removed = manager.boards().removeNearest(player);
-            if (removed == null) TextUtils.error(player, "No Gauntlet board within 8 blocks");
+            String removed = boards.removeNearest(player);
+            if (removed == null) TextUtils.error(player, "No board within 8 blocks");
             else TextUtils.success(player, "Took down the " + removed + " board");
             return;
         }
@@ -146,11 +149,7 @@ public class GauntletSub implements AuroraSubCommand {
             TextUtils.usage(player, "/aurora gauntlet board <" + String.join("|", GauntletBoards.KINDS) + "|remove>");
             return;
         }
-        if (!manager.isHere(player)) {
-            TextUtils.error(player, "Boards go in the Gauntlet's world");
-            return;
-        }
-        manager.boards().place(player, kind);
+        boards.place(player, kind, 1);
         TextUtils.success(player, "The " + kind + " board is up, it keeps itself up to date");
     }
 

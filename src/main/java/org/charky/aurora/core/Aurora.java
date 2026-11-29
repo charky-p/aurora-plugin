@@ -118,6 +118,8 @@ import org.charky.aurora.features.system.commands.TopCommand;
 import org.charky.aurora.features.tool.ToolManager;
 import org.charky.aurora.features.tool.UpgradeShop;
 import org.charky.aurora.features.metrics.MetricsManager;
+import org.charky.aurora.features.board.BoardManager;
+import org.charky.aurora.features.board.MainBoards;
 import org.charky.aurora.features.trader.TraderListener;
 import org.charky.aurora.features.warp.WarpMenu;
 import org.charky.aurora.features.trader.TraderManager;
@@ -189,6 +191,7 @@ public class Aurora extends JavaPlugin {
     private MetricsManager metricsManager;
     private SuggestionManager suggestionManager;
     private LoadoutManager loadoutManager;
+    private BoardManager boardManager;
     private DataRegistry registry;
     private Map<World, Location> spawnMap = new HashMap<>();
     private String mainWorld = MAIN_WORLD;
@@ -204,6 +207,7 @@ public class Aurora extends JavaPlugin {
         createQuests();
         createGauntlet();
         createLoadouts();
+        createBoards();
         registerMenuActions();
         registerCommands();
         registerListeners();
@@ -341,6 +345,13 @@ public class Aurora extends JavaPlugin {
             questManager.bought(player, zoneId);
         });
         questManager.start();
+    }
+
+    // Floating leaderboards (/aurora board): the main game's stats and the Gauntlet's
+    private void createBoards() {
+        this.boardManager = new BoardManager(this);
+        MainBoards.register(boardManager, players);
+        gauntletManager.registerBoards(boardManager);
     }
 
     // The gauntlet, a tower mode in a world of its own. Its mobs on each floor are
@@ -589,6 +600,10 @@ public class Aurora extends JavaPlugin {
         return toolManager;
     }
 
+    public BoardManager getBoardManager() {
+        return boardManager;
+    }
+
     public MetricsManager getMetricsManager() {
         return metricsManager;
     }
@@ -721,6 +736,7 @@ public class Aurora extends JavaPlugin {
         if (mountManager != null) mountManager.shutdown();
         if (collectionManager != null) collectionManager.shutdown();
 
+        if (boardManager != null) boardManager.shutdown();
         if (metricsManager != null) metricsManager.shutdown();
         try {
             if (metricStore != null) metricStore.close();

@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -344,6 +345,12 @@ public class GauntletDuels implements Listener {
         Location lobby = manager.arena().lobby();
         if (lobby != null && lobby.getWorld() != null) {
             for (Player player : lobby.getWorld().getPlayers()) TextUtils.send(player, result);
+        }
+        long seconds = duel.started == 0 ? 0 : (System.currentTimeMillis() - duel.started) / 1000;
+        for (UUID id : new UUID[]{duel.a, duel.b}) {
+            Metrics.event(id, "gauntlet_duel", "gauntlet", Metrics.kv("mode", duel.mode == null ? CLASSIC : duel.mode.id(),
+                    "opponent", duel.other(id), "result", winner == null ? "draw" : winner.equals(id) ? "win" : "loss",
+                    "how", how, "seconds", seconds, "rating", rating(manager.profile(id))));
         }
         for (UUID id : new UUID[]{duel.a, duel.b}) sendBack(duel, id, winner, how, lobby);
     }

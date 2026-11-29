@@ -1,5 +1,6 @@
 package org.charky.aurora.features.cosmetic;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -185,6 +186,8 @@ public class CosmeticCrate {
         } else {
             cosmetics.give(player.getUniqueId(), prize.cosmetic().id());
         }
+        Metrics.event(player, "crate_open", Metrics.kv("crate", crate.id(), "cosmetic", prize.cosmetic().id(), "rarity", prize.rarity(),
+                "price", crate.price(), "currency", crate.currency(), "refunded", refunded));
         if (prize.rarity().equals("legendary")) {
             Bukkit.getServer().broadcast(TextUtils.parse("<gold>✦ <white>" + player.getName() + " <gray>won a <gold>legendary</gold> from the "
                     + crate.name() + "<reset><gray>: ").append(prize.cosmetic().component()));

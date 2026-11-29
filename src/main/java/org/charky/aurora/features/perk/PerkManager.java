@@ -1,5 +1,6 @@
 package org.charky.aurora.features.perk;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.attribute.Attribute;
@@ -105,6 +106,7 @@ public class PerkManager implements Listener, LoadoutData {
 
         apply(player);
         scoreboard.updateBoard(player);
+        Metrics.event(player, "perk_buy", Metrics.kv("perk", perk.id(), "level", next, "price", perk.cost(next)));
         player.sendMessage(TextUtils.parse("<gold><b>PERK</b> ").append(TextUtils.parse(perk.display()))
                 .append(TextUtils.parse(" <yellow>" + next + "<dark_gray>/<gray>" + perk.maxLevel())));
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.2f);

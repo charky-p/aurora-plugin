@@ -102,7 +102,10 @@ final class GauntletRunCombat {
             return 0;
         }
         damage *= runs.abilities().guard(victim);
-        return damage * (1 - Math.min(0.8, (bonuses.boonTotal(member, "guard") + bonuses.setTotal(manager.profile(victim), "guard")
+        double taken = damage * (1 - Math.min(0.8, (bonuses.boonTotal(member, "guard") + bonuses.setTotal(manager.profile(victim), "guard")
                 + bonuses.extra(victim, "guard")) / 100));
+        member.damageTaken += taken;
+        run.floorDamage += taken;
+        return taken;
     }
 }

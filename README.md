@@ -171,10 +171,13 @@ CI runs the data check, build and tests on every push.
 
 ## Play metrics
 
-The plugin records how the main game is really played into `plugins/Aurora/metrics.db`, a file of its own that deploys never send or merge. Players see nothing of it, and the Gauntlet is left out (it has `gauntlet_history`).
+The plugin records how the game is really played into `plugins/Aurora/metrics.db`, a file of its own that deploys never send or merge. Players see nothing of it. Everything has a timestamp (minutes, or milliseconds for events); players are kept by their ID only, never names, chat or addresses.
 
-- `metric_minutes`: one row a player, minute and zone with something done in it: active seconds (5 second slots with a swing, hit, catch or purchase, so idle time is left out), blocks, kills, deaths, gated swings and kills (too little Fortune or Looting), what went into the backpack, and the level and every tool stat the player had.
-- `metric_events`: join (`first` for a new player), quit (session seconds, level, last zone), upgrade (step and cost), zone maxed, death (the mob or cause).
+- `metric_minutes`: the main game, one row a player, minute and zone with something done in it: active seconds (5 second slots with a swing, hit, catch or purchase, so idle time is left out), blocks, kills, deaths, gated swings and kills (too little Fortune or Looting), what went into the backpack, and the level, XP, Essence balance and every tool stat the player had. The Gauntlet is left out of these rows.
+- `metric_presence`: once a minute, where every online player is, busy or not: `main`, `gauntlet_lobby`, `gauntlet_run`, `gauntlet_pvp`, `gauntlet_duel`, `gauntlet_spectate` or `build`, their world and zone, and whether they had been still for two minutes (AFK). This is where main game against Gauntlet time comes from.
+- `metric_events`: moments, `key=value` details. Main game: join (first or not), quit (session seconds, level, Essence, world), upgrade (step, cost), zone maxed, death (mob or cause), level up, Essence found, collection tier, portal, shop opened, tutorial and quest steps, boss fight start and end (killed or not, seconds, players), cosmetic, perk, rank and crate purchases, mount rides and mount levels. Gauntlet (`gauntlet_` kinds): run start, downs (and what did it), boon picks with what was offered, rerolls, altars, merchant buys, abilities used, treasure vaults and chests, secret floors, champions, relics and pets found, pet levels, forge upgrades, unlocks, talents, ability ranks, infusions, care package, starting kit, charms, prestige, PvP kills and deaths (weapon, streak), King of the Hill wins, the Arena Elytra and duels (mode, result, seconds, rating).
+- `gauntlet_runs`: one row a player and run: start and end time, start floor, floor and floors cleared, best before, heat, Hard Mode, party, how it ended and what killed them, the pot and what they banked, Cores, kills, elites, bosses, fast clears, best combo, downs, damage taken, merchant spending, and everything they ran it with (boons, relics, pet, charms, prestige, gear levels, talents, ability ranks, infusions).
+- `gauntlet_floors`: one row a floor fought: its theme, mutator, boss or secret, the floor it played as, party, heat, mobs, elites, champion, seconds, fast or not, downs, damage taken, and cleared or the run ended on it.
 
 A block or mob is credited to the zone whose mine or mob list in `upgrades.yml` has it (generated from `zones.csv` and `mines.csv`); fishing goes under `fishing_<spot>`.
 
@@ -184,7 +187,7 @@ python scripts/metrics/report.py <copy of metrics.db>  # one downloaded from the
 python scripts/metrics/report.py --days 7 --csv out/   # last week, plus minutes.csv and upgrades.csv
 ```
 
-The report shows each released zone's median active minutes to max against its `minutes` target in `zones.csv`, income per active minute, deaths an hour, the gated share, and where players who stopped coming were last. The CSVs are flat tables for fitting prices later: `upgrades.csv` has the active seconds each step took to afford.
+The report shows each released zone's median active minutes to max against its real-play target, income per active minute, deaths an hour, the gated share, where players who stopped coming were last, where time goes (main game against each part of the Gauntlet, and AFK), Gauntlet runs (floors, length, Shards, how they end and what ends them, each theme's floor times and runs lost) and how often each event happens. The CSVs are flat tables for fitting prices later: `upgrades.csv` has the active seconds each step took to afford.
 
 ## Planning
 

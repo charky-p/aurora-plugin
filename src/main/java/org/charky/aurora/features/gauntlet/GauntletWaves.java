@@ -109,11 +109,13 @@ final class GauntletWaves {
                 if (spawnOne(run, entry.getKey(), boss, elite, affix, at) && elite) elites++;
             }
         }
+        run.floorChampion = false;
         if (!floor.boss() && run.floor % 10 == 5 && run.floor >= data().setting("champion_from", 15)) {
             champion(run, floor, spawns.get(random.nextInt(spawns.size())));
         }
         run.floorMobs = run.mobs.size();
         run.floorStarted = System.currentTimeMillis();
+        run.floorElites = elites;
         if (!floor.boss() && run.floor >= data().setting("hoarder_from", 3)
                 && random.nextDouble(100) < data().setting("hoarder_chance", 8)) {
             hoarder(run, spawns.get(random.nextInt(spawns.size())));
@@ -138,6 +140,7 @@ final class GauntletWaves {
         CustomHealth.scale(champion, data().setting("champion_health", 4), manager.registry());
         champion.setGlowing(true);
         run.champion = id;
+        run.floorChampion = true;
         run.sound(Sound.ENTITY_EVOKER_PREPARE_SUMMON, 0.8f, 0.8f);
         run.tell("<gold><b>CHAMPION</b> <gray>A champion leads this floor: it pays Shards and <light_purple>"
                 + (int) data().setting("champion_cores", 1) + " Core");

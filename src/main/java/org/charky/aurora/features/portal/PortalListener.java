@@ -1,5 +1,6 @@
 package org.charky.aurora.features.portal;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -77,6 +78,7 @@ public class PortalListener implements Listener {
             if (!player.isOnline()) return;
             player.teleport(destination);
             player.playSound(destination, Sound.ENTITY_ENDERMAN_TELEPORT, 0.7f, 1f);
+            Metrics.event(player, "portal", Metrics.kv("portal", portal.getName(), "to", destination.getWorld().getName()));
         });
     }
 

@@ -29,6 +29,12 @@ public class BossFight {
     private final BossAbilities abilities;
     private final BossBar bar;
     private final Set<UUID> viewers = new HashSet<>();
+    private final long started = System.currentTimeMillis();
+
+    // When the fight began, ms
+    public long started() {
+        return started;
+    }
 
     public BossFight(LivingEntity boss, MobData mob, BossAbilities abilities) {
         this.boss = boss;

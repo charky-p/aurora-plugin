@@ -25,9 +25,9 @@ class MetricStoreTest {
         MetricStore store = new MetricStore(dir, Logger.getLogger("MetricStoreTest"));
         store.open();
         // A restart inside the minute writes it in two halves
-        store.writeAsync(List.of(new MetricStore.Minute(uuid, 100, "cobble", 40, 30, 0, 0, 2, "cobblestone:30", 3, "overworld", "pick.fortune=1")),
+        store.writeAsync(List.of(new MetricStore.Minute(uuid, 100, "cobble", 40, 30, 0, 0, 2, "cobblestone:30", 3, "overworld", "pick.fortune=1", 100, 5)),
                 List.of(new MetricStore.Event(1000, uuid, "upgrade", "cobble", "pick.fortune=1 cost=cobblestone:5")));
-        store.writeAsync(List.of(new MetricStore.Minute(uuid, 100, "cobble", 40, 10, 1, 1, 0, "cobblestone:12", 4, "overworld", "pick.fortune=2")),
+        store.writeAsync(List.of(new MetricStore.Minute(uuid, 100, "cobble", 40, 10, 1, 1, 0, "cobblestone:12", 4, "overworld", "pick.fortune=2", 120, 9)),
                 List.of());
         store.close();
 
@@ -62,5 +62,56 @@ class MetricStoreTest {
         MetricStore again = new MetricStore(dir, Logger.getLogger("MetricStoreTest"));
         assertDoesNotThrow(again::open);
         again.close();
+    }
+
+    @Test
+    void gauntletRunsFloorsAndPresenceAreWritten() throws Exception {
+        UUID uuid = UUID.randomUUID();
+        MetricStore store = new MetricStore(dir, Logger.getLogger("MetricStoreTest"));
+        store.open();
+        store.writeAsync(new MetricStore.Batch(List.of(), List.of(),
+                List.of(new MetricStore.GauntletRunRow("run-1", uuid, 1000, 61000, 1, 12, 11, 8, 1, 0, 2, "died", "g_rot_king",
+                        300, 450, 1, 40, 3, 1, 2, 9, 1, 37.5, 60, "might:2", "rot_crown", "fox", "fortune", 1,
+                        "sword=12", "might=3", "sword=2", "sword=1")),
+                List.of(new MetricStore.GauntletFloorRow("run-1", 10, 50000, 10, "The Rot", "", true, false, 2, 1, 7, 0, false,
+                        42.5, true, 0, 12.0, true)),
+                List.of(new MetricStore.Presence(uuid, 500, "gauntlet_run", "aurora_gauntlet", null, false),
+                        new MetricStore.Presence(uuid, 501, "main", "aurora_overworld", "cobble", true))));
+        store.close();
+
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + new File(dir, "metrics.db").getAbsolutePath());
+             Statement st = conn.createStatement()) {
+            try (ResultSet rs = st.executeQuery("SELECT * FROM gauntlet_runs")) {
+                assertTrue(rs.next());
+                assertEquals("died", rs.getString("end_reason"));
+                assertEquals("g_rot_king", rs.getString("killer"));
+                assertEquals(450, rs.getInt("banked"));
+                assertEquals(37.5, rs.getDouble("damage_taken"), 1e-9);
+                assertEquals("fox", rs.getString("pet"));
+            }
+            try (ResultSet rs = st.executeQuery("SELECT * FROM gauntlet_floors")) {
+                assertTrue(rs.next());
+                assertEquals(1, rs.getInt("boss"));
+                assertEquals(42.5, rs.getDouble("seconds"), 1e-9);
+                assertEquals("The Rot", rs.getString("theme"));
+            }
+            try (ResultSet rs = st.executeQuery("SELECT mode, afk FROM metric_presence ORDER BY minute")) {
+                assertTrue(rs.next());
+                assertEquals("gauntlet_run", rs.getString("mode"));
+                assertEquals(0, rs.getInt("afk"));
+                assertTrue(rs.next());
+                assertEquals(1, rs.getInt("afk"));
+            }
+            try (ResultSet rs = st.executeQuery("PRAGMA table_info(metric_minutes)")) {
+                boolean essence = false;
+                while (rs.next()) essence |= rs.getString("name").equals("essence");
+                assertTrue(essence);
+            }
+        }
+    }
+
+    @Test
+    void detailsAreKeyValuePairs() {
+        assertEquals("tool=pick level=3 name=Rot_King", org.charky.aurora.features.metrics.Metrics.kv("tool", "pick", "level", 3, "name", "Rot King"));
     }
 }

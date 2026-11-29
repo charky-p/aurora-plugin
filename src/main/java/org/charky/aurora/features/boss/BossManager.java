@@ -1,5 +1,6 @@
 package org.charky.aurora.features.boss;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -44,7 +45,11 @@ public class BossManager implements Listener {
         MobData mob = registry.mobOf(entity);
         if (mob == null || !registry.getKeys().isSummoned(mob.id())) return;
 
-        fights.put(entity.getUniqueId(), new BossFight(entity, mob, abilitiesFor(mob.id())));
+        BossFight fight = new BossFight(entity, mob, abilitiesFor(mob.id()));
+        fights.put(entity.getUniqueId(), fight);
+        for (Player player : fight.playersWithin(48)) {
+            Metrics.event(player, "boss_start", Metrics.kv("boss", mob.id(), "players", fight.playersWithin(48).size()));
+        }
     }
 
     private BossAbilities abilitiesFor(String mobId) {
@@ -87,6 +92,14 @@ public class BossManager implements Listener {
         fights.values().removeIf(fight -> {
             if (fight.tick()) return false;
 
+            // Who was there when it ended, and whether it died or just went (a reset, a logout)
+            MobData mob = registry.mobOf(fight.boss());
+            boolean killed = fight.boss().isDead();
+            long seconds = (System.currentTimeMillis() - fight.started()) / 1000;
+            for (Player player : fight.playersWithin(48)) {
+                Metrics.event(player, "boss_end", Metrics.kv("boss", mob == null ? "?" : mob.id(), "killed", killed,
+                        "seconds", seconds, "players", fight.playersWithin(48).size()));
+            }
             fight.end();
             return true;
         });

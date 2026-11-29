@@ -1,5 +1,6 @@
 package org.charky.aurora.features.rank;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -137,6 +138,7 @@ public class RankManager implements Listener, LoadoutData {
 
         data.setRank(rank.id());
         refresh(player);
+        Metrics.event(player, "rank_buy", Metrics.kv("rank", rank.id(), "price", rank.requirement()));
         player.sendMessage(TextUtils.parse("<gold><b>UNLOCKED</b> ").append(rank.component())
                 .append(Component.text(" - change it any time with /ranks", NamedTextColor.GRAY)));
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.6f, 1f);

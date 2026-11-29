@@ -1,5 +1,6 @@
 package org.charky.aurora.features.tutorial;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -180,6 +181,7 @@ public class TutorialManager implements Listener, LoadoutData {
     private void advance(Player player) {
         UUID uuid = player.getUniqueId();
         TutorialStep next = step(player).next();
+        Metrics.event(player, "tutorial_step", Metrics.kv("done", step(player).name(), "next", next == null ? "finished" : next.name()));
         progress.remove(uuid);
         if (next == null) {
             finish(player);

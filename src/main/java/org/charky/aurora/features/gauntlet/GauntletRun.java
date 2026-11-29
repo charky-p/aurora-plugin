@@ -58,6 +58,11 @@ final class GauntletRun {
         int lastBreathFloor;
         // Percent more Shards from a Fortune charm
         double charmShards;
+        // For the metrics: times down, damage taken, what last downed them, charms used
+        int downs;
+        double damageTaken;
+        String killer;
+        final List<String> charms = new ArrayList<>();
 
         Member(UUID id) {
             this.id = id;
@@ -74,6 +79,12 @@ final class GauntletRun {
 
     final int slot;
     final long started = System.currentTimeMillis();
+    // The run's id in the metrics, and this floor's downs, damage taken, elites and champion
+    final String id = UUID.randomUUID().toString();
+    int floorDowns;
+    double floorDamage;
+    int floorElites;
+    boolean floorChampion;
     final Map<UUID, Member> members = new LinkedHashMap<>();
     int startFloor = 1;
     int heat;

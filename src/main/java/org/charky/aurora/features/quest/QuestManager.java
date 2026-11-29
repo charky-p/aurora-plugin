@@ -1,5 +1,6 @@
 package org.charky.aurora.features.quest;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Color;
@@ -250,6 +251,7 @@ public class QuestManager implements Listener, LoadoutData {
         UUID uuid = player.getUniqueId();
         steps.put(uuid, step);
         db.async(() -> store.save(uuid, step));
+        Metrics.event(player, "quest_step", Metrics.kv("step", step));
     }
 
     private String step(Player player) {

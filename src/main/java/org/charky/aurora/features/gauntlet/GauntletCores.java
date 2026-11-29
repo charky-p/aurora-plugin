@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.charky.aurora.common.util.TextUtils;
@@ -52,6 +53,7 @@ final class GauntletCores {
         UUID uuid = player.getUniqueId();
         manager.saveOwned(uuid, GauntletProfile.CHARM, charmId, 1);
         manager.save(uuid);
+        Metrics.event(player, "gauntlet_charm_buy", "gauntlet", Metrics.kv("charm", charmId, "cores", charm.cores()));
         player.playSound(player.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 0.8f, 1.2f);
         TextUtils.send(player, "<light_purple>" + charm.name() + " <gray>is ready for your next run");
         manager.refreshBoard(player);
@@ -65,6 +67,7 @@ final class GauntletCores {
             Charm charm = data().extras().charms().get(id);
             manager.removeOwned(player.getUniqueId(), GauntletProfile.CHARM, id);
             if (charm == null) continue;
+            member.charms.add(id);
             switch (charm.kind()) {
                 case "rare_boon", "epic_boon" -> {
                     String rarity = charm.kind().equals("rare_boon") ? "rare" : "epic";
@@ -107,6 +110,7 @@ final class GauntletCores {
         UUID uuid = player.getUniqueId();
         manager.saveOwned(uuid, GauntletProfile.INFUSION, gearId, next);
         manager.save(uuid);
+        Metrics.event(player, "gauntlet_infuse", "gauntlet", Metrics.kv("gear", gearId, "level", next, "cores", infusionCost(next)));
         player.playSound(player.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 0.8f, 1.4f);
         TextUtils.send(player, "<light_purple>" + gear.name() + " <gray>infused to level <white>" + next);
         manager.refreshBoard(player);

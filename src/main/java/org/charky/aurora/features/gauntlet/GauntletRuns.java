@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
@@ -356,6 +357,8 @@ public class GauntletRuns implements Listener {
         mate.teleport(spawn);
         pets.spawn(mate);
         cores.applyCharms(mate, member);
+        Metrics.event(mate, "gauntlet_run_start", "gauntlet", Metrics.kv("run", run.id, "floor", run.startFloor, "heat", run.heat,
+                "hard", run.hardFloor, "best", profile.best, "runs", profile.runs, "prestige", profile.stat(GauntletPrestige.STAT)));
         mate.showBossBar(run.bar);
         mate.playSound(mate.getLocation(), Sound.EVENT_RAID_HORN, 0.6f, 1f);
         int gearFloor = bonuses.gearFloor(profile);
@@ -436,6 +439,8 @@ public class GauntletRuns implements Listener {
     // The last player is out: the run's mobs go, its copy of the arena is cleared (care
     // packages, anything lying on the floor) and free again
     private void close(GauntletRun run) {
+        // The floor the run ended on, not cleared
+        if (run.state == State.FIGHTING) GauntletMetrics.floor(manager, run, false, false);
         run.over = true;
         for (UUID id : run.mobs) {
             Entity mob = Bukkit.getEntity(id);
@@ -458,6 +463,7 @@ public class GauntletRuns implements Listener {
         double party = GauntletRun.partyScale(run.partySize, data().setting("party_shards", 0));
         int banked = (int) Math.round(run.shards * (1 + greed / 100) * daily * party);
         manager.bank(player, banked, member.cores, cleared);
+        GauntletMetrics.run(manager, player, run, member, why, banked, cleared);
         UUID uuid = player.getUniqueId();
         manager.addStat(uuid, "kills", member.kills);
         manager.addStat(uuid, "elite_kills", member.eliteKills);
@@ -743,10 +749,12 @@ public class GauntletRuns implements Listener {
         revive(run);
         pets.floorCleared(run);
         if (run.secret) {
+            GauntletMetrics.floor(manager, run, true, false);
             secretCleared(run);
             return;
         }
         boolean fast = payClear(run);
+        GauntletMetrics.floor(manager, run, true, fast);
         records(run, fast);
         if (altarFloor(run.floor)) {
             openAltar(run);
@@ -775,6 +783,9 @@ public class GauntletRuns implements Listener {
     // first time finds its relic, the Keeper's Key, and it always pays secret_cores
     private void secretFloor(GauntletRun run) {
         run.secret = true;
+        for (Player player : run.online()) {
+            Metrics.event(player, "gauntlet_secret_found", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor));
+        }
         run.state = State.STARTING;
         run.boss = null;
         run.bossPhase = 0;
@@ -795,6 +806,9 @@ public class GauntletRuns implements Listener {
 
     private void secretCleared(GauntletRun run) {
         run.secret = false;
+        for (Player player : run.online()) {
+            Metrics.event(player, "gauntlet_secret_cleared", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor));
+        }
         int cores = (int) data().setting("secret_cores", 3);
         GauntletData.Floor floor = data().floor(run.statFloor());
         int bonus = floor == null ? 0 : floor.shards() * 3;
@@ -910,6 +924,7 @@ public class GauntletRuns implements Listener {
         if (run == null || member == null || !member.altar) return;
         member.altar = false;
         player.closeInventory();
+        Metrics.event(player, "gauntlet_altar", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "choice", choice));
         pact(player, member, choice);
         choicesDone(run);
     }
@@ -962,6 +977,8 @@ public class GauntletRuns implements Listener {
             }
             if (!member.offered.isEmpty()) {
                 String pick = member.offered.getFirst();
+                Metrics.event(member.id, "gauntlet_boon", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "picked", pick,
+                        "offered", String.join("|", member.offered), "auto", true));
                 member.offered = List.of();
                 take(player, member, pick);
                 if (player != null) {
@@ -1074,6 +1091,7 @@ public class GauntletRuns implements Listener {
         if (run == null || member == null || run.state != State.CHOOSING || member.offered.isEmpty()) return "There is no boon to pick right now";
         if (member.rerolls <= 0) return "No rerolls left this run";
         member.rerolls--;
+        Metrics.event(player, "gauntlet_reroll", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "had", String.join("|", member.offered)));
         member.offered = List.copyOf(bonuses.pickBoons(member, member.offered.size(), null));
         player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.8f, 1f);
         return null;
@@ -1083,6 +1101,8 @@ public class GauntletRuns implements Listener {
         GauntletRun run = runOf(player);
         Member member = memberOf(player);
         if (run == null || member == null || run.state != State.CHOOSING || !member.offered.contains(boonId)) return;
+        Metrics.event(player, "gauntlet_boon", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "picked", boonId,
+                "offered", String.join("|", member.offered)));
         member.offered = List.of();
         take(player, member, boonId);
         player.closeInventory();
@@ -1157,6 +1177,7 @@ public class GauntletRuns implements Listener {
             return;
         }
         if (event.getFinalDamage() < player.getHealth() + player.getAbsorptionAmount()) return;
+        member.killer = GauntletMetrics.cause(event);
         PlayerInventory inventory = player.getInventory();
         if (inventory.getItemInMainHand().getType() == Material.TOTEM_OF_UNDYING
                 || inventory.getItemInOffHand().getType() == Material.TOTEM_OF_UNDYING) return;
@@ -1181,6 +1202,9 @@ public class GauntletRuns implements Listener {
     // Down until the floor is cleared, watching. Nobody brings them back before that
     private void down(GauntletRun run, Member member, Player player) {
         member.down = true;
+        member.downs++;
+        run.floorDowns++;
+        Metrics.event(player, "gauntlet_down", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "by", member.killer));
         member.mode = player.getGameMode();
         GauntletPlayers.heal(player);
         player.setGameMode(GameMode.SPECTATOR);
@@ -1284,6 +1308,9 @@ public class GauntletRuns implements Listener {
     // A champion down: champion_pay kills' Shards and champion_cores Cores for everyone
     private void championKilled(GauntletRun run) {
         run.champion = null;
+        for (Player player : run.online()) {
+            Metrics.event(player, "gauntlet_champion", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor));
+        }
         GauntletData.Floor floor = data().floor(run.statFloor());
         int paid = floor == null ? 0 : (int) Math.round(floor.kill() * data().setting("champion_pay", 10) * runPay(run));
         int cores = (int) data().setting("champion_cores", 1);

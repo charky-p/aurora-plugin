@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -137,6 +138,8 @@ final class GauntletAbilities implements Listener {
         double hit = hitOf(held) * damageShare(ability, rank);
         player.sendActionBar(TextUtils.parse("<gold><b>" + ability.name().toUpperCase() + "</b>"));
         cast(player, run, ability, hit);
+        Metrics.event(player, "gauntlet_ability", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "gear", gear,
+                "kind", ability.kind(), "rank", rank));
     }
 
     private String kindOf(String gear) {

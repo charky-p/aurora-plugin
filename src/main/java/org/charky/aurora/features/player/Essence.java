@@ -1,5 +1,6 @@
 package org.charky.aurora.features.player;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.entity.Player;
 import org.charky.aurora.common.util.TextUtils;
 
@@ -26,6 +27,7 @@ public final class Essence {
 
         int found = amount(ThreadLocalRandom.current().nextInt(MIN_AMOUNT, MAX_AMOUNT + 1), luck);
         players.addEssence(player, found);
+        Metrics.event(player, "essence_found", Metrics.kv("amount", found, "luck", luck));
         TextUtils.send(player, "<gradient:light_purple:dark_purple><b>RARE!</b></gradient> <gray>You found <gold>" + found + " Essence<gray>!");
         return true;
     }

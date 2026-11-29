@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -83,6 +84,7 @@ final class GauntletRelics implements Listener {
                 GauntletProfile profile = manager.profile(player);
                 if (!profile.relics.contains(relic.id())) {
                     manager.saveOwned(player.getUniqueId(), GauntletProfile.RELIC, relic.id(), 1);
+                    Metrics.event(player, "gauntlet_relic_found", "gauntlet", Metrics.kv("relic", relic.id(), "floor", run.floor));
                     player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1.0f);
                     TextUtils.send(player, "<gold><b>RELIC FOUND</b> <yellow>" + relic.name() + " <gray>" + relic.description()
                             + " <dark_gray>(equip it in Relics)");

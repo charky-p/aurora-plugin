@@ -1,5 +1,6 @@
 package org.charky.aurora.features.player;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
@@ -37,6 +38,7 @@ public class LevelManager implements Listener {
         if (gain.levelsGained() == 0) return;
 
         data.addEssence(gain.essence());
+        Metrics.event(player, "level_up", Metrics.kv("level", gain.level(), "gained", gain.levelsGained(), "essence", gain.essence()));
         scoreboard.updateBoard(player);
         announce(player, gain);
     }

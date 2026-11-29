@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -293,6 +294,9 @@ public class GauntletPvp implements Listener {
         if (!manager.isHere(victim) || manager.inRun(victim) || !manager.arena().inPvp(victim.getLocation())) return;
         dropLoot(victim);
         Integer ended = streaks.remove(victim.getUniqueId());
+        Player by = victim.getKiller();
+        Metrics.event(victim, "gauntlet_pvp_death", "gauntlet", Metrics.kv("by", by == null ? "none" : by.getUniqueId(),
+                "streak_ended", ended == null ? 0 : ended));
         manager.addStat(victim.getUniqueId(), DEATHS, 1);
         Player killer = victim.getKiller();
         if (killer == null || killer.equals(victim) || !manager.isHere(killer)) return;
@@ -305,6 +309,8 @@ public class GauntletPvp implements Listener {
         int pay = (int) Math.round(data.setting("pvp_kill_shards", 5)
                 + data.setting("pvp_streak_shards", 2) * Math.min(streak - 1, 5)) + shutdown;
         manager.giveShards(killer, pay);
+        Metrics.event(killer, "gauntlet_pvp_kill", "gauntlet", Metrics.kv("victim", victim.getUniqueId(), "streak", streak, "shards", pay,
+                "weapon", GauntletGear.gearId(killer.getInventory().getItemInMainHand()), "health", Math.round(killer.getHealth())));
         // A kill heals the killer up, ready for the next fight
         double share = data.setting("pvp_kill_heal", 100) / 100;
         GauntletPlayers.heal(killer, GauntletPlayers.maxHealth(killer) * share);

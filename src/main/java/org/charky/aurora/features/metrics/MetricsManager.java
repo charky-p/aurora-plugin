@@ -59,10 +59,16 @@ public class MetricsManager implements Listener {
 
     private final Map<Key, Bucket> buckets = new HashMap<>();
     private final List<MetricStore.Event> events = new ArrayList<>();
+    private final List<MetricStore.GauntletRunRow> runs = new ArrayList<>();
+    private final List<MetricStore.GauntletFloorRow> floors = new ArrayList<>();
     // The zone each player last did something in, for what names no zone (a death) and
     // to pick between the zones a mob lives in
     private final Map<UUID, String> lastZone = new HashMap<>();
     private final Map<UUID, Long> joinedAt = new HashMap<>();
+    // When each player last moved, for AFK in the presence rows
+    private final Map<UUID, Long> lastMoved = new HashMap<>();
+    private static final long AFK_MS = 120_000;
+    private java.util.function.Function<Player, String> modes = player -> "main";
 
     private record Key(UUID uuid, long minute, String zone) {
     }
@@ -78,6 +84,8 @@ public class MetricsManager implements Listener {
         int level;
         String realm = "";
         String gear = "";
+        long essence;
+        long xp;
     }
 
     public MetricsManager(Plugin plugin, DataRegistry registry, MetricStore store, PlayerManager players,
@@ -90,6 +98,7 @@ public class MetricsManager implements Listener {
         long now = System.currentTimeMillis();
         for (Player player : Bukkit.getOnlinePlayers()) joinedAt.put(player.getUniqueId(), now);
         this.flush = Bukkit.getScheduler().runTaskTimer(plugin, () -> flush(false), FLUSH_TICKS, FLUSH_TICKS);
+        Metrics.set(this);
     }
 
     // A block broken in a mine, with what it dropped
@@ -135,6 +144,7 @@ public class MetricsManager implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         joinedAt.put(player.getUniqueId(), System.currentTimeMillis());
+        lastMoved.put(player.getUniqueId(), System.currentTimeMillis());
         // The profile is still loading here, so the level is only on the quit
         event(player, "join", null, player.hasPlayedBefore() ? "" : "first");
     }
@@ -147,7 +157,9 @@ public class MetricsManager implements Listener {
         Long joined = joinedAt.remove(uuid);
         long seconds = joined == null ? 0 : (System.currentTimeMillis() - joined) / 1000;
         PlayerData data = players.get(player);
-        event(player, "quit", lastZone.remove(uuid), "seconds=" + seconds + " level=" + (data == null ? 0 : data.getLevel()));
+        lastMoved.remove(uuid);
+        event(player, "quit", lastZone.remove(uuid), "seconds=" + seconds + " level=" + (data == null ? 0 : data.getLevel())
+                + " essence=" + (data == null ? 0 : data.getEssence()) + " world=" + player.getWorld().getName());
     }
 
     // Hits on a mob count as being active, so a long fight is not idle time
@@ -181,11 +193,43 @@ public class MetricsManager implements Listener {
             if (!all && key.minute() >= minute) continue;
             Bucket b = entry.getValue();
             rows.add(new MetricStore.Minute(key.uuid(), key.minute(), key.zone(), Math.min(60, b.activeSeconds),
-                    b.blocks, b.kills, b.deaths, b.gated, encode(b.gained), b.level, b.realm, b.gear));
+                    b.blocks, b.kills, b.deaths, b.gated, encode(b.gained), b.level, b.realm, b.gear, b.essence, b.xp));
             it.remove();
         }
-        store.writeAsync(rows, new ArrayList<>(events));
+        store.writeAsync(new MetricStore.Batch(rows, new ArrayList<>(events), new ArrayList<>(runs), new ArrayList<>(floors),
+                all ? List.of() : presence(minute - 1)));
         events.clear();
+        runs.clear();
+        floors.clear();
+    }
+
+    // Where every online player is this minute, and whether they have been still for AFK_MS
+    private List<MetricStore.Presence> presence(long minute) {
+        List<MetricStore.Presence> rows = new ArrayList<>();
+        long now = System.currentTimeMillis();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            Long last = lastMoved.get(player.getUniqueId());
+            boolean afk = last == null || now - last > AFK_MS;
+            String mode = modes.apply(player);
+            rows.add(new MetricStore.Presence(player.getUniqueId(), minute, mode, player.getWorld().getName(),
+                    mode.equals("main") ? lastZone.getOrDefault(player.getUniqueId(), NO_ZONE) : null, afk));
+        }
+        return rows;
+    }
+
+    // What a player is doing for the presence rows: "main" unless something says otherwise
+    // (the Gauntlet: gauntlet_lobby, gauntlet_run, gauntlet_pvp, gauntlet_duel, gauntlet_spectate; a build world: build)
+    public void setModes(java.util.function.Function<Player, String> modes) {
+        this.modes = modes;
+    }
+
+    // Moving to another block, or turning, counts as not being AFK
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMove(org.bukkit.event.player.PlayerMoveEvent event) {
+        org.bukkit.Location from = event.getFrom(), to = event.getTo();
+        if (from.getBlockX() != to.getBlockX() || from.getBlockZ() != to.getBlockZ() || from.getYaw() != to.getYaw()) {
+            lastMoved.put(event.getPlayer().getUniqueId(), System.currentTimeMillis());
+        }
     }
 
     public void shutdown() {
@@ -214,6 +258,8 @@ public class MetricsManager implements Listener {
         Bucket bucket = new Bucket();
         PlayerData data = players.get(player);
         bucket.level = data == null ? 0 : data.getLevel();
+        bucket.essence = data == null ? 0 : data.getEssence();
+        bucket.xp = data == null ? 0 : data.getXp();
         Realm realm = tools.realmOf(player);
         if (realm == null) return bucket;
         bucket.realm = realm.id();
@@ -238,6 +284,26 @@ public class MetricsManager implements Listener {
 
     private void event(Player player, String kind, String zone, String detail) {
         events.add(new MetricStore.Event(System.currentTimeMillis(), player.getUniqueId(), kind, zone, detail));
+    }
+
+    // Any moment worth keeping, from anywhere in the game (see Metrics). Main-thread only.
+    // The Gauntlet's are recorded too, under gauntlet_ kinds: only the main game's minute
+    // rows leave the Gauntlet out
+    public void record(UUID uuid, String kind, String zone, String detail) {
+        events.add(new MetricStore.Event(System.currentTimeMillis(), uuid, kind, zone, detail == null ? "" : detail));
+    }
+
+    // The zone a player last did something in, null with none
+    public String zoneOf(Player player) {
+        return lastZone.get(player.getUniqueId());
+    }
+
+    public void gauntletRun(MetricStore.GauntletRunRow row) {
+        runs.add(row);
+    }
+
+    public void gauntletFloor(MetricStore.GauntletFloorRow row) {
+        floors.add(row);
     }
 
     private static void add(Bucket bucket, List<MenuItem> drops) {

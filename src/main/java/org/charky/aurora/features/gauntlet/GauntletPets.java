@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import com.destroystokyo.paper.entity.ai.VanillaGoal;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -216,6 +217,7 @@ final class GauntletPets {
         profile.pets.put(pet.id(), total);
         int after = level(profile, pet.id());
         if (after > before) {
+            Metrics.event(killer, "gauntlet_pet_level", "gauntlet", Metrics.kv("pet", pet.id(), "level", after));
             killer.playSound(killer.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.5f, 1.8f);
             TextUtils.send(killer, "<green>Your " + pet.name() + " reached level <white>" + after);
             UUID id = out.get(killer.getUniqueId());
@@ -260,6 +262,7 @@ final class GauntletPets {
                 if (manager.profile(player).pets.containsKey(pet.id())) continue;
                 if (ThreadLocalRandom.current().nextDouble(100) >= pet.chance()) continue;
                 manager.saveOwned(player.getUniqueId(), GauntletProfile.PET, pet.id(), 0);
+                Metrics.event(player, "gauntlet_pet_found", "gauntlet", Metrics.kv("pet", pet.id(), "floor", run.floor));
                 player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1.4f);
                 TextUtils.send(player, "<gold><b>PET FOUND</b> <yellow>" + pet.name() + " <gray>" + pet.description()
                         + " <dark_gray>(take it out in Pets)");
@@ -281,6 +284,7 @@ final class GauntletPets {
         if (unpaid != null) return unpaid;
         manager.saveOwned(player.getUniqueId(), GauntletProfile.PET, petId, 0);
         manager.save(player.getUniqueId());
+        Metrics.event(player, "gauntlet_pet_buy", "gauntlet", Metrics.kv("pet", petId, "price", pet.shards()));
         if (profile.activePet() == null) choose(player, petId);
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.4f);
         TextUtils.send(player, "<green>The " + pet.name() + " is yours");

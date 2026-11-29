@@ -1,5 +1,6 @@
 package org.charky.aurora.core;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -338,6 +339,7 @@ public class Aurora extends JavaPlugin {
                 upgradeShop, traderManager, tutorialManager);
         tutorialManager.setOnEnd(questManager::begin);
         upgradeShop.setOnOpened((player, zoneId) -> {
+            Metrics.event(player, "shop_open", zoneId, "");
             tutorialManager.openedUpgrades(player, zoneId);
             questManager.openedUpgrades(player, zoneId);
         });
@@ -363,6 +365,11 @@ public class Aurora extends JavaPlugin {
         this.gauntletManager = new GauntletManager(this, db, gauntletStore, players, scoreboard,
                 cosmeticManager, buildManager);
         cosmeticManager.crate().registerWallet("shards", gauntletManager.shardWallet());
+        metricsManager.setModes(player -> {
+            String gauntlet = gauntletManager.metricsMode(player);
+            if (gauntlet != null) return gauntlet;
+            return buildManager.isBuildWorld(player.getWorld()) ? "build" : "main";
+        });
         this.gauntletWorld = new GauntletWorld(this, gauntletManager, db, gauntletStore, buildManager);
         gauntletManager.setWorld(gauntletWorld);
         this.gauntletRuns = new GauntletRuns(this, gauntletManager, spawnerManager);

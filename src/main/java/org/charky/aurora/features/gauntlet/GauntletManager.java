@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
@@ -335,6 +336,16 @@ public class GauntletManager {
         return isHere(player) && (perk == Perk.DASH || perk == Perk.DOUBLE_JUMP);
     }
 
+    // Where a player is in the Gauntlet, for the metrics' presence rows, null outside it
+    public String metricsMode(Player player) {
+        if (!isHere(player)) return null;
+        if (inRun(player)) return "gauntlet_run";
+        if (inDuel(player)) return "gauntlet_duel";
+        if (isWatching(player)) return "gauntlet_spectate";
+        if (pvp != null && pvp.inZone(player)) return "gauntlet_pvp";
+        return "gauntlet_lobby";
+    }
+
     // Seconds the grapple waits between throws in the Gauntlet's world, 0 elsewhere
     public int grappleCooldown(Player player) {
         return isHere(player) ? (int) data().setting("grapple_cooldown", 30) : 0;
@@ -542,6 +553,7 @@ public class GauntletManager {
         if (unpaid != null) return unpaid;
         setLevel(player.getUniqueId(), profile, gearId, gear.startLevel());
         save(player.getUniqueId());
+        Metrics.event(player, "gauntlet_unlock", "gauntlet", Metrics.kv("gear", gearId, "shards", gear.unlockShards(), "best", profile.best));
         afterPurchase(player, "<green>Unlocked the " + gear.name() + (gear.startLevel() > 0 ? " <gray>at level <white>" + gear.startLevel() : ""));
         return null;
     }
@@ -558,6 +570,8 @@ public class GauntletManager {
         if (unpaid != null) return unpaid;
         setLevel(player.getUniqueId(), profile, gearId, next.level());
         save(player.getUniqueId());
+        Metrics.event(player, "gauntlet_forge", "gauntlet", Metrics.kv("gear", gearId, "level", next.level(), "shards", next.shards(),
+                "cores", next.cores(), "best", profile.best));
         afterPurchase(player, "<green>" + gear.name() + " upgraded to <white>(" + next.level() + ")");
         return null;
     }
@@ -575,6 +589,8 @@ public class GauntletManager {
         if (unpaid != null) return unpaid;
         profile.talents.put(talentId, next);
         UUID uuid = player.getUniqueId();
+        Metrics.event(player, "gauntlet_talent", "gauntlet", Metrics.kv("talent", talentId, "level", next, "shards", talent.shardsFor(next),
+                "cores", talent.coresFor(next)));
         db.async(() -> store.saveTalent(uuid, talentId, next));
         save(uuid);
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.4f);
@@ -598,6 +614,8 @@ public class GauntletManager {
         UUID uuid = player.getUniqueId();
         saveOwned(uuid, GauntletProfile.ABILITY, gearId, next);
         save(uuid);
+        Metrics.event(player, "gauntlet_ability_rank", "gauntlet", Metrics.kv("gear", gearId, "rank", next, "shards", rank.shards(),
+                "cores", rank.cores()));
         afterPurchase(player, "<green>" + ability.name() + " is now rank <white>" + roman(next));
         return null;
     }
@@ -626,6 +644,7 @@ public class GauntletManager {
         if (unpaid != null) return unpaid;
         profile.care = next.level();
         save(player.getUniqueId());
+        Metrics.event(player, "gauntlet_care", "gauntlet", Metrics.kv("level", next.level(), "shards", next.shards(), "cores", next.cores()));
         afterPurchase(player, "<green>Care package upgraded to level <white>" + next.level());
         return null;
     }

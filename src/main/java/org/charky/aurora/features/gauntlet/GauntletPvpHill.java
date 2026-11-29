@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -77,6 +78,7 @@ final class GauntletPvpHill {
         int shards = (int) data().setting("koth_shards", 50);
         manager.giveShards(king, shards);
         manager.addStat(king.getUniqueId(), WINS, 1);
+        Metrics.event(king, "gauntlet_koth_win", "gauntlet", Metrics.kv("players", zone.size(), "shards", shards));
         meters.clear();
         breakUntil = System.currentTimeMillis() + (long) (data().setting("koth_break", 60) * 1000);
         king.playSound(king.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1f, 1.2f);

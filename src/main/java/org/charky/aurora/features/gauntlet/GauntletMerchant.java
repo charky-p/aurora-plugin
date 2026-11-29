@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -120,6 +121,8 @@ final class GauntletMerchant {
         member.spent += price;
         member.bought.add(wareId);
         give(runs, player, member, ware);
+        Metrics.event(player, "gauntlet_merchant", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "ware", wareId,
+                "boon", member.wareBoons.getOrDefault(wareId, ""), "price", price, "pot", run.shards));
         player.playSound(player.getLocation(), Sound.ENTITY_WANDERING_TRADER_YES, 0.8f, 1f);
         TextUtils.send(player, "<green>Bought " + title(member, ware) + " <gray>for <aqua>" + price + " Shards");
         return null;

@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.charky.aurora.common.util.TextUtils;
@@ -79,6 +80,7 @@ final class GauntletPrestige {
         profile.best = 0;
         manager.save(player.getUniqueId());
         manager.setStat(player.getUniqueId(), STAT, next);
+        Metrics.event(player, "gauntlet_prestige", "gauntlet", Metrics.kv("prestige", next, "best", 0));
         String cosmetic = cosmeticAt(next);
         manager.reward(player, 0, 0, cosmetic);
         player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1f, 0.8f);

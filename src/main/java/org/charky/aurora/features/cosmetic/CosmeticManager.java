@@ -1,5 +1,6 @@
 package org.charky.aurora.features.cosmetic;
 
+import org.charky.aurora.features.metrics.Metrics;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
@@ -209,6 +210,7 @@ public class CosmeticManager implements Listener, LoadoutData {
 
         give(player.getUniqueId(), cosmetic.id());
         scoreboard.updateBoard(player);
+        Metrics.event(player, "cosmetic_buy", Metrics.kv("cosmetic", cosmetic.id(), "price", cosmetic.requirement()));
 
         // Straight on, into the first slot that is free for a suffix
         Slot slot = Slot.of(cosmetic.type());

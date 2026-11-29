@@ -1,5 +1,6 @@
 package org.charky.aurora.features.collection;
 
+import org.charky.aurora.features.metrics.Metrics;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
@@ -78,6 +79,7 @@ public class CollectionManager implements LoadoutData {
 
     private void reward(Player player, String itemId, int tier, int essence) {
         players.addEssence(player, essence);
+        Metrics.event(player, "collection_tier", Metrics.kv("item", itemId, "tier", tier, "essence", essence));
         scoreboard.updateBoard(player);
 
         ItemStack item = registry.getAllItems().get(itemId);

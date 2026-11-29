@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -184,6 +185,7 @@ final class GauntletPvpElytra implements Listener {
         holder = player.getUniqueId();
         item = null;
         missingSince = 0;
+        Metrics.event(player, "gauntlet_elytra", "gauntlet", "");
         int rockets = (int) manager.data().setting("pvp_elytra_rockets", 8);
         if (rockets > 0) {
             ItemStack fireworks = new ItemStack(Material.FIREWORK_ROCKET, rockets);

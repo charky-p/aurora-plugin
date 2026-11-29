@@ -1,5 +1,6 @@
 package org.charky.aurora.features.movement;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Input;
 import org.bukkit.Location;
@@ -148,6 +149,7 @@ public class MountManager implements Listener {
         if (data == null) return "Your profile is still loading";
         if (!data.spendEssence(price)) return "You need " + (price - data.getEssence()) + " more Essence";
         perks.setRaw(player.getUniqueId(), key(perk, stat), now + 1);
+        Metrics.event(player, "mount_level", Metrics.kv("mount", perk.mount(), "stat", stat, "level", now + 1, "price", price));
         player.playSound(player.getLocation(), Sound.ENTITY_HORSE_ARMOR, 0.8f, 1.2f);
         return null;
     }
@@ -266,6 +268,8 @@ public class MountManager implements Listener {
 
         entity.addPassenger(player);
         riding.put(uuid, new Ride(entity, mount, speedLevel));
+        Metrics.event(player, "mount_ride", Metrics.kv("mount", mount.id(), "speed", speedLevel, "jump", jumpLevel,
+                "world", at.getWorld().getName()));
         player.playSound(at, Sound.ENTITY_HORSE_SADDLE, 1f, 1.2f);
     }
 

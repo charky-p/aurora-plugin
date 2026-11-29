@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -382,6 +383,8 @@ public class GauntletSetup implements Listener {
         profile.setup.put(setupId, next);
         UUID uuid = player.getUniqueId();
         db.async(() -> store.saveSetup(uuid, setupId, next));
+        Metrics.event(player, "gauntlet_kit", "gauntlet", Metrics.kv("item", setupId, "level", next, "shards", setup.shardsFor(next),
+                "cores", setup.coresFor(next)));
         manager.save(uuid);
         player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 0.6f, 1.2f);
         TextUtils.send(player, setup.tool() == null

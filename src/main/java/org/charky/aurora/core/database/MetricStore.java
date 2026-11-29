@@ -11,8 +11,14 @@ import java.util.logging.Logger;
 // scripts/metrics/ reads it
 //
 // metric_minutes: one row a player, minute and zone they did something in, what they did
-// that minute and the gear and level they did it with
-// metric_events: one row a moment worth a timestamp (join, quit, upgrade, zone maxed, death)
+//   that minute and the gear, level, XP and Essence they did it with
+// metric_events: one row a moment worth a timestamp: join, quit, upgrade, zone maxed,
+//   death, level up, collection tier, portal, trader opened, boss fights, purchases,
+//   crates, mounts, the tutorial and quest, and every Gauntlet choice (gauntlet_*)
+// gauntlet_runs: one row a player and Gauntlet run: how far, how it ended and what
+//   killed them, what it paid, and everything they ran it with
+// gauntlet_floors: one row a floor a run fought: how long, how many mobs and elites,
+//   the downs and damage taken, cleared or not
 public class MetricStore {
     private static final List<String> TABLES = List.of(
             "CREATE TABLE IF NOT EXISTS metric_minutes (" +
@@ -41,17 +47,130 @@ public class MetricStore {
                     "uuid TEXT NOT NULL, " +
                     "kind TEXT NOT NULL, " +
                     "zone TEXT, " +
+                    // key=value pairs, space separated
                     "detail TEXT)",
 
+            "CREATE TABLE IF NOT EXISTS gauntlet_runs (" +
+                    // One id a run, shared by everyone in it
+                    "run TEXT NOT NULL, " +
+                    "uuid TEXT NOT NULL, " +
+                    "started INTEGER, " +
+                    "ended INTEGER, " +
+                    "start_floor INTEGER, " +
+                    "floor INTEGER, " +
+                    "cleared INTEGER, " +
+                    "best_before INTEGER, " +
+                    "heat INTEGER, " +
+                    "hard_floor INTEGER, " +
+                    "party INTEGER, " +
+                    // died, timed_out, left or quit
+                    "end_reason TEXT, " +
+                    // The mob (base id) or cause of the blow that downed or ended them
+                    "killer TEXT, " +
+                    // The pot when they left, and what they banked of it
+                    "pot INTEGER, " +
+                    "banked INTEGER, " +
+                    "cores INTEGER, " +
+                    "kills INTEGER, " +
+                    "elite_kills INTEGER, " +
+                    "boss_kills INTEGER, " +
+                    "fast_clears INTEGER, " +
+                    "best_combo INTEGER, " +
+                    "downs INTEGER, " +
+                    "damage_taken REAL, " +
+                    "merchant_spent INTEGER, " +
+                    // What they ran it with
+                    "boons TEXT, " +
+                    "relics TEXT, " +
+                    "pet TEXT, " +
+                    "charms TEXT, " +
+                    "prestige INTEGER, " +
+                    "gear TEXT, " +
+                    "talents TEXT, " +
+                    "abilities TEXT, " +
+                    "infusions TEXT, " +
+                    "PRIMARY KEY (run, uuid))",
+
+            "CREATE TABLE IF NOT EXISTS gauntlet_floors (" +
+                    "run TEXT NOT NULL, " +
+                    "floor INTEGER NOT NULL, " +
+                    // When it ended, ms
+                    "ended INTEGER NOT NULL, " +
+                    // Hard Mode's floor it played as, its theme and mutator
+                    "stat_floor INTEGER, " +
+                    "theme TEXT, " +
+                    "mutator TEXT, " +
+                    "boss INTEGER, " +
+                    "secret INTEGER, " +
+                    "party INTEGER, " +
+                    "heat INTEGER, " +
+                    "mobs INTEGER, " +
+                    "elites INTEGER, " +
+                    "champion INTEGER, " +
+                    "seconds REAL, " +
+                    "fast INTEGER, " +
+                    "downs INTEGER, " +
+                    "damage_taken REAL, " +
+                    // 1 cleared, 0 the run ended on it
+                    "cleared INTEGER, " +
+                    "PRIMARY KEY (run, floor, ended))",
+
+            // Where every online player is, once a minute, busy or not: the main game, the
+            // Gauntlet (lobby, run, pvp, duel, spectating) or a build world, and whether
+            // they had been still for two minutes
+            "CREATE TABLE IF NOT EXISTS metric_presence (" +
+                    "uuid TEXT NOT NULL, " +
+                    "minute INTEGER NOT NULL, " +
+                    "mode TEXT, " +
+                    "world TEXT, " +
+                    "zone TEXT, " +
+                    "afk INTEGER, " +
+                    "PRIMARY KEY (uuid, minute))",
+
             "CREATE INDEX IF NOT EXISTS metric_events_kind ON metric_events (kind, time)",
-            "CREATE INDEX IF NOT EXISTS metric_events_player ON metric_events (uuid, time)"
+            "CREATE INDEX IF NOT EXISTS metric_events_player ON metric_events (uuid, time)",
+            "CREATE INDEX IF NOT EXISTS gauntlet_runs_player ON gauntlet_runs (uuid, ended)"
+    );
+
+    // Columns added after a table first shipped
+    private static final List<String[]> ADDED_COLUMNS = List.<String[]>of(
+            // The Essence balance and the XP into the level as the minute started
+            new String[]{"metric_minutes", "essence", "INTEGER"},
+            new String[]{"metric_minutes", "xp", "INTEGER"}
     );
 
     public record Minute(UUID uuid, long minute, String zone, int activeSeconds, int blocks, int kills, int deaths,
-                         int gated, String gained, int level, String realm, String gear) {
+                         int gated, String gained, int level, String realm, String gear, long essence, long xp) {
     }
 
     public record Event(long time, UUID uuid, String kind, String zone, String detail) {
+    }
+
+    public record GauntletRunRow(String run, UUID uuid, long started, long ended, int startFloor, int floor, int cleared,
+                                 int bestBefore, int heat, int hardFloor, int party, String endReason, String killer, int pot,
+                                 int banked, int cores, int kills, int eliteKills, int bossKills, int fastClears, int bestCombo,
+                                 int downs, double damageTaken, int merchantSpent, String boons, String relics, String pet,
+                                 String charms, int prestige, String gear, String talents, String abilities, String infusions) {
+    }
+
+    public record GauntletFloorRow(String run, int floor, long ended, int statFloor, String theme, String mutator, boolean boss,
+                                   boolean secret, int party, int heat, int mobs, int elites, boolean champion, double seconds,
+                                   boolean fast, int downs, double damageTaken, boolean cleared) {
+    }
+
+    public record Presence(UUID uuid, long minute, String mode, String world, String zone, boolean afk) {
+    }
+
+    // Everything one flush writes, in one transaction
+    public record Batch(List<Minute> minutes, List<Event> events, List<GauntletRunRow> runs, List<GauntletFloorRow> floors,
+                        List<Presence> presence) {
+        public Batch(List<Minute> minutes, List<Event> events, List<GauntletRunRow> runs, List<GauntletFloorRow> floors) {
+            this(minutes, events, runs, floors, List.of());
+        }
+
+        boolean isEmpty() {
+            return minutes.isEmpty() && events.isEmpty() && runs.isEmpty() && floors.isEmpty() && presence.isEmpty();
+        }
     }
 
     private final Database db;
@@ -63,6 +182,13 @@ public class MetricStore {
     public void open() throws SQLException {
         db.connect();
         for (String table : TABLES) db.update(table, pst -> {});
+        for (String[] column : ADDED_COLUMNS) {
+            boolean[] found = {false};
+            db.query("PRAGMA table_info(" + column[0] + ")", pst -> {}, rs -> {
+                if (rs.getString("name").equalsIgnoreCase(column[1])) found[0] = true;
+            });
+            if (!found[0]) db.update("ALTER TABLE " + column[0] + " ADD COLUMN " + column[1] + " " + column[2], pst -> {});
+        }
     }
 
     // Lets the queued writes finish, then closes the file
@@ -70,16 +196,20 @@ public class MetricStore {
         db.close();
     }
 
-    // Both lists in one transaction on the database thread. A minute already written
-    // (a restart inside the minute) adds up, the gained lists are joined
     public void writeAsync(List<Minute> minutes, List<Event> events) {
-        if (minutes.isEmpty() && events.isEmpty()) return;
+        writeAsync(new Batch(minutes, events, List.of(), List.of()));
+    }
+
+    // One transaction on the database thread. A minute already written (a restart inside
+    // the minute) adds up, the gained lists are joined
+    public void writeAsync(Batch batch) {
+        if (batch.isEmpty()) return;
         db.async(() -> db.transaction(conn -> {
-            for (Minute row : minutes) {
+            for (Minute row : batch.minutes()) {
                 Database.execute(conn, """
                         INSERT INTO metric_minutes (uuid, minute, zone, active_seconds, blocks, kills, deaths, gated,
-                            gained, level, realm, gear)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            gained, level, realm, gear, essence, xp)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         ON CONFLICT (uuid, minute, zone) DO UPDATE SET
                             active_seconds = MIN(60, active_seconds + excluded.active_seconds),
                             blocks = blocks + excluded.blocks,
@@ -104,15 +234,99 @@ public class MetricStore {
                     pst.setInt(10, row.level());
                     pst.setString(11, row.realm());
                     pst.setString(12, row.gear());
+                    pst.setLong(13, row.essence());
+                    pst.setLong(14, row.xp());
                 });
             }
-            for (Event event : events) {
+            for (Event event : batch.events()) {
                 Database.execute(conn, "INSERT INTO metric_events (time, uuid, kind, zone, detail) VALUES (?, ?, ?, ?, ?)", pst -> {
                     pst.setLong(1, event.time());
                     pst.setString(2, event.uuid().toString());
                     pst.setString(3, event.kind());
                     pst.setString(4, event.zone());
                     pst.setString(5, event.detail());
+                });
+            }
+            for (GauntletRunRow r : batch.runs()) {
+                Database.execute(conn, """
+                        INSERT OR REPLACE INTO gauntlet_runs (run, uuid, started, ended, start_floor, floor, cleared, best_before,
+                            heat, hard_floor, party, end_reason, killer, pot, banked, cores, kills, elite_kills, boss_kills,
+                            fast_clears, best_combo, downs, damage_taken, merchant_spent, boons, relics, pet, charms, prestige,
+                            gear, talents, abilities, infusions)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """, pst -> {
+                    int i = 1;
+                    pst.setString(i++, r.run());
+                    pst.setString(i++, r.uuid().toString());
+                    pst.setLong(i++, r.started());
+                    pst.setLong(i++, r.ended());
+                    pst.setInt(i++, r.startFloor());
+                    pst.setInt(i++, r.floor());
+                    pst.setInt(i++, r.cleared());
+                    pst.setInt(i++, r.bestBefore());
+                    pst.setInt(i++, r.heat());
+                    pst.setInt(i++, r.hardFloor());
+                    pst.setInt(i++, r.party());
+                    pst.setString(i++, r.endReason());
+                    pst.setString(i++, r.killer());
+                    pst.setInt(i++, r.pot());
+                    pst.setInt(i++, r.banked());
+                    pst.setInt(i++, r.cores());
+                    pst.setInt(i++, r.kills());
+                    pst.setInt(i++, r.eliteKills());
+                    pst.setInt(i++, r.bossKills());
+                    pst.setInt(i++, r.fastClears());
+                    pst.setInt(i++, r.bestCombo());
+                    pst.setInt(i++, r.downs());
+                    pst.setDouble(i++, r.damageTaken());
+                    pst.setInt(i++, r.merchantSpent());
+                    pst.setString(i++, r.boons());
+                    pst.setString(i++, r.relics());
+                    pst.setString(i++, r.pet());
+                    pst.setString(i++, r.charms());
+                    pst.setInt(i++, r.prestige());
+                    pst.setString(i++, r.gear());
+                    pst.setString(i++, r.talents());
+                    pst.setString(i++, r.abilities());
+                    pst.setString(i, r.infusions());
+                });
+            }
+            for (Presence p : batch.presence()) {
+                Database.execute(conn, "INSERT OR REPLACE INTO metric_presence (uuid, minute, mode, world, zone, afk) VALUES (?, ?, ?, ?, ?, ?)",
+                        pst -> {
+                            pst.setString(1, p.uuid().toString());
+                            pst.setLong(2, p.minute());
+                            pst.setString(3, p.mode());
+                            pst.setString(4, p.world());
+                            pst.setString(5, p.zone());
+                            pst.setInt(6, p.afk() ? 1 : 0);
+                        });
+            }
+            for (GauntletFloorRow f : batch.floors()) {
+                Database.execute(conn, """
+                        INSERT OR REPLACE INTO gauntlet_floors (run, floor, ended, stat_floor, theme, mutator, boss, secret, party,
+                            heat, mobs, elites, champion, seconds, fast, downs, damage_taken, cleared)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """, pst -> {
+                    int i = 1;
+                    pst.setString(i++, f.run());
+                    pst.setInt(i++, f.floor());
+                    pst.setLong(i++, f.ended());
+                    pst.setInt(i++, f.statFloor());
+                    pst.setString(i++, f.theme());
+                    pst.setString(i++, f.mutator());
+                    pst.setInt(i++, f.boss() ? 1 : 0);
+                    pst.setInt(i++, f.secret() ? 1 : 0);
+                    pst.setInt(i++, f.party());
+                    pst.setInt(i++, f.heat());
+                    pst.setInt(i++, f.mobs());
+                    pst.setInt(i++, f.elites());
+                    pst.setInt(i++, f.champion() ? 1 : 0);
+                    pst.setDouble(i++, f.seconds());
+                    pst.setInt(i++, f.fast() ? 1 : 0);
+                    pst.setInt(i++, f.downs());
+                    pst.setDouble(i++, f.damageTaken());
+                    pst.setInt(i, f.cleared() ? 1 : 0);
                 });
             }
         }));

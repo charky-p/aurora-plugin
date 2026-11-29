@@ -184,6 +184,80 @@ def write_csvs(folder, minutes, events):
     print(f"\nWrote {len(minutes)} minutes and the upgrades to {folder}")
 
 
+def table_exists(conn, name):
+    return conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)).fetchone() is not None
+
+
+def presence_report(db_path, since_ms):
+    """Where players spend their time: online minutes by mode (main game, Gauntlet lobby,
+    run, PvP, duel, spectating, build), how many players, and how much of it was AFK."""
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    if not table_exists(conn, "metric_presence"):
+        conn.close()
+        return
+    rows = conn.execute("SELECT uuid, mode, afk FROM metric_presence WHERE minute * 60000 >= ?", (since_ms,)).fetchall()
+    conn.close()
+    if not rows:
+        print("\nWhere time goes: no presence yet (one row a player a minute, from the plugin with presence)")
+        return
+    by_mode = defaultdict(lambda: [0, 0, set()])
+    for uuid, mode, afk in rows:
+        by_mode[mode][0] += 1
+        by_mode[mode][1] += afk
+        by_mode[mode][2].add(uuid)
+    total = len(rows)
+    print(f"\nWhere time goes ({total} online player-minutes)")
+    print(f"{'Mode':<20}{'Minutes':>9}{'Share':>8}{'AFK':>7}{'Players':>9}")
+    for mode, (minutes, afk, players) in sorted(by_mode.items(), key=lambda kv: -kv[1][0]):
+        print(f"{mode:<20}{minutes:>9}{minutes / total * 100:>7.0f}%{afk / minutes * 100:>6.0f}%{len(players):>9}")
+    main = {u for m, (_, _, p) in by_mode.items() if m == "main" for u in p}
+    gauntlet = {u for m, (_, _, p) in by_mode.items() if m.startswith("gauntlet") for u in p}
+    print(f"Players in the main game {len(main)}, in the Gauntlet {len(gauntlet)}, both {len(main & gauntlet)}")
+
+
+def gauntlet_report(db_path, since_ms):
+    """Runs: how far, how they end and what ends them; floors: how long each theme takes."""
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    if not table_exists(conn, "gauntlet_runs"):
+        conn.close()
+        return
+    runs = conn.execute("SELECT * FROM gauntlet_runs WHERE ended >= ?", (since_ms,)).fetchall()
+    floors = conn.execute("SELECT * FROM gauntlet_floors WHERE ended >= ?", (since_ms,)).fetchall()
+    events = conn.execute("SELECT kind, COUNT(*) AS n FROM metric_events WHERE kind LIKE 'gauntlet_%' AND time >= ? GROUP BY kind",
+                          (since_ms,)).fetchall()
+    conn.close()
+    print(f"\nGauntlet: {len(runs)} player-runs, {len(floors)} floors fought")
+    if runs:
+        cleared = [r["cleared"] for r in runs]
+        print(f"  floors cleared a run: median {median(cleared):.0f}, best {max(cleared)}")
+        print(f"  minutes a run: median {median([(r['ended'] - r['started']) / 60000 for r in runs]):.1f}")
+        print(f"  Shards banked a run: median {median([r['banked'] for r in runs]):.0f}")
+        reasons = defaultdict(int)
+        killers = defaultdict(int)
+        for r in runs:
+            reasons[r["end_reason"]] += 1
+            if r["end_reason"] in ("died", "timed_out") and r["killer"]:
+                killers[r["killer"]] += 1
+        print("  how runs end: " + ", ".join(f"{k} {v}" for k, v in sorted(reasons.items(), key=lambda kv: -kv[1])))
+        if killers:
+            print("  what ends them: " + ", ".join(f"{k} {v}" for k, v in sorted(killers.items(), key=lambda kv: -kv[1])[:8]))
+    if floors:
+        by_theme = defaultdict(list)
+        lost = defaultdict(int)
+        for f in floors:
+            if f["cleared"]:
+                by_theme[f["theme"] or "?"].append(f["seconds"])
+            else:
+                lost[f["theme"] or "?"] += 1
+        print(f"  {'Theme':<20}{'Cleared':>8}{'Median s':>10}{'Runs lost':>11}")
+        for theme in sorted(set(by_theme) | set(lost)):
+            times = by_theme.get(theme, [])
+            print(f"  {theme:<20}{len(times):>8}{fmt(median(times)):>10}{lost.get(theme, 0):>11}")
+    if events:
+        print("  choices and buys: " + ", ".join(f"{e['kind'][9:]} {e['n']}" for e in sorted(events, key=lambda e: -e["n"])))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Report on Aurora's play metrics")
     parser.add_argument("db", nargs="?", default=DEFAULT_DB)
@@ -201,6 +275,14 @@ def main():
     zones = [z for z in read_csv(ZONES_CSV) if z["region"] in released]
     zone_report(minutes, events, zones)
     stop_report(minutes, events, now_ms)
+    presence_report(args.db, since_ms)
+    gauntlet_report(args.db, since_ms)
+    kinds = defaultdict(int)
+    for event in events:
+        if not event["kind"].startswith("gauntlet_"):
+            kinds[event["kind"]] += 1
+    if kinds:
+        print("\nMain game events: " + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1])))
     if args.csv:
         write_csvs(args.csv, minutes, events)
 

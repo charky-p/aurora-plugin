@@ -1,5 +1,6 @@
 package org.charky.aurora.features.gauntlet;
 
+import org.charky.aurora.features.metrics.Metrics;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -65,6 +66,9 @@ final class GauntletTreasure implements Listener {
             return;
         }
         int seconds = (int) data().setting("treasure_seconds", 30);
+        for (Player player : online) {
+            Metrics.event(player, "gauntlet_treasure", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "chests", run.treasure.size()));
+        }
         run.state = GauntletRun.State.TREASURE;
         run.treasureUntil = System.currentTimeMillis() + seconds * 1000L;
         run.sound(Sound.BLOCK_VAULT_OPEN_SHUTTER, 1f, 1f);
@@ -114,6 +118,7 @@ final class GauntletTreasure implements Listener {
         }
         player.playSound(at, Sound.BLOCK_CHEST_OPEN, 1f, 1.2f);
         at.getWorld().spawnParticle(Particle.WAX_OFF, at.clone().add(0.5, 1, 0.5), 20, 0.3, 0.3, 0.3, 0.5);
+        Metrics.event(player, "gauntlet_treasure_chest", "gauntlet", Metrics.kv("run", run.id, "floor", run.floor, "shards", paid));
         run.tell("<gold>" + player.getName() + " <gray>opened a chest <aqua>+" + paid + " Shards"
                 + (run.treasure.isEmpty() ? " <gray>- the vault is empty" : ""));
     }

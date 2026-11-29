@@ -23,6 +23,7 @@ import org.charky.aurora.core.Aurora;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -40,21 +41,28 @@ public class GauntletDuels implements Listener {
     private static final long REQUEST_MS = 30_000;
     private static final int COUNTDOWN_SECONDS = 3;
 
-    private record Request(UUID from, long expires) {
+    // The duel everyone gets without picking one
+    static final String CLASSIC = "classic";
+
+    private record Request(UUID from, long expires, String mode) {
     }
 
     private static final class Duel {
         final UUID a;
         final UUID b;
         final int slot;
+        final GauntletExtras.DuelMode mode;
+        // Blocks placed in a build duel, the only ones that can be broken
+        final java.util.Set<org.bukkit.Location> placed = new HashSet<>();
         boolean fighting;
         long started;
         BukkitTask task;
 
-        Duel(UUID a, UUID b, int slot) {
+        Duel(UUID a, UUID b, int slot, GauntletExtras.DuelMode mode) {
             this.a = a;
             this.b = b;
             this.slot = slot;
+            this.mode = mode;
         }
 
         UUID other(UUID one) {
@@ -101,6 +109,28 @@ public class GauntletDuels implements Listener {
         for (Duel duel : new HashSet<>(duels.values())) finish(duel, null, "the server stopped");
     }
 
+    // ---- Modes ----
+
+    // Every kind of duel, in the file's order
+    List<GauntletExtras.DuelMode> modes() {
+        return List.copyOf(manager.data().extras().duelModes().values());
+    }
+
+    // A kind of duel by id, Classic (or the first) for an unknown one, null with none at all
+    GauntletExtras.DuelMode mode(String id) {
+        Map<String, GauntletExtras.DuelMode> modes = manager.data().extras().duelModes();
+        GauntletExtras.DuelMode mode = id == null ? null : modes.get(id.toLowerCase());
+        if (mode == null) mode = modes.get(CLASSIC);
+        if (mode == null && !modes.isEmpty()) mode = modes.values().iterator().next();
+        return mode;
+    }
+
+    // The kind of duel a challenge waiting for the player is, null without one
+    GauntletExtras.DuelMode challengeMode(Player player) {
+        Request request = requests.get(player.getUniqueId());
+        return request == null || request.expires() < System.currentTimeMillis() ? null : mode(request.mode());
+    }
+
     // ---- Challenges ----
 
     String canDuel(Player player) {
@@ -120,6 +150,11 @@ public class GauntletDuels implements Listener {
 
     // Null if the challenge was sent, otherwise why not
     public String challenge(Player from, Player to) {
+        return challenge(from, to, CLASSIC);
+    }
+
+    // A challenge to one kind of duel. Null if it was sent, otherwise why not
+    public String challenge(Player from, Player to, String modeId) {
         if (to == null) return "That player is not online";
         if (from.equals(to)) return "You can't duel yourself";
         String problem = canDuel(from);
@@ -127,10 +162,13 @@ public class GauntletDuels implements Listener {
         if (canDuel(to) != null) return to.getName() + " can't duel right now";
         String missing = manager.arena().duelMissing();
         if (missing != null) return "Duels are not set up yet (" + missing + ")";
-        requests.put(to.getUniqueId(), new Request(from.getUniqueId(), System.currentTimeMillis() + REQUEST_MS));
-        TextUtils.send(from, "<gray>Duel challenge sent to <white>" + to.getName() + "<gray>, it lasts " + REQUEST_MS / 1000 + " seconds");
+        GauntletExtras.DuelMode mode = mode(modeId);
+        String kind = mode == null ? "" : mode.name() + " <reset><gray>";
+        requests.put(to.getUniqueId(), new Request(from.getUniqueId(), System.currentTimeMillis() + REQUEST_MS,
+                mode == null ? CLASSIC : mode.id()));
+        TextUtils.send(from, "<gray>" + kind + "duel challenge sent to <white>" + to.getName() + "<gray>, it lasts " + REQUEST_MS / 1000 + " seconds");
         TextUtils.send(to, "<red><b>DUEL</b> <white>" + from.getName() + " <gray>(rating " + rating(manager.profile(from))
-                + ") challenges you! <click:run_command:'/gauntlet duel accept'><hover:show_text:'<gray>Fight them'><green><b>[ACCEPT]</b></hover></click> "
+                + ") challenges you to a " + kind + "duel" + (mode == null ? "" : " (" + mode.description() + ")") + "! <click:run_command:'/gauntlet duel accept'><hover:show_text:'<gray>Fight them'><green><b>[ACCEPT]</b></hover></click> "
                 + "<click:run_command:'/gauntlet duel decline'><hover:show_text:'<gray>Not now'><red><b>[DECLINE]</b></hover></click>");
         to.playSound(to.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 0.8f, 1.2f);
         return null;
@@ -146,7 +184,7 @@ public class GauntletDuels implements Listener {
         if (problem != null) return "The duel can't start: " + problem;
         String missing = manager.arena().duelMissing();
         if (missing != null) return "Duels are not set up yet (" + missing + ")";
-        start(from, to);
+        start(from, to, mode(request.mode()));
         return null;
     }
 
@@ -168,15 +206,15 @@ public class GauntletDuels implements Listener {
 
     // ---- The fight ----
 
-    private void start(Player a, Player b) {
+    private void start(Player a, Player b, GauntletExtras.DuelMode mode) {
         GauntletArena arena = manager.arena();
         int slot = arena.claimDuelSlot();
         arena.pasteDuel(slot);
-        Duel duel = new Duel(a.getUniqueId(), b.getUniqueId(), slot);
+        Duel duel = new Duel(a.getUniqueId(), b.getUniqueId(), slot, mode);
         duels.put(duel.a, duel);
         duels.put(duel.b, duel);
-        ready(a, arena.duelSpawn(slot, 1), b);
-        ready(b, arena.duelSpawn(slot, 2), a);
+        ready(a, arena.duelSpawn(slot, 1), b, mode);
+        ready(b, arena.duelSpawn(slot, 2), a, mode);
 
         int[] left = {COUNTDOWN_SECONDS};
         duel.task = plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
@@ -206,14 +244,76 @@ public class GauntletDuels implements Listener {
         }, 20L, 20L);
     }
 
-    private void ready(Player player, Location spawn, Player against) {
+    private void ready(Player player, Location spawn, Player against, GauntletExtras.DuelMode mode) {
         player.closeInventory();
         manager.giveKit(player);
+        if (mode != null) kit(player, mode);
         GauntletPlayers.heal(player);
         if (spawn != null) player.teleport(spawn);
-        player.showTitle(Title.title(TextUtils.parse("<red><b>DUEL"), TextUtils.parse("<gray>vs <white>" + against.getName())));
-        TextUtils.send(player, "<red><b>DUEL</b> <gray>vs <white>" + against.getName() + " <gray>(rating "
-                + rating(manager.profile(against)) + "). <white>/spawn</white> gives up");
+        String kind = mode == null ? "<red><b>DUEL" : mode.name() + " <red><b>DUEL";
+        player.showTitle(Title.title(TextUtils.parse(kind), TextUtils.parse("<gray>vs <white>" + against.getName())));
+        TextUtils.send(player, kind + "</b> <gray>vs <white>" + against.getName() + " <gray>(rating "
+                + rating(manager.profile(against)) + ")" + (mode != null && !mode.ranked() ? " <dark_gray>(unranked)" : "")
+                + ". <white>/spawn</white> gives up");
+    }
+
+    // What a kind of duel changes in the setup: only the bow or the sword (the armour
+    // stays), and the items it hands out on top. Everything goes when the setup comes back
+    private void kit(Player player, GauntletExtras.DuelMode mode) {
+        org.bukkit.inventory.PlayerInventory inventory = player.getInventory();
+        if (!mode.weapons().equals("all")) {
+            boolean kept = false;
+            for (int slot = 0; slot < 36; slot++) {
+                org.bukkit.inventory.ItemStack item = inventory.getItem(slot);
+                if (item == null) continue;
+                String gear = GauntletGear.gearId(item);
+                if (mode.weapons().equals(gear)) kept = true;
+                else inventory.setItem(slot, null);
+            }
+            inventory.setItemInOffHand(null);
+            if (!kept) {
+                GauntletData.Gear gear = manager.data().gear().get(mode.weapons());
+                GauntletProfile profile = manager.profile(player);
+                if (gear != null) {
+                    int level = Math.max(0, profile.level(gear.id()));
+                    org.bukkit.inventory.ItemStack weapon = GauntletGear.build(manager.registry(), gear, manager.data().level(level));
+                    GauntletGear.markRunItem(weapon);
+                    inventory.addItem(weapon);
+                }
+            }
+        }
+        for (Map.Entry<String, Integer> entry : mode.items()) {
+            org.bukkit.inventory.ItemStack item = GauntletCarePackage.lootItem(entry.getKey(), entry.getValue());
+            if (item == null) continue;
+            GauntletGear.markRunItem(item);
+            inventory.addItem(item);
+        }
+    }
+
+    // ---- Build duels ----
+
+    // In a build duel, blocks go down anywhere in the duelists' own arena, past the
+    // rules that stop building everywhere else in the Gauntlet
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlace(org.bukkit.event.block.BlockPlaceEvent event) {
+        Duel duel = duels.get(event.getPlayer().getUniqueId());
+        if (duel == null || duel.mode == null || !duel.mode.build() || !duel.fighting) return;
+        Location at = event.getBlock().getLocation();
+        if (!manager.arena().isInDuelSlot(duel.slot, at)) return;
+        event.setCancelled(false);
+        event.setBuild(true);
+        duel.placed.add(at);
+    }
+
+    // Only blocks placed in the duel can be broken, and they drop nothing
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onBreak(org.bukkit.event.block.BlockBreakEvent event) {
+        Duel duel = duels.get(event.getPlayer().getUniqueId());
+        if (duel == null || duel.mode == null || !duel.mode.build()) return;
+        Location at = event.getBlock().getLocation();
+        if (!duel.placed.remove(at)) return;
+        event.setCancelled(false);
+        event.setDropItems(false);
     }
 
     // The clock ran out: more health left wins, the same is a draw
@@ -240,7 +340,7 @@ public class GauntletDuels implements Listener {
         String result = winner == null
                 ? "<gray>The duel between <white>" + GauntletManager.nameOf(duel.a) + " <gray>and <white>"
                 + GauntletManager.nameOf(duel.b) + " <gray>is a draw, " + how
-                : recordWin(winner, duel.other(winner), how);
+                : recordWin(winner, duel.other(winner), how, duel.mode == null || duel.mode.ranked());
         Location lobby = manager.arena().lobby();
         if (lobby != null && lobby.getWorld() != null) {
             for (Player player : lobby.getWorld().getPlayers()) TextUtils.send(player, result);
@@ -250,12 +350,15 @@ public class GauntletDuels implements Listener {
 
     // The ratings the chess way, wins and losses, the winner's Shards (never twice in a
     // row for beating the same player). The line the lobby is told
-    private String recordWin(UUID winner, UUID loser, String how) {
+    private String recordWin(UUID winner, UUID loser, String how, boolean ranked) {
         GauntletProfile won = manager.profile(winner), lost = manager.profile(loser);
-        int[] after = GauntletElo.after(rating(won), rating(lost), manager.data().setting("duel_k", 32));
+        int[] after = ranked ? GauntletElo.after(rating(won), rating(lost), manager.data().setting("duel_k", 32))
+                : new int[]{rating(won), rating(lost)};
         int gain = after[0] - rating(won);
-        manager.setStat(winner, RATING, after[0]);
-        manager.setStat(loser, RATING, after[1]);
+        if (ranked) {
+            manager.setStat(winner, RATING, after[0]);
+            manager.setStat(loser, RATING, after[1]);
+        }
         manager.addStat(winner, WINS, 1);
         manager.addStat(loser, LOSSES, 1);
         Player winning = Bukkit.getPlayer(winner);
@@ -271,7 +374,7 @@ public class GauntletDuels implements Listener {
         if (winning != null) manager.challenges().add(winning, "pvp_kills", 1);
         manager.weekly().pvpWin(winner);
         return "<gold>" + GauntletManager.nameOf(winner) + " <gray>beat <white>" + GauntletManager.nameOf(loser)
-                + " <gray>in a duel, " + how + " <dark_gray>(" + after[0] + " +" + gain + " / " + after[1] + " -" + gain + ")";
+                + " <gray>in a duel, " + how + (ranked ? " <dark_gray>(" + after[0] + " +" + gain + " / " + after[1] + " -" + gain + ")" : "");
     }
 
     // A duelist's result on screen, then back in the lobby with their setup, and a rematch a click away
@@ -286,7 +389,8 @@ public class GauntletDuels implements Listener {
         if (manager.isHere(player) && lobby != null) player.teleport(lobby);
         manager.giveKit(player);
         String opponent = GauntletManager.nameOf(duel.other(id));
-        TextUtils.send(player, "<gray>Again? <click:run_command:'/gauntlet duel " + opponent + "'><hover:show_text:'<gray>Challenge "
+        String again = opponent + (duel.mode == null ? "" : " " + duel.mode.id());
+        TextUtils.send(player, "<gray>Again? <click:run_command:'/gauntlet duel " + again + "'><hover:show_text:'<gray>Challenge "
                 + opponent + " again'><gold><b>[REMATCH]</b></hover></click>");
     }
 

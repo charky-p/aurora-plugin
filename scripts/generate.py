@@ -737,7 +737,7 @@ _Dumper.add_representer(Quoted, _quoted_representer)
 GUI_SPECIAL = set("BIX ")
 UPGRADES_ACTION = "upgrades:"
 FISHING_ACTION = "fishing:"
-ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents"}       # MenuActions.java
+ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels"}       # MenuActions.java
 EQUIP_SLOTS = {"head", "chest", "legs", "feet", "hand", "off_hand"}
 
 def _drop_ids(entry):
@@ -1248,6 +1248,9 @@ GAUNTLET_HEADER = """# =========================================================
 # pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
+# duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
+#             armour kept), items: [{item, amount}] (on top), build (blocks can be placed and broken),
+#             ranked (changes the rating)}
 # charms: one-run buffs bought with Cores before a run {name, icon, description,
 #         kind: rare_boon | epic_boon | shards | revive, amount, cores}
 # ===========================================================
@@ -1278,6 +1281,7 @@ GAUNTLET_MERCHANT_KINDS = {"heal", "reroll", "boon", "item"}
 GAUNTLET_ABILITY_KINDS = {"dash", "whirl", "javelin", "pound", "rain", "blast", "thunder", "bulwark"}
 GAUNTLET_PET_STATS = {"shards", "damage", "crit", "petregen", "clearheal", "rerollchance"}
 GAUNTLET_RELIC_STATS = {"orb", "refund", "knock", "killheal", "guard", "damage", "dodge", "crit", "shards", "lastbreath"}
+GAUNTLET_DUEL_WEAPONS = {"all", "bow", "sword"}
 GAUNTLET_CHARM_KINDS = {"rare_boon", "epic_boon", "shards", "revive"}
 GAUNTLET_ACHIEVEMENT_STATS = {"kills", "elite_kills", "boss_kills", "hoarders", "fast_clears", "best_combo", "runs",
                               "best", "pvp_kills", "duel_wins", "party_runs", "discovered",
@@ -1304,6 +1308,18 @@ def _setup_item(row, errors):
     if ident.lower() not in ids:
         errors.append(f"gauntlet setup '{row['id']}': the main game has no {kind.lower()} '{ident}'")
     return kind.upper() + "@" + ident.lower()
+
+
+def _gauntlet_loot_items(text, where, errors):
+    """item:amount|item:amount as [{item, amount}], the item as care loot names it."""
+    items = []
+    for part in [p for p in (text or "").split(LIST_SEP) if p.strip()]:
+        item, _, amount = part.strip().rpartition(PART_SEP)
+        if not item or not amount.isdigit():
+            errors.append(f"gauntlet {where}: item '{part}' is not item:amount")
+            continue
+        items.append(OrderedDict(item=item, amount=int(amount)))
+    return items
 
 
 def _gauntlet_loot(text, where, errors):
@@ -1541,11 +1557,21 @@ def gauntlet_text(mobs, cosmetics):
         charms[row["id"]] = OrderedDict(name=row["name"], icon=row["icon"], description=Quoted(row["description"]),
                                         kind=row["kind"], amount=float(row["amount"] or 0), cores=int(row["cores"]))
 
+    duel_modes = OrderedDict()
+    for row in _gauntlet_rows("duel_modes.csv") or []:
+        if row["weapons"] not in GAUNTLET_DUEL_WEAPONS:
+            errors.append(f"gauntlet duel mode '{row['id']}': unknown weapons '{row['weapons']}'")
+        items = _gauntlet_loot_items(row.get("items"), f"duel mode {row['id']}", errors)
+        duel_modes[row["id"]] = OrderedDict(name=row["name"], icon=row["icon"], description=Quoted(row["description"]),
+                                            weapons=row["weapons"], items=items,
+                                            build=(row.get("build") or "").strip().lower() == "yes",
+                                            ranked=(row.get("ranked") or "").strip().lower() == "yes")
+
     data = OrderedDict(floors=floors, gear=gear, levels=levels, boons=boons, care=care, milestones=milestones, setup=setup,
                        talents=talents, mutators=mutators, challenges=challenges, bosses=bosses, perks=perks,
                        affixes=affixes, achievements=achievements, shop=shop, settings=settings, themes=themes,
                        merchant=merchant, abilities=abilities, ability_ranks=ability_ranks, pets=pets, relics=relics,
-                       charms=charms)
+                       charms=charms, duel_modes=duel_modes)
     body = yaml.dump(data, Dumper=_Dumper, sort_keys=False, default_flow_style=False, allow_unicode=True,
                      width=10 ** 6, indent=2)
     return GAUNTLET_HEADER + "\n" + body, len(floors), errors

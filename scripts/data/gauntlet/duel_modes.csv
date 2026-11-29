@@ -1,0 +1,6 @@
+id,name,icon,description,weapons,items,build,ranked
+classic,<white><b>Classic,IRON_SWORD,Your own setup: the ranked duel,all,,no,yes
+build,<gold><b>Build,OAK_PLANKS,Your setup plus blocks to build with,all,OAK_PLANKS:64|COBBLESTONE:64|LADDER:16,yes,no
+bow,<aqua><b>Bow,BOW,Only your bow and a stack of arrows (and your armour),bow,ARROW:64,no,no
+sword,<red><b>Sword,DIAMOND_SWORD,Only your sword (and your armour),sword,,no,no
+op,<light_purple><b>OP,ENCHANTED_GOLDEN_APPLE,Your setup with god apples and totems,all,ENCHANTED_GOLDEN_APPLE:8|TOTEM_OF_UNDYING:2|POTION@STRENGTH:2,no,no

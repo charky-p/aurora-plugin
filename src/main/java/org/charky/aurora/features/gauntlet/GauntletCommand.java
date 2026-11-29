@@ -95,12 +95,12 @@ public class GauntletCommand implements TabExecutor {
     // /gauntlet duel <player>, accept, decline or forfeit
     private String duel(Player player, String[] args) {
         GauntletDuels duels = manager.duels();
-        if (args.length < 2) return "/gauntlet duel <player>, or accept, decline or forfeit";
+        if (args.length < 2) return "/gauntlet duel <player> [mode], or accept, decline or forfeit";
         return switch (args[1].toLowerCase()) {
             case "accept" -> duels.accept(player);
             case "decline" -> duels.decline(player);
             case "forfeit" -> duels.forfeit(player);
-            default -> duels.challenge(player, Bukkit.getPlayerExact(args[1]));
+            default -> duels.challenge(player, Bukkit.getPlayerExact(args[1]), args.length > 2 ? args[2] : GauntletDuels.CLASSIC);
         };
     }
 
@@ -160,6 +160,9 @@ public class GauntletCommand implements TabExecutor {
             List<String> names = new ArrayList<>();
             for (Player online : Bukkit.getOnlinePlayers()) if (!online.equals(sender) && manager.isHere(online)) names.add(online.getName());
             return TextUtils.getCompletions(args[2], names);
+        }
+        if (args.length == 3 && args[0].equalsIgnoreCase("duel")) {
+            return TextUtils.getCompletions(args[2], List.copyOf(manager.data().extras().duelModes().keySet()));
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("duel")) {
             List<String> options = new ArrayList<>(List.of("accept", "decline", "forfeit"));

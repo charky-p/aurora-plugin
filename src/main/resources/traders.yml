@@ -499,3 +499,10 @@ items:
     gui: fishing:cloud_pool
     profession: fisherman
     biome: snow
+
+  gauntlet_duels:
+    display: "<red><b>Duels"
+    entity: VILLAGER
+    gui: gauntlet_duels
+    profession: weaponsmith
+    biome: plains

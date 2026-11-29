@@ -8,8 +8,16 @@ import java.util.Map;
 // The parts of gauntlet.yml for the merchant, weapon abilities, pets, relics and run
 // charms (merchant.csv, abilities.csv, ability_ranks.csv, pets.csv, relics.csv, charms.csv)
 public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> abilities, List<AbilityRank> abilityRanks,
-                             Map<String, Pet> pets, Map<String, Relic> relics, Map<String, Charm> charms) {
-    public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of(), Map.of());
+                             Map<String, Pet> pets, Map<String, Relic> relics, Map<String, Charm> charms,
+                             Map<String, DuelMode> duelModes) {
+    public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of(), Map.of(), Map.of());
+
+    // A kind of duel (duel_modes.csv): weapons is all, bow or sword (only that weapon and
+    // the armour), items are handed out on top (item as care loot names it), build lets
+    // blocks be placed and broken in the arena, ranked changes the rating
+    public record DuelMode(String id, String name, String icon, String description, String weapons,
+                           List<Map.Entry<String, Integer>> items, boolean build, boolean ranked) {
+    }
 
     // A one-run buff bought with Cores before a run (charms.csv): kind is rare_boon,
     // epic_boon, shards (amount percent more) or revive (amount more Second Winds)
@@ -87,7 +95,18 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
         Map<String, Charm> charms = new LinkedHashMap<>();
         section(root, "charms").forEach((id, row) -> charms.put(id, new Charm(id, str(row.get("name")), str(row.get("icon")),
                 str(row.get("description")), str(row.get("kind")), num(row.get("amount")), (int) num(row.get("cores")))));
-        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics, charms);
+        Map<String, DuelMode> duelModes = new LinkedHashMap<>();
+        section(root, "duel_modes").forEach((id, row) -> {
+            List<Map.Entry<String, Integer>> items = new ArrayList<>();
+            if (row.get("items") instanceof List<?> list) {
+                for (Object item : list) {
+                    if (item instanceof Map<?, ?> entry) items.add(Map.entry(str(entry.get("item")), (int) num(entry.get("amount"))));
+                }
+            }
+            duelModes.put(id, new DuelMode(id, str(row.get("name")), str(row.get("icon")), str(row.get("description")),
+                    str(row.get("weapons")), List.copyOf(items), Boolean.TRUE.equals(row.get("build")), Boolean.TRUE.equals(row.get("ranked"))));
+        });
+        return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics, charms, duelModes);
     }
 
     @SuppressWarnings("unchecked")

@@ -50,6 +50,9 @@
 # pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
+# duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
+#             armour kept), items: [{item, amount}] (on top), build (blocks can be placed and broken),
+#             ranked (changes the rating)}
 # charms: one-run buffs bought with Cores before a run {name, icon, description,
 #         kind: rare_boon | epic_boon | shards | revive, amount, cores}
 # ===========================================================
@@ -4368,3 +4371,58 @@ charms:
     kind: epic_boon
     amount: 1.0
     cores: 8
+duel_modes:
+  classic:
+    name: <white><b>Classic
+    icon: IRON_SWORD
+    description: "Your own setup: the ranked duel"
+    weapons: all
+    items: []
+    build: false
+    ranked: true
+  build:
+    name: <gold><b>Build
+    icon: OAK_PLANKS
+    description: "Your setup plus blocks to build with"
+    weapons: all
+    items:
+      - item: OAK_PLANKS
+        amount: 64
+      - item: COBBLESTONE
+        amount: 64
+      - item: LADDER
+        amount: 16
+    build: true
+    ranked: false
+  bow:
+    name: <aqua><b>Bow
+    icon: BOW
+    description: "Only your bow and a stack of arrows (and your armour)"
+    weapons: bow
+    items:
+      - item: ARROW
+        amount: 64
+    build: false
+    ranked: false
+  sword:
+    name: <red><b>Sword
+    icon: DIAMOND_SWORD
+    description: "Only your sword (and your armour)"
+    weapons: sword
+    items: []
+    build: false
+    ranked: false
+  op:
+    name: <light_purple><b>OP
+    icon: ENCHANTED_GOLDEN_APPLE
+    description: "Your setup with god apples and totems"
+    weapons: all
+    items:
+      - item: ENCHANTED_GOLDEN_APPLE
+        amount: 8
+      - item: TOTEM_OF_UNDYING
+        amount: 2
+      - item: POTION@STRENGTH
+        amount: 2
+    build: false
+    ranked: false

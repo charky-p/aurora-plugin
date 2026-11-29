@@ -31,8 +31,10 @@ public class DuelMenu extends PagedMenu {
         List<Supplier<String>> clicks = new ArrayList<>();
         Player challenger = duels.challenger(player);
         if (challenger != null) {
+            GauntletExtras.DuelMode mode = duels.challengeMode(player);
             items.add(button(Material.LIME_DYE, "<green><b>Fight " + challenger.getName(), List.of(
-                    "<gray>They challenged you, rating <gold>" + GauntletDuels.rating(manager.profile(challenger)), "<yellow>Click to accept")));
+                    "<gray>They challenged you, rating <gold>" + GauntletDuels.rating(manager.profile(challenger)),
+                    mode == null ? "" : "<gray>Duel: " + mode.name(), "<yellow>Click to accept")));
             clicks.add(() -> duels.accept(player));
             items.add(button(Material.GRAY_DYE, "<red><b>Decline", List.of("<gray>Click to decline")));
             clicks.add(() -> duels.decline(player));
@@ -41,7 +43,10 @@ public class DuelMenu extends PagedMenu {
             if (other.equals(player) || other.equals(challenger) || duels.canDuel(other) != null) continue;
             items.add(head(other, "<white>" + other.getName(), List.of(
                     "<gray>Rating <gold>" + GauntletDuels.rating(manager.profile(other)), "<yellow>Click to challenge")));
-            clicks.add(() -> duels.challenge(player, other));
+            clicks.add(() -> {
+                new DuelModeMenu(manager, other).open(player);
+                return null;
+            });
         }
         actions = clicks;
         return items;
@@ -62,7 +67,7 @@ public class DuelMenu extends PagedMenu {
         if (problem != null) {
             TextUtils.error(player, problem);
             render(player);
-        } else {
+        } else if (player.getOpenInventory().getTopInventory().getHolder(false) == this) {
             player.closeInventory();
         }
     }

@@ -91,6 +91,7 @@ import org.charky.aurora.features.spawner.SpawnerManager;
 import org.charky.aurora.features.suggestion.SuggestCommand;
 import org.charky.aurora.features.suggestion.SuggestionManager;
 import org.charky.aurora.features.system.SpawnListener;
+import org.charky.aurora.features.gauntlet.DuelMenu;
 import org.charky.aurora.features.gauntlet.ForgeMenu;
 import org.charky.aurora.features.gauntlet.SetupMenu;
 import org.charky.aurora.features.gauntlet.TalentsMenu;
@@ -447,6 +448,11 @@ public class Aurora extends JavaPlugin {
         registry.registerAction("gauntlet_kit", player -> {
             if (gauntletManager.isHere(player)) new SetupMenu(gauntletManager, gauntletRuns).open(player);
             else TextUtils.error(player, "The starting kit is sold in the Gauntlet");
+        });
+        // The Duels trader: everyone free to fight, and the kinds of duel
+        registry.registerAction("gauntlet_duels", player -> {
+            if (gauntletManager.isHere(player)) new DuelMenu(gauntletManager).open(player);
+            else TextUtils.error(player, "Duels are fought in the Gauntlet");
         });
         registry.registerAction("gauntlet_talents", player -> {
             if (gauntletManager.isHere(player)) new TalentsMenu(gauntletManager).open(player);

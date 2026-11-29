@@ -165,3 +165,10 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+
+  camel:
+    name: Camel
+    kind: movement
+    item: SADDLE
+    materials:
+      - "NONE"

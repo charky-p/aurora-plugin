@@ -5,8 +5,8 @@ import org.bukkit.entity.EntityType;
 
 // Every mount, by its id (the perk id without "mount_"): what it spawns as, how it is
 // steered, and its speed and jump from level 0 to its top Speed and Jump levels. The
-// horse is levelled in the zone shops (its saddle is a tool with Gallop and Leap, its
-// armour a look that shows the level), every other mount with Essence in /shop
+// horse and the camel are levelled in the zone shops (their saddles are tools with
+// Gallop, and Leap and armour for the horse), every other mount with Essence in /shop
 enum Mount {
     PIG("pig", EntityType.PIG, Steering.WALK, 0.30, 0.50),
     CHICKEN("chicken", EntityType.CHICKEN, Steering.WALK, 0.26, 0.42),

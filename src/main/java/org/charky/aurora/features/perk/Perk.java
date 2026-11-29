@@ -22,8 +22,8 @@ public enum Perk {
     DOUBLE_JUMP("double_jump", "<green><b>Double Jump", Material.RABBIT_FOOT, 1, 4_000,
             "jump again in mid-air for a second jump, once until you land", true),
     // Mounts are bought once here; their Speed and Jump levels are bought on top with
-    // Essence (MountManager). The horse is the zone shops' now, its perk only remembers
-    // who bought it before
+    // Essence (MountManager). The horse and the camel are the zone shops' now: the horse's
+    // perk remembers who bought it before, the camel's was refunded
     MOUNT_PIG("mount_pig", "<light_purple><b>Pig Mount", Material.CARROT_ON_A_STICK, 1, 1_000,
             "a pig to ride, called with its saddle", true),
     MOUNT_CHICKEN("mount_chicken", "<white><b>Chicken Mount", Material.FEATHER, 1, 1_500,
@@ -33,7 +33,7 @@ public enum Perk {
     MOUNT_MULE("mount_mule", "<#8B5A2B><b>Mule Mount", Material.LEAD, 1, 2_500,
             "a mule, a little quicker than the donkey", true),
     MOUNT_CAMEL("mount_camel", "<yellow><b>Camel Mount", Material.CACTUS, 1, 4_000,
-            "a camel that dashes when you jump", true),
+            "bought in the zone shops from The Dunes now", false),
     MOUNT_STRIDER("mount_strider", "<red><b>Strider Mount", Material.WARPED_FUNGUS_ON_A_STICK, 1, 5_000,
             "a strider that walks on lava", true),
     MOUNT_SKELETON("mount_skeleton", "<gray><b>Skeleton Horse Mount", Material.BONE, 1, 6_000,

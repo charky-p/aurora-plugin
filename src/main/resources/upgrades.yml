@@ -844,6 +844,12 @@ items:
             amount: 48
           - id: ancient_bone
             amount: 32
+      - tool: camel
+        stat: unlock
+        level: "1"
+        cost:
+          - id: ancient_bone
+            amount: 64
 
   temple:
     name: "Sun Temple"
@@ -883,19 +889,19 @@ items:
         level: "7"
         cost:
           - id: ancient_nugget
-            amount: 5
+            amount: 4
       - tool: boots
         stat: protection
         level: "7"
         cost:
           - id: ancient_nugget
-            amount: 5
+            amount: 4
       - tool: shield
         stat: deflection
         level: "7"
         cost:
           - id: ancient_nugget
-            amount: 5
+            amount: 6
       - tool: sword
         stat: sharpness
         level: "5"
@@ -913,7 +919,7 @@ items:
         level: "7"
         cost:
           - id: ancient_nugget
-            amount: 7
+            amount: 6
       - tool: chestplate
         stat: protection
         level: "8"
@@ -937,7 +943,7 @@ items:
         level: "8"
         cost:
           - id: ancient_nugget
-            amount: 11
+            amount: 9
       - tool: sword
         stat: luck
         level: "5"
@@ -961,7 +967,7 @@ items:
         level: "7"
         cost:
           - id: raw_gold
-            amount: 500
+            amount: 480
       - tool: pick
         stat: efficiency
         level: "6"
@@ -979,63 +985,71 @@ items:
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 20
+            amount: 16
       - tool: pick
         stat: efficiency
         level: "7"
         cost:
           - id: raw_gold
-            amount: 1600
+            amount: 1200
       - tool: helmet
         stat: protection
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 24
+            amount: 20
       - tool: chestplate
         stat: protection
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 24
+            amount: 20
       - tool: leggings
         stat: protection
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 24
+            amount: 20
       - tool: bow
         stat: power
         level: "10"
         cost:
           - id: vizier_scroll
-            amount: 32
+            amount: 24
       - tool: boots
         stat: protection
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 40
+            amount: 32
       - tool: shield
         stat: defence
         level: "1"
         cost:
           - id: vizier_scroll
-            amount: 48
+            amount: 40
       - tool: sword
         stat: sharpness
         level: "6"
         cost:
           - id: vizier_scroll
-            amount: 64
+            amount: 48
       - tool: sword
         stat: looting
         level: "3"
         cost:
           - id: raw_gold
-            amount: 2000
+            amount: 1500
           - id: ancient_nugget
-            amount: 62
+            amount: 65
+          - id: vizier_scroll
+            amount: 64
+      - tool: camel
+        stat: mount_speed
+        level: "1"
+        cost:
+          - id: raw_gold
+            amount: 1600
           - id: vizier_scroll
             amount: 80
 
@@ -1053,37 +1067,37 @@ items:
         level: "10"
         cost:
           - id: tomb_dust
-            amount: 1
+            amount: 6
       - tool: chestplate
         stat: protection
         level: "10"
         cost:
           - id: tomb_dust
-            amount: 1
+            amount: 6
       - tool: bow
         stat: power
         level: "11"
         cost:
           - id: tomb_dust
-            amount: 2
+            amount: 7
       - tool: leggings
         stat: protection
         level: "10"
         cost:
           - id: tomb_dust
-            amount: 3
+            amount: 7
       - tool: boots
         stat: protection
         level: "10"
         cost:
           - id: tomb_dust
-            amount: 3
+            amount: 7
       - tool: sword
         stat: sharpness
         level: "7"
         cost:
           - id: tomb_dust
-            amount: 4
+            amount: 9
       - tool: sword
         stat: looting
         level: "4"
@@ -1095,7 +1109,7 @@ items:
         level: "12"
         cost:
           - id: tomb_dust
-            amount: 8
+            amount: 23
       - tool: helmet
         stat: sustenance
         level: "1"
@@ -1119,7 +1133,7 @@ items:
         level: "13"
         cost:
           - id: tomb_dust
-            amount: 12
+            amount: 60
       - tool: boots
         stat: sustenance
         level: "1"
@@ -1143,7 +1157,7 @@ items:
         level: "14"
         cost:
           - id: tomb_dust
-            amount: 16
+            amount: 70
       - tool: chestplate
         stat: thorns
         level: "1"
@@ -1167,15 +1181,15 @@ items:
         level: "15"
         cost:
           - id: tomb_dust
-            amount: 20
+            amount: 81
       - tool: sword
         stat: bloodlust
         level: "2"
         cost:
           - id: tomb_dust
-            amount: 24
+            amount: 81
           - id: guardian_sigil
-            amount: 120
+            amount: 150
           - id: ancient_nugget
             amount: 40
       - tool: sword
@@ -1183,19 +1197,19 @@ items:
         level: "9"
         cost:
           - id: tomb_dust
-            amount: 32
+            amount: 81
       - tool: pick
         stat: efficiency
         level: "8"
         cost:
           - id: tomb_dust
-            amount: 40
+            amount: 81
       - tool: pick
         stat: fortune
         level: "9"
         cost:
           - id: tomb_dust
-            amount: 48
+            amount: 81
           - id: ancient_heart
             amount: 1
       - tool: pick
@@ -1203,7 +1217,7 @@ items:
         level: "9"
         cost:
           - id: tomb_dust
-            amount: 64
+            amount: 81
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1211,7 +1225,7 @@ items:
         level: "9"
         cost:
           - id: tomb_dust
-            amount: 80
+            amount: 81
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1219,7 +1233,7 @@ items:
         level: "10"
         cost:
           - id: tomb_dust
-            amount: 100
+            amount: 81
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1227,9 +1241,15 @@ items:
         level: "11"
         cost:
           - id: tomb_dust
-            amount: 120
+            amount: 81
           - id: ancient_heart
             amount: 1
+      - tool: camel
+        stat: mount_speed
+        level: "2"
+        cost:
+          - id: tomb_dust
+            amount: 81
 
   oak:
     name: "Oak Grove"
@@ -1823,31 +1843,31 @@ items:
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 4000
+            amount: 3200
       - tool: helmet
         stat: protection
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 5000
+            amount: 4000
       - tool: chestplate
         stat: protection
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 5000
+            amount: 4000
       - tool: leggings
         stat: protection
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 5000
+            amount: 4000
       - tool: boots
         stat: protection
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 5000
+            amount: 4000
       - tool: shovel
         stat: unlock
         level: "1"
@@ -1937,31 +1957,31 @@ items:
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 8000
+            amount: 7500
       - tool: pick
         stat: fortune
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 10000
+            amount: 8000
       - tool: pick
         stat: efficiency
         level: "2"
         cost:
           - id: crimson_sand
-            amount: 12000
+            amount: 10000
       - tool: pick
         stat: fortune
         level: "2"
         cost:
           - id: crimson_sand
-            amount: 15000
+            amount: 12000
       - tool: pick
         stat: efficiency
         level: "3"
         cost:
           - id: crimson_sand
-            amount: 16000
+            amount: 15000
       - tool: shovel
         stat: efficiency
         level: "1"
@@ -1991,13 +2011,13 @@ items:
         level: "2"
         cost:
           - id: canyon_sand
-            amount: 120
+            amount: 100
       - tool: sword
         stat: looting
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 20000
+            amount: 16000
           - id: deserter_coin
             amount: 5
           - id: legion_plate
@@ -2006,6 +2026,14 @@ items:
         stat: defence
         level: "1"
         cost:
+          - id: deserter_coin
+            amount: 5
+      - tool: camel
+        stat: mount_speed
+        level: "1"
+        cost:
+          - id: crimson_sand
+            amount: 20000
           - id: deserter_coin
             amount: 5
 
@@ -2133,33 +2161,33 @@ items:
         level: "4"
         cost:
           - id: relic_stone
-            amount: 6000
+            amount: 5000
       - tool: pick
         stat: efficiency
         level: "4"
         cost:
           - id: relic_stone
-            amount: 7500
+            amount: 6400
       - tool: pick
         stat: fortune
         level: "5"
         cost:
           - id: relic_stone
-            amount: 8000
+            amount: 7500
       - tool: pick
         stat: efficiency
         level: "5"
         cost:
           - id: relic_stone
-            amount: 10000
+            amount: 8000
       - tool: sword
         stat: sharpness
         level: "6"
         cost:
           - id: relic_stone
-            amount: 12000
+            amount: 10000
           - id: scarab_shell
-            amount: 640
+            amount: 600
           - id: relic_shard
             amount: 48
       - tool: sword
@@ -2167,25 +2195,33 @@ items:
         level: "7"
         cost:
           - id: scarab_shell
-            amount: 750
+            amount: 640
       - tool: shield
         stat: deflection
         level: "5"
         cost:
           - id: scarab_shell
-            amount: 800
+            amount: 750
       - tool: shield
         stat: deflection
         level: "6"
         cost:
           - id: scarab_shell
-            amount: 1000
+            amount: 800
       - tool: chestplate
         stat: defence
         level: "1"
         cost:
           - id: relic_shard
             amount: 64
+      - tool: camel
+        stat: mount_speed
+        level: "2"
+        cost:
+          - id: relic_stone
+            amount: 12000
+          - id: scarab_shell
+            amount: 1000
 
   catacombs:
     name: "Catacombs"
@@ -2201,37 +2237,37 @@ items:
         level: "6"
         cost:
           - id: eternal_soul
-            amount: 40
+            amount: 32
       - tool: chestplate
         stat: protection
         level: "6"
         cost:
           - id: eternal_soul
-            amount: 40
+            amount: 32
       - tool: leggings
         stat: protection
         level: "6"
         cost:
           - id: eternal_soul
-            amount: 40
+            amount: 32
       - tool: boots
         stat: protection
         level: "6"
         cost:
           - id: eternal_soul
-            amount: 40
+            amount: 32
       - tool: sword
         stat: sharpness
         level: "8"
         cost:
           - id: eternal_soul
-            amount: 48
+            amount: 40
       - tool: shield
         stat: deflection
         level: "7"
         cost:
           - id: eternal_soul
-            amount: 64
+            amount: 48
       - tool: helmet
         stat: protection
         level: "7"
@@ -2273,7 +2309,7 @@ items:
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 80
+            amount: 64
           - id: royal_seal
             amount: 100
       - tool: chestplate
@@ -2281,7 +2317,7 @@ items:
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 80
+            amount: 64
           - id: royal_seal
             amount: 100
       - tool: leggings
@@ -2289,7 +2325,7 @@ items:
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 80
+            amount: 64
           - id: royal_seal
             amount: 100
       - tool: boots
@@ -2297,7 +2333,7 @@ items:
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 80
+            amount: 64
           - id: royal_seal
             amount: 100
       - tool: pick
@@ -2305,37 +2341,37 @@ items:
         level: "6"
         cost:
           - id: ossuary_bone
-            amount: 3200
+            amount: 3000
       - tool: pick
         stat: fortune
         level: "7"
         cost:
           - id: ossuary_bone
-            amount: 4800
+            amount: 4000
       - tool: pick
         stat: efficiency
         level: "6"
         cost:
           - id: ossuary_bone
-            amount: 6000
+            amount: 5000
       - tool: pick
         stat: fortune
         level: "8"
         cost:
           - id: ossuary_bone
-            amount: 6400
+            amount: 6000
       - tool: pick
         stat: efficiency
         level: "7"
         cost:
           - id: ossuary_bone
-            amount: 8000
+            amount: 7500
       - tool: sword
         stat: sharpness
         level: "10"
         cost:
           - id: ossuary_bone
-            amount: 10000
+            amount: 8000
           - id: eternal_soul
             amount: 100
           - id: royal_seal
@@ -2364,6 +2400,14 @@ items:
         cost:
           - id: royal_seal
             amount: 150
+      - tool: camel
+        stat: mount_speed
+        level: "3"
+        cost:
+          - id: ossuary_bone
+            amount: 10000
+          - id: eternal_soul
+            amount: 200
 
   sanctuary:
     name: "Sanctuary of the Sun"
@@ -2538,6 +2582,12 @@ items:
         cost:
           - id: sphinx_claw
             amount: 32
+      - tool: camel
+        stat: mount_speed
+        level: "4"
+        cost:
+          - id: anubite_mark
+            amount: 80
 
   jungle:
     name: "Jungle Floor"
@@ -5351,31 +5401,31 @@ items:
         level: "1"
         cost:
           - id: basalt
-            amount: 32000
+            amount: 30000
       - tool: helmet
         stat: protection
         level: "1"
         cost:
           - id: basalt
-            amount: 40000
+            amount: 32000
       - tool: chestplate
         stat: protection
         level: "1"
         cost:
           - id: basalt
-            amount: 40000
+            amount: 32000
       - tool: leggings
         stat: protection
         level: "1"
         cost:
           - id: basalt
-            amount: 40000
+            amount: 32000
       - tool: boots
         stat: protection
         level: "1"
         cost:
           - id: basalt
-            amount: 40000
+            amount: 32000
       - tool: helmet
         stat: protection
         level: "2"
@@ -5411,31 +5461,31 @@ items:
         level: "1"
         cost:
           - id: sobek_sigil
-            amount: 150
+            amount: 120
       - tool: helmet
         stat: protection
         level: "3"
         cost:
           - id: sobek_sigil
-            amount: 160
+            amount: 150
       - tool: chestplate
         stat: protection
         level: "3"
         cost:
           - id: sobek_sigil
-            amount: 160
+            amount: 150
       - tool: leggings
         stat: protection
         level: "3"
         cost:
           - id: sobek_sigil
-            amount: 160
+            amount: 150
       - tool: boots
         stat: protection
         level: "3"
         cost:
           - id: sobek_sigil
-            amount: 160
+            amount: 150
       - tool: sword
         stat: looting
         level: "1"
@@ -5453,31 +5503,31 @@ items:
         level: "1"
         cost:
           - id: basalt
-            amount: 75000
+            amount: 64000
       - tool: pick
         stat: fortune
         level: "2"
         cost:
           - id: basalt
-            amount: 80000
+            amount: 75000
       - tool: pick
         stat: efficiency
         level: "1"
         cost:
           - id: basalt
-            amount: 100000
+            amount: 80000
       - tool: pick
         stat: fortune
         level: "3"
         cost:
           - id: basalt
-            amount: 120000
+            amount: 100000
       - tool: pick
         stat: efficiency
         level: "2"
         cost:
           - id: basalt
-            amount: 150000
+            amount: 120000
       - tool: sword
         stat: sharpness
         level: "4"
@@ -5487,55 +5537,63 @@ items:
           - id: anubis_sigil
             amount: 320
           - id: sobek_sigil
-            amount: 200
+            amount: 160
           - id: osiris_sigil
-            amount: 320
+            amount: 300
       - tool: shield
         stat: deflection
         level: "2"
         cost:
           - id: sobek_sigil
-            amount: 250
+            amount: 200
       - tool: shield
         stat: deflection
         level: "3"
         cost:
           - id: sobek_sigil
-            amount: 300
+            amount: 250
       - tool: shovel
         stat: efficiency
+        level: "1"
+        cost:
+          - id: basalt
+            amount: 150000
+      - tool: shovel
+        stat: fortune
         level: "1"
         cost:
           - id: basalt
             amount: 160000
       - tool: shovel
-        stat: fortune
-        level: "1"
+        stat: efficiency
+        level: "2"
         cost:
           - id: basalt
             amount: 200000
       - tool: shovel
-        stat: efficiency
+        stat: fortune
         level: "2"
         cost:
           - id: basalt
             amount: 250000
       - tool: shovel
-        stat: fortune
-        level: "2"
-        cost:
-          - id: basalt
-            amount: 300000
-      - tool: shovel
         stat: efficiency
         level: "3"
         cost:
           - id: basalt
-            amount: 320000
+            amount: 300000
       - tool: boots
         stat: defence
         level: "1"
         cost:
+          - id: sobek_sigil
+            amount: 300
+      - tool: camel
+        stat: mount_speed
+        level: "1"
+        cost:
+          - id: basalt
+            amount: 320000
           - id: sobek_sigil
             amount: 320
 
@@ -5583,31 +5641,31 @@ items:
         level: "4"
         cost:
           - id: maat_sigil
-            amount: 100
+            amount: 80
       - tool: helmet
         stat: protection
         level: "5"
         cost:
           - id: maat_sigil
-            amount: 120
+            amount: 100
       - tool: chestplate
         stat: protection
         level: "5"
         cost:
           - id: maat_sigil
-            amount: 120
+            amount: 100
       - tool: leggings
         stat: protection
         level: "5"
         cost:
           - id: maat_sigil
-            amount: 120
+            amount: 100
       - tool: boots
         stat: protection
         level: "5"
         cost:
           - id: maat_sigil
-            amount: 120
+            amount: 100
       - tool: sword
         stat: looting
         level: "2"
@@ -5627,7 +5685,7 @@ items:
           - id: thoth_sigil
             amount: 120
           - id: maat_sigil
-            amount: 150
+            amount: 120
           - id: horus_sigil
             amount: 500
       - tool: chestplate
@@ -5637,7 +5695,7 @@ items:
           - id: thoth_sigil
             amount: 120
           - id: maat_sigil
-            amount: 150
+            amount: 120
           - id: horus_sigil
             amount: 500
       - tool: leggings
@@ -5647,7 +5705,7 @@ items:
           - id: thoth_sigil
             amount: 120
           - id: maat_sigil
-            amount: 150
+            amount: 120
           - id: horus_sigil
             amount: 500
       - tool: boots
@@ -5657,7 +5715,7 @@ items:
           - id: thoth_sigil
             amount: 120
           - id: maat_sigil
-            amount: 150
+            amount: 120
           - id: horus_sigil
             amount: 500
       - tool: pick
@@ -5665,39 +5723,39 @@ items:
         level: "4"
         cost:
           - id: scale_gold
-            amount: 100000
+            amount: 80000
       - tool: pick
         stat: fortune
         level: "5"
         cost:
           - id: scale_gold
-            amount: 120000
+            amount: 100000
       - tool: pick
         stat: efficiency
         level: "3"
         cost:
           - id: scale_gold
-            amount: 150000
+            amount: 120000
       - tool: pick
         stat: fortune
         level: "6"
         cost:
           - id: scale_gold
-            amount: 160000
+            amount: 150000
       - tool: pick
         stat: efficiency
         level: "4"
         cost:
           - id: scale_gold
-            amount: 200000
+            amount: 160000
       - tool: sword
         stat: sharpness
         level: "7"
         cost:
           - id: scale_gold
-            amount: 250000
+            amount: 200000
           - id: thoth_sigil
-            amount: 200
+            amount: 160
           - id: maat_sigil
             amount: 160
           - id: horus_sigil
@@ -5713,17 +5771,25 @@ items:
         level: "5"
         cost:
           - id: maat_sigil
-            amount: 250
+            amount: 200
       - tool: shield
         stat: deflection
         level: "6"
         cost:
           - id: maat_sigil
-            amount: 300
+            amount: 250
       - tool: helmet
         stat: defence
         level: "1"
         cost:
+          - id: maat_sigil
+            amount: 300
+      - tool: camel
+        stat: mount_speed
+        level: "2"
+        cost:
+          - id: scale_gold
+            amount: 250000
           - id: maat_sigil
             amount: 320
 
@@ -5741,31 +5807,31 @@ items:
         level: "6"
         cost:
           - id: sekhmet_sigil
-            amount: 48
+            amount: 40
       - tool: chestplate
         stat: protection
         level: "6"
         cost:
           - id: sekhmet_sigil
-            amount: 48
+            amount: 40
       - tool: leggings
         stat: protection
         level: "6"
         cost:
           - id: sekhmet_sigil
-            amount: 48
+            amount: 40
       - tool: boots
         stat: protection
         level: "6"
         cost:
           - id: sekhmet_sigil
-            amount: 48
+            amount: 40
       - tool: sword
         stat: sharpness
         level: "9"
         cost:
           - id: sekhmet_sigil
-            amount: 64
+            amount: 48
       - tool: shield
         stat: deflection
         level: "7"
@@ -5813,7 +5879,7 @@ items:
         level: "1"
         cost:
           - id: sekhmet_sigil
-            amount: 80
+            amount: 64
           - id: ptah_sigil
             amount: 80
           - id: khnum_sigil
@@ -5823,7 +5889,7 @@ items:
         level: "1"
         cost:
           - id: sekhmet_sigil
-            amount: 80
+            amount: 64
           - id: ptah_sigil
             amount: 80
           - id: khnum_sigil
@@ -5833,7 +5899,7 @@ items:
         level: "1"
         cost:
           - id: sekhmet_sigil
-            amount: 80
+            amount: 64
           - id: ptah_sigil
             amount: 80
           - id: khnum_sigil
@@ -5843,7 +5909,7 @@ items:
         level: "1"
         cost:
           - id: sekhmet_sigil
-            amount: 80
+            amount: 64
           - id: ptah_sigil
             amount: 80
           - id: khnum_sigil
@@ -5853,37 +5919,37 @@ items:
         level: "7"
         cost:
           - id: solar_slag
-            amount: 80000
+            amount: 75000
       - tool: pick
         stat: fortune
         level: "8"
         cost:
           - id: solar_slag
-            amount: 100000
+            amount: 80000
       - tool: pick
         stat: efficiency
         level: "5"
         cost:
           - id: solar_slag
-            amount: 120000
+            amount: 100000
       - tool: pick
         stat: fortune
         level: "9"
         cost:
           - id: solar_slag
-            amount: 150000
+            amount: 120000
       - tool: pick
         stat: efficiency
         level: "6"
         cost:
           - id: solar_slag
-            amount: 160000
+            amount: 150000
       - tool: sword
         stat: sharpness
         level: "11"
         cost:
           - id: solar_slag
-            amount: 200000
+            amount: 160000
           - id: sekhmet_sigil
             amount: 100
           - id: ptah_sigil
@@ -5901,17 +5967,25 @@ items:
         level: "8"
         cost:
           - id: ptah_sigil
-            amount: 150
+            amount: 120
       - tool: shield
         stat: deflection
         level: "9"
         cost:
           - id: ptah_sigil
-            amount: 160
+            amount: 150
       - tool: chestplate
         stat: defence
         level: "1"
         cost:
+          - id: ptah_sigil
+            amount: 160
+      - tool: camel
+        stat: mount_speed
+        level: "3"
+        cost:
+          - id: solar_slag
+            amount: 200000
           - id: ptah_sigil
             amount: 200
 
@@ -5959,31 +6033,31 @@ items:
         level: "10"
         cost:
           - id: apep_sigil
-            amount: 48
+            amount: 40
       - tool: helmet
         stat: protection
         level: "9"
         cost:
           - id: apep_sigil
-            amount: 64
+            amount: 48
       - tool: chestplate
         stat: protection
         level: "9"
         cost:
           - id: apep_sigil
-            amount: 64
+            amount: 48
       - tool: leggings
         stat: protection
         level: "9"
         cost:
           - id: apep_sigil
-            amount: 64
+            amount: 48
       - tool: boots
         stat: protection
         level: "9"
         cost:
           - id: apep_sigil
-            amount: 64
+            amount: 48
       - tool: sword
         stat: looting
         level: "4"
@@ -6003,7 +6077,7 @@ items:
           - id: set_sigil
             amount: 64
           - id: apep_sigil
-            amount: 80
+            amount: 64
           - id: nephthys_sigil
             amount: 250
       - tool: chestplate
@@ -6013,7 +6087,7 @@ items:
           - id: set_sigil
             amount: 64
           - id: apep_sigil
-            amount: 80
+            amount: 64
           - id: nephthys_sigil
             amount: 250
       - tool: leggings
@@ -6023,7 +6097,7 @@ items:
           - id: set_sigil
             amount: 64
           - id: apep_sigil
-            amount: 80
+            amount: 64
           - id: nephthys_sigil
             amount: 250
       - tool: boots
@@ -6033,7 +6107,7 @@ items:
           - id: set_sigil
             amount: 64
           - id: apep_sigil
-            amount: 80
+            amount: 64
           - id: nephthys_sigil
             amount: 250
       - tool: pick
@@ -6041,31 +6115,31 @@ items:
         level: "10"
         cost:
           - id: nightstone
-            amount: 80000
+            amount: 64000
       - tool: pick
         stat: fortune
         level: "11"
         cost:
           - id: nightstone
-            amount: 100000
+            amount: 80000
       - tool: pick
         stat: efficiency
         level: "7"
         cost:
           - id: nightstone
-            amount: 120000
+            amount: 100000
       - tool: pick
         stat: fortune
         level: "12"
         cost:
           - id: nightstone
-            amount: 150000
+            amount: 120000
       - tool: pick
         stat: efficiency
         level: "8"
         cost:
           - id: nightstone
-            amount: 160000
+            amount: 150000
           - id: sol_heart
             amount: 1
       - tool: sword
@@ -6073,11 +6147,11 @@ items:
         level: "1"
         cost:
           - id: nightstone
-            amount: 200000
+            amount: 160000
           - id: set_sigil
             amount: 80
           - id: apep_sigil
-            amount: 100
+            amount: 80
           - id: nephthys_sigil
             amount: 300
           - id: sol_heart
@@ -6095,7 +6169,7 @@ items:
         level: "11"
         cost:
           - id: apep_sigil
-            amount: 120
+            amount: 100
           - id: sol_heart
             amount: 1
       - tool: shield
@@ -6103,13 +6177,21 @@ items:
         level: "12"
         cost:
           - id: apep_sigil
-            amount: 150
+            amount: 120
           - id: sol_heart
             amount: 1
       - tool: leggings
         stat: defence
         level: "1"
         cost:
+          - id: apep_sigil
+            amount: 150
+      - tool: camel
+        stat: mount_speed
+        level: "4"
+        cost:
+          - id: nightstone
+            amount: 200000
           - id: apep_sigil
             amount: 160
 

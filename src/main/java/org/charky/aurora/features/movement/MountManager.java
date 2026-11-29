@@ -50,10 +50,11 @@ import java.util.Map;
 import java.util.UUID;
 
 // Mounts. Right clicking a mount's saddle puts you on it, getting off (shift) makes it
-// vanish. The horse is part of the main progression: bought at the Oak Grove and
-// levelled in the zone shops of Verdant Groves and the overworld regions after it, its
-// saddle a tool with Gallop (speed) and Leap (jump), its armour (leather to netherite)
-// showing how far it has come. Every other mount is bought in /shop with Essence, then
+// vanish. The horse and the camel are part of the main progression: the horse bought at
+// the Oak Grove and levelled in the zone shops of Verdant Groves and the overworld
+// regions after it, its saddle a tool with Gallop (speed) and Leap (jump), its armour
+// (leather to netherite) showing how far it has come; the camel bought at The Dunes and
+// given Gallop through Dunesworld (camels wear no armour). Every other mount is bought in /shop with Essence, then
 // levelled there with Essence too: Speed (10 levels) and, for the horse kind, Jump (5).
 // The horse, donkey, mule, skeleton and zombie horse, camel and happy ghast steer the
 // vanilla way; the pig, chicken and strider walk where you look, the phantom flies
@@ -62,6 +63,13 @@ public class MountManager implements Listener {
     private static final String ITEM_PREFIX = "mount_";
     public static final String HORSE_TOOL = "horse";
     private static final String HORSE_REALM = "verdant";
+    // The mounts that are zone shop tools, by tool id, and the zone that sells them
+    private record ToolMount(Mount mount, String shop) {
+    }
+
+    private static final Map<String, ToolMount> TOOL_MOUNTS = Map.of(
+            HORSE_TOOL, new ToolMount(Mount.HORSE, "the Oak Grove"),
+            "camel", new ToolMount(Mount.CAMEL, "The Dunes"));
     private static final double JUMP = 0.45;
     // The phantom rises and sinks this fast with jump held, or flying backwards
     private static final double PHANTOM_CLIMB = 0.4;
@@ -155,8 +163,9 @@ public class MountManager implements Listener {
         return null;
     }
 
-    // Mounts bought before levels: level 2 and 3 become 3 and 6 Speed levels, and
-    // whoever bought the horse with Essence has it unlocked in the zone shops' progression
+    // Mounts bought before levels: level 2 and 3 become 3 and 6 Speed levels, whoever
+    // bought the horse with Essence has it unlocked in the zone shops' progression, and
+    // whoever bought the camel with Essence has that Essence back
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
@@ -175,6 +184,27 @@ public class MountManager implements Listener {
             perks.setRaw(uuid, key(Perk.MOUNT_HORSE, "moved"), 1);
             TextUtils.send(player, "<gold>Your horse is now part of the zone shops: level it at the Verdant Groves traders and beyond");
         }
+        refundCamel(player);
+    }
+
+    // The Essence camel and every Speed level bought for it, back as Essence; Speed levels
+    // its old perk levels turned into were free and are not paid back. Tried again next
+    // join while the profile is still loading
+    private void refundCamel(Player player) {
+        int level = perks.level(player, Perk.MOUNT_CAMEL);
+        PlayerData data = players.get(player);
+        if (level == 0 || data == null) return;
+        UUID uuid = player.getUniqueId();
+        int refund = 0;
+        for (int l = 1; l <= level; l++) refund += Perk.MOUNT_CAMEL.cost(l);
+        for (int l = (level - 1) * 3 + 1; l <= speedLevel(player, Perk.MOUNT_CAMEL); l++) refund += price(Perk.MOUNT_CAMEL, "speed", l);
+        perks.setRaw(uuid, Perk.MOUNT_CAMEL.id(), 0);
+        perks.setRaw(uuid, key(Perk.MOUNT_CAMEL, "speed"), 0);
+        data.addEssence(refund);
+        Metrics.essence(player, refund, "refund");
+        Metrics.event(player, "mount_refund", Metrics.kv("mount", "camel", "essence", refund));
+        TextUtils.send(player, "<gold>The camel is sold at The Dunes now: your <aqua>" + refund
+                + " Essence</aqua> <gold>for it is back");
     }
 
     // ---- Riding ----
@@ -184,15 +214,17 @@ public class MountManager implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         ItemStack item = event.getItem();
         String id = DataRegistry.itemId(item);
-        boolean horseTool = HORSE_TOOL.equals(ToolManager.toolId(item));
-        if (!horseTool && (id == null || !id.startsWith(ITEM_PREFIX))) return;
+        String tool = ToolManager.toolId(item);
+        // The old Essence horse and camel saddles ride the progression ones too
+        if (tool == null && id != null && id.startsWith(ITEM_PREFIX)) tool = id.substring(ITEM_PREFIX.length());
+        boolean toolMount = TOOL_MOUNTS.containsKey(tool);
+        if (!toolMount && (id == null || !id.startsWith(ITEM_PREFIX))) return;
         event.setCancelled(true);
 
         Player player = event.getPlayer();
         if (player.isInsideVehicle()) return;
-        // The old Essence horse saddle rides the progression horse too
-        if (horseTool || (ITEM_PREFIX + HORSE_TOOL).equals(id)) {
-            rideHorse(player);
+        if (toolMount) {
+            rideTool(player, tool);
             return;
         }
         Perk perk = Perk.byId(id);
@@ -205,17 +237,18 @@ public class MountManager implements Listener {
         summon(player, mount, speedLevel(player, perk), jumpLevel(player, perk), mount.nautilusArmour(speedLevel(player, perk)));
     }
 
-    // The horse at the Gallop, Leap and armour its owner has where they stand
-    private void rideHorse(Player player) {
+    // A zone shop mount at the Gallop, Leap and armour its owner has where they stand
+    private void rideTool(Player player, String tool) {
         UUID uuid = player.getUniqueId();
-        if (tools == null || !tools.owns(uuid, HORSE_TOOL)) {
-            TextUtils.error(player, "Buy the horse at the Oak Grove first");
+        ToolMount ride = TOOL_MOUNTS.get(tool);
+        if (tools == null || !tools.owns(uuid, tool)) {
+            TextUtils.error(player, "Buy the " + tool + " at " + ride.shop() + " first");
             return;
         }
         Realm realm = tools.realmOf(player);
-        Map<String, Integer> stats = realm == null ? Map.of() : tools.effective(uuid, realm, HORSE_TOOL);
+        Map<String, Integer> stats = realm == null ? Map.of() : tools.effective(uuid, realm, tool);
         int armour = Math.clamp(stats.getOrDefault("material", 0), 0, HORSE_ARMOUR.size() - 1);
-        summon(player, Mount.HORSE, stats.getOrDefault("mount_speed", 0), stats.getOrDefault("mount_jump", 0),
+        summon(player, ride.mount(), stats.getOrDefault("mount_speed", 0), stats.getOrDefault("mount_jump", 0),
                 HORSE_ARMOUR.get(armour) == Material.AIR ? null : HORSE_ARMOUR.get(armour));
     }
 

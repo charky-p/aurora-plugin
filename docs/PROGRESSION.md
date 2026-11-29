@@ -254,7 +254,7 @@ After any data change: `python scripts/balance/collection_tiers.py --write`, `py
 
 ## 6. Known gaps
 
-- **Only Gormak the Eternal has phases.** The Marsh Hydra charges and lobs sludge, Arachne webs, vanishes and calls her brood; every other boss is a strong mob summoned by its key.
+- **Boss phases.** Gormak the Eternal, the Marsh Hydra and Arachne have code of their own. Every other key boss listed in `scripts/data/mobs/boss_phases.csv` (generated into `boss_phases.yml`) fights in phases with the Gauntlet bosses' abilities: below two thirds and a third of its health it calls adds of its minion and gains that phase's abilities, phase 3 with 70% cooldowns. The Elder Treant slams and summons Sapling Zombees, then drops poison pools, then pulls; the Sky King charges and volleys, then leaps, then calls meteors, with Royal Guards. A key boss in neither is a strong mob with a boss bar.
 - **The regions after the first three have only been priced**, not played. Their mob stats and densities come from the model.
 - **The mace's smash is not in the model**, so the Cloud Isles' mob prices assume sword hits.
 - **The Caverns do not exist yet**: the Overworld Core gives the `caverns` tag and nothing opens with it.

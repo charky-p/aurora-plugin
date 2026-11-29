@@ -962,6 +962,51 @@ def earlier_zones(zones, regions):
     return result
 
 
+BOSS_PHASES_HEADER = """# ===========================================================
+# AURORA BOSS PHASES - generated from data/mobs/boss_phases.csv
+# ===========================================================
+# Abilities for the main game's key bosses that have none of their own in code (Gormak,
+# the Hydra and Arachne do), the same ones the Gauntlet's bosses use. Below two thirds
+# of its health a boss is in phase 2, below a third in phase 3: each time it calls adds
+# of its minion and gains the abilities of that phase, and phase 3's cooldowns are 70%.
+# [boss mob id]:
+#   minion: sapling_zombee (the mob it calls, from the spawner it was summoned at)
+#   adds: 2 (how many at each phase)
+#   abilities: [{type: slam, cooldown: 12, phase: 1}, ...]
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+"""
+
+
+def boss_phases_text(mob_ids):
+    """boss_phases.yml as text, its boss count and any errors; None without the csv."""
+    path = data_path("boss_phases.csv")
+    if not os.path.exists(path):
+        return None, 0, []
+    errors = []
+    lines = [BOSS_PHASES_HEADER, "items:"]
+    rows = read_rows(path) or []
+    for row in rows:
+        boss = row["id"].strip()
+        if mob_ids and boss not in mob_ids:
+            errors.append(f"boss phases: no mob '{boss}'")
+        minion = (row.get("minion") or "").strip()
+        if minion and mob_ids and minion not in mob_ids:
+            errors.append(f"boss phases '{boss}': no minion '{minion}'")
+        lines.append(f"  {boss}:")
+        lines.append(f"    minion: {minion}")
+        lines.append(f"    adds: {int(row.get('adds') or 0)}")
+        lines.append("    abilities:")
+        for phase, column in ((1, "abilities"), (2, "phase2"), (3, "phase3")):
+            for part in split_ids(row.get(column)):
+                kind, _, cooldown = part.partition(":")
+                if kind not in GAUNTLET_BOSS_ABILITIES:
+                    errors.append(f"boss phases '{boss}': unknown ability '{kind}'")
+                lines.append(f"      - {{type: {kind}, cooldown: {int(cooldown or 10)}, phase: {phase}}}")
+    return "\n".join(lines) + "\n", len(rows), errors
+
+
 def split_ids(column):
     """A pipe separated CSV column (oak_log|tin) as a list of ids, empty for a blank one."""
     return [part.strip() for part in (column or "").split("|") if part.strip()]
@@ -1477,6 +1522,20 @@ def main(check_only=False):
         errors.append(f"upgrades: {exc}")
     if text is not None:
         write_generated("upgrades.yml", text, count, check_only, changed)
+
+    # The main game's key bosses' phases and abilities
+    try:
+        mob_ids = set()
+        for name, items in built.items():
+            if name.startswith("mobs_"):
+                mob_ids |= set(items)
+        text, count, phase_errors = boss_phases_text(mob_ids)
+        errors += phase_errors
+    except Exception as exc:
+        text, count = None, 0
+        errors.append(f"boss phases: {exc}")
+    if text is not None:
+        write_generated("boss_phases.yml", text, count, check_only, changed)
 
     # Fishing's spots, fish and rod, priced by scripts/balance/fishing_prices.py
     try:

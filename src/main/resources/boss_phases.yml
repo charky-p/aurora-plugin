@@ -1,0 +1,32 @@
+# ===========================================================
+# AURORA BOSS PHASES - generated from data/mobs/boss_phases.csv
+# ===========================================================
+# Abilities for the main game's key bosses that have none of their own in code (Gormak,
+# the Hydra and Arachne do), the same ones the Gauntlet's bosses use. Below two thirds
+# of its health a boss is in phase 2, below a third in phase 3: each time it calls adds
+# of its minion and gains the abilities of that phase, and phase 3's cooldowns are 70%.
+# [boss mob id]:
+#   minion: sapling_zombee (the mob it calls, from the spawner it was summoned at)
+#   adds: 2 (how many at each phase)
+#   abilities: [{type: slam, cooldown: 12, phase: 1}, ...]
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  elder_treant:
+    minion: sapling_zombee
+    adds: 2
+    abilities:
+      - {type: slam, cooldown: 12, phase: 1}
+      - {type: summon, cooldown: 20, phase: 1}
+      - {type: pools, cooldown: 14, phase: 2}
+      - {type: pull, cooldown: 13, phase: 3}
+  sky_king:
+    minion: royal_guard
+    adds: 2
+    abilities:
+      - {type: charge, cooldown: 9, phase: 1}
+      - {type: volley, cooldown: 11, phase: 1}
+      - {type: leap, cooldown: 12, phase: 2}
+      - {type: meteor, cooldown: 12, phase: 3}

@@ -51,7 +51,9 @@ public class BossManager implements Listener {
         if (GormakEternal.BOSS_ID.equalsIgnoreCase(mobId)) return new GormakEternal(plugin);
         if (MarshHydra.BOSS_ID.equalsIgnoreCase(mobId)) return new MarshHydra(plugin);
         if (Arachne.BOSS_ID.equalsIgnoreCase(mobId)) return new Arachne(plugin);
-        return BossAbilities.NONE;
+        // Any other key boss listed in boss_phases.yml fights in phases
+        PhasedBoss phased = PhasedBoss.load(plugin, mobId);
+        return phased != null ? phased : BossAbilities.NONE;
     }
 
     // Before CombatListener, so a refused hit never reaches the boss's health

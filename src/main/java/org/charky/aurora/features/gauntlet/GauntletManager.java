@@ -62,6 +62,7 @@ public class GauntletManager {
     // What adds to a player's run stats beside their boons and gear: talents, pets,
     // relics, prestige. Each says how much it adds to a stat, see extra()
     private final List<BonusSource> bonusSources = new ArrayList<>();
+    private final GauntletPrestige prestige;
     private int ticks;
 
     public GauntletManager(Aurora plugin, Database db, GauntletStore store, PlayerManager players,
@@ -79,6 +80,11 @@ public class GauntletManager {
         this.daily = new GauntletDaily(this, plugin.getDataFolder(), plugin.getLogger());
         profiles.putAll(store.loadAll());
         addBonusSource((player, stat) -> talentTotal(profile(player), stat));
+        this.prestige = new GauntletPrestige(this);
+    }
+
+    GauntletPrestige prestige() {
+        return prestige;
     }
 
     // A talent's stat added up over its levels
@@ -407,6 +413,11 @@ public class GauntletManager {
     void save(UUID uuid) {
         GauntletProfile profile = profiles.get(uuid);
         if (profile != null) db.async(() -> store.save(uuid, profile));
+    }
+
+    // A piece of gear set to a level, kept (prestige)
+    void setGearLevel(UUID uuid, String gear, int level) {
+        setLevel(uuid, profile(uuid), gear, level);
     }
 
     private void setLevel(UUID uuid, GauntletProfile profile, String gear, int level) {

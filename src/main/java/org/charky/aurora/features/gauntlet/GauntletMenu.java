@@ -73,7 +73,13 @@ public class GauntletMenu extends PagedMenu {
                         "<gray>Each boss drops a relic the", "<gray>first time you beat it.",
                         "<gray>Equip one for a run-long", "<gray>passive. <white>" + profile.relics.size() + "/"
                                 + manager.data().extras().relics().size() + " <gray>found")),
-                        viewer -> new RelicsMenu(manager, runs).open(viewer)));
+                        viewer -> new RelicsMenu(manager, runs).open(viewer)),
+                new Button(button(Material.BEACON, "<gold><b>Prestige " + GauntletPrestige.stars(profile), List.of(
+                        "<gray>From floor " + (int) manager.data().setting("prestige_floor", 50) + ": start the tower",
+                        "<gray>over for more Shards and damage",
+                        "<gray>for good, and a star by your name.",
+                        "<gray>Prestige: <gold>" + profile.stat(GauntletPrestige.STAT))),
+                        viewer -> new PrestigeMenu(manager).open(viewer)));
         row(buttons,
                 new Button(stats(profile), null),
                 new Button(history(profile), viewer -> new HistoryMenu(manager).open(viewer)),

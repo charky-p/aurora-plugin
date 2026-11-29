@@ -128,7 +128,8 @@ final class GauntletBoards {
                 case 3 -> "<#CD7F32>";
                 default -> "<gray>";
             };
-            rows.add(colour + place++ + ". <white>" + GauntletManager.nameOf(entry.getKey()) + " <dark_gray>- " + colour
+            rows.add(colour + place++ + ". " + GauntletPrestige.stars(entry.getValue()) + "<white>" + GauntletManager.nameOf(entry.getKey())
+                    + " <dark_gray>- " + colour
                     + value.apply(entry.getValue()));
         }
         if (rows.isEmpty()) rows.add("<gray>" + empty);

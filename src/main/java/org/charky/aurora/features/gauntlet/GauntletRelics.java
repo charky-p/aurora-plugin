@@ -45,9 +45,9 @@ final class GauntletRelics implements Listener {
         return manager.data();
     }
 
-    // What the equipped relics add to a stat, in a run only
+    // What the equipped relics add to a stat. Only runs ask (and banking a run, just
+    // after the player has left it), so it is not checked here
     private double bonus(Player player, String stat) {
-        if (!runs.inRun(player)) return 0;
         double total = 0;
         for (Relic relic : equipped(player)) if (relic.stat().equals(stat)) total += relic.amount();
         return total;

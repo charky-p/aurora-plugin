@@ -105,8 +105,8 @@ final class GauntletPets {
         return level >= max ? new int[]{0, 0} : new int[]{xp, perLevel * level};
     }
 
+    // Only runs ask (and banking a run, just after the player has left it)
     private double bonus(Player player, String stat) {
-        if (!runs.inRun(player)) return 0;
         Pet pet = active(player);
         if (pet == null || !pet.stat().equals(stat)) return 0;
         return pet.bonus(level(manager.profile(player), pet.id()));

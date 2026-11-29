@@ -34,8 +34,8 @@ final class GauntletPrestige {
         return manager.data();
     }
 
+    // Only runs ask (and banking a run, just after the player has left it)
     private double bonus(Player player, String stat) {
-        if (!manager.inRun(player)) return 0;
         int prestige = manager.profile(player).stat(STAT);
         return switch (stat) {
             case "shards" -> prestige * data().setting("prestige_shards", 10);

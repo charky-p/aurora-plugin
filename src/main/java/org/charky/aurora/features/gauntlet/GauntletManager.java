@@ -107,7 +107,8 @@ public class GauntletManager {
         bonusSources.add(source);
     }
 
-    // A run stat over every source but boons and gear perks. Runs only: PvP never asks
+    // A run stat over every source but boons and gear perks. Only runs ask, and banking a
+    // run's Shards; PvP never does (CombatHooks leave a hit outside a run as it is)
     public double extra(Player player, String stat) {
         double total = 0;
         for (BonusSource source : bonusSources) total += source.bonus(player, stat);

@@ -77,6 +77,7 @@ public class GauntletRuns implements Listener {
     private final GauntletRunCombat combat;
     private final GauntletAbilities abilities;
     private final GauntletRelics relics;
+    private final GauntletPets pets;
     private final GauntletWaves waves;
     private final GauntletCarePackage care;
     // Every player in a run, to the run they share
@@ -92,6 +93,7 @@ public class GauntletRuns implements Listener {
         this.combat = new GauntletRunCombat(manager, this, bonuses);
         this.abilities = new GauntletAbilities(plugin, manager, this, bonuses);
         this.relics = new GauntletRelics(manager, this);
+        this.pets = new GauntletPets(plugin, manager, this);
         this.waves = new GauntletWaves(plugin, manager, spawners, combat);
         this.care = new GauntletCarePackage(manager, bonuses);
         this.merchant = new GauntletMerchant(manager, bonuses);
@@ -101,6 +103,11 @@ public class GauntletRuns implements Listener {
         task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
         plugin.getServer().getPluginManager().registerEvents(abilities, plugin);
         plugin.getServer().getPluginManager().registerEvents(relics, plugin);
+        pets.start();
+    }
+
+    GauntletPets pets() {
+        return pets;
     }
 
     GauntletRelics relics() {
@@ -119,6 +126,7 @@ public class GauntletRuns implements Listener {
         if (task != null) task.cancel();
         stopping = true;
         for (Player player : plugin.getServer().getOnlinePlayers()) end(player, End.LEFT);
+        pets.shutdown();
     }
 
     public boolean inRun(Player player) {
@@ -334,6 +342,7 @@ public class GauntletRuns implements Listener {
         bonuses.runHealth(mate, profile);
         GauntletPlayers.heal(mate);
         mate.teleport(spawn);
+        pets.spawn(mate);
         mate.showBossBar(run.bar);
         mate.playSound(mate.getLocation(), Sound.EVENT_RAID_HORN, 0.6f, 1f);
         int gearFloor = bonuses.gearFloor(profile);
@@ -381,6 +390,7 @@ public class GauntletRuns implements Listener {
         if (member.down) player.setGameMode(member.mode);
         bonuses.clearBoons(player);
         abilities.clear(player);
+        pets.endRun(player);
         GauntletCarePackage.takeRunItems(player);
         bank(player, run, member, why);
 
@@ -708,6 +718,7 @@ public class GauntletRuns implements Listener {
     // package and boons, or straight on to the next floor
     private void cleared(GauntletRun run) {
         revive(run);
+        pets.floorCleared(run);
         boolean fast = payClear(run);
         records(run, fast);
         if (altarFloor(run.floor)) {
@@ -902,6 +913,7 @@ public class GauntletRuns implements Listener {
             Member member = run.members.get(player.getUniqueId());
             int choices = (int) data().setting("boon_choices", 3) + (int) bonuses.talentTotal(manager.profile(player), "insight");
             member.offered = List.copyOf(bonuses.pickBoons(member, choices, null));
+            if (!member.offered.isEmpty()) pets.boonOffered(player, member);
             boolean shop = merchant.comes(run.floor) && merchant.stock(member);
             if (!member.offered.isEmpty() || shop) choosing.add(player);
         }
@@ -1128,12 +1140,16 @@ public class GauntletRuns implements Listener {
                 run.bossKills++;
                 waves.bossGone(id);
                 for (Player player : run.online()) manager.challenges().add(player, "boss_kills", 1);
-                if (base != null) relics.bossKilled(run, base);
+                if (base != null) {
+                    relics.bossKilled(run, base);
+                    pets.bossKilled(run, base);
+                }
             }
             payKill(run, base, killer, member, elite);
             if (member != null) {
                 killHeal(member, killer);
                 relics.onKill(killer);
+                pets.onKill(killer);
             }
             return;
         }

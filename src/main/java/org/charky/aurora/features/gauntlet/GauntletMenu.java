@@ -58,7 +58,12 @@ public class GauntletMenu extends PagedMenu {
                 new Button(button(Material.BLAZE_ROD, "<gold><b>Abilities", List.of(
                         "<gray>Every weapon has an ability:", "<gray>sneak + right click in a run.",
                         "<gray>Rank them up for more damage", "<gray>and shorter cooldowns.")),
-                        viewer -> new AbilitiesMenu(manager, runs).open(viewer)));
+                        viewer -> new AbilitiesMenu(manager, runs).open(viewer)),
+                new Button(button(Material.BONE, "<green><b>Pets", List.of(
+                        "<gray>A pet follows you in runs", "<gray>and levels up from kills.",
+                        "<gray>Out: <white>" + (profile.activePet() == null ? "none" : manager.data().extras().pets()
+                                .getOrDefault(profile.activePet(), new GauntletExtras.Pet("", "none", "", "", "", 0, 0, 0, "", 0)).name()))),
+                        viewer -> new PetsMenu(manager, runs).open(viewer)));
         row(buttons,
                 new Button(challenges(player, profile), null),
                 new Button(achievements(profile), viewer -> new AchievementsMenu(manager).open(viewer)),

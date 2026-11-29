@@ -21,6 +21,11 @@ public class Mine {
     private BukkitTask task;
     private int blocksBroken;
     private long lastResetTick = -1;
+    // For metric_mines: when it last refilled and when a block was last broken in it
+    private long lastResetMs = System.currentTimeMillis();
+    private long lastBreakMs = 0;
+    // A refill's player count takes anyone this close to the mine's box
+    private static final int NEAR_BLOCKS = 16;
 
     public Mine(Aurora plugin, MineManager manager, MineData data, List<MineBlock> blocks) {
         this.plugin = plugin;
@@ -72,7 +77,7 @@ public class Mine {
     private void timedReset() {
         World world = Bukkit.getWorld(this.data.getWorld());
         if (world == null || !chunksLoaded(world)) return;
-        resetMine();
+        resetMine("timer");
     }
 
     private boolean chunksLoaded(World world) {
@@ -86,6 +91,7 @@ public class Mine {
 
     public void handleBlockBreak() {
         this.blocksBroken++;
+        this.lastBreakMs = System.currentTimeMillis();
         // A mined out mine always refills, even with the threshold off (above 100)
         long volume = data.getBox().volume();
         if (blocksBroken < volume && (double) blocksBroken / volume * 100 < data.getThreshold()) return;
@@ -93,7 +99,7 @@ public class Mine {
         // Ensure we only reset at most once a tick, e.g. blast pickaxe
         if (this.lastResetTick == Bukkit.getCurrentTick()) return;
 
-        this.resetMine();
+        this.resetMine(blocksBroken >= volume ? "mined" : "threshold");
         this.startTimer();
     }
 
@@ -113,6 +119,20 @@ public class Mine {
     }
 
     public void resetMine() {
+        resetMine("manual");
+    }
+
+    // A refill, recorded for the metrics unless nobody had touched it or was near
+    private void resetMine(String cause) {
+        World here = Bukkit.getWorld(this.data.getWorld());
+        int near = here == null ? 0 : nearby(here);
+        if (blocksBroken > 0 || near > 0) {
+            long now = System.currentTimeMillis();
+            org.charky.aurora.features.metrics.Metrics.mineReset(new org.charky.aurora.core.database.MetricStore.MineReset(
+                    now, data.getName(), cause, blocksBroken, data.getBox().volume(), (now - lastResetMs) / 1000.0,
+                    lastBreakMs == 0 ? -1 : (now - lastBreakMs) / 1000.0, near));
+            lastResetMs = now;
+        }
         this.blocksBroken = 0;
         this.lastResetTick = Bukkit.getCurrentTick();
         World world = Bukkit.getWorld(this.data.getWorld());
@@ -137,6 +157,18 @@ public class Mine {
                     player.getLocation().getYaw(), player.getLocation().getPitch());
             player.teleport(tpLocation);
         }
+    }
+
+    // Players within NEAR_BLOCKS of the mine's box
+    private int nearby(World world) {
+        int count = 0;
+        for (Player player : world.getPlayers()) {
+            Location at = player.getLocation();
+            if (at.getX() >= data.getX1() - NEAR_BLOCKS && at.getX() <= data.getX2() + 1 + NEAR_BLOCKS
+                    && at.getY() >= data.getY1() - NEAR_BLOCKS && at.getY() <= data.getY2() + 1 + NEAR_BLOCKS
+                    && at.getZ() >= data.getZ1() - NEAR_BLOCKS && at.getZ() <= data.getZ2() + 1 + NEAR_BLOCKS) count++;
+        }
+        return count;
     }
 
     // Feet inside the blocks being refilled. Upper bounds are exclusive, so someone

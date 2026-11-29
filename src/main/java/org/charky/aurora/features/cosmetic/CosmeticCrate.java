@@ -84,13 +84,17 @@ public class CosmeticCrate {
             @Override
             public boolean spend(Player player, int amount) {
                 PlayerData data = players.get(player);
-                return data != null && data.spendEssence(amount);
+                boolean paid = data != null && data.spendEssence(amount);
+                if (paid) org.charky.aurora.features.metrics.Metrics.essence(player, -amount, "crate");
+                return paid;
             }
 
             @Override
             public void give(Player player, int amount) {
                 PlayerData data = players.get(player);
-                if (data != null) data.addEssence(amount);
+                if (data == null) return;
+                data.addEssence(amount);
+                org.charky.aurora.features.metrics.Metrics.essence(player, amount, "crate");
             }
 
             @Override

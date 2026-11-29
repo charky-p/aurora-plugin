@@ -99,6 +99,7 @@ public class PerkManager implements Listener, LoadoutData {
         if (!data.spendEssence(perk.cost(next))) {
             return "You need " + (perk.cost(next) - data.getEssence()) + " more Essence";
         }
+        org.charky.aurora.features.metrics.Metrics.essence(player, -(long) perk.cost(next), "perk");
 
         UUID uuid = player.getUniqueId();
         levels.computeIfAbsent(uuid, k -> new HashMap<>()).put(perk.id(), next);

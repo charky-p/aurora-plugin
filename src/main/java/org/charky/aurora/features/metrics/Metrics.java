@@ -35,6 +35,15 @@ public final class Metrics {
         manager.record(uuid, kind, zone, detail);
     }
 
+    // Essence in (amount above 0) or out (below 0), by where: level_up, sell, perk...
+    public static void essence(Player player, long amount, String source) {
+        if (manager != null && player != null && amount != 0) manager.essence(player.getUniqueId(), amount, source);
+    }
+
+    public static void mineReset(MetricStore.MineReset reset) {
+        if (manager != null) manager.mineReset(reset);
+    }
+
     public static void gauntletRun(MetricStore.GauntletRunRow row) {
         if (manager != null) manager.gauntletRun(row);
     }

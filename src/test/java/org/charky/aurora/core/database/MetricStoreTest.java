@@ -136,6 +136,46 @@ class MetricStoreTest {
     }
 
     @Test
+    void essenceServerMinesAndNearAreWritten() throws Exception {
+        UUID uuid = UUID.randomUUID(), other = UUID.randomUUID();
+        MetricStore store = new MetricStore(dir, Logger.getLogger("MetricStoreTest"));
+        store.open();
+        for (int i = 0; i < 2; i++) {
+            store.writeAsync(new MetricStore.Batch(List.of(), List.of(), List.of(), List.of(),
+                    List.of(new MetricStore.Presence(uuid, 700 + i, "main", "aurora_overworld", "cobble", false, 1, other.toString())),
+                    List.of(),
+                    List.of(new MetricStore.EssenceFlow(uuid, 700, "perk", 0, 300), new MetricStore.EssenceFlow(uuid, 700, "level_up", 50, 0)),
+                    List.of(new MetricStore.ServerMinute(700 + i, 19.8, 14.2, 2, 900, 350, 1500, 4096)),
+                    List.of(new MetricStore.MineReset(1000 + i, "coal", "threshold", 450, 500, 120.5, 0.4, 1))));
+        }
+        store.close();
+
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + new File(dir, "metrics.db").getAbsolutePath());
+             Statement st = conn.createStatement()) {
+            try (ResultSet rs = st.executeQuery("SELECT gained, spent FROM metric_essence WHERE source = 'perk'")) {
+                assertTrue(rs.next());
+                assertEquals(0, rs.getLong("gained"));
+                assertEquals(600, rs.getLong("spent"));
+            }
+            try (ResultSet rs = st.executeQuery("SELECT COUNT(*), MIN(tps) FROM metric_server")) {
+                assertTrue(rs.next());
+                assertEquals(2, rs.getInt(1));
+                assertEquals(19.8, rs.getDouble(2), 1e-9);
+            }
+            try (ResultSet rs = st.executeQuery("SELECT COUNT(*), SUM(broken) FROM metric_mines WHERE mine = 'coal'")) {
+                assertTrue(rs.next());
+                assertEquals(2, rs.getInt(1));
+                assertEquals(900, rs.getInt(2));
+            }
+            try (ResultSet rs = st.executeQuery("SELECT near, near_ids FROM metric_presence LIMIT 1")) {
+                assertTrue(rs.next());
+                assertEquals(1, rs.getInt("near"));
+                assertEquals(other.toString(), rs.getString("near_ids"));
+            }
+        }
+    }
+
+    @Test
     void detailsAreKeyValuePairs() {
         assertEquals("tool=pick level=3 name=Rot_King", org.charky.aurora.features.metrics.Metrics.kv("tool", "pick", "level", 3, "name", "Rot King"));
     }

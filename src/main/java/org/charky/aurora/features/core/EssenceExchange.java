@@ -142,6 +142,7 @@ public final class EssenceExchange extends PagedMenu {
     private void paid(Player player, long essence) {
         if (essence <= 0) return;
         plugin.getPlayerManager().addEssence(player, (int) Math.min(Integer.MAX_VALUE, essence));
+        org.charky.aurora.features.metrics.Metrics.essence(player, Math.min(Integer.MAX_VALUE, essence), "sell");
         plugin.getScoreboardManager().updateBoard(player);
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.6f);
         TextUtils.success(player, "Sold for " + String.format("%,d", essence) + " Essence");

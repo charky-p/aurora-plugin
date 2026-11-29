@@ -214,6 +214,7 @@ public class QuestManager implements Listener, LoadoutData {
         set(player, GO + next);
 
         players.addEssence(player, ZONE_ESSENCE);
+        org.charky.aurora.features.metrics.Metrics.essence(player, ZONE_ESSENCE, "quest");
         scoreboard.updateBoard(player);
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.4f);
         player.sendMessage(TextUtils.parse("<gold><b>QUEST</b> <white>" + zoneName(zoneId) + " done! <aqua>+"
@@ -225,6 +226,7 @@ public class QuestManager implements Listener, LoadoutData {
         set(player, DONE);
         hideBar(player);
         players.addEssence(player, FINAL_ESSENCE);
+        org.charky.aurora.features.metrics.Metrics.essence(player, FINAL_ESSENCE, "quest");
         scoreboard.updateBoard(player);
         cosmetics.give(player.getUniqueId(), SUFFIX_REWARD);
 

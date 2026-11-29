@@ -207,6 +207,7 @@ public class CosmeticManager implements Listener, LoadoutData {
         if (!data.spendEssence((int) cosmetic.requirement())) {
             return "You need " + (cosmetic.requirement() - data.getEssence()) + " more Essence";
         }
+        org.charky.aurora.features.metrics.Metrics.essence(player, -(long) cosmetic.requirement(), "cosmetic");
 
         give(player.getUniqueId(), cosmetic.id());
         scoreboard.updateBoard(player);

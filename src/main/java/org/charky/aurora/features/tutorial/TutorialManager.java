@@ -196,6 +196,7 @@ public class TutorialManager implements Listener, LoadoutData {
     private void finish(Player player) {
         end(player);
         players.addEssence(player, ESSENCE_REWARD);
+        org.charky.aurora.features.metrics.Metrics.essence(player, ESSENCE_REWARD, "tutorial");
         scoreboard.updateBoard(player);
         cosmetics.give(player.getUniqueId(), SUFFIX_REWARD);
 

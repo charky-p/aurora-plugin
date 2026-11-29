@@ -79,6 +79,7 @@ public class CollectionManager implements LoadoutData {
 
     private void reward(Player player, String itemId, int tier, int essence) {
         players.addEssence(player, essence);
+        Metrics.essence(player, essence, "collection");
         Metrics.event(player, "collection_tier", Metrics.kv("item", itemId, "tier", tier, "essence", essence));
         scoreboard.updateBoard(player);
 

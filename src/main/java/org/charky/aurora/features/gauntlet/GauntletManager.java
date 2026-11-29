@@ -245,7 +245,10 @@ public class GauntletManager {
 
     // An achievement's reward: Essence into the main game, Shards, a cosmetic
     void reward(Player player, int essence, int shards, String cosmetic) {
-        if (essence > 0) players.addEssence(player, essence);
+        if (essence > 0) {
+            players.addEssence(player, essence);
+            org.charky.aurora.features.metrics.Metrics.essence(player, essence, "gauntlet_achievement");
+        }
         if (shards > 0) {
             profile(player).shards += shards;
             save(player.getUniqueId());
@@ -679,7 +682,10 @@ public class GauntletManager {
             profile.milestones.add(milestone.floor());
             db.async(() -> store.saveMilestone(player.getUniqueId(), milestone.floor()));
 
-            if (milestone.essence() > 0) players.addEssence(player, milestone.essence());
+            if (milestone.essence() > 0) {
+                players.addEssence(player, milestone.essence());
+                org.charky.aurora.features.metrics.Metrics.essence(player, milestone.essence(), "gauntlet_milestone");
+            }
             if (!milestone.cosmetic().isBlank()) cosmetics.give(player.getUniqueId(), milestone.cosmetic());
             scoreboard.updateBoard(player);
             player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.7f, 1f);

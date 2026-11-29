@@ -148,6 +148,7 @@ public class MountManager implements Listener {
         PlayerData data = players.get(player);
         if (data == null) return "Your profile is still loading";
         if (!data.spendEssence(price)) return "You need " + (price - data.getEssence()) + " more Essence";
+        Metrics.essence(player, -price, "mount");
         perks.setRaw(player.getUniqueId(), key(perk, stat), now + 1);
         Metrics.event(player, "mount_level", Metrics.kv("mount", perk.mount(), "stat", stat, "level", now + 1, "price", price));
         player.playSound(player.getLocation(), Sound.ENTITY_HORSE_ARMOR, 0.8f, 1.2f);

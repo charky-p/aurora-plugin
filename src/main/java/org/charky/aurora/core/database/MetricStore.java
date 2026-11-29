@@ -19,6 +19,12 @@ import java.util.logging.Logger;
 //   killed them, what it paid, and everything they ran it with
 // gauntlet_floors: one row a floor a run fought: how long, how many mobs and elites,
 //   the downs and damage taken, cleared or not
+// metric_presence: one row a player a minute online: mode, world, zone, AFK, who was near
+// metric_players: one row a player: name, first and last seen, joins, Bedrock, client
+// metric_essence: Essence in and out, one row a player, minute and source
+// metric_server: one row a minute: TPS, tick time, players, chunks, entities, memory
+// metric_mines: one row a mine refill: why, how much was mined, how long since the last
+//   refill and the last block broken, and how many players were near
 public class MetricStore {
     private static final List<String> TABLES = List.of(
             "CREATE TABLE IF NOT EXISTS metric_minutes (" +
@@ -138,7 +144,39 @@ public class MetricStore {
                     "bedrock INTEGER, " +
                     "brand TEXT)",
 
+            // Essence by where it came from or went: gained and spent are both positive
+            "CREATE TABLE IF NOT EXISTS metric_essence (" +
+                    "uuid TEXT NOT NULL, " +
+                    "minute INTEGER NOT NULL, " +
+                    "source TEXT NOT NULL, " +
+                    "gained INTEGER, " +
+                    "spent INTEGER, " +
+                    "PRIMARY KEY (uuid, minute, source))",
+
+            // The server's health each minute, to line lag up with what was going on
+            "CREATE TABLE IF NOT EXISTS metric_server (" +
+                    "minute INTEGER PRIMARY KEY, " +
+                    "tps REAL, " +
+                    "mspt REAL, " +
+                    "online INTEGER, " +
+                    "chunks INTEGER, " +
+                    "entities INTEGER, " +
+                    "memory_mb INTEGER, " +
+                    "max_mb INTEGER)",
+
+            // Each mine refill: cause is mined (emptied), threshold, timer or manual
+            "CREATE TABLE IF NOT EXISTS metric_mines (" +
+                    "time INTEGER NOT NULL, " +
+                    "mine TEXT NOT NULL, " +
+                    "cause TEXT, " +
+                    "broken INTEGER, " +
+                    "volume INTEGER, " +
+                    "since_reset REAL, " +
+                    "since_break REAL, " +
+                    "players INTEGER)",
+
             "CREATE INDEX IF NOT EXISTS metric_events_kind ON metric_events (kind, time)",
+            "CREATE INDEX IF NOT EXISTS metric_mines_mine ON metric_mines (mine, time)",
             "CREATE INDEX IF NOT EXISTS metric_events_player ON metric_events (uuid, time)",
             "CREATE INDEX IF NOT EXISTS gauntlet_runs_player ON gauntlet_runs (uuid, ended)"
     );
@@ -147,7 +185,10 @@ public class MetricStore {
     private static final List<String[]> ADDED_COLUMNS = List.<String[]>of(
             // The Essence balance and the XP into the level as the minute started
             new String[]{"metric_minutes", "essence", "INTEGER"},
-            new String[]{"metric_minutes", "xp", "INTEGER"}
+            new String[]{"metric_minutes", "xp", "INTEGER"},
+            // How many other players were within 32 blocks, and their IDs
+            new String[]{"metric_presence", "near", "INTEGER"},
+            new String[]{"metric_presence", "near_ids", "TEXT"}
     );
 
     public record Minute(UUID uuid, long minute, String zone, int activeSeconds, int blocks, int kills, int deaths,
@@ -169,7 +210,23 @@ public class MetricStore {
                                    boolean fast, int downs, double damageTaken, boolean cleared) {
     }
 
-    public record Presence(UUID uuid, long minute, String mode, String world, String zone, boolean afk) {
+    public record Presence(UUID uuid, long minute, String mode, String world, String zone, boolean afk, int near,
+                           String nearIds) {
+        public Presence(UUID uuid, long minute, String mode, String world, String zone, boolean afk) {
+            this(uuid, minute, mode, world, zone, afk, 0, "");
+        }
+    }
+
+    // Essence a player gained (amount above 0) or spent (below 0) from one source in a minute
+    public record EssenceFlow(UUID uuid, long minute, String source, long gained, long spent) {
+    }
+
+    public record ServerMinute(long minute, double tps, double mspt, int online, int chunks, int entities, long memoryMb,
+                               long maxMb) {
+    }
+
+    public record MineReset(long time, String mine, String cause, int broken, long volume, double sinceReset,
+                            double sinceBreak, int players) {
     }
 
     // A player seen now: joined adds a join, brand may be null until the client sends it
@@ -178,7 +235,8 @@ public class MetricStore {
 
     // Everything one flush writes, in one transaction
     public record Batch(List<Minute> minutes, List<Event> events, List<GauntletRunRow> runs, List<GauntletFloorRow> floors,
-                        List<Presence> presence, List<PlayerSeen> players) {
+                        List<Presence> presence, List<PlayerSeen> players, List<EssenceFlow> essence,
+                        List<ServerMinute> server, List<MineReset> mines) {
         public Batch(List<Minute> minutes, List<Event> events, List<GauntletRunRow> runs, List<GauntletFloorRow> floors) {
             this(minutes, events, runs, floors, List.of(), List.of());
         }
@@ -188,9 +246,14 @@ public class MetricStore {
             this(minutes, events, runs, floors, presence, List.of());
         }
 
+        public Batch(List<Minute> minutes, List<Event> events, List<GauntletRunRow> runs, List<GauntletFloorRow> floors,
+                     List<Presence> presence, List<PlayerSeen> players) {
+            this(minutes, events, runs, floors, presence, players, List.of(), List.of(), List.of());
+        }
+
         boolean isEmpty() {
             return minutes.isEmpty() && events.isEmpty() && runs.isEmpty() && floors.isEmpty() && presence.isEmpty()
-                    && players.isEmpty();
+                    && players.isEmpty() && essence.isEmpty() && server.isEmpty() && mines.isEmpty();
         }
     }
 
@@ -333,7 +396,8 @@ public class MetricStore {
                 });
             }
             for (Presence p : batch.presence()) {
-                Database.execute(conn, "INSERT OR REPLACE INTO metric_presence (uuid, minute, mode, world, zone, afk) VALUES (?, ?, ?, ?, ?, ?)",
+                Database.execute(conn, "INSERT OR REPLACE INTO metric_presence (uuid, minute, mode, world, zone, afk, near, near_ids) "
+                                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                         pst -> {
                             pst.setString(1, p.uuid().toString());
                             pst.setLong(2, p.minute());
@@ -341,7 +405,49 @@ public class MetricStore {
                             pst.setString(4, p.world());
                             pst.setString(5, p.zone());
                             pst.setInt(6, p.afk() ? 1 : 0);
+                            pst.setInt(7, p.near());
+                            pst.setString(8, p.nearIds());
                         });
+            }
+            for (EssenceFlow e : batch.essence()) {
+                Database.execute(conn, """
+                        INSERT INTO metric_essence (uuid, minute, source, gained, spent) VALUES (?, ?, ?, ?, ?)
+                        ON CONFLICT (uuid, minute, source) DO UPDATE SET
+                            gained = gained + excluded.gained,
+                            spent = spent + excluded.spent
+                        """, pst -> {
+                    pst.setString(1, e.uuid().toString());
+                    pst.setLong(2, e.minute());
+                    pst.setString(3, e.source());
+                    pst.setLong(4, e.gained());
+                    pst.setLong(5, e.spent());
+                });
+            }
+            for (ServerMinute m : batch.server()) {
+                Database.execute(conn, "INSERT OR REPLACE INTO metric_server (minute, tps, mspt, online, chunks, entities, memory_mb, max_mb) "
+                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)", pst -> {
+                    pst.setLong(1, m.minute());
+                    pst.setDouble(2, m.tps());
+                    pst.setDouble(3, m.mspt());
+                    pst.setInt(4, m.online());
+                    pst.setInt(5, m.chunks());
+                    pst.setInt(6, m.entities());
+                    pst.setLong(7, m.memoryMb());
+                    pst.setLong(8, m.maxMb());
+                });
+            }
+            for (MineReset r : batch.mines()) {
+                Database.execute(conn, "INSERT INTO metric_mines (time, mine, cause, broken, volume, since_reset, since_break, players) "
+                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)", pst -> {
+                    pst.setLong(1, r.time());
+                    pst.setString(2, r.mine());
+                    pst.setString(3, r.cause());
+                    pst.setInt(4, r.broken());
+                    pst.setLong(5, r.volume());
+                    pst.setDouble(6, r.sinceReset());
+                    pst.setDouble(7, r.sinceBreak());
+                    pst.setInt(8, r.players());
+                });
             }
             for (GauntletFloorRow f : batch.floors()) {
                 Database.execute(conn, """

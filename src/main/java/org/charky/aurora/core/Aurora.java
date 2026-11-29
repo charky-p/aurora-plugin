@@ -290,6 +290,7 @@ public class Aurora extends JavaPlugin {
             PlayerData data = players.get(player);
             if (data == null) return;
             data.addEssence(amount);
+            org.charky.aurora.features.metrics.Metrics.essence(player, amount, "armory_unlock");
             scoreboard.updateBoard(player);
         });
         this.mountManager = new MountManager(this, registry, perkManager, players);

@@ -131,6 +131,7 @@ public class RankManager implements Listener, LoadoutData {
         if (!data.spendEssence((int) rank.requirement())) {
             return "You need " + (rank.requirement() - data.getEssence()) + " more Essence";
         }
+        org.charky.aurora.features.metrics.Metrics.essence(player, -(long) rank.requirement(), "rank");
 
         UUID uuid = player.getUniqueId();
         bought.computeIfAbsent(uuid, k -> new HashSet<>()).add(rank.id());

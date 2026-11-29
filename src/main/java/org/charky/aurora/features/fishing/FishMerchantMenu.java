@@ -139,6 +139,7 @@ public class FishMerchantMenu extends PagedMenu {
             return;
         }
         players.addEssence(player, (int) Math.min(Integer.MAX_VALUE, total));
+        org.charky.aurora.features.metrics.Metrics.essence(player, Math.min(Integer.MAX_VALUE, total), "fish_sell");
         TextUtils.success(player, "Sold for " + String.format("%,d", total) + " Essence");
         player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.2f);
     }

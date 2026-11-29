@@ -16,14 +16,26 @@ class MountTest {
         }
     }
 
-    // Each level is faster, and a level outside 1 to 3 counts as the nearest
+    // Each Speed and Jump level is faster or higher, and a level past the top counts as the top
     @Test
     void levelsGetFaster() {
         for (Mount mount : Mount.values()) {
-            assertTrue(mount.speed(2) > mount.speed(1), mount.name());
-            assertTrue(mount.speed(3) > mount.speed(2), mount.name());
-            assertEquals(mount.speed(1), mount.speed(0));
-            assertEquals(mount.speed(3), mount.speed(9));
+            for (int level = 1; level <= mount.speedLevels(); level++) {
+                assertTrue(mount.speed(level) > mount.speed(level - 1), mount.name());
+            }
+            assertEquals(mount.speed(mount.speedLevels()), mount.speed(mount.speedLevels() + 5));
+            for (int level = 1; level <= mount.jumpLevels(); level++) {
+                assertTrue(mount.jump(level) > mount.jump(level - 1), mount.name());
+            }
         }
+    }
+
+    // The top horse beats vanilla's best (speed 0.3375, jump 1.0) without being silly
+    @Test
+    void theTopHorseBeatsVanilla() {
+        double speed = Mount.HORSE.speed(Mount.HORSE_SPEED_LEVELS);
+        double jump = Mount.HORSE.jump(Mount.HORSE_JUMP_LEVELS);
+        assertTrue(speed > 0.3375 && speed <= 0.5, "speed " + speed);
+        assertTrue(jump > 1.0 && jump <= 1.2, "jump " + jump);
     }
 }

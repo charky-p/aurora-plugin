@@ -290,7 +290,7 @@ public class Aurora extends JavaPlugin {
             data.addEssence(amount);
             scoreboard.updateBoard(player);
         });
-        this.mountManager = new MountManager(this, registry, perkManager);
+        this.mountManager = new MountManager(this, registry, perkManager, players);
     }
 
     // Tools and their upgrades, and what listens to them: cosmetics for maxed zones, the tutorial
@@ -300,6 +300,7 @@ public class Aurora extends JavaPlugin {
         this.metricsManager = new MetricsManager(this, registry, metricStore, players, toolManager,
                 player -> gauntletManager != null && gauntletManager.isHere(player));
         upgradeShop.setOnPurchase(metricsManager::bought);
+        mountManager.setTools(toolManager);
         armoryManager.setTools(toolManager);
         cosmeticManager.setMaxed((player, cosmetic) -> cosmetic.source() == Cosmetic.Source.ZONE
                 ? upgradeShop.maxed(player, cosmetic.target())

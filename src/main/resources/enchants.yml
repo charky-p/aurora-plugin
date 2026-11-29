@@ -55,3 +55,9 @@ items:
 
   recharge:
     display: "<aqua>Recharge"
+
+  mount_speed:
+    display: "<aqua>Gallop"
+
+  mount_jump:
+    display: "<aqua>Leap"

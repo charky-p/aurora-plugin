@@ -9,6 +9,7 @@ import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.features.perk.Perk;
+import org.charky.aurora.features.movement.MountManager;
 import org.charky.aurora.features.perk.PerkManager;
 
 import java.util.ArrayList;
@@ -57,7 +58,12 @@ public class RankShopMenu extends PagedMenu {
             if (perk.maxLevel() > 1 && level > 0) {
                 lore.add(TextUtils.parse("<!italic><gray>Level <white>" + level + "/" + perk.maxLevel()));
             }
-            if (maxed) {
+            if (maxed && perk.mount() != null) {
+                lore.add(TextUtils.parse("<!italic><green>Owned <gray>- Speed <white>" + plugin.getMountManager().speedLevel(player, perk)
+                        + "/" + MountManager.maxLevel(perk, "speed") + (MountManager.maxLevel(perk, "jump") > 0
+                        ? " <gray>Jump <white>" + plugin.getMountManager().jumpLevel(player, perk) + "/" + MountManager.maxLevel(perk, "jump") : "")));
+                lore.add(TextUtils.parse("<!italic><yellow>Click for upgrades and its saddle"));
+            } else if (maxed) {
                 lore.add(TextUtils.parse("<!italic><green>Owned"));
                 lore.add(TextUtils.parse("<!italic><yellow>" + useHint(player, perk)));
             } else {
@@ -119,6 +125,10 @@ public class RankShopMenu extends PagedMenu {
             Perk perk = upgrades.get(index);
             int level = perks.level(player, perk);
             boolean maxed = level >= perk.maxLevel();
+            if (perks.owns(player, perk) && perk.mount() != null) {
+                new MountUpgradeMenu(plugin, perk).open(player);
+                return;
+            }
             if (perks.owns(player, perk) && (maxed || rightClick)) use(player, perk);
             else {
                 problem = perks.buy(player, perk);

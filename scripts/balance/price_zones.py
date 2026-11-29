@@ -234,12 +234,20 @@ def read_steps():
     return steps_by_zone
 
 
+# Materials the sim's tools don't come in, the horse's armour, ranked by tier only
+LOOKS = ["NONE", "LEATHER", "COPPER", "IRON", "GOLDEN", "DIAMOND", "NETHERITE"]
+
+
+def material_rank(value):
+    return MATERIALS.index(value) if value in MATERIALS else LOOKS.index(value) if value in LOOKS else 0
+
+
 def add(state, levels):
     """Levels stacked on a state: enchants add up, the further material wins."""
     total = dict(state)
     for key, value in levels.items():
         if key[1] == "material":
-            if MATERIALS.index(value) > MATERIALS.index(total.get(key, MATERIALS[0])):
+            if material_rank(value) > material_rank(total.get(key, MATERIALS[0])):
                 total[key] = value
         else:
             total[key] = total.get(key, 0) + value

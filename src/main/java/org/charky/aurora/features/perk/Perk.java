@@ -21,21 +21,33 @@ public enum Perk {
             "right click the Dash Feather to dash forward, click again for the feather", true),
     DOUBLE_JUMP("double_jump", "<green><b>Double Jump", Material.RABBIT_FOOT, 1, 4_000,
             "jump again in mid-air for a second jump, once until you land", true),
-    // Mounts have three levels, each one faster: level n costs costStep * n
-    MOUNT_PIG("mount_pig", "<light_purple><b>Pig Mount", Material.CARROT_ON_A_STICK, 3, 1_000,
-            "a pig to ride, called with its saddle. Each level is faster", true),
-    MOUNT_CHICKEN("mount_chicken", "<white><b>Chicken Mount", Material.FEATHER, 3, 1_500,
-            "a chicken to ride that floats down from heights. Each level is faster", true),
-    MOUNT_HORSE("mount_horse", "<gold><b>Horse Mount", Material.SADDLE, 3, 3_000,
-            "a fast horse to ride. Each level runs and jumps further, level 3 swims", true),
-    MOUNT_CAMEL("mount_camel", "<yellow><b>Camel Mount", Material.CACTUS, 3, 4_000,
-            "a camel that dashes when you jump. Each level is faster", true),
-    MOUNT_SKELETON("mount_skeleton", "<gray><b>Skeleton Horse Mount", Material.BONE, 3, 6_000,
-            "a skeleton horse faster than any horse, that rides underwater. Each level is faster", true),
-    MOUNT_GHAST("mount_ghast", "<white><b>Happy Ghast Mount", Material.WHITE_HARNESS, 3, 8_000,
-            "a happy ghast that flies where you look. Each level flies faster", true),
-    MOUNT_PHANTOM("mount_phantom", "<dark_aqua><b>Phantom Mount", Material.PHANTOM_MEMBRANE, 3, 12_000,
-            "the fastest flyer: goes where you look while you hold forward. Each level is faster", true);
+    // Mounts are bought once here; their Speed and Jump levels are bought on top with
+    // Essence (MountManager). The horse is the zone shops' now, its perk only remembers
+    // who bought it before
+    MOUNT_PIG("mount_pig", "<light_purple><b>Pig Mount", Material.CARROT_ON_A_STICK, 1, 1_000,
+            "a pig to ride, called with its saddle", true),
+    MOUNT_CHICKEN("mount_chicken", "<white><b>Chicken Mount", Material.FEATHER, 1, 1_500,
+            "a chicken to ride that floats down from heights", true),
+    MOUNT_DONKEY("mount_donkey", "<#C49A6C><b>Donkey Mount", Material.CHEST, 1, 2_000,
+            "a steady donkey to ride", true),
+    MOUNT_MULE("mount_mule", "<#8B5A2B><b>Mule Mount", Material.LEAD, 1, 2_500,
+            "a mule, a little quicker than the donkey", true),
+    MOUNT_CAMEL("mount_camel", "<yellow><b>Camel Mount", Material.CACTUS, 1, 4_000,
+            "a camel that dashes when you jump", true),
+    MOUNT_STRIDER("mount_strider", "<red><b>Strider Mount", Material.WARPED_FUNGUS_ON_A_STICK, 1, 5_000,
+            "a strider that walks on lava", true),
+    MOUNT_SKELETON("mount_skeleton", "<gray><b>Skeleton Horse Mount", Material.BONE, 1, 6_000,
+            "a skeleton horse that rides underwater", true),
+    MOUNT_ZOMBIE_HORSE("mount_zombie_horse", "<dark_green><b>Zombie Horse Mount", Material.ROTTEN_FLESH, 1, 7_000,
+            "an undead horse that keeps going through water", true),
+    MOUNT_GHAST("mount_ghast", "<white><b>Happy Ghast Mount", Material.WHITE_HARNESS, 1, 8_000,
+            "a happy ghast that flies where you look", true),
+    MOUNT_NAUTILUS("mount_nautilus", "<dark_aqua><b>Nautilus Mount", Material.NAUTILUS_SHELL, 1, 9_000,
+            "a nautilus that swims where you look underwater", true),
+    MOUNT_PHANTOM("mount_phantom", "<dark_aqua><b>Phantom Mount", Material.PHANTOM_MEMBRANE, 1, 12_000,
+            "the fastest flyer: goes where you look while you hold forward", true),
+    MOUNT_HORSE("mount_horse", "<gold><b>Horse Mount", Material.SADDLE, 1, 3_000,
+            "bought in the zone shops from the Oak Grove now", false);
 
     private final String id;
     private final String display;

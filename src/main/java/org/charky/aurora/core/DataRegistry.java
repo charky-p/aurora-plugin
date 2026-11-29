@@ -258,6 +258,8 @@ public class DataRegistry {
         model.display = "<white><b>" + (plain ? "" : material.charAt(0) + material.substring(1).toLowerCase() + " ") + tool.name();
         model.material = plain ? tool.item() : material + "_" + tool.item();
         if (Material.matchMaterial(model.material) == null) model.material = tool.materials().getFirst() + "_" + tool.item();
+        // A tool whose materials are only a look, the horse's armour, keeps its own item
+        if (Material.matchMaterial(model.material) == null) model.material = tool.item();
         model.type = tool.kind();
         // The last line of the lore, the world these levels are for
         model.world = world;

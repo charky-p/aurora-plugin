@@ -152,3 +152,16 @@ items:
     item: FISHING_ROD
     materials:
       - "NONE"
+
+  horse:
+    name: Horse
+    kind: movement
+    item: SADDLE
+    materials:
+      - "NONE"
+      - "LEATHER"
+      - "COPPER"
+      - "IRON"
+      - "GOLDEN"
+      - "DIAMOND"
+      - "NETHERITE"

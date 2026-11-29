@@ -18,3 +18,8 @@ mount_camel,<yellow><b>Camel Saddle,SADDLE,0,,overworld,,,<gray>Right click to r
 mount_skeleton,<gray><b>Skeleton Horse Saddle,SADDLE,0,,overworld,,,<gray>Right click to ride your skeleton horse|<gray>It rides underwater|<dark_gray>Shift to get off
 mount_ghast,<white><b>Happy Ghast Harness,WHITE_HARNESS,0,,overworld,,,<gray>Right click to fly your happy ghast|<dark_gray>Shift to get off
 mount_phantom,<dark_aqua><b>Phantom Saddle,PHANTOM_MEMBRANE,0,,overworld,,,<gray>Right click to fly your phantom|<gray>Hold forward to fly where you look, jump to climb|<dark_gray>Shift to get off
+mount_donkey,<#C49A6C><b>Donkey Saddle,SADDLE,0,,overworld,,,<gray>Right click to ride your donkey|<dark_gray>Shift to get off
+mount_mule,<#8B5A2B><b>Mule Saddle,SADDLE,0,,overworld,,,<gray>Right click to ride your mule|<dark_gray>Shift to get off
+mount_zombie_horse,<dark_green><b>Zombie Horse Saddle,SADDLE,0,,overworld,,,<gray>Right click to ride your zombie horse|<gray>It keeps going through water|<dark_gray>Shift to get off
+mount_strider,<red><b>Strider Saddle,WARPED_FUNGUS_ON_A_STICK,0,,overworld,,,<gray>Right click to ride your strider|<gray>It walks on lava|<dark_gray>Shift to get off
+mount_nautilus,<dark_aqua><b>Nautilus Saddle,NAUTILUS_SHELL,0,,overworld,,,<gray>Right click in water to ride your nautilus|<gray>Hold forward to swim where you look|<dark_gray>Shift to get off

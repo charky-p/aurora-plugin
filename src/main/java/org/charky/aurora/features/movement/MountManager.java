@@ -11,10 +11,12 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.AbstractHorse;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.HappyGhast;
+import org.bukkit.entity.Horse;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Phantom;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Steerable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
@@ -25,6 +27,7 @@ import org.bukkit.event.entity.EntityMountEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -35,39 +38,64 @@ import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.perk.Perk;
 import org.charky.aurora.features.perk.PerkManager;
+import org.charky.aurora.features.player.PlayerData;
+import org.charky.aurora.features.player.PlayerManager;
+import org.charky.aurora.features.tool.Realms.Realm;
+import org.charky.aurora.features.tool.ToolManager;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-// Mounts from the Essence shop. Right clicking a mount's saddle puts you on it, and
-// getting off (shift) makes it vanish. The horse, skeleton horse, camel and happy ghast
-// steer the vanilla way; the pig, the chicken and the phantom cannot, so they go where
-// you look and the keys you press. Every mount has three levels in the shop, each one
-// faster. A mount cannot be hurt, and only its owner can ride it
+// Mounts. Right clicking a mount's saddle puts you on it, getting off (shift) makes it
+// vanish. The horse is part of the main progression: bought at the Oak Grove and
+// levelled in the zone shops of Verdant Groves and the overworld regions after it, its
+// saddle a tool with Gallop (speed) and Leap (jump), its armour (leather to netherite)
+// showing how far it has come. Every other mount is bought in /shop with Essence, then
+// levelled there with Essence too: Speed (10 levels) and, for the horse kind, Jump (5).
+// The horse, donkey, mule, skeleton and zombie horse, camel and happy ghast steer the
+// vanilla way; the pig, chicken and strider walk where you look, the phantom flies
+// there and the nautilus swims there. A mount cannot be hurt, only its owner rides it
 public class MountManager implements Listener {
     private static final String ITEM_PREFIX = "mount_";
+    public static final String HORSE_TOOL = "horse";
+    private static final String HORSE_REALM = "verdant";
     private static final double JUMP = 0.45;
     // The phantom rises and sinks this fast with jump held, or flying backwards
     private static final double PHANTOM_CLIMB = 0.4;
+    // What a Speed or Jump level costs with Essence: the mount's price times this, times the level
+    public static final double SPEED_PRICE = 0.15;
+    public static final double JUMP_PRICE = 0.2;
+    private static final List<Material> HORSE_ARMOUR = List.of(Material.AIR, Material.LEATHER_HORSE_ARMOR,
+            Material.COPPER_HORSE_ARMOR, Material.IRON_HORSE_ARMOR, Material.GOLDEN_HORSE_ARMOR, Material.DIAMOND_HORSE_ARMOR,
+            Material.NETHERITE_HORSE_ARMOR);
 
-    // A mount out under its owner, at the level they bought
-    private record Ride(Entity entity, Mount mount, int level) {
+    // A mount out under its owner, at the levels they have
+    private record Ride(Entity entity, Mount mount, int speedLevel) {
     }
 
     private final Plugin plugin;
     private final DataRegistry registry;
     private final PerkManager perks;
+    private final PlayerManager players;
+    private ToolManager tools;
     private final NamespacedKey ownerKey;
     // owner -> the mount they are riding
     private final Map<UUID, Ride> riding = new HashMap<>();
 
-    public MountManager(Plugin plugin, DataRegistry registry, PerkManager perks) {
+    public MountManager(Plugin plugin, DataRegistry registry, PerkManager perks, PlayerManager players) {
         this.plugin = plugin;
         this.registry = registry;
         this.perks = perks;
+        this.players = players;
         this.ownerKey = new NamespacedKey(plugin, "mount_owner");
         Bukkit.getScheduler().runTaskTimer(plugin, this::steer, 1L, 1L);
+    }
+
+    // The tools come later in startup than the mounts
+    public void setTools(ToolManager tools) {
+        this.tools = tools;
     }
 
     public void giveSaddle(Player player, String mount) {
@@ -80,22 +108,112 @@ public class MountManager implements Listener {
         player.getInventory().addItem(saddle.clone());
     }
 
+    // ---- Essence levels ----
+
+    private static String key(Perk perk, String stat) {
+        return perk.id() + "." + stat;
+    }
+
+    public int speedLevel(Player player, Perk perk) {
+        return perks.raw(player.getUniqueId(), key(perk, "speed"));
+    }
+
+    public int jumpLevel(Player player, Perk perk) {
+        return perks.raw(player.getUniqueId(), key(perk, "jump"));
+    }
+
+    // The mount a mount perk gives, null for any other perk
+    public static Mount mountOf(Perk perk) {
+        return perk.mount() == null ? null : Mount.byId(perk.mount());
+    }
+
+    public static int maxLevel(Perk perk, String stat) {
+        Mount mount = mountOf(perk);
+        if (mount == null) return 0;
+        return stat.equals("speed") ? mount.speedLevels() : mount.jumpLevels();
+    }
+
+    public static int price(Perk perk, String stat, int level) {
+        return (int) Math.round(perk.cost(1) * (stat.equals("speed") ? SPEED_PRICE : JUMP_PRICE) * level);
+    }
+
+    // A mount's next Speed or Jump level for Essence. Null if it was bought, otherwise why not
+    public String buyLevel(Player player, Perk perk, String stat) {
+        if (mountOf(perk) == null || !perks.owns(player, perk)) return "Buy the mount first";
+        int now = stat.equals("speed") ? speedLevel(player, perk) : jumpLevel(player, perk);
+        int max = maxLevel(perk, stat);
+        if (now >= max) return "That is at its highest level";
+        int price = price(perk, stat, now + 1);
+        PlayerData data = players.get(player);
+        if (data == null) return "Your profile is still loading";
+        if (!data.spendEssence(price)) return "You need " + (price - data.getEssence()) + " more Essence";
+        perks.setRaw(player.getUniqueId(), key(perk, stat), now + 1);
+        player.playSound(player.getLocation(), Sound.ENTITY_HORSE_ARMOR, 0.8f, 1.2f);
+        return null;
+    }
+
+    // Mounts bought before levels: level 2 and 3 become 3 and 6 Speed levels, and
+    // whoever bought the horse with Essence has it unlocked in the zone shops' progression
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        UUID uuid = player.getUniqueId();
+        for (Perk perk : Perk.values()) {
+            if (perk.mount() == null) continue;
+            int old = perks.level(player, perk);
+            if (old > 1 && perks.raw(uuid, key(perk, "moved")) == 0) {
+                perks.setRaw(uuid, key(perk, "speed"), Math.max(speedLevel(player, perk), (old - 1) * 3));
+                perks.setRaw(uuid, key(perk, "moved"), 1);
+            }
+        }
+        if (tools != null && perks.owns(player, Perk.MOUNT_HORSE) && !tools.owns(uuid, HORSE_TOOL)
+                && perks.raw(uuid, key(Perk.MOUNT_HORSE, "moved")) == 0) {
+            tools.set(uuid, HORSE_REALM, HORSE_TOOL, "material", 0);
+            perks.setRaw(uuid, key(Perk.MOUNT_HORSE, "moved"), 1);
+            TextUtils.send(player, "<gold>Your horse is now part of the zone shops: level it at the Verdant Groves traders and beyond");
+        }
+    }
+
+    // ---- Riding ----
+
     @EventHandler
     public void onUse(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
-        String id = DataRegistry.itemId(event.getItem());
-        if (id == null || !id.startsWith(ITEM_PREFIX)) return;
+        ItemStack item = event.getItem();
+        String id = DataRegistry.itemId(item);
+        boolean horseTool = HORSE_TOOL.equals(ToolManager.toolId(item));
+        if (!horseTool && (id == null || !id.startsWith(ITEM_PREFIX))) return;
         event.setCancelled(true);
 
         Player player = event.getPlayer();
+        if (player.isInsideVehicle()) return;
+        // The old Essence horse saddle rides the progression horse too
+        if (horseTool || (ITEM_PREFIX + HORSE_TOOL).equals(id)) {
+            rideHorse(player);
+            return;
+        }
         Perk perk = Perk.byId(id);
         if (perk == null || !perks.owns(player, perk)) {
             TextUtils.error(player, "This saddle is not yours");
             return;
         }
-        Mount mount = Mount.byId(id.substring(ITEM_PREFIX.length()));
-        if (player.isInsideVehicle() || mount == null) return;
-        summon(player, mount, Math.min(perks.level(player, perk), perk.maxLevel()));
+        Mount mount = mountOf(perk);
+        if (mount == null) return;
+        summon(player, mount, speedLevel(player, perk), jumpLevel(player, perk), mount.nautilusArmour(speedLevel(player, perk)));
+    }
+
+    // The horse at the Gallop, Leap and armour its owner has where they stand
+    private void rideHorse(Player player) {
+        UUID uuid = player.getUniqueId();
+        if (tools == null || !tools.owns(uuid, HORSE_TOOL)) {
+            TextUtils.error(player, "Buy the horse at the Oak Grove first");
+            return;
+        }
+        Realm realm = tools.realmOf(player);
+        Map<String, Integer> stats = realm == null ? Map.of() : tools.effective(uuid, realm, HORSE_TOOL);
+        int armour = Math.clamp(stats.getOrDefault("material", 0), 0, HORSE_ARMOUR.size() - 1);
+        summon(player, Mount.HORSE, stats.getOrDefault("mount_speed", 0), stats.getOrDefault("mount_jump", 0),
+                HORSE_ARMOUR.get(armour) == Material.AIR ? null : HORSE_ARMOUR.get(armour));
     }
 
     private static void attribute(Entity entity, Attribute attribute, double value) {
@@ -104,7 +222,7 @@ public class MountManager implements Listener {
         if (instance != null) instance.setBaseValue(value);
     }
 
-    private void summon(Player player, Mount mount, int level) {
+    private void summon(Player player, Mount mount, int speedLevel, int jumpLevel, Material armour) {
         UUID uuid = player.getUniqueId();
         dismiss(uuid);
         Location at = player.getLocation();
@@ -120,8 +238,14 @@ public class MountManager implements Listener {
             horse.setTamed(true);
             horse.setOwner(player);
             horse.getInventory().setSaddle(new ItemStack(Material.SADDLE));
+            if (horse instanceof Horse real && armour != null) real.getInventory().setArmor(new ItemStack(armour));
         }
+        if (entity instanceof Steerable steerable) steerable.setSaddle(true);
         if (entity instanceof HappyGhast ghast) ghast.getEquipment().setItem(EquipmentSlot.BODY, new ItemStack(Material.WHITE_HARNESS));
+        if (mount == Mount.NAUTILUS && entity instanceof LivingEntity living) {
+            living.getEquipment().setItem(EquipmentSlot.SADDLE, new ItemStack(Material.SADDLE));
+            if (armour != null) living.getEquipment().setItem(EquipmentSlot.BODY, new ItemStack(armour));
+        }
         if (entity instanceof Phantom phantom) {
             phantom.setAware(false);
             phantom.setShouldBurnInDay(false);
@@ -129,19 +253,19 @@ public class MountManager implements Listener {
 
         switch (mount.steering()) {
             // No wandering of its own, it only goes where the rider steers it
-            case WALK -> {
+            case WALK, SWIM -> {
                 if (entity instanceof Mob mob) Bukkit.getMobGoals().removeAllGoals(mob);
             }
             case FLY -> entity.setGravity(false);
             case VANILLA -> {
-                attribute(entity, Attribute.MOVEMENT_SPEED, mount.speed(level));
-                if (mount.hasJump()) attribute(entity, Attribute.JUMP_STRENGTH, mount.jump(level));
+                attribute(entity, Attribute.MOVEMENT_SPEED, mount.speed(speedLevel));
+                if (mount.hasJump()) attribute(entity, Attribute.JUMP_STRENGTH, mount.jump(jumpLevel));
             }
-            case VANILLA_FLYING -> attribute(entity, Attribute.FLYING_SPEED, mount.speed(level));
+            case VANILLA_FLYING -> attribute(entity, Attribute.FLYING_SPEED, mount.speed(speedLevel));
         }
 
         entity.addPassenger(player);
-        riding.put(uuid, new Ride(entity, mount, level));
+        riding.put(uuid, new Ride(entity, mount, speedLevel));
         player.playSound(at, Sound.ENTITY_HORSE_SADDLE, 1f, 1.2f);
     }
 
@@ -153,21 +277,24 @@ public class MountManager implements Listener {
         }
     }
 
-    // Each tick: the pig and the chicken walk where their rider looks and presses, the
-    // phantom flies there. The others are vanilla steered and left alone
+    // Each tick: the pig, chicken and strider walk where their rider looks and presses,
+    // the phantom flies there, the nautilus swims there. The others are vanilla steered
     private void steer() {
         for (Ride ride : riding.values()) {
             Mount.Steering steering = ride.mount().steering();
-            if (steering != Mount.Steering.WALK && steering != Mount.Steering.FLY) continue;
+            if (steering != Mount.Steering.WALK && steering != Mount.Steering.FLY && steering != Mount.Steering.SWIM) continue;
             Entity mount = ride.entity();
             if (!mount.isValid() || mount.getPassengers().isEmpty()) continue;
             if (!(mount.getPassengers().getFirst() instanceof Player rider)) continue;
 
             Input input = rider.getCurrentInput();
             Location eye = rider.getLocation();
-            double speed = ride.mount().speed(ride.level());
+            double speed = ride.mount().speed(ride.speedLevel());
             if (steering == Mount.Steering.FLY) fly(mount, input, eye, speed);
-            else walk(mount, input, eye.getYaw(), speed);
+            else if (steering == Mount.Steering.SWIM) {
+                if (mount.isInWater()) fly(mount, input, eye, speed);
+                else walk(mount, input, eye.getYaw(), speed * 0.25);
+            } else walk(mount, input, eye.getYaw(), speed);
         }
     }
 
@@ -206,7 +333,8 @@ public class MountManager implements Listener {
         UUID uuid = player.getUniqueId();
         Ride ride = riding.get(uuid);
         if (ride == null || !ride.entity().equals(event.getDismounted())) return;
-        if (ride.mount().swims(ride.level()) && !player.isSneaking() && ride.entity().isInWater() && event.isCancellable()) {
+        boolean swims = ride.mount().swims(ride.speedLevel()) || ride.mount() == Mount.NAUTILUS;
+        if (swims && !player.isSneaking() && ride.entity().isInWater() && event.isCancellable()) {
             event.setCancelled(true);
             return;
         }
@@ -229,7 +357,7 @@ public class MountManager implements Listener {
         if (ride != null && ride.entity().equals(player.getVehicle())) event.setCancelled(true);
     }
 
-    // A mount never catches fire, the phantom in daylight included
+    // A mount never catches fire, the phantom in daylight and the strider's rider on lava included
     @EventHandler(ignoreCancelled = true)
     public void onCombust(EntityCombustEvent event) {
         if (event.getEntity().getPersistentDataContainer().has(ownerKey, PersistentDataType.STRING)) event.setCancelled(true);

@@ -208,3 +208,56 @@ items:
     lore:
       - "<gray>Right click to fly your phantom"
       - "<gray>Hold forward to fly where you look"
+
+  mount_donkey:
+    display: "<#C49A6C><b>Donkey Saddle"
+    material: SADDLE
+    type: ''
+    world: "overworld"
+    region: ''
+    lore:
+      - "<gray>Right click to ride your donkey"
+      - "<dark_gray>Shift to get off"
+
+  mount_mule:
+    display: "<#8B5A2B><b>Mule Saddle"
+    material: SADDLE
+    type: ''
+    world: "overworld"
+    region: ''
+    lore:
+      - "<gray>Right click to ride your mule"
+      - "<dark_gray>Shift to get off"
+
+  mount_zombie_horse:
+    display: "<dark_green><b>Zombie Horse Saddle"
+    material: SADDLE
+    type: ''
+    world: "overworld"
+    region: ''
+    lore:
+      - "<gray>Right click to ride your zombie horse"
+      - "<gray>It keeps going through water"
+      - "<dark_gray>Shift to get off"
+
+  mount_strider:
+    display: "<red><b>Strider Saddle"
+    material: WARPED_FUNGUS_ON_A_STICK
+    type: ''
+    world: "overworld"
+    region: ''
+    lore:
+      - "<gray>Right click to ride your strider"
+      - "<gray>It walks on lava"
+      - "<dark_gray>Shift to get off"
+
+  mount_nautilus:
+    display: "<dark_aqua><b>Nautilus Saddle"
+    material: NAUTILUS_SHELL
+    type: ''
+    world: "overworld"
+    region: ''
+    lore:
+      - "<gray>Right click in water to ride your nautilus"
+      - "<gray>Hold forward to swim where you look"
+      - "<dark_gray>Shift to get off"

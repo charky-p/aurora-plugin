@@ -199,6 +199,8 @@ oak,16,sword,sharpness,2,horsehair:1
 oak,17,sword,looting,1,horsehair:1
 oak,18,sword,looting,2,horsehair:1
 oak,19,sword,sharpness,3,horsehair:1
+oak,20,horse,unlock,1,horsehair=200
+oak,21,horse,mount_speed,1,tin:0.7|horsehair:0.3
 birch,1,axe,material,COPPER,birch_log:1
 birch,2,axe,efficiency,3,birch_log:1
 birch,3,axe,fortune,2,birch_log:1
@@ -218,6 +220,7 @@ birch,16,sword,sharpness,5,fox_fur:1
 birch,17,sword,looting,4,fox_fur:1
 birch,18,sword,sharpness,6,fox_fur:1
 birch,19,axe,efficiency,5,birch_log:1
+birch,20,horse,mount_speed,2,bronze:0.7|fox_fur:0.3
 spruce,1,axe,material,IRON,spruce_log:1
 spruce,2,axe,efficiency,6,spruce_log:1
 spruce,3,axe,fortune,3,spruce_log:1
@@ -237,6 +240,7 @@ spruce,16,sword,looting,5,wolf_pelt:1
 spruce,17,sword,looting,6,wolf_pelt:1
 spruce,18,sword,sharpness,9,wolf_pelt:1
 spruce,19,axe,efficiency,8,spruce_log:1
+spruce,20,horse,mount_jump,1,lead:0.7|wolf_pelt:0.3
 darkoak,1,axe,material,GOLDEN,dark_oak_log:1
 darkoak,2,axe,efficiency,9,dark_oak_log:1
 darkoak,3,axe,fortune,4,dark_oak_log:1
@@ -257,6 +261,8 @@ darkoak,17,sword,looting,8,ancient_seed:1
 darkoak,18,sword,sharpness,12,ancient_seed:1
 darkoak,19,axe,efficiency,11,dark_oak_log:1
 darkoak,20,grapple,unlock,1,dark_oak_log=200|silver=5000
+darkoak,21,horse,material,LEATHER,silver:0.7|ancient_seed:0.3
+darkoak,22,horse,mount_speed,3,silver:0.7|ancient_seed:0.3
 canyons,1,sword,sharpness,1,crimson_sand:1
 canyons,2,helmet,protection,1,crimson_sand:1
 canyons,3,chestplate,protection,1,crimson_sand:1
@@ -472,6 +478,7 @@ mudflats,19,sword,sharpness,1,packed_mud:0.6|frog_leg:0.4
 mudflats,20,grapple,thrust,1,mud:0.6|frog_leg:0.4
 mudflats,21,grapple,recharge,1,mud:0.6|frog_leg:0.4
 mudflats,22,helmet,defence,1,frog_leg:1
+mudflats,23,horse,mount_speed,4,packed_mud:0.6|frog_leg:0.4
 slime_hollow,1,shovel,fortune,3,bog_slime:1
 slime_hollow,2,axe,efficiency,1,mangrove_log:1
 slime_hollow,3,pick,efficiency,3,bog_slime:0.5|mangrove_log:0.5
@@ -497,6 +504,7 @@ slime_hollow,22,shovel,fortune,5,bog_slime:0.6|swamp_gel:0.4
 slime_hollow,23,grapple,thrust,2,mangrove_log:0.6|swamp_gel:0.4
 slime_hollow,24,grapple,recharge,2,mangrove_log:0.6|swamp_gel:0.4
 slime_hollow,25,chestplate,defence,1,swamp_gel:1
+slime_hollow,26,horse,mount_jump,2,bog_slime:0.5|mangrove_log:0.5
 fens,1,hoe,unlock,1,moss=32
 fens,2,pick,fortune,6,bog_stone:1
 fens,3,shovel,fortune,6,fen_soil:1
@@ -532,6 +540,7 @@ fens,32,shovel,fortune,8,fen_soil:0.6|bog_rag:0.4
 fens,33,grapple,thrust,3,bog_stone:0.6|bog_rag:0.4
 fens,34,grapple,recharge,3,bog_stone:0.6|bog_rag:0.4
 fens,35,leggings,defence,1,bog_rag:1
+fens,36,horse,mount_speed,5,bog_stone:0.6|bog_rag:0.4
 sunken_ruins,1,hoe,material,COPPER,mangrove_leaves:1
 sunken_ruins,2,pick,fortune,9,verdigris:1
 sunken_ruins,3,hoe,fortune,3,mangrove_leaves:1
@@ -567,6 +576,7 @@ sunken_ruins,32,axe,efficiency,4,mushroom_stem:1
 sunken_ruins,33,axe,fortune,5,mushroom_stem:1
 sunken_ruins,34,axe,fortune,6,mushroom_stem:1
 sunken_ruins,35,boots,defence,1,poison_quill:1
+sunken_ruins,36,horse,mount_jump,3,verdigris:0.6|poison_quill:0.4
 glowmire,1,hoe,material,IRON,ochre_froglight:1
 glowmire,2,helmet,protection,9,wisp_dust:1
 glowmire,3,chestplate,protection,9,wisp_dust:1
@@ -596,6 +606,8 @@ glowmire,26,axe,fortune,8,red_mushroom:1|hydra_fang=1
 glowmire,27,axe,fortune,9,brown_mushroom:1|hydra_fang=1
 glowmire,28,helmet,defence,2,wisp_dust:1
 glowmire,29,pick,blast,1,verdant_froglight:0.4|pearlescent_froglight:0.4|wisp_dust:0.2
+glowmire,30,horse,material,COPPER,verdant_froglight:0.6|wisp_dust:0.4
+glowmire,31,horse,mount_speed,6,verdant_froglight:0.6|wisp_dust:0.4
 foothills,1,shovel,material,COPPER,dirt:1
 foothills,2,shovel,fortune,1,dirt:1
 foothills,3,axe,efficiency,1,pumpkin:1
@@ -621,6 +633,7 @@ foothills,22,sword,sharpness,1,pumpkin:0.6|pork:0.4
 foothills,23,grapple,thrust,1,dirt:0.6|pork:0.4
 foothills,24,grapple,recharge,1,pumpkin:0.6|pork:0.4
 foothills,25,chestplate,defence,1,pork:1
+foothills,26,horse,mount_speed,7,dirt:0.6|pork:0.4
 stony_crags,1,pick,efficiency,3,calcite:1
 stony_crags,2,pick,fortune,2,calcite:1
 stony_crags,3,axe,efficiency,3,melon:1
@@ -643,6 +656,7 @@ stony_crags,19,sword,sharpness,2,calcite:0.6|goat_hide:0.4
 stony_crags,20,grapple,thrust,2,calcite:0.6|goat_hide:0.4
 stony_crags,21,grapple,recharge,2,melon:0.6|goat_hide:0.4
 stony_crags,22,leggings,defence,1,goat_hide:1
+stony_crags,23,horse,mount_jump,4,calcite:0.6|goat_hide:0.4
 frozen_slopes,1,shovel,material,IRON,snow:1
 frozen_slopes,2,pick,efficiency,5,packed_ice:1
 frozen_slopes,3,pick,fortune,5,packed_ice:1
@@ -673,6 +687,7 @@ frozen_slopes,27,sword,looting,12,packed_ice:0.6|frost_arrow:0.4
 frozen_slopes,28,grapple,thrust,3,packed_ice:0.6|frost_arrow:0.4
 frozen_slopes,29,grapple,recharge,3,snow:0.6|frost_arrow:0.4
 frozen_slopes,30,boots,defence,1,frost_arrow:1
+frozen_slopes,31,horse,material,IRON,packed_ice:0.6|frost_arrow:0.4
 redstone_grotto,1,pick,efficiency,7,redstone:1
 redstone_grotto,2,pick,fortune,8,redstone:1
 redstone_grotto,3,pick,fortune,9,redstone:1
@@ -698,6 +713,7 @@ redstone_grotto,22,sword,looting,16,redstone:0.6|spider_silk:0.4
 redstone_grotto,23,grapple,thrust,4,redstone:0.6|spider_silk:0.4
 redstone_grotto,24,grapple,recharge,4,redstone:0.6|spider_silk:0.4
 redstone_grotto,25,helmet,defence,1,spider_silk:1
+redstone_grotto,26,horse,mount_speed,8,redstone:0.6|spider_silk:0.4
 emerald_depths,1,pick,efficiency,9,emerald:1
 emerald_depths,2,pick,fortune,11,emerald:1
 emerald_depths,3,pick,fortune,12,lapis:1
@@ -723,6 +739,7 @@ emerald_depths,22,sword,looting,20,emerald:0.6|venom_sac:0.4
 emerald_depths,23,grapple,thrust,5,emerald:0.6|venom_sac:0.4
 emerald_depths,24,grapple,recharge,5,emerald:0.6|venom_sac:0.4
 emerald_depths,25,chestplate,defence,2,venom_sac:1
+emerald_depths,26,horse,mount_jump,5,emerald:0.6|venom_sac:0.4
 arachne_cave,1,helmet,protection,12,rider_bone:1
 arachne_cave,2,chestplate,protection,12,rider_bone:1
 arachne_cave,3,leggings,protection,12,rider_bone:1
@@ -749,6 +766,8 @@ arachne_cave,23,shield,deflection,3,rider_bone:1|arachne_eye=1
 arachne_cave,24,grapple,thrust,6,rider_bone:1|arachne_eye=1
 arachne_cave,25,grapple,recharge,6,rider_bone:1|arachne_eye=1
 arachne_cave,26,leggings,defence,2,rider_bone:1
+arachne_cave,27,horse,material,GOLDEN,rider_bone:1
+arachne_cave,28,horse,mount_speed,9,rider_bone:1
 ashen,1,sword,sharpness,1,basalt:1
 ashen,2,helmet,protection,1,basalt:1
 ashen,3,chestplate,protection,1,basalt:1
@@ -1222,6 +1241,7 @@ gravel_pits,27,shovel,fortune,2,tungsten:0.5|gravel:0.5
 gravel_pits,28,grapple,thrust,1,tungsten:0.6|pillager_ration:0.4
 gravel_pits,29,grapple,recharge,1,tungsten:0.6|pillager_ration:0.4
 gravel_pits,30,helmet,defence,1,pillager_ration:1
+gravel_pits,31,horse,mount_speed,10,tungsten:0.5|gravel:0.5
 pale_woods,1,axe,efficiency,1,pale_log:1
 pale_woods,2,axe,fortune,1,pale_log:1
 pale_woods,3,axe,efficiency,2,platinum:1
@@ -1252,6 +1272,7 @@ pale_woods,27,sword,looting,8,pale_log:0.6|iron_tag:0.4
 pale_woods,28,grapple,thrust,2,pale_log:0.6|iron_tag:0.4
 pale_woods,29,grapple,recharge,2,pale_log:0.6|iron_tag:0.4
 pale_woods,30,chestplate,defence,1,iron_tag:1
+pale_woods,31,horse,mount_jump,6,pale_log:0.6|iron_tag:0.4
 maple_grove,1,axe,efficiency,3,maple:1
 maple_grove,2,axe,fortune,4,maple:1
 maple_grove,3,axe,efficiency,4,clay:1
@@ -1287,6 +1308,7 @@ maple_grove,32,shovel,efficiency,5,clay:1
 maple_grove,33,grapple,thrust,3,maple:0.6|iron_tag:0.4
 maple_grove,34,grapple,recharge,3,maple:0.6|iron_tag:0.4
 maple_grove,35,leggings,defence,1,iron_tag:1
+maple_grove,36,horse,mount_speed,11,maple:0.6|iron_tag:0.4
 diamond_depths,1,pick,efficiency,7,diamond:1
 diamond_depths,2,pick,fortune,10,diamond:1
 diamond_depths,3,pick,fortune,11,diamond:1
@@ -1312,6 +1334,8 @@ diamond_depths,22,sword,looting,15,diamond:0.6|ravager_horn:0.4
 diamond_depths,23,grapple,thrust,4,diamond:0.6|ravager_horn:0.4
 diamond_depths,24,grapple,recharge,4,diamond:0.6|ravager_horn:0.4
 diamond_depths,25,boots,defence,1,ravager_horn:1
+diamond_depths,26,horse,material,DIAMOND,diamond:0.6|ravager_horn:0.4
+diamond_depths,27,horse,mount_jump,7,diamond:0.6|ravager_horn:0.4
 quarry_pit,1,helmet,protection,13,captain_banner:1
 quarry_pit,2,chestplate,protection,13,captain_banner:1
 quarry_pit,3,leggings,protection,13,captain_banner:1
@@ -1338,6 +1362,7 @@ quarry_pit,23,shield,deflection,3,captain_banner:1
 quarry_pit,24,grapple,thrust,5,captain_banner:1
 quarry_pit,25,grapple,recharge,5,captain_banner:1
 quarry_pit,26,helmet,defence,2,warden_plate:1
+quarry_pit,27,horse,mount_speed,12,captain_banner:0.5|warden_plate:0.5
 golems_rest,1,helmet,protection,15,golem_shard:1
 golems_rest,2,chestplate,protection,15,golem_shard:1
 golems_rest,3,leggings,protection,15,golem_shard:1
@@ -1363,3 +1388,5 @@ golems_rest,22,boots,protection,16,golem_shard:1
 golems_rest,23,boots,protection,17,golem_shard:1
 golems_rest,24,grapple,thrust,6,golem_shard:1
 golems_rest,25,chestplate,defence,2,golem_shard:1
+golems_rest,26,horse,material,NETHERITE,golem_shard:1
+golems_rest,27,horse,mount_jump,8,golem_shard:1

@@ -82,6 +82,11 @@ final class GauntletPvpPackages implements Listener {
         }
     }
 
+    // The server stops: a package still lying there goes, so none is left in the world
+    void shutdown() {
+        remove();
+    }
+
     private void remove() {
         if (chest == null) return;
         Block block = chest.getBlock();

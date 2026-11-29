@@ -76,12 +76,14 @@ public class GauntletPvp implements Listener {
     // Glowing for a bounty right now
     private final Set<UUID> wanted = new HashSet<>();
     private final GauntletPvpBuild build;
+    private final GauntletPvpPackages packages;
 
     public GauntletPvp(Aurora plugin, GauntletManager manager) {
         this.plugin = plugin;
         this.manager = manager;
         plugin.getServer().getPluginManager().registerEvents(new GauntletPvpElytra(plugin, manager, this), plugin);
-        plugin.getServer().getPluginManager().registerEvents(new GauntletPvpPackages(plugin, manager, this), plugin);
+        this.packages = new GauntletPvpPackages(plugin, manager, this);
+        plugin.getServer().getPluginManager().registerEvents(packages, plugin);
         this.build = new GauntletPvpBuild(plugin, manager, this);
         plugin.getServer().getPluginManager().registerEvents(build, plugin);
     }
@@ -89,6 +91,7 @@ public class GauntletPvp implements Listener {
     // What players built in the zone goes when the server stops
     public void shutdown() {
         build.shutdown();
+        packages.shutdown();
     }
 
     public boolean inZone(Player player) {

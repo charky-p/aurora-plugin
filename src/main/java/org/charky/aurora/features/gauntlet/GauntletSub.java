@@ -112,6 +112,18 @@ public class GauntletSub implements AuroraSubCommand {
                 : "<red>Not ready: " + missing);
         String duels = arena.duelMissing();
         TextUtils.send(sender, duels == null ? "<green>Duels are ready" : "<yellow>Duels not ready: " + duels);
+        // The rest is optional, each line says what it gives
+        TextUtils.send(sender, arena.place(GauntletArena.PACKAGE) == null
+                ? "<yellow>No care package spot: runs drop it at the player, and treasure vaults open around them (/a gauntlet package)"
+                : "<green>Care packages and treasure vaults have their spot");
+        TextUtils.send(sender, arena.place("pvp_a") == null ? "<yellow>No PvP zone (/a gauntlet pvp)"
+                : "<green>PvP zone set");
+        TextUtils.send(sender, arena.place(GauntletPvpElytra.PLACE) == null
+                ? "<yellow>No Arena Elytra spot, the PvP zone has no elytra (/a gauntlet elytraspawn)"
+                : "<green>The Arena Elytra has its spot");
+        int packages = arena.pvpPackages().size();
+        TextUtils.send(sender, packages == 0 ? "<yellow>No PvP care package spots, none land there (/a gauntlet pvppackage)"
+                : "<green>" + packages + " PvP care package spot" + (packages == 1 ? "" : "s"));
     }
 
     private static void reset(CommandSender sender, GauntletManager manager, String[] args) {

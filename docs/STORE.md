@@ -24,7 +24,7 @@ a cosmetic <player> take <id>
 | Trails | `trail_soul`, `trail_electric`, `trail_glow`, `trail_totem`, `trail_end` |
 | Death messages | `death_reign`, `death_aurora` |
 
-Not for sale, because they are earned: the Newcomer and Islander suffixes (tutorial and questline), the Gauntlet's milestone suffixes (`suffix_challenger`, `suffix_gladiator`, `suffix_conqueror`, `suffix_unbroken`) the Bloodsteel trail (`trail_bloodsteel`), and the prestige cosmetics (`suffix_reborn`, `trail_rebirth`, `suffix_starborn`, `suffix_tower_eternal`).
+Not for sale, because they are earned: the Newcomer and Islander suffixes (tutorial and questline), the Gauntlet's milestone suffixes (`suffix_challenger`, `suffix_gladiator`, `suffix_conqueror`, `suffix_unbroken`) the Bloodsteel trail (`trail_bloodsteel`), the prestige cosmetics (`suffix_reborn`, `trail_rebirth`, `suffix_starborn`, `suffix_tower_eternal`), and everything in the Cosmetic Crate (`scripts/data/shops/crate.csv`, marked "From the Cosmetic Crate").
 
 In game, `/a cosmetic <player> give ` then Tab lists every id exactly as the plugin spells it. Check an id there before putting it in a package.
 

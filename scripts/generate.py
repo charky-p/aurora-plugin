@@ -1007,6 +1007,60 @@ def boss_phases_text(mob_ids):
     return "\n".join(lines) + "\n", len(rows), errors
 
 
+CRATE_HEADER = """# ===========================================================
+# AURORA COSMETIC CRATE - generated from data/shops/crate.csv and crate_settings.csv
+# ===========================================================
+# The Cosmetic Crate, bought with Essence in /customise. A crate rolls a rarity by its
+# weight, then one cosmetic of it; one already owned gives refund percent of the price back.
+# price: 1500, refund: 40
+# rarities: {common: 60, rare: 30, epic: 9, legendary: 1}
+# items: [{cosmetic, rarity}]
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+"""
+CRATE_RARITIES = ["common", "rare", "epic", "legendary"]
+
+
+def all_java_cosmetics():
+    """Every cosmetic id Cosmetics.java defines by name (suffixes, trails, kill effects, join and
+    death messages), None if it cannot be read."""
+    path = os.path.join(CUR, "..", "src", "main", "java", "org", "charky", "aurora", "features", "cosmetic", "Cosmetics.java")
+    if not os.path.exists(path):
+        return None
+    prefixes = {"suffix": "suffix", "trail": "trail", "kill": "kill", "join": "join", "death": "death",
+                "crateTrail": "trail", "crateKill": "kill", "crateJoin": "join", "crateDeath": "death"}
+    with open(path, encoding="utf-8") as f:
+        return {prefixes[m.group(1)] + "_" + m.group(2)
+                for m in re.finditer(r'^\s*(suffix|trail|kill|join|death|crateTrail|crateKill|crateJoin|crateDeath)\("([a-z0-9_]+)"',
+                                     f.read(), re.M)}
+
+
+def crate_text():
+    """crate.yml as text, its cosmetic count and any errors; None without crate.csv."""
+    rows = read_rows(data_path("crate.csv"))
+    if rows is None:
+        return None, 0, []
+    errors = []
+    settings = {r["id"]: r["value"] for r in read_rows(data_path("crate_settings.csv")) or []}
+    known = all_java_cosmetics()
+    lines = [CRATE_HEADER]
+    lines.append(f"price: {int(settings.get('price', 1500))}")
+    lines.append(f"refund: {int(settings.get('refund', 40))}")
+    lines.append("rarities:")
+    for rarity in CRATE_RARITIES:
+        lines.append(f"  {rarity}: {float(settings.get(rarity, 0))}")
+    lines.append("items:")
+    for row in rows:
+        cosmetic, rarity = row["id"].strip(), (row.get("rarity") or "").strip()
+        if rarity not in CRATE_RARITIES:
+            errors.append(f"crate '{cosmetic}': unknown rarity '{rarity}'")
+        if known is not None and cosmetic not in known:
+            errors.append(f"crate: no cosmetic '{cosmetic}' in Cosmetics.java")
+        lines.append(f"  - {{cosmetic: {cosmetic}, rarity: {rarity}}}")
+    return "\n".join(lines) + "\n", len(rows), errors
+
+
 def split_ids(column):
     """A pipe separated CSV column (oak_log|tin) as a list of ids, empty for a blank one."""
     return [part.strip() for part in (column or "").split("|") if part.strip()]
@@ -1522,6 +1576,16 @@ def main(check_only=False):
         errors.append(f"upgrades: {exc}")
     if text is not None:
         write_generated("upgrades.yml", text, count, check_only, changed)
+
+    # The Cosmetic Crate's pool and odds
+    try:
+        text, count, crate_errors = crate_text()
+        errors += crate_errors
+    except Exception as exc:
+        text, count = None, 0
+        errors.append(f"crate: {exc}")
+    if text is not None:
+        write_generated("crate.yml", text, count, check_only, changed)
 
     # The main game's key bosses' phases and abilities
     try:

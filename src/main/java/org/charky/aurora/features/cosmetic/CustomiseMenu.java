@@ -54,6 +54,13 @@ public class CustomiseMenu extends PagedMenu {
             });
             items.add(item);
         }
+
+        CosmeticCrate.Pool pool = cosmetics.crate().pool();
+        items.add(button(Material.ENDER_CHEST, "<gold><b>Cosmetic Crate", List.of(
+                "<gray>A random cosmetic only the",
+                "<gray>crate gives, for Essence.",
+                "",
+                "<gray>Price: <light_purple>" + pool.price() + " Essence")));
         return items;
     }
 
@@ -68,5 +75,6 @@ public class CustomiseMenu extends PagedMenu {
     protected void onEntryClick(Player player, int index) {
         if (index == 0) ranks.openRanks(player);
         else if (index <= types.length) cosmetics.open(player, types[index - 1]);
+        else if (index == types.length + 1) cosmetics.openCrate(player);
     }
 }

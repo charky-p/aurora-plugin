@@ -55,6 +55,7 @@ public class CosmeticManager implements Listener, LoadoutData {
     private static final double TRAIL_MIN_MOVE_SQUARED = 0.01;
 
     private final Aurora plugin;
+    private final CosmeticCrate crate;
     private final Database db;
     private final CosmeticStore store;
     private final PlayerManager players;
@@ -153,6 +154,15 @@ public class CosmeticManager implements Listener, LoadoutData {
         this.equipped = store.loadEquipped();
         tab.setNames(this::coloredName);
         this.trails = Bukkit.getScheduler().runTaskTimer(plugin, this::drawTrails, TRAIL_TICKS, TRAIL_TICKS);
+        this.crate = new CosmeticCrate(plugin, this, players);
+    }
+
+    public CosmeticCrate crate() {
+        return crate;
+    }
+
+    public void openCrate(Player player) {
+        new CrateMenu(plugin, crate, players, plugin.getRegistry(), () -> openHub(player)).open(player);
     }
 
     public void shutdown() {

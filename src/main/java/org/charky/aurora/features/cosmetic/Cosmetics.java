@@ -30,6 +30,8 @@ public final class Cosmetics {
     public static final String DEATH_SEP = "||";
 
     private static final String DONOR_NOTE = "From a donor package";
+    // Only ever won from the Cosmetic Crate (scripts/data/shops/crate.csv)
+    public static final String CRATE_NOTE = "From the Cosmetic Crate";
     // Between the regions of a world cosmetic's target
     public static final String REGION_SEP = "|";
 
@@ -89,6 +91,13 @@ public final class Cosmetics {
         suffix("duelist", "<gray>[<gold>DUELIST<gray>]", Source.GRANT, 0, "Win 25 Gauntlet duels");
         suffix("voidborn", "<gray>[<dark_purple>VOIDBORN<gray>]", Source.GRANT, 0, "Reach floor 60 of the Gauntlet");
         suffix("tower_lord", "<gray>[<gradient:#FFD200:#F7971E:#FF416C>TOWER LORD</gradient><gray>]", Source.GRANT, 0, "Reach floor 100 of the Gauntlet");
+        // The Cosmetic Crate's own (scripts/data/shops/crate.csv)
+        suffix("lucky", "<gray>[<green>LUCKY<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("gambler", "<gray>[<gold>GAMBLER<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("jackpot", "<gray>[<yellow>JACKPOT<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("mythic", "<gray>[<gradient:#DA22FF:#9733EE>MYTHIC</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("prismatic", "<gray>[<gradient:#FF0000:#FFD200:#00FF85:#00C6FF:#DA22FF>PRISMATIC</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("celestial", "<gray>[<gradient:#E0EAFC:#89F7FE:#66A6FF:#E0EAFC>CELESTIAL</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
         // Gauntlet prestige (GauntletPrestige)
         suffix("reborn", "<gray>[<gold>REBORN<gray>]", Source.GRANT, 0, "Prestige in the Gauntlet");
         suffix("starborn", "<gray>[<gradient:#FFE259:#FFA751>STARBORN</gradient><gray>]", Source.GRANT, 0, "Reach Gauntlet prestige 5");
@@ -233,6 +242,10 @@ public final class Cosmetics {
         }
 
         join("default", "<yellow>Classic", Source.DEFAULT, 0, "<yellow><player> joined the game");
+        crateJoin("crate", "<gold>Out of the Box", "<gold><player> <gray>tumbled out of a crate");
+        crateJoin("unboxed", "<yellow>Unboxed", "<yellow><player> <gray>has been unboxed");
+        crateJoin("celestial", "<gradient:#E0EAFC:#66A6FF><b>Celestial",
+                "<gradient:#E0EAFC:#89F7FE:#66A6FF>The stars align as <b><player></b> arrives</gradient>");
         join("back", "<gray>Back Again", Source.ESSENCE, 400, "<gray><player> is back");
         join("arrived", "<green>Arrival", Source.ESSENCE, 500, "<dark_gray>[<green>+<dark_gray>] <white><player> <gray>has arrived");
         join("shift", "<yellow>Another Shift", Source.ESSENCE, 600, "<yellow><player> <gray>clocked in for another shift");
@@ -271,6 +284,12 @@ public final class Cosmetics {
         trail("shardstorm", "<aqua><b>Shardstorm", Material.AMETHYST_SHARD, Source.GRANT, 0, "WAX_OFF");
         trail("cinders", "<red><b>Cinders", Material.MAGMA_CREAM, Source.GRANT, 0, "LAVA");
         trail("rebirth", "<gold><b>Rebirth", Material.BLAZE_POWDER, Source.GRANT, 0, "FLAME");
+        crateTrail("bubbles", "<aqua>Bubbles", Material.PUFFERFISH, "BUBBLE_POP");
+        crateTrail("spores", "<light_purple>Spores", Material.SPORE_BLOSSOM, "SPORE_BLOSSOM_AIR");
+        crateTrail("nectar", "<gold>Nectar Drip", Material.HONEY_BOTTLE, "FALLING_NECTAR");
+        crateTrail("ash", "<gray>Ash", Material.BASALT, "ASH");
+        crateTrail("dragon", "<light_purple><b>Dragon's Breath", Material.DRAGON_BREATH, "DRAGON_BREATH");
+        crateTrail("plume", "<white><b>Dust Plume", Material.BRUSH, "DUST_PLUME");
         trail("sculk", "<dark_aqua><b>Sculk Souls", Material.SCULK, Source.GRANT, 0, "SCULK_SOUL");
         trail("rift", "<light_purple><b>Rift", Material.CRYING_OBSIDIAN, Source.GRANT, 0, "REVERSE_PORTAL");
         trail("void_drip", "<dark_purple><b>Void Drip", Material.ENDER_EYE, Source.GRANT, 0, "DRIPPING_OBSIDIAN_TEAR");
@@ -282,7 +301,14 @@ public final class Cosmetics {
         kill("firework", "<light_purple>Firework", Material.FIREWORK_ROCKET, 2_500);
         kill("explosion", "<red><b>Explosion", Material.TNT, 3_000);
         kill("lightning", "<yellow><b>Smite", Material.LIGHTNING_ROD, 4_000);
+        crateKill("confetti", "<light_purple>Confetti", Material.PINK_DYE);
+        crateKill("ink", "<dark_gray>Ink Splash", Material.INK_SAC);
+        crateKill("frost", "<aqua>Frost Shatter", Material.BLUE_ICE);
+        crateKill("celestial", "<gradient:#E0EAFC:#66A6FF><b>Celestial", Material.NETHER_STAR);
 
+        crateDeath("crated", "<gold>Crated", "<gold><b><player></b> was packed up by <killer>", "<gold><b><player></b> was packed up");
+        crateDeath("shelved", "<gray>Shelved", "<gray><b><player></b> was put back on the shelf by <killer>",
+                "<gray><b><player></b> was put back on the shelf");
         death("default", "<gray>Plain", Source.DEFAULT, 0,
                 "<gray><b><player></b> was slain by <killer>", "<gray><b><player></b> has died");
         death("fallen", "<red>Fallen", Source.ESSENCE, 500,
@@ -372,6 +398,23 @@ public final class Cosmetics {
     private static void trail(String name, String display, Material icon, Source source, long essence, String particle) {
         add("trail_" + name, Type.TRAIL, display, icon, source, essence,
                 source == Source.GRANT ? DONOR_NOTE : null, particle, null);
+    }
+
+    private static void crateTrail(String name, String display, Material icon, String particle) {
+        add("trail_" + name, Type.TRAIL, display, icon, Source.GRANT, 0, CRATE_NOTE, particle, null);
+    }
+
+    private static void crateKill(String name, String display, Material icon) {
+        add("kill_" + name, Type.KILL_EFFECT, display, icon, Source.GRANT, 0, CRATE_NOTE, name, null);
+    }
+
+    private static void crateJoin(String name, String display, String message) {
+        add("join_" + name, Type.JOIN_MESSAGE, display, Material.OAK_SIGN, Source.GRANT, 0, CRATE_NOTE, message, null);
+    }
+
+    private static void crateDeath(String name, String display, String killed, String alone) {
+        add("death_" + name, Type.DEATH_MESSAGE, display, Material.SKELETON_SKULL, Source.GRANT, 0, CRATE_NOTE,
+                killed + DEATH_SEP + alone, null);
     }
 
     private static void kill(String name, String display, Material icon, long essence) {

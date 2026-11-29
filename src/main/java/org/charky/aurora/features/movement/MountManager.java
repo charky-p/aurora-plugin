@@ -341,11 +341,14 @@ public class MountManager implements Listener {
         Bukkit.getScheduler().runTask(plugin, () -> dismiss(uuid));
     }
 
-    // Nobody but the owner gets on
+    // Nobody but the owner steers. The camel's back seat is anyone's while its owner rides it
     @EventHandler(ignoreCancelled = true)
     public void onMount(EntityMountEvent event) {
         String owner = event.getMount().getPersistentDataContainer().get(ownerKey, PersistentDataType.STRING);
-        if (owner != null && !owner.equals(event.getEntity().getUniqueId().toString())) event.setCancelled(true);
+        if (owner == null || owner.equals(event.getEntity().getUniqueId().toString())) return;
+        boolean ownerOn = event.getMount().getPassengers().stream()
+                .anyMatch(passenger -> passenger.getUniqueId().toString().equals(owner));
+        if (!(event.getMount() instanceof org.bukkit.entity.Camel) || !ownerOn) event.setCancelled(true);
     }
 
     // Riding a mount never hurts: a horse or camel landing from a jump passes its fall
@@ -353,8 +356,10 @@ public class MountManager implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onFall(EntityDamageEvent event) {
         if (event.getCause() != EntityDamageEvent.DamageCause.FALL || !(event.getEntity() instanceof Player player)) return;
-        Ride ride = riding.get(player.getUniqueId());
-        if (ride != null && ride.entity().equals(player.getVehicle())) event.setCancelled(true);
+        // The owner, and a passenger on someone's mount
+        if (player.getVehicle() != null && player.getVehicle().getPersistentDataContainer().has(ownerKey, PersistentDataType.STRING)) {
+            event.setCancelled(true);
+        }
     }
 
     // A mount never catches fire, the phantom in daylight and the strider's rider on lava included

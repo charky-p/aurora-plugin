@@ -141,7 +141,7 @@ The zones add up to about 10.5 hours of real play.
 
 ## 4. Systems across the game
 
-- **Backpack.** Holds every resource outside the inventory. `/backpack`.
+- **Backpack.** Holds every resource outside the inventory. `/backpack` (`/bp`) or the Aurora menu; there is no backpack item any more, and an old one is taken away on join.
 - **Collections.** Counts everything ever gathered. Each resource has five tiers: the first at the amount its zone costs in all (`scripts/balance/collection_tiers.py`), the rest at 4, 15, 50 and 200 times that, each rounded to the nearest clean number (48 x 15 is 750, not 720). They pay 5, 25, 100, 400 and 1,500 Essence. Things not found yet show as `???`. A second tab holds gear: the player's own tools and armour as they are now, what mobs drop and keys. Clicking a piece that is yours takes a copy out.
 - **Gear drops.** A weapon or armour piece dropped by a mob is unlocked for good and can be taken out again from the Gear tab of Collections. The first unlock pays 100 Essence. Dropped weapons are as strong as upgrades five zones on, and rare.
 - **Ranks.** Playtime ranks up to 1,000 hours, donor ranks and staff ranks. `/ranks` picks the one shown.
@@ -151,7 +151,7 @@ The zones add up to about 10.5 hours of real play.
 - **Essence Trader.** There is one, placed by hand in the last released zone and moved there with each release: the endless source of Essence, and the only place Essence is farmed. It opens for a player who has maxed every released zone and buys the last released zone's resources alone, one at a time or everything at once (a second click to confirm), priced so farming that zone pays about 100 Essence a minute at endgame strength (`scripts/balance/essence_values.py`, the `essence` column of `resources.csv`). Every other resource is worth nothing to it.
 - **PvP.** On everywhere but safe zones; dying to a player costs nothing. Killing the same player 3 times within 5 minutes stops you hurting them for 5 minutes (not in the Gauntlet).
 - **Mounts.** Right click a mount's saddle to ride it, shift to get off and it vanishes. The horse and happy ghast steer the vanilla way, the pig and chicken follow where you look.
-- **Tutorial.** A new player starts by the Cobblestone Quarry and is walked through mining 10 cobblestone, the backpack, the trader and a first upgrade. It pays 50 Essence and the Newcomer suffix, and can be skipped.
+- **Tutorial.** A new player starts by the Cobblestone Quarry and is walked through mining 10 cobblestone, the trader and a first upgrade. It pays 50 Essence and the Newcomer suffix, and can be skipped.
 - **Origin Isles questline.** After the tutorial a boss bar leads the player zone by zone: max out the zone, then follow a particle trail to the next zone's trader, and after the Gold Reef to the Dunesworld Gate. 25 Essence a maxed zone, 100 and the Islander suffix at the gate. Players past the tutorial before it existed join at their first zone not maxed.
 
 ## 4b. The Gauntlet

@@ -28,7 +28,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 // The first-join tutorial: a new player starts by the Cobblestone Quarry and is walked
-// through mining, the backpack, the trader and a first upgrade. The step shows in a
+// through mining, the trader and a first upgrade. The step shows in a
 // boss bar, each one ends by itself when it is done. Finishing pays a little Essence and
 // the Newcomer suffix. Players who joined before it existed never get it
 public class TutorialManager implements Listener, LoadoutData {
@@ -149,9 +149,6 @@ public class TutorialManager implements Listener, LoadoutData {
         if (amount > 0) addProgress(player, amount);
     }
 
-    public void openedBackpack(Player player) {
-        if (step(player) == TutorialStep.BACKPACK) advance(player);
-    }
 
     public void openedUpgrades(Player player, String zoneId) {
         if (step(player) == TutorialStep.TRADER) advance(player);

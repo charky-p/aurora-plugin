@@ -313,7 +313,6 @@ public class Aurora extends JavaPlugin {
         cosmeticManager.setLookChanged(toolManager::refresh);
         this.accessManager = new AccessManager(db, new AccessStore(db), registry);
         this.tutorialManager = new TutorialManager(this, db, new TutorialStore(db), players, scoreboard, cosmeticManager);
-        backpackManager.setOnOpen(tutorialManager::openedBackpack);
     }
 
     // What is placed in the worlds: mines, spawners, bosses, traders, portals, build and safe zones

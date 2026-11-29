@@ -12,25 +12,61 @@ import org.charky.aurora.core.DataRegistry;
 import java.util.ArrayList;
 import java.util.List;
 
-// Every rank, /ranks. Click one you own to wear it. The ones you don't say how to
-// get them: hours played, or the price in /shop
+// Every rank, /ranks, sorted into categories: playtime (with Member), purchasable,
+// donor and staff. Click one you own to wear it. The ones you don't say how to get
+// them: hours played, or the price in /shop. Staff ranks are for ops to see; anyone
+// else sees only the staff ranks they have, and the Staff category only with one
 public class RankMenu extends PagedMenu {
+    // A category of the menu and the kinds of rank in it
+    enum Category {
+        PLAYTIME("<green><b>Playtime", Material.CLOCK, "Earned by playing", Rank.Kind.DEFAULT, Rank.Kind.PLAYTIME),
+        PURCHASABLE("<gold><b>Purchasable", Material.GOLD_INGOT, "Bought with Essence", Rank.Kind.SHOP),
+        DONOR("<light_purple><b>Donor", Material.DIAMOND, "From a donor package", Rank.Kind.DONOR),
+        STAFF("<red><b>Staff", Material.SHIELD, "For the people who run the server", Rank.Kind.STAFF);
+
+        final String title;
+        final Material icon;
+        final String note;
+        final List<Rank.Kind> kinds;
+
+        Category(String title, Material icon, String note, Rank.Kind... kinds) {
+            this.title = title;
+            this.icon = icon;
+            this.note = note;
+            this.kinds = List.of(kinds);
+        }
+    }
+
     private final RankManager ranks;
-    // Staff ranks are only listed for the people who have them
+    // Null for the list of categories
+    private final Category category;
     private List<Rank> all = List.of();
+    private List<Category> shownCategories = List.of();
 
     public RankMenu(RankManager ranks, DataRegistry registry) {
-        super(registry, "Ranks");
+        this(ranks, registry, null);
+    }
+
+    RankMenu(RankManager ranks, DataRegistry registry, Category category) {
+        super(registry, category == null ? "Ranks" : "Ranks: " + net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(TextUtils.parse(category.title)));
         this.ranks = ranks;
+        this.category = category;
+    }
+
+    // The ranks a player may see: staff ones only for ops or the ones they have, and
+    // ranks not out yet only for admins or whoever has one
+    private List<Rank> visible(Player player) {
+        return Ranks.all().stream()
+                .filter(rank -> rank.kind() != Rank.Kind.STAFF || player.isOp() || ranks.owns(player, rank))
+                .filter(rank -> Ranks.isReleased(rank) || ranks.owns(player, rank) || player.hasPermission("aurora.admin"))
+                .toList();
     }
 
     @Override
     protected List<ItemStack> entries(Player player) {
+        if (category == null) return categories(player);
         Rank worn = ranks.worn(player);
-        all = Ranks.all().stream()
-                .filter(rank -> rank.kind() != Rank.Kind.STAFF || ranks.owns(player, rank))
-                .filter(rank -> Ranks.isReleased(rank) || ranks.owns(player, rank) || player.hasPermission("aurora.admin"))
-                .toList();
+        all = visible(player).stream().filter(rank -> category.kinds.contains(rank.kind())).toList();
         List<ItemStack> items = new ArrayList<>();
         for (Rank rank : all) {
             boolean owned = ranks.owns(player, rank);
@@ -76,6 +112,25 @@ public class RankMenu extends PagedMenu {
         return seconds / 3600;
     }
 
+    // One button a category that has anything to show
+    private List<ItemStack> categories(Player player) {
+        List<Rank> seen = visible(player);
+        shownCategories = java.util.Arrays.stream(Category.values())
+                .filter(each -> seen.stream().anyMatch(rank -> each.kinds.contains(rank.kind()))).toList();
+        all = seen;
+        List<ItemStack> items = new ArrayList<>();
+        Rank worn = ranks.worn(player);
+        for (Category each : shownCategories) {
+            List<Rank> in = seen.stream().filter(rank -> each.kinds.contains(rank.kind())).toList();
+            long owned = in.stream().filter(rank -> ranks.owns(player, rank)).count();
+            boolean wearing = each.kinds.contains(worn.kind());
+            items.add(button(each.icon, each.title, List.of("<gray>" + each.note, "",
+                    "<gray>Unlocked: <white>" + owned + "/" + in.size(),
+                    wearing ? "<green>You wear one of these" : "", "<yellow>Click to open")));
+        }
+        return items;
+    }
+
     @Override
     protected List<Component> info(Player player, List<ItemStack> entries) {
         long owned = all.stream().filter(rank -> ranks.owns(player, rank)).count();
@@ -88,6 +143,10 @@ public class RankMenu extends PagedMenu {
 
     @Override
     protected void onEntryClick(Player player, int index) {
+        if (category == null) {
+            if (index < shownCategories.size()) new RankMenu(ranks, registry, shownCategories.get(index)).open(player);
+            return;
+        }
         if (index >= all.size()) return;
 
         Rank rank = all.get(index);
@@ -100,5 +159,11 @@ public class RankMenu extends PagedMenu {
         }
         player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1f);
         render(player);
+    }
+
+    @Override
+    protected void back(Player player) {
+        if (category != null) new RankMenu(ranks, registry).open(player);
+        else super.back(player);
     }
 }

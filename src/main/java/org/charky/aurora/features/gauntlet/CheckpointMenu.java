@@ -4,7 +4,6 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -33,23 +32,10 @@ public class CheckpointMenu extends PagedMenu {
         int every = Math.max(1, (int) manager.data().setting("boon_every", 5));
         List<ItemStack> items = new ArrayList<>();
         for (int floor : runs.checkpoints(player)) {
-            ItemStack item = new ItemStack(floor == 1 ? Material.IRON_SWORD : Material.LODESTONE);
-            int boons = (floor - 1) / every;
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic><red><b>Floor " + floor));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-                List<Component> lore = new ArrayList<>();
-                if (floor == 1) {
-                    lore.add(TextUtils.parse("<!italic><gray>From the bottom of the tower"));
-                } else {
-                    lore.add(TextUtils.parse("<!italic><gray>Skips floors 1-" + (floor - 1) + ", no Shards for them"));
-                    lore.add(TextUtils.parse("<!italic><gray>Starts with <white>" + boons + "</white> random boons"));
-                }
-                lore.add(Component.empty());
-                lore.add(TextUtils.parse("<!italic><yellow>Click to start here"));
-                meta.lore(lore);
-            });
-            items.add(item);
+            List<String> lore = floor == 1 ? List.of("<gray>From the bottom of the tower", "", "<yellow>Click to start here")
+                    : List.of("<gray>Skips floors 1-" + (floor - 1) + ", no Shards for them",
+                    "<gray>Starts with <white>" + (floor - 1) / every + "</white> random boons", "", "<yellow>Click to start here");
+            items.add(button(floor == 1 ? Material.IRON_SWORD : Material.LODESTONE, "<red><b>Floor " + floor, lore));
         }
         return items;
     }
@@ -66,23 +52,13 @@ public class CheckpointMenu extends PagedMenu {
         int unlocked = runs.heatUnlocked(player);
         GauntletData data = manager.data();
         int heat = runs.heat(player);
-        ItemStack button = new ItemStack(heat > 0 ? Material.BLAZE_POWDER : Material.GUNPOWDER);
-        button.editMeta(meta -> {
-            meta.displayName(TextUtils.parse("<!italic><gold><b>Heat " + heat + (unlocked > 0 ? " <gray>/ " + unlocked : "")));
-            List<Component> lore = new ArrayList<>();
-            if (unlocked == 0) {
-                lore.add(TextUtils.parse("<!italic><gray>Harder runs that pay more."));
-                lore.add(TextUtils.parse("<!italic><gray>Unlocks at best floor <white>" + (int) data.setting("heat_first", 15)));
-            } else {
-                lore.add(TextUtils.parse("<!italic><gray>Mobs: <white>+" + Math.round(heat * data.setting("heat_health", 25))
-                        + "% health, +" + Math.round(heat * data.setting("heat_damage", 15)) + "% hits"));
-                lore.add(TextUtils.parse("<!italic><gray>Shards: <aqua>+" + Math.round(heat * data.setting("heat_shards", 30)) + "%"));
-                lore.add(Component.empty());
-                lore.add(TextUtils.parse("<!italic><yellow>Click to change"));
-            }
-            meta.lore(lore);
-        });
-        inventory.setItem(HEAT_SLOT, button);
+        List<String> heatLore = unlocked == 0
+                ? List.of("<gray>Harder runs that pay more.", "<gray>Unlocks at best floor <white>" + (int) data.setting("heat_first", 15))
+                : List.of("<gray>Mobs: <white>+" + Math.round(heat * data.setting("heat_health", 25))
+                        + "% health, +" + Math.round(heat * data.setting("heat_damage", 15)) + "% hits",
+                "<gray>Shards: <aqua>+" + Math.round(heat * data.setting("heat_shards", 30)) + "%", "", "<yellow>Click to change");
+        inventory.setItem(HEAT_SLOT, button(heat > 0 ? Material.BLAZE_POWDER : Material.GUNPOWDER,
+                "<gold><b>Heat " + heat + (unlocked > 0 ? " <gray>/ " + unlocked : ""), heatLore));
         inventory.setItem(HARD_SLOT, hardButton(player));
     }
 
@@ -90,26 +66,11 @@ public class CheckpointMenu extends PagedMenu {
     private ItemStack hardButton(Player player) {
         int hard = runs.hardFloor(player);
         boolean on = runs.hardChosen(player);
-        ItemStack button = new ItemStack(on ? Material.NETHERITE_SWORD : Material.STONE_SWORD);
-        button.editMeta(meta -> {
-            meta.displayName(TextUtils.parse("<!italic><dark_red><b>Hard Mode " + (on ? "<green>ON" : "<gray>OFF")));
-            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-            List<Component> lore = new ArrayList<>();
-            if (hard <= 1) {
-                lore.add(TextUtils.parse("<!italic><gray>Floors below your gear's level play"));
-                lore.add(TextUtils.parse("<!italic><gray>and pay at it. Upgrade gear first."));
-            } else {
-                lore.add(TextUtils.parse("<!italic><gray>Floors below <white>" + hard + "</white> play and pay"));
-                lore.add(TextUtils.parse("<!italic><gray>as floor " + hard + ", where your gear stands,"));
-                lore.add(TextUtils.parse("<!italic><gray>and every floor pays <aqua>+" + Math.round(manager.data().setting("hard_shards", 25))
-                        + "%</aqua> Shards."));
-                lore.add(TextUtils.parse("<!italic><gray>Bosses keep their Cores."));
-                lore.add(Component.empty());
-                lore.add(TextUtils.parse("<!italic><yellow>Click to turn it " + (on ? "off" : "on")));
-            }
-            meta.lore(lore);
-        });
-        return button;
+        List<String> lore = hard <= 1 ? List.of("<gray>Floors below your gear's level play", "<gray>and pay at it. Upgrade gear first.")
+                : List.of("<gray>Floors below <white>" + hard + "</white> play and pay", "<gray>as floor " + hard + ", where your gear stands,",
+                "<gray>and every floor pays <aqua>+" + Math.round(manager.data().setting("hard_shards", 25)) + "%</aqua> Shards.",
+                "<gray>Bosses keep their Cores.", "", "<yellow>Click to turn it " + (on ? "off" : "on"));
+        return button(on ? Material.NETHERITE_SWORD : Material.STONE_SWORD, "<dark_red><b>Hard Mode " + (on ? "<green>ON" : "<gray>OFF"), lore);
     }
 
     @Override

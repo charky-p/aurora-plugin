@@ -4,7 +4,6 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -29,24 +28,16 @@ public class BoonMenu extends PagedMenu {
     protected List<ItemStack> entries(Player player) {
         List<ItemStack> items = new ArrayList<>();
         for (GauntletData.Boon boon : runs.offered(player)) {
-            Material icon = Material.matchMaterial(boon.icon());
-            ItemStack item = new ItemStack(icon == null || !icon.isItem() ? Material.NETHER_STAR : icon);
-            int stacks = runs.stacks(player, boon.id());
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic>" + boon.colour() + "<b>" + boon.name()));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic>" + boon.colour() + Character.toUpperCase(boon.rarity().charAt(0)) + boon.rarity().substring(1)));
-                lore.add(TextUtils.parse("<!italic><gray>" + boon.description()));
-                if (boon.legendary()) lore.add(TextUtils.parse("<!italic><gold>Evolved from " + evolvedFrom(boon)));
-                for (String hint : evolvesInto(player, boon)) lore.add(TextUtils.parse("<!italic>" + hint));
-                lore.add(Component.empty());
-                lore.add(TextUtils.parse("<!italic><gray>Taken: <white>" + stacks + "/" + boon.max()));
-                lore.add(TextUtils.parse("<!italic><yellow>Click to take it"));
-                meta.lore(lore);
-                if (!boon.rarity().equals("common")) meta.setEnchantmentGlintOverride(true);
-            });
-            items.add(item);
+            List<String> lore = new ArrayList<>();
+            lore.add(boon.colour() + Character.toUpperCase(boon.rarity().charAt(0)) + boon.rarity().substring(1));
+            lore.add("<gray>" + boon.description());
+            if (boon.legendary()) lore.add("<gold>Evolved from " + evolvedFrom(boon));
+            lore.addAll(evolvesInto(player, boon));
+            lore.add("");
+            lore.add("<gray>Taken: <white>" + runs.stacks(player, boon.id()) + "/" + boon.max());
+            lore.add("<yellow>Click to take it");
+            items.add(button(material(boon.icon(), Material.NETHER_STAR), boon.colour() + "<b>" + boon.name(), lore,
+                    !boon.rarity().equals("common")));
         }
         return items;
     }

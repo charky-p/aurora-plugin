@@ -3,7 +3,6 @@ package org.charky.aurora.features.gauntlet;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -34,26 +33,16 @@ public class SetupMenu extends PagedMenu {
             ItemStack item = manager.setup().kitItem(setup, Math.max(level, 1));
             if (item == null) item = new ItemStack(Material.BARRIER);
             item.setAmount(1);
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic><gold><b>" + setup.name()
-                        + (setup.max() > 1 ? " <gray>" + level + "/" + setup.max() : "")));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic><gray>" + setup.description()));
-                lore.add(Component.empty());
-                lore.add(TextUtils.parse("<!italic><gray>You start with: <white>" + setup.startsWith(level)));
-                if (level >= setup.max()) {
-                    lore.add(TextUtils.parse("<!italic><green>Fully bought"));
-                } else {
-                    int next = level + 1;
-                    lore.add(TextUtils.parse("<!italic><gray>" + (level == 0 ? "Buy" : "Next") + ": <aqua>" + setup.shardsFor(next) + " Shards"
-                            + (setup.coresFor(next) > 0 ? " <gray>+ <light_purple>" + setup.coresFor(next) + " Cores" : "")));
-                    lore.add(TextUtils.parse("<!italic><yellow>Click to " + (level == 0 ? "buy" : "add more")));
-                }
-                meta.lore(lore);
-                if (level > 0) meta.setEnchantmentGlintOverride(true);
-            });
-            shown.add(item);
+            List<String> lore = new ArrayList<>(List.of("<gray>" + setup.description(), "", "<gray>You start with: <white>" + setup.startsWith(level)));
+            if (level >= setup.max()) {
+                lore.add("<green>Fully bought");
+            } else {
+                int next = level + 1;
+                lore.add("<gray>" + (level == 0 ? "Buy" : "Next") + ": <aqua>" + setup.shardsFor(next) + " Shards"
+                        + (setup.coresFor(next) > 0 ? " <gray>+ <light_purple>" + setup.coresFor(next) + " Cores" : ""));
+                lore.add("<yellow>Click to " + (level == 0 ? "buy" : "add more"));
+            }
+            shown.add(dress(item, "<gold><b>" + setup.name() + (setup.max() > 1 ? " <gray>" + level + "/" + setup.max() : ""), lore, level > 0));
         }
         return shown;
     }

@@ -27,8 +27,7 @@ public class DuelModeMenu extends PagedMenu {
         modes = manager.duels().modes();
         List<ItemStack> items = new ArrayList<>();
         for (GauntletExtras.DuelMode mode : modes) {
-            Material icon = Material.matchMaterial(mode.icon());
-            items.add(button(icon == null || !icon.isItem() ? Material.IRON_SWORD : icon, mode.name(), List.of(
+            items.add(button(material(mode.icon(), Material.IRON_SWORD), mode.name(), List.of(
                     "<gray>" + mode.description(), mode.ranked() ? "<gold>Ranked" : "<dark_gray>Unranked", "",
                     "<yellow>Click to challenge " + target.getName())));
         }

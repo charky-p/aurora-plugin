@@ -3,7 +3,6 @@ package org.charky.aurora.features.gauntlet;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -30,27 +29,17 @@ public class TalentsMenu extends PagedMenu {
         List<ItemStack> items = new ArrayList<>();
         for (GauntletData.Talent talent : talents) {
             int level = profile.talent(talent.id());
-            Material icon = Material.matchMaterial(talent.icon());
-            ItemStack item = new ItemStack(icon == null || !icon.isItem() ? Material.BOOK : icon);
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic><green><b>" + talent.name()
-                        + (talent.max() > 1 ? " <gray>" + level + "/" + talent.max() : "")));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic><gray>" + talent.description()));
-                lore.add(Component.empty());
-                if (level >= talent.max()) {
-                    lore.add(TextUtils.parse("<!italic><green>Fully learned"));
-                } else {
-                    int next = level + 1;
-                    lore.add(TextUtils.parse("<!italic><gray>" + (level == 0 ? "Learn" : "Next") + ": <aqua>" + talent.shardsFor(next) + " Shards"
-                            + (talent.coresFor(next) > 0 ? " <gray>+ <light_purple>" + talent.coresFor(next) + " Cores" : "")));
-                    lore.add(TextUtils.parse("<!italic><yellow>Click to " + (level == 0 ? "learn" : "level up")));
-                }
-                meta.lore(lore);
-                if (level > 0) meta.setEnchantmentGlintOverride(true);
-            });
-            items.add(item);
+            List<String> lore = new ArrayList<>(List.of("<gray>" + talent.description(), ""));
+            if (level >= talent.max()) {
+                lore.add("<green>Fully learned");
+            } else {
+                int next = level + 1;
+                lore.add("<gray>" + (level == 0 ? "Learn" : "Next") + ": <aqua>" + talent.shardsFor(next) + " Shards"
+                        + (talent.coresFor(next) > 0 ? " <gray>+ <light_purple>" + talent.coresFor(next) + " Cores" : ""));
+                lore.add("<yellow>Click to " + (level == 0 ? "learn" : "level up"));
+            }
+            items.add(button(material(talent.icon(), Material.BOOK), "<green><b>" + talent.name()
+                    + (talent.max() > 1 ? " <gray>" + level + "/" + talent.max() : ""), lore, level > 0));
         }
         return items;
     }

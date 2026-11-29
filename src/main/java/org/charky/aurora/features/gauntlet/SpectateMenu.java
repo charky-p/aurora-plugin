@@ -2,10 +2,8 @@ package org.charky.aurora.features.gauntlet;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.SkullMeta;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
 
@@ -31,17 +29,9 @@ public class SpectateMenu extends PagedMenu {
             if (other.equals(player) || !(manager.inRun(other) || manager.inDuel(other))) continue;
             live.add(other.getUniqueId());
             boolean run = manager.inRun(other);
-            ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-            head.editMeta(SkullMeta.class, meta -> {
-                meta.setOwningPlayer(other);
-                meta.displayName(TextUtils.parse("<!italic><white><b>" + other.getName()));
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic>" + (run ? "<red>Floor " + manager.runs().floorOf(other)
-                        : "<gold>Duel vs " + (manager.duels().opponent(other) == null ? "?" : manager.duels().opponent(other).getName()))));
-                lore.add(TextUtils.parse("<!italic><yellow>Click to watch"));
-                meta.lore(lore);
-            });
-            items.add(head);
+            Player against = run ? null : manager.duels().opponent(other);
+            items.add(head(other, "<white><b>" + other.getName(), List.of(run ? "<red>Floor " + manager.runs().floorOf(other)
+                    : "<gold>Duel vs " + (against == null ? "?" : against.getName()), "<yellow>Click to watch")));
         }
         shown = live;
         return items;

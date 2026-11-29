@@ -3,7 +3,6 @@ package org.charky.aurora.features.gauntlet;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -28,21 +27,14 @@ public class AchievementsMenu extends PagedMenu {
         for (GauntletData.Achievement achievement : manager.data().achievements()) {
             boolean done = achievements.done(profile, achievement);
             int value = Math.min(achievement.goal(), achievements.value(profile, achievement.stat()));
-            ItemStack item = new ItemStack(done ? Material.GOLD_BLOCK : Material.PAPER);
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic>" + (done ? "<gold><b>✔ " : "<white><b>") + achievement.name()));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic><gray>" + achievement.describe()));
-                if (!done) lore.add(TextUtils.parse("<!italic><gray>Progress: <white>" + String.format("%,d", value) + "/" + String.format("%,d", achievement.goal())));
-                lore.add(Component.empty());
-                if (achievement.essence() > 0) lore.add(TextUtils.parse("<!italic><aqua>" + achievement.essence() + " Essence"));
-                if (achievement.shards() > 0) lore.add(TextUtils.parse("<!italic><aqua>" + achievement.shards() + " Shards"));
-                if (!achievement.cosmetic().isBlank()) lore.add(TextUtils.parse("<!italic><light_purple>A cosmetic for /customise"));
-                meta.lore(lore);
-                if (done) meta.setEnchantmentGlintOverride(true);
-            });
-            items.add(item);
+            List<String> lore = new ArrayList<>();
+            lore.add("<gray>" + achievement.describe());
+            if (!done) lore.add("<gray>Progress: <white>" + String.format("%,d", value) + "/" + String.format("%,d", achievement.goal()));
+            lore.add("");
+            if (achievement.essence() > 0) lore.add("<aqua>" + achievement.essence() + " Essence");
+            if (achievement.shards() > 0) lore.add("<aqua>" + achievement.shards() + " Shards");
+            if (!achievement.cosmetic().isBlank()) lore.add("<light_purple>A cosmetic for /customise");
+            items.add(button(done ? Material.GOLD_BLOCK : Material.PAPER, (done ? "<gold><b>✔ " : "<white><b>") + achievement.name(), lore, done));
         }
         return items;
     }

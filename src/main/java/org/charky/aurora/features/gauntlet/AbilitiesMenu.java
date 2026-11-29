@@ -3,7 +3,6 @@ package org.charky.aurora.features.gauntlet;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -36,36 +35,23 @@ public class AbilitiesMenu extends PagedMenu {
             GauntletData.Gear gear = manager.data().gear().get(ability.gear());
             boolean owned = profile.owns(ability.gear());
             int rank = using.rank(player, ability.gear());
-            Material icon = gear == null ? null : Material.matchMaterial(GauntletGear.iconOf(gear));
-            ItemStack item = new ItemStack(icon == null || !icon.isItem() ? Material.BLAZE_ROD : icon);
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic><gold><b>" + ability.name() + "</b> <gray>"
-                        + GauntletManager.roman(rank) + (gear == null ? "" : " <dark_gray>(" + gear.name() + ")")));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic><gray>" + ability.description()));
-                lore.add(Component.empty());
-                if (ability.damage() > 0) {
-                    lore.add(TextUtils.parse("<!italic><gray>Damage: <white>" + Math.round(using.damageShare(ability, rank) * 100)
-                            + "%</white> of your hit"));
-                }
-                lore.add(TextUtils.parse("<!italic><gray>Cooldown: <white>" + fmt(using.cooldown(player, ability, rank)) + "s"));
-                lore.add(TextUtils.parse("<!italic><dark_gray>Sneak + right click in a run"));
-                lore.add(Component.empty());
-                if (!owned) {
-                    lore.add(TextUtils.parse("<!italic><red>Unlock the " + (gear == null ? ability.gear() : gear.name()) + " in the forge"));
-                } else if (rank >= max) {
-                    lore.add(TextUtils.parse("<!italic><green>Highest rank"));
-                } else {
-                    GauntletExtras.AbilityRank next = manager.data().extras().abilityRank(rank + 1);
-                    lore.add(TextUtils.parse("<!italic><gray>Rank " + GauntletManager.roman(rank + 1) + ": <aqua>" + next.shards() + " Shards"
-                            + (next.cores() > 0 ? " <gray>+ <light_purple>" + next.cores() + " Cores" : "")));
-                    lore.add(TextUtils.parse("<!italic><yellow>Click to rank up"));
-                }
-                meta.lore(lore);
-                if (owned && rank > 1) meta.setEnchantmentGlintOverride(true);
-            });
-            items.add(item);
+            List<String> lore = new ArrayList<>(List.of("<gray>" + ability.description(), ""));
+            if (ability.damage() > 0) lore.add("<gray>Damage: <white>" + Math.round(using.damageShare(ability, rank) * 100) + "%</white> of your hit");
+            lore.add("<gray>Cooldown: <white>" + fmt(using.cooldown(player, ability, rank)) + "s");
+            lore.add("<dark_gray>Sneak + right click in a run");
+            lore.add("");
+            if (!owned) {
+                lore.add("<red>Unlock the " + (gear == null ? ability.gear() : gear.name()) + " in the forge");
+            } else if (rank >= max) {
+                lore.add("<green>Highest rank");
+            } else {
+                GauntletExtras.AbilityRank next = manager.data().extras().abilityRank(rank + 1);
+                lore.add("<gray>Rank " + GauntletManager.roman(rank + 1) + ": <aqua>" + next.shards() + " Shards"
+                        + (next.cores() > 0 ? " <gray>+ <light_purple>" + next.cores() + " Cores" : ""));
+                lore.add("<yellow>Click to rank up");
+            }
+            items.add(button(material(gear == null ? null : GauntletGear.iconOf(gear), Material.BLAZE_ROD), "<gold><b>" + ability.name()
+                    + "</b> <gray>" + GauntletManager.roman(rank) + (gear == null ? "" : " <dark_gray>(" + gear.name() + ")"), lore, owned && rank > 1));
         }
         return items;
     }

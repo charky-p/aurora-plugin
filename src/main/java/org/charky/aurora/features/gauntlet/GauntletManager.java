@@ -16,7 +16,6 @@ import org.charky.aurora.features.build.BuildManager;
 import org.charky.aurora.features.cosmetic.Cosmetic;
 import org.charky.aurora.features.cosmetic.CosmeticManager;
 import org.charky.aurora.features.cosmetic.Cosmetics;
-import org.charky.aurora.features.movement.DashListener;
 import org.charky.aurora.features.perk.Perk;
 import org.charky.aurora.features.player.PlayerManager;
 import org.charky.aurora.features.player.ScoreboardManager;
@@ -621,6 +620,11 @@ public class GauntletManager {
                 "cores", rank.cores()));
         afterPurchase(player, "<green>" + ability.name() + " is now rank <white>" + roman(next));
         return null;
+    }
+
+    // 2.0 as "2", 2.5 as "2.5"
+    static String num(double value) {
+        return value == Math.floor(value) ? String.valueOf((long) value) : String.valueOf(value);
     }
 
     static String roman(int number) {

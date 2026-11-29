@@ -3,7 +3,6 @@ package org.charky.aurora.features.gauntlet;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -33,25 +32,14 @@ public class CharmsMenu extends PagedMenu {
         List<ItemStack> items = new ArrayList<>();
         for (Charm charm : charms) {
             boolean ready = profile.charms.contains(charm.id());
-            Material icon = Material.matchMaterial(charm.icon());
-            ItemStack item = new ItemStack(icon == null || !icon.isItem() ? Material.AMETHYST_SHARD : icon);
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic><light_purple><b>" + charm.name()));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic><gray>" + charm.description()));
-                lore.add(TextUtils.parse("<!italic><dark_gray>Used up when your next run starts"));
-                lore.add(Component.empty());
-                if (ready) lore.add(TextUtils.parse("<!italic><green>Ready for your next run"));
-                else if (!unlocked) lore.add(TextUtils.parse("<!italic><red>Reach floor " + (int) manager.data().setting("charm_unlock_floor", 30)));
-                else {
-                    lore.add(TextUtils.parse("<!italic><gray>Price: <light_purple>" + charm.cores() + " Cores"));
-                    lore.add(TextUtils.parse("<!italic><yellow>Click to buy"));
-                }
-                meta.lore(lore);
-                if (ready) meta.setEnchantmentGlintOverride(true);
-            });
-            items.add(item);
+            List<String> lore = new ArrayList<>(List.of("<gray>" + charm.description(), "<dark_gray>Used up when your next run starts", ""));
+            if (ready) lore.add("<green>Ready for your next run");
+            else if (!unlocked) lore.add("<red>Reach floor " + (int) manager.data().setting("charm_unlock_floor", 30));
+            else {
+                lore.add("<gray>Price: <light_purple>" + charm.cores() + " Cores");
+                lore.add("<yellow>Click to buy");
+            }
+            items.add(button(material(charm.icon(), Material.AMETHYST_SHARD), "<light_purple><b>" + charm.name(), lore, ready));
         }
         return items;
     }

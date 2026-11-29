@@ -4,7 +4,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -37,21 +36,13 @@ public class RelicsMenu extends PagedMenu {
             boolean worn = profile.equipped.contains(GauntletProfile.RELIC + ":" + relic.id());
             MobData boss = manager.registry().getMob(relic.boss());
             String bossName = boss == null ? relic.boss() : PlainTextComponentSerializer.plainText().serialize(boss.displayName());
-            Material icon = Material.matchMaterial(relic.icon());
-            ItemStack item = new ItemStack(!found ? Material.GRAY_DYE : icon == null || !icon.isItem() ? Material.NETHER_STAR : icon);
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic>" + (found ? "<gold><b>" + relic.name() : "<dark_gray><b>???")));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                if (found) lore.add(TextUtils.parse("<!italic><gray>" + relic.description()));
-                lore.add(TextUtils.parse("<!italic><dark_gray>Dropped by " + bossName));
-                lore.add(Component.empty());
-                lore.add(TextUtils.parse(!found ? "<!italic><gray>Beat its boss to find it"
-                        : worn ? "<!italic><green>Equipped <yellow>(click to take off)" : "<!italic><yellow>Click to equip"));
-                meta.lore(lore);
-                if (worn) meta.setEnchantmentGlintOverride(true);
-            });
-            items.add(item);
+            List<String> lore = new ArrayList<>();
+            if (found) lore.add("<gray>" + relic.description());
+            lore.add("<dark_gray>Dropped by " + bossName);
+            lore.add("");
+            lore.add(!found ? "<gray>Beat its boss to find it" : worn ? "<green>Equipped <yellow>(click to take off)" : "<yellow>Click to equip");
+            items.add(button(found ? material(relic.icon(), Material.NETHER_STAR) : Material.GRAY_DYE,
+                    found ? "<gold><b>" + relic.name() : "<dark_gray><b>???", lore, worn));
         }
         return items;
     }

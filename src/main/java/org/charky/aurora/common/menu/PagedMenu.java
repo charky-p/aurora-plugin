@@ -164,12 +164,29 @@ public abstract class PagedMenu implements InventoryHolder {
     // A named item with lines of lore, an empty line a gap, and none of the vanilla
     // tooltip lines (attributes, stored enchantments) a menu button doesn't want
     protected static ItemStack button(Material material, String name, List<String> lore) {
-        ItemStack item = button(material, name);
+        return dress(new ItemStack(material), name, lore, false);
+    }
+
+    // The same, glowing when asked: owned, equipped, levelled
+    protected static ItemStack button(Material material, String name, List<String> lore, boolean glow) {
+        return dress(new ItemStack(material), name, lore, glow);
+    }
+
+    // An item made into a menu button: named, lore, vanilla tooltip lines hidden
+    public static ItemStack dress(ItemStack item, String name, List<String> lore, boolean glow) {
         item.editMeta(meta -> {
+            meta.displayName(TextUtils.parse("<!italic>" + name));
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
             meta.lore(lore(lore));
+            if (glow) meta.setEnchantmentGlintOverride(true);
         });
         return item;
+    }
+
+    // A material by its name from the data, the fallback when it is no item
+    protected static Material material(String name, Material fallback) {
+        Material material = name == null ? null : Material.matchMaterial(name);
+        return material == null || !material.isItem() ? fallback : material;
     }
 
     // A player's head, named, with lines of lore
@@ -180,7 +197,7 @@ public abstract class PagedMenu implements InventoryHolder {
     }
 
     // Lines of lore, not in italics, an empty line a gap
-    protected static List<Component> lore(List<String> lines) {
+    public static List<Component> lore(List<String> lines) {
         List<Component> lore = new ArrayList<>();
         for (String line : lines) lore.add(line.isEmpty() ? Component.empty() : TextUtils.parse("<!italic>" + line));
         return lore;

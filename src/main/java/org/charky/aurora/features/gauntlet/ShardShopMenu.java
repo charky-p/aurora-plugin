@@ -3,7 +3,6 @@ package org.charky.aurora.features.gauntlet;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -31,25 +30,16 @@ public class ShardShopMenu extends PagedMenu {
         for (GauntletData.ShopItem shopItem : items) {
             Cosmetic cosmetic = Cosmetics.get(shopItem.cosmetic());
             boolean owned = manager.ownsCosmetic(player, cosmetic);
-            ItemStack item = new ItemStack(cosmetic.icon() == null ? Material.NAME_TAG : cosmetic.icon());
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic>" + cosmetic.display()));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic><gray>" + cosmetic.type().name().charAt(0) + cosmetic.type().name().substring(1).toLowerCase().replace('_', ' ')
-                        + " <dark_gray>- worn in /customise"));
-                lore.add(Component.empty());
-                if (owned) {
-                    lore.add(TextUtils.parse("<!italic><green>Owned"));
-                } else {
-                    lore.add(TextUtils.parse("<!italic><gray>Price: <aqua>" + String.format("%,d", shopItem.shards()) + " Shards"));
-                    lore.add(TextUtils.parse(shards >= shopItem.shards() ? "<!italic><yellow>Click to buy"
-                            : "<!italic><red>" + String.format("%,d", shopItem.shards() - shards) + " more Shards needed"));
-                }
-                meta.lore(lore);
-                if (owned) meta.setEnchantmentGlintOverride(true);
-            });
-            shown.add(item);
+            String type = cosmetic.type().name();
+            List<String> lore = new ArrayList<>(List.of("<gray>" + type.charAt(0) + type.substring(1).toLowerCase().replace('_', ' ')
+                    + " <dark_gray>- worn in /customise", ""));
+            if (owned) lore.add("<green>Owned");
+            else {
+                lore.add("<gray>Price: <aqua>" + String.format("%,d", shopItem.shards()) + " Shards");
+                lore.add(shards >= shopItem.shards() ? "<yellow>Click to buy"
+                        : "<red>" + String.format("%,d", shopItem.shards() - shards) + " more Shards needed");
+            }
+            shown.add(button(cosmetic.icon() == null ? Material.NAME_TAG : cosmetic.icon(), cosmetic.display(), lore, owned));
         }
         return shown;
     }

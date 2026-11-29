@@ -3,7 +3,6 @@ package org.charky.aurora.features.gauntlet;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -35,26 +34,15 @@ public class MerchantMenu extends PagedMenu {
         shown = merchant.wares(member);
         int allowance = merchant.allowance(run, member);
         for (Ware ware : shown) {
-            Material icon = Material.matchMaterial(ware.icon());
-            ItemStack item = new ItemStack(icon == null || !icon.isItem() ? Material.CHEST : icon);
             boolean bought = member.bought.contains(ware.id());
             int price = merchant.price(run, ware, player);
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic><b>" + merchant.title(member, ware)));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse("<!italic><gray>" + merchant.describe(member, ware)));
-                lore.add(Component.empty());
-                if (bought) {
-                    lore.add(TextUtils.parse("<!italic><green>Bought"));
-                } else {
-                    lore.add(TextUtils.parse("<!italic><gray>Price: <aqua>" + price + " Shards"));
-                    lore.add(TextUtils.parse(allowance >= price ? "<!italic><yellow>Click to buy" : "<!italic><red>Not enough Shards"));
-                }
-                meta.lore(lore);
-                if (bought) meta.setEnchantmentGlintOverride(true);
-            });
-            items.add(item);
+            List<String> lore = new ArrayList<>(List.of("<gray>" + merchant.describe(member, ware), ""));
+            if (bought) lore.add("<green>Bought");
+            else {
+                lore.add("<gray>Price: <aqua>" + price + " Shards");
+                lore.add(allowance >= price ? "<yellow>Click to buy" : "<red>Not enough Shards");
+            }
+            items.add(button(material(ware.icon(), Material.CHEST), "<b>" + merchant.title(member, ware), lore, bought));
         }
         items.add(button(Material.OAK_DOOR, "<gray><b>Walk On", List.of("<gray>Leave the merchant and go on")));
         return items;

@@ -3,7 +3,6 @@ package org.charky.aurora.features.gauntlet;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
@@ -35,33 +34,18 @@ public class InfusionMenu extends PagedMenu {
         for (GauntletData.Gear gear : shown) {
             int level = cores.infusion(profile, gear.id());
             boolean defensive = GauntletCores.defensive(gear);
-            Material icon = Material.matchMaterial(GauntletGear.iconOf(gear));
-            ItemStack item = new ItemStack(icon == null || !icon.isItem() ? Material.AMETHYST_SHARD : icon);
-            item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic><light_purple><b>" + gear.name() + "</b> <gray>" + level + "/" + cores.infusionMax()));
-                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                List<Component> lore = new ArrayList<>();
-                lore.add(TextUtils.parse(defensive
-                        ? "<!italic><gray>Now: <white>" + fmt(level * armor) + "%</white> less damage taken"
-                        : "<!italic><gray>Now: <white>+" + fmt(level * weapon) + "%</white> damage while held"));
-                lore.add(TextUtils.parse("<!italic><dark_gray>In runs only"));
-                lore.add(Component.empty());
-                if (level >= cores.infusionMax()) {
-                    lore.add(TextUtils.parse("<!italic><green>Fully infused"));
-                } else {
-                    lore.add(TextUtils.parse("<!italic><gray>Next level: <light_purple>" + cores.infusionCost(level + 1) + " Cores"));
-                    lore.add(TextUtils.parse("<!italic><yellow>Click to infuse"));
-                }
-                meta.lore(lore);
-                if (level > 0) meta.setEnchantmentGlintOverride(true);
-            });
-            items.add(item);
+            List<String> lore = new ArrayList<>(List.of(defensive
+                    ? "<gray>Now: <white>" + GauntletManager.num(level * armor) + "%</white> less damage taken"
+                    : "<gray>Now: <white>+" + GauntletManager.num(level * weapon) + "%</white> damage while held", "<dark_gray>In runs only", ""));
+            if (level >= cores.infusionMax()) lore.add("<green>Fully infused");
+            else {
+                lore.add("<gray>Next level: <light_purple>" + cores.infusionCost(level + 1) + " Cores");
+                lore.add("<yellow>Click to infuse");
+            }
+            items.add(button(material(GauntletGear.iconOf(gear), Material.AMETHYST_SHARD),
+                    "<light_purple><b>" + gear.name() + "</b> <gray>" + level + "/" + cores.infusionMax(), lore, level > 0));
         }
         return items;
-    }
-
-    private static String fmt(double value) {
-        return value == Math.floor(value) ? String.valueOf((long) value) : String.valueOf(value);
     }
 
     @Override

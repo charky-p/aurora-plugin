@@ -4,8 +4,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
 import org.jetbrains.annotations.NotNull;
 
@@ -68,13 +68,7 @@ final class LoadoutMenu implements InventoryHolder {
     }
 
     private static ItemStack icon(Material material, String name, List<String> lore) {
-        ItemStack item = new ItemStack(material);
-        item.editMeta(meta -> {
-            meta.displayName(TextUtils.parse("<!italic>" + name));
-            meta.lore(lore.stream().map(line -> TextUtils.parse("<!italic>" + line)).toList());
-            meta.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-        });
-        return item;
+        return PagedMenu.dress(new ItemStack(material), name, lore, false);
     }
 
     @Override

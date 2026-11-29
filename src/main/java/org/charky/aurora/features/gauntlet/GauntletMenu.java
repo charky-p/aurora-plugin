@@ -79,7 +79,12 @@ public class GauntletMenu extends PagedMenu {
                         "<gray>over for more Shards and damage",
                         "<gray>for good, and a star by your name.",
                         "<gray>Prestige: <gold>" + profile.stat(GauntletPrestige.STAT))),
-                        viewer -> new PrestigeMenu(manager).open(viewer)));
+                        viewer -> new PrestigeMenu(manager).open(viewer)),
+                new Button(button(Material.CRYING_OBSIDIAN, "<dark_red><b>Gauntlet Crate", List.of(
+                        "<gray>Tower cosmetics, worn",
+                        "<gray>everywhere, for Shards.",
+                        "",
+                        "<gray>Shards: <aqua>" + profile.shards)), manager::openCrate));
         row(buttons,
                 new Button(stats(profile), null),
                 new Button(history(profile), viewer -> new HistoryMenu(manager).open(viewer)),

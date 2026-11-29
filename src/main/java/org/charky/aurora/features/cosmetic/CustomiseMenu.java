@@ -55,12 +55,10 @@ public class CustomiseMenu extends PagedMenu {
             items.add(item);
         }
 
-        CosmeticCrate.Pool pool = cosmetics.crate().pool();
-        items.add(button(Material.ENDER_CHEST, "<gold><b>Cosmetic Crate", List.of(
-                "<gray>A random cosmetic only the",
-                "<gray>crate gives, for Essence.",
-                "",
-                "<gray>Price: <light_purple>" + pool.price() + " Essence")));
+        items.add(button(Material.ENDER_CHEST, "<gold><b>Cosmetic Crates", List.of(
+                "<gray>Random cosmetics no other way",
+                "<gray>gives: " + cosmetics.crate().crates().size() + " crates, for Essence",
+                "<gray>or Gauntlet Shards.")));
         return items;
     }
 

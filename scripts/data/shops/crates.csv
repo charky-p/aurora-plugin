@@ -1,0 +1,6 @@
+id,name,icon,currency,price,refund,common,rare,epic,legendary,description
+classic,<gold><b>Classic Crate,ENDER_CHEST,essence,1500,40,60,30,9,1,The first crate: trails and messages for everyone
+critter,<green><b>Critter Crate,HAY_BLOCK,essence,1000,40,65,28,6,1,Cute and silly: slime trails and bonks
+elemental,<red><b>Elemental Crate,MAGMA_BLOCK,essence,2500,40,55,32,11,2,"Fire, frost, storm and earth"
+cosmic,<light_purple><b>Cosmic Crate,END_PORTAL_FRAME,essence,5000,40,40,38,18,4,Stars and the void: the flashiest effects
+gauntlet,<dark_red><b>Gauntlet Crate,CRYING_OBSIDIAN,shards,4000,40,55,32,11,2,Tower cosmetics bought with Gauntlet Shards

@@ -139,6 +139,43 @@ public class GauntletManager {
         return boards;
     }
 
+    // Shards as a currency for the Cosmetic Crates, the Gauntlet Crate's
+    public org.charky.aurora.features.cosmetic.CosmeticCrate.Wallet shardWallet() {
+        return new org.charky.aurora.features.cosmetic.CosmeticCrate.Wallet() {
+            @Override
+            public int balance(Player player) {
+                return profile(player).shards;
+            }
+
+            @Override
+            public boolean spend(Player player, int amount) {
+                GauntletProfile profile = profile(player);
+                if (profile.shards < amount) return false;
+                profile.shards -= amount;
+                save(player.getUniqueId());
+                refreshBoard(player);
+                return true;
+            }
+
+            @Override
+            public void give(Player player, int amount) {
+                profile(player).shards += amount;
+                save(player.getUniqueId());
+                refreshBoard(player);
+            }
+
+            @Override
+            public String name() {
+                return "<aqua>Shards";
+            }
+        };
+    }
+
+    // The Gauntlet Crate, back to the Gauntlet's menu
+    void openCrate(Player player) {
+        cosmetics.openCrate(player, "gauntlet", () -> openMenu(player));
+    }
+
     // The Gauntlet's kinds on the shared floating boards
     public void registerBoards(org.charky.aurora.features.board.BoardManager shared) {
         boards.register(shared);

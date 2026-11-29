@@ -12,8 +12,6 @@ import org.bukkit.plugin.Plugin;
 import org.charky.aurora.common.menu.PagedMenu;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.DataRegistry;
-import org.charky.aurora.features.player.PlayerData;
-import org.charky.aurora.features.player.PlayerManager;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -21,49 +19,51 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-// The Cosmetic Crate in /customise: the Open button with the price and each rarity's
-// chance, then every cosmetic it can give, rarest last, and which are owned. Opening
-// spins the button through the prizes for a moment before it shows what was won
+// One Cosmetic Crate: the Open button with the price and each rarity's chance, then
+// every cosmetic it can give, rarest last, and which are owned. Opening spins the
+// button through the prizes for a moment before it shows what was won
 public class CrateMenu extends PagedMenu {
     private static final int SPIN_STEPS = 14;
 
     private final Plugin plugin;
-    private final CosmeticCrate crate;
-    private final PlayerManager players;
+    private final CosmeticCrate crates;
+    private final String crateId;
     private final Runnable back;
     private ItemStack spinning;
     private boolean busy;
 
-    public CrateMenu(Plugin plugin, CosmeticCrate crate, PlayerManager players, DataRegistry registry, Runnable back) {
+    public CrateMenu(Plugin plugin, CosmeticCrate crates, String crateId, DataRegistry registry, Runnable back) {
         super(registry, "Cosmetic Crate");
         this.plugin = plugin;
-        this.crate = crate;
-        this.players = players;
+        this.crates = crates;
+        this.crateId = crateId;
         this.back = back;
     }
 
     @Override
     protected List<ItemStack> entries(Player player) {
-        CosmeticCrate.Pool pool = crate.pool();
+        CosmeticCrate.Crate crate = crates.crate(crateId);
         List<ItemStack> items = new ArrayList<>();
+        if (crate == null) return items;
+        CosmeticCrate.Wallet wallet = crates.wallet(crate.currency());
         if (spinning != null) {
             items.add(spinning);
         } else {
-            List<String> lore = new ArrayList<>(List.of("<gray>One random cosmetic from below.",
-                    "<gray>Already owned: <aqua>" + pool.refund() + "%</aqua> of the price back.", ""));
+            List<String> lore = new ArrayList<>(List.of("<gray>" + crate.description(),
+                    "<gray>Already owned: <aqua>" + crate.refund() + "%</aqua> of the price back.", ""));
             for (String rarity : CosmeticCrate.RARITIES) {
-                if (pool.of(rarity).isEmpty()) continue;
-                lore.add(colour(rarity) + title(rarity) + " <gray>" + String.format("%.1f", pool.chance(rarity)) + "%");
+                if (crate.of(rarity).isEmpty()) continue;
+                lore.add(CosmeticCrate.colourOf(rarity) + title(rarity) + " <gray>" + String.format("%.1f", crate.chance(rarity)) + "%");
             }
             lore.add("");
-            lore.add("<gray>Price: <light_purple>" + pool.price() + " Essence");
+            lore.add("<gray>Price: " + wallet.name() + " " + crate.price());
             lore.add("<yellow>Click to open");
-            items.add(button(Material.ENDER_CHEST, "<gold><b>Open a Crate", lore));
+            items.add(button(crate.icon(), crate.name(), lore));
         }
-        List<CosmeticCrate.Prize> prizes = new ArrayList<>(pool.prizes());
+        List<CosmeticCrate.Prize> prizes = new ArrayList<>(crate.prizes());
         prizes.sort(Comparator.comparingInt(prize -> CosmeticCrate.RARITIES.indexOf(prize.rarity())));
         for (CosmeticCrate.Prize prize : prizes) {
-            boolean owned = crate.owns(player, prize);
+            boolean owned = crates.owns(player, prize);
             ItemStack item = new ItemStack(prize.cosmetic().icon());
             item.editMeta(meta -> {
                 meta.displayName(TextUtils.parse("<!italic>").append(prize.cosmetic().component()));
@@ -80,16 +80,19 @@ public class CrateMenu extends PagedMenu {
 
     @Override
     protected List<Component> info(Player player, List<ItemStack> entries) {
-        PlayerData data = players.get(player);
-        return List.of(TextUtils.parse("<!italic><gray>Cosmetics only the crate gives."),
-                TextUtils.parse("<!italic><gray>Your Essence: <light_purple>" + (data == null ? 0 : data.getEssence())));
+        CosmeticCrate.Crate crate = crates.crate(crateId);
+        if (crate == null) return List.of();
+        CosmeticCrate.Wallet wallet = crates.wallet(crate.currency());
+        return List.of(TextUtils.parse("<!italic><gray>Cosmetics only this crate gives."),
+                TextUtils.parse("<!italic><gray>Owned: <white>" + crates.owned(player, crate) + "/" + crate.prizes().size()),
+                TextUtils.parse("<!italic><gray>Your " + wallet.name() + "<gray>: <white>" + wallet.balance(player)));
     }
 
     @Override
     protected void onEntryClick(Player player, int index) {
         if (index != 0 || busy) return;
         StringBuilder problem = new StringBuilder();
-        CosmeticCrate.Result result = crate.open(player, problem);
+        CosmeticCrate.Result result = crates.open(player, crateId, problem);
         if (result == null) {
             TextUtils.error(player, problem.toString());
             return;
@@ -101,10 +104,10 @@ public class CrateMenu extends PagedMenu {
     // The button flicks through prizes, slowing down, then lands on what was won
     private void spin(Player player, CosmeticCrate.Result result, int step) {
         if (!player.isOnline()) return;
-        List<CosmeticCrate.Prize> prizes = crate.pool().prizes();
+        CosmeticCrate.Crate crate = crates.crate(crateId);
+        List<CosmeticCrate.Prize> prizes = crate == null ? List.of() : crate.prizes();
         if (step < SPIN_STEPS && !prizes.isEmpty()) {
-            CosmeticCrate.Prize shown = prizes.get(ThreadLocalRandom.current().nextInt(prizes.size()));
-            spinning = icon(shown);
+            spinning = icon(prizes.get(ThreadLocalRandom.current().nextInt(prizes.size())));
             render(player);
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_HAT, 0.6f, 1f + step * 0.05f);
             Bukkit.getScheduler().runTaskLater(plugin, () -> spin(player, result, step + 1), 2L + step / 4);
@@ -112,7 +115,7 @@ public class CrateMenu extends PagedMenu {
         }
         spinning = icon(result.prize());
         render(player);
-        reveal(player, result);
+        reveal(player, result, crate == null ? "" : crates.wallet(crate.currency()).name());
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             spinning = null;
             busy = false;
@@ -120,7 +123,7 @@ public class CrateMenu extends PagedMenu {
         }, 40L);
     }
 
-    private static void reveal(Player player, CosmeticCrate.Result result) {
+    private static void reveal(Player player, CosmeticCrate.Result result, String currency) {
         CosmeticCrate.Prize prize = result.prize();
         boolean rare = prize.rarity().equals("legendary") || prize.rarity().equals("epic");
         player.showTitle(Title.title(TextUtils.parse(prize.colour() + "<b>" + title(prize.rarity()).toUpperCase()),
@@ -128,7 +131,7 @@ public class CrateMenu extends PagedMenu {
         player.playSound(player.getLocation(), rare ? Sound.UI_TOAST_CHALLENGE_COMPLETE : Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.2f);
         if (result.refunded() > 0) {
             player.sendMessage(TextUtils.parse("<gray>You already had ").append(prize.cosmetic().component())
-                    .append(TextUtils.parse("<gray>, <light_purple>" + result.refunded() + " Essence <gray>back")));
+                    .append(TextUtils.parse("<gray>, " + result.refunded() + " " + currency + " <gray>back")));
         } else {
             player.sendMessage(TextUtils.parse("<green>You won " + prize.colour() + title(prize.rarity()) + " <gray>")
                     .append(prize.cosmetic().component()).append(TextUtils.parse(" <gray>- wear it in /customise")));
@@ -141,11 +144,7 @@ public class CrateMenu extends PagedMenu {
         return item;
     }
 
-    private static String colour(String rarity) {
-        return new CosmeticCrate.Prize(null, rarity).colour();
-    }
-
-    private static String title(String rarity) {
+    static String title(String rarity) {
         return Character.toUpperCase(rarity.charAt(0)) + rarity.substring(1);
     }
 

@@ -162,7 +162,12 @@ public class CosmeticManager implements Listener, LoadoutData {
     }
 
     public void openCrate(Player player) {
-        new CrateMenu(plugin, crate, players, plugin.getRegistry(), () -> openHub(player)).open(player);
+        new CratesMenu(plugin, crate, plugin.getRegistry(), () -> openHub(player)).open(player);
+    }
+
+    // One crate straight away, the Gauntlet menu's, back to where it was opened from
+    public void openCrate(Player player, String crateId, Runnable back) {
+        new CrateMenu(plugin, crate, crateId, plugin.getRegistry(), back).open(player);
     }
 
     public void shutdown() {

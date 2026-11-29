@@ -1,41 +1,169 @@
 # ===========================================================
-# AURORA COSMETIC CRATE - generated from data/shops/crate.csv and crate_settings.csv
+# AURORA COSMETIC CRATES - generated from data/shops/crates.csv and crate.csv
 # ===========================================================
-# The Cosmetic Crate, bought with Essence in /customise. A crate rolls a rarity by its
-# weight, then one cosmetic of it; one already owned gives refund percent of the price back.
-# price: 1500, refund: 40
-# rarities: {common: 60, rare: 30, epic: 9, legendary: 1}
-# items: [{cosmetic, rarity}]
+# The Cosmetic Crates, opened from /customise (and the Gauntlet's from its menu). A
+# crate rolls a rarity by its weight, among the rarities it has prizes in, then one
+# cosmetic of it; one already owned gives refund percent of the price back.
+# crates: {classic: {name, icon, currency (essence or shards), price, refund, description,
+#          weights: {common: 60, rare: 30, epic: 9, legendary: 1}}}
+# items: [{cosmetic, crate, rarity}]
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ===========================================================
 
-price: 1500
-refund: 40
-rarities:
-  common: 60.0
-  rare: 30.0
-  epic: 9.0
-  legendary: 1.0
+crates:
+  classic:
+    name: "<gold><b>Classic Crate"
+    icon: ENDER_CHEST
+    currency: essence
+    price: 1500
+    refund: 40
+    description: "The first crate: trails and messages for everyone"
+    weights:
+      common: 60.0
+      rare: 30.0
+      epic: 9.0
+      legendary: 1.0
+  critter:
+    name: "<green><b>Critter Crate"
+    icon: HAY_BLOCK
+    currency: essence
+    price: 1000
+    refund: 40
+    description: "Cute and silly: slime trails and bonks"
+    weights:
+      common: 65.0
+      rare: 28.0
+      epic: 6.0
+      legendary: 1.0
+  elemental:
+    name: "<red><b>Elemental Crate"
+    icon: MAGMA_BLOCK
+    currency: essence
+    price: 2500
+    refund: 40
+    description: "Fire, frost, storm and earth"
+    weights:
+      common: 55.0
+      rare: 32.0
+      epic: 11.0
+      legendary: 2.0
+  cosmic:
+    name: "<light_purple><b>Cosmic Crate"
+    icon: END_PORTAL_FRAME
+    currency: essence
+    price: 5000
+    refund: 40
+    description: "Stars and the void: the flashiest effects"
+    weights:
+      common: 40.0
+      rare: 38.0
+      epic: 18.0
+      legendary: 4.0
+  gauntlet:
+    name: "<dark_red><b>Gauntlet Crate"
+    icon: CRYING_OBSIDIAN
+    currency: shards
+    price: 4000
+    refund: 40
+    description: "Tower cosmetics bought with Gauntlet Shards"
+    weights:
+      common: 55.0
+      rare: 32.0
+      epic: 11.0
+      legendary: 2.0
 items:
-  - {cosmetic: trail_bubbles, rarity: common}
-  - {cosmetic: trail_spores, rarity: common}
-  - {cosmetic: trail_nectar, rarity: common}
-  - {cosmetic: trail_ash, rarity: common}
-  - {cosmetic: join_crate, rarity: common}
-  - {cosmetic: join_unboxed, rarity: common}
-  - {cosmetic: death_crated, rarity: common}
-  - {cosmetic: death_shelved, rarity: common}
-  - {cosmetic: kill_confetti, rarity: rare}
-  - {cosmetic: kill_ink, rarity: rare}
-  - {cosmetic: kill_frost, rarity: rare}
-  - {cosmetic: suffix_lucky, rarity: rare}
-  - {cosmetic: suffix_gambler, rarity: rare}
-  - {cosmetic: suffix_jackpot, rarity: rare}
-  - {cosmetic: suffix_mythic, rarity: epic}
-  - {cosmetic: suffix_prismatic, rarity: epic}
-  - {cosmetic: trail_dragon, rarity: epic}
-  - {cosmetic: trail_plume, rarity: epic}
-  - {cosmetic: suffix_celestial, rarity: legendary}
-  - {cosmetic: join_celestial, rarity: legendary}
-  - {cosmetic: kill_celestial, rarity: legendary}
+  - {cosmetic: trail_bubbles, crate: classic, rarity: common}
+  - {cosmetic: trail_spores, crate: classic, rarity: common}
+  - {cosmetic: trail_nectar, crate: classic, rarity: common}
+  - {cosmetic: trail_ash, crate: classic, rarity: common}
+  - {cosmetic: join_crate, crate: classic, rarity: common}
+  - {cosmetic: join_unboxed, crate: classic, rarity: common}
+  - {cosmetic: death_crated, crate: classic, rarity: common}
+  - {cosmetic: death_shelved, crate: classic, rarity: common}
+  - {cosmetic: kill_confetti, crate: classic, rarity: rare}
+  - {cosmetic: kill_ink, crate: classic, rarity: rare}
+  - {cosmetic: kill_frost, crate: classic, rarity: rare}
+  - {cosmetic: suffix_lucky, crate: classic, rarity: rare}
+  - {cosmetic: suffix_gambler, crate: classic, rarity: rare}
+  - {cosmetic: suffix_jackpot, crate: classic, rarity: rare}
+  - {cosmetic: suffix_mythic, crate: classic, rarity: epic}
+  - {cosmetic: suffix_prismatic, crate: classic, rarity: epic}
+  - {cosmetic: trail_dragon, crate: classic, rarity: epic}
+  - {cosmetic: trail_plume, crate: classic, rarity: epic}
+  - {cosmetic: suffix_celestial, crate: classic, rarity: legendary}
+  - {cosmetic: join_celestial, crate: classic, rarity: legendary}
+  - {cosmetic: kill_celestial, crate: classic, rarity: legendary}
+  - {cosmetic: trail_embers, crate: elemental, rarity: common}
+  - {cosmetic: trail_frostfall, crate: elemental, rarity: common}
+  - {cosmetic: trail_breeze, crate: elemental, rarity: common}
+  - {cosmetic: trail_cinder_ash, crate: elemental, rarity: common}
+  - {cosmetic: join_inferno, crate: elemental, rarity: common}
+  - {cosmetic: join_blizzard, crate: elemental, rarity: common}
+  - {cosmetic: death_scorched, crate: elemental, rarity: common}
+  - {cosmetic: death_frozen, crate: elemental, rarity: common}
+  - {cosmetic: kill_blaze, crate: elemental, rarity: rare}
+  - {cosmetic: kill_tremor, crate: elemental, rarity: rare}
+  - {cosmetic: kill_gust, crate: elemental, rarity: rare}
+  - {cosmetic: suffix_pyro, crate: elemental, rarity: rare}
+  - {cosmetic: suffix_cryo, crate: elemental, rarity: rare}
+  - {cosmetic: suffix_tempest, crate: elemental, rarity: rare}
+  - {cosmetic: suffix_terra, crate: elemental, rarity: rare}
+  - {cosmetic: trail_wildfire, crate: elemental, rarity: epic}
+  - {cosmetic: trail_maelstrom, crate: elemental, rarity: epic}
+  - {cosmetic: suffix_elementalist, crate: elemental, rarity: epic}
+  - {cosmetic: suffix_avatar, crate: elemental, rarity: legendary}
+  - {cosmetic: kill_cataclysm, crate: elemental, rarity: legendary}
+  - {cosmetic: trail_tower_dust, crate: gauntlet, rarity: common}
+  - {cosmetic: trail_war_smoke, crate: gauntlet, rarity: common}
+  - {cosmetic: trail_scrape, crate: gauntlet, rarity: common}
+  - {cosmetic: join_arena, crate: gauntlet, rarity: common}
+  - {cosmetic: join_challenger, crate: gauntlet, rarity: common}
+  - {cosmetic: death_lobby, crate: gauntlet, rarity: common}
+  - {cosmetic: death_tower, crate: gauntlet, rarity: common}
+  - {cosmetic: kill_bone_rain, crate: gauntlet, rarity: rare}
+  - {cosmetic: kill_shard_burst, crate: gauntlet, rarity: rare}
+  - {cosmetic: suffix_warlord, crate: gauntlet, rarity: rare}
+  - {cosmetic: suffix_floorbreaker, crate: gauntlet, rarity: rare}
+  - {cosmetic: suffix_gladius, crate: gauntlet, rarity: rare}
+  - {cosmetic: trail_omen, crate: gauntlet, rarity: epic}
+  - {cosmetic: kill_warhorn, crate: gauntlet, rarity: epic}
+  - {cosmetic: suffix_tower_titan, crate: gauntlet, rarity: epic}
+  - {cosmetic: suffix_unchained, crate: gauntlet, rarity: legendary}
+  - {cosmetic: join_champion, crate: gauntlet, rarity: legendary}
+  - {cosmetic: trail_comet, crate: cosmic, rarity: common}
+  - {cosmetic: trail_warp, crate: cosmic, rarity: common}
+  - {cosmetic: trail_moondust, crate: cosmic, rarity: common}
+  - {cosmetic: join_orbit, crate: cosmic, rarity: common}
+  - {cosmetic: death_drifted, crate: cosmic, rarity: common}
+  - {cosmetic: kill_blackhole, crate: cosmic, rarity: rare}
+  - {cosmetic: kill_starburst, crate: cosmic, rarity: rare}
+  - {cosmetic: suffix_astral, crate: cosmic, rarity: rare}
+  - {cosmetic: suffix_lunar, crate: cosmic, rarity: rare}
+  - {cosmetic: suffix_solar, crate: cosmic, rarity: rare}
+  - {cosmetic: trail_wisp, crate: cosmic, rarity: epic}
+  - {cosmetic: trail_rift_spawn, crate: cosmic, rarity: epic}
+  - {cosmetic: kill_supernova, crate: cosmic, rarity: epic}
+  - {cosmetic: suffix_nebula, crate: cosmic, rarity: epic}
+  - {cosmetic: suffix_cosmic, crate: cosmic, rarity: epic}
+  - {cosmetic: suffix_singularity, crate: cosmic, rarity: legendary}
+  - {cosmetic: kill_big_bang, crate: cosmic, rarity: legendary}
+  - {cosmetic: join_cosmic, crate: cosmic, rarity: legendary}
+  - {cosmetic: trail_sprouts, crate: critter, rarity: common}
+  - {cosmetic: trail_slime, crate: critter, rarity: common}
+  - {cosmetic: trail_eggshell, crate: critter, rarity: common}
+  - {cosmetic: trail_leaves, crate: critter, rarity: common}
+  - {cosmetic: join_quack, crate: critter, rarity: common}
+  - {cosmetic: join_snacks, crate: critter, rarity: common}
+  - {cosmetic: death_bonk, crate: critter, rarity: common}
+  - {cosmetic: death_squish, crate: critter, rarity: common}
+  - {cosmetic: kill_feathers, crate: critter, rarity: rare}
+  - {cosmetic: kill_pop, crate: critter, rarity: rare}
+  - {cosmetic: suffix_chef, crate: critter, rarity: rare}
+  - {cosmetic: suffix_goblin, crate: critter, rarity: rare}
+  - {cosmetic: suffix_noodle, crate: critter, rarity: rare}
+  - {cosmetic: suffix_froggy, crate: critter, rarity: rare}
+  - {cosmetic: trail_fireflies, crate: critter, rarity: epic}
+  - {cosmetic: kill_party, crate: critter, rarity: epic}
+  - {cosmetic: suffix_menace, crate: critter, rarity: epic}
+  - {cosmetic: suffix_critter_king, crate: critter, rarity: legendary}

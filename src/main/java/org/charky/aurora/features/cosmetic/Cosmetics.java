@@ -98,6 +98,30 @@ public final class Cosmetics {
         suffix("mythic", "<gray>[<gradient:#DA22FF:#9733EE>MYTHIC</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
         suffix("prismatic", "<gray>[<gradient:#FF0000:#FFD200:#00FF85:#00C6FF:#DA22FF>PRISMATIC</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
         suffix("celestial", "<gray>[<gradient:#E0EAFC:#89F7FE:#66A6FF:#E0EAFC>CELESTIAL</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        // The new crates' own (scripts/data/shops/crate.csv)
+        suffix("pyro", "<gray>[<red>PYRO<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("cryo", "<gray>[<aqua>CRYO<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("tempest", "<gray>[<yellow>TEMPEST<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("terra", "<gray>[<green>TERRA<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("elementalist", "<gray>[<gradient:#FF512F:#F09819:#00C6FF:#56AB2F>ELEMENTALIST</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("avatar", "<gray>[<gradient:#FF416C:#FFD200:#00F2FE:#43E97B><b>AVATAR</b></gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("warlord", "<gray>[<dark_red>WARLORD<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("floorbreaker", "<gray>[<gold>FLOORBREAKER<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("gladius", "<gray>[<red>GLADIUS<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("tower_titan", "<gray>[<gradient:#8E0E00:#F2994A>TOWER TITAN</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("unchained", "<gray>[<gradient:#FF4B2B:#FFD200:#FF4B2B><b>UNCHAINED</b></gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("astral", "<gray>[<light_purple>ASTRAL<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("lunar", "<gray>[<white>LUNAR<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("solar", "<gray>[<gold>SOLAR<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("nebula", "<gray>[<gradient:#8E2DE2:#4A00E0:#00C6FF>NEBULA</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("cosmic", "<gray>[<gradient:#FC466B:#3F5EFB>COSMIC</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("singularity", "<gray>[<gradient:#000000:#8E2DE2:#FFFFFF:#8E2DE2:#000000><b>SINGULARITY</b></gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("chef", "<gray>[<white>CHEF<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("goblin", "<gray>[<green>GOBLIN<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("noodle", "<gray>[<yellow>NOODLE<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("froggy", "<gray>[<dark_green>FROGGY<gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("menace", "<gray>[<gradient:#F7971E:#FFD200>MENACE</gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
+        suffix("critter_king", "<gray>[<gradient:#56AB2F:#A8E063:#FFD200><b>CRITTER KING</b></gradient><gray>]", Source.GRANT, 0, CRATE_NOTE);
         // Gauntlet prestige (GauntletPrestige)
         suffix("reborn", "<gray>[<gold>REBORN<gray>]", Source.GRANT, 0, "Prestige in the Gauntlet");
         suffix("starborn", "<gray>[<gradient:#FFE259:#FFA751>STARBORN</gradient><gray>]", Source.GRANT, 0, "Reach Gauntlet prestige 5");
@@ -244,6 +268,15 @@ public final class Cosmetics {
         join("default", "<yellow>Classic", Source.DEFAULT, 0, "<yellow><player> joined the game");
         crateJoin("crate", "<gold>Out of the Box", "<gold><player> <gray>tumbled out of a crate");
         crateJoin("unboxed", "<yellow>Unboxed", "<yellow><player> <gray>has been unboxed");
+        crateJoin("inferno", "<red>Inferno", "<red><player> <gray>burst out of the flames");
+        crateJoin("blizzard", "<aqua>Blizzard", "<aqua><player> <gray>blew in with the snow");
+        crateJoin("arena", "<red>Into the Arena", "<red><player> <gray>stepped into the arena");
+        crateJoin("challenger", "<gold>Challenger", "<gold>A challenger appears: <white><player>");
+        crateJoin("champion", "<gradient:#FF4B2B:#FFD200><b>Champion", "<gradient:#FF4B2B:#FFD200>The champion of the tower, <b><player></b>, has arrived</gradient>");
+        crateJoin("orbit", "<light_purple>Orbit", "<light_purple><player> <gray>dropped out of orbit");
+        crateJoin("cosmic", "<gradient:#FC466B:#3F5EFB><b>Cosmic", "<gradient:#FC466B:#3F5EFB>A new star is born: <b><player></b></gradient>");
+        crateJoin("quack", "<yellow>Quack", "<yellow><player> <gray>waddled in. Quack.");
+        crateJoin("snacks", "<gold>Snack Time", "<gold><player> <gray>is here for the snacks");
         crateJoin("celestial", "<gradient:#E0EAFC:#66A6FF><b>Celestial",
                 "<gradient:#E0EAFC:#89F7FE:#66A6FF>The stars align as <b><player></b> arrives</gradient>");
         join("back", "<gray>Back Again", Source.ESSENCE, 400, "<gray><player> is back");
@@ -290,6 +323,26 @@ public final class Cosmetics {
         crateTrail("ash", "<gray>Ash", Material.BASALT, "ASH");
         crateTrail("dragon", "<light_purple><b>Dragon's Breath", Material.DRAGON_BREATH, "DRAGON_BREATH");
         crateTrail("plume", "<white><b>Dust Plume", Material.BRUSH, "DUST_PLUME");
+        crateTrail("embers", "<gold>Embers", Material.BLAZE_POWDER, "SMALL_FLAME");
+        crateTrail("frostfall", "<aqua>Frostfall", Material.SNOWBALL, "ITEM_SNOWBALL");
+        crateTrail("breeze", "<white>Breeze", Material.FEATHER, "SMALL_GUST");
+        crateTrail("cinder_ash", "<gray>Cinder Ash", Material.CHARCOAL, "WHITE_ASH");
+        crateTrail("wildfire", "<green><b>Wildfire", Material.COPPER_TORCH, "COPPER_FIRE_FLAME");
+        crateTrail("maelstrom", "<white><b>Maelstrom", Material.BREEZE_ROD, "GUST");
+        crateTrail("tower_dust", "<gray>Tower Dust", Material.GRAVEL, "MYCELIUM");
+        crateTrail("war_smoke", "<dark_gray>War Smoke", Material.CAMPFIRE, "CAMPFIRE_COSY_SMOKE");
+        crateTrail("scrape", "<gold>Grindstone", Material.GRINDSTONE, "SCRAPE");
+        crateTrail("omen", "<dark_purple><b>Omen", Material.OMINOUS_BOTTLE, "TRIAL_OMEN");
+        crateTrail("comet", "<yellow>Comet", Material.FIREWORK_STAR, "FIREWORK");
+        crateTrail("warp", "<dark_purple>Warp", Material.OBSIDIAN, "PORTAL");
+        crateTrail("moondust", "<white>Moondust", Material.WHITE_DYE, "WHITE_SMOKE");
+        crateTrail("wisp", "<aqua><b>Wisp", Material.SCULK_SENSOR, "SCULK_CHARGE_POP");
+        crateTrail("rift_spawn", "<dark_purple><b>Rift Spawn", Material.TRIAL_KEY, "OMINOUS_SPAWNING");
+        crateTrail("sprouts", "<green>Sprouts", Material.WHEAT_SEEDS, "COMPOSTER");
+        crateTrail("slime", "<green>Slime", Material.SLIME_BALL, "ITEM_SLIME");
+        crateTrail("eggshell", "<white>Eggshell", Material.EGG, "EGG_CRACK");
+        crateTrail("leaves", "<white>Pale Leaves", Material.PALE_OAK_LEAVES, "PALE_OAK_LEAVES");
+        crateTrail("fireflies", "<yellow><b>Fireflies", Material.GLOWSTONE_DUST, "FIREFLY");
         trail("sculk", "<dark_aqua><b>Sculk Souls", Material.SCULK, Source.GRANT, 0, "SCULK_SOUL");
         trail("rift", "<light_purple><b>Rift", Material.CRYING_OBSIDIAN, Source.GRANT, 0, "REVERSE_PORTAL");
         trail("void_drip", "<dark_purple><b>Void Drip", Material.ENDER_EYE, Source.GRANT, 0, "DRIPPING_OBSIDIAN_TEAR");
@@ -305,7 +358,35 @@ public final class Cosmetics {
         crateKill("ink", "<dark_gray>Ink Splash", Material.INK_SAC);
         crateKill("frost", "<aqua>Frost Shatter", Material.BLUE_ICE);
         crateKill("celestial", "<gradient:#E0EAFC:#66A6FF><b>Celestial", Material.NETHER_STAR);
+        crateKill("blaze", "<gold>Blaze", Material.FIRE_CHARGE);
+        crateKill("tremor", "<#8B5A2B>Tremor", Material.COARSE_DIRT);
+        crateKill("gust", "<white>Gust", Material.WIND_CHARGE);
+        crateKill("cataclysm", "<gradient:#FF416C:#00F2FE><b>Cataclysm", Material.NETHER_STAR);
+        crateKill("bone_rain", "<white>Bone Rain", Material.BONE);
+        crateKill("shard_burst", "<light_purple>Shard Burst", Material.AMETHYST_SHARD);
+        crateKill("warhorn", "<gold><b>Warhorn", Material.GOAT_HORN);
+        crateKill("blackhole", "<dark_purple>Black Hole", Material.ENDER_EYE);
+        crateKill("starburst", "<yellow>Starburst", Material.FIREWORK_ROCKET);
+        crateKill("supernova", "<gold><b>Supernova", Material.MAGMA_CREAM);
+        crateKill("big_bang", "<gradient:#FFFFFF:#FFD200:#FF416C><b>Big Bang", Material.END_CRYSTAL);
+        crateKill("feathers", "<white>Feathers", Material.FEATHER);
+        crateKill("pop", "<aqua>Pop", Material.PUFFERFISH);
+        crateKill("party", "<light_purple><b>Party", Material.CAKE);
 
+        crateDeath("scorched", "<red>Scorched", "<red><b><player></b> was scorched by <killer>",
+                "<red><b><player></b> burned out");
+        crateDeath("frozen", "<aqua>Frozen", "<aqua><b><player></b> was frozen solid by <killer>",
+                "<aqua><b><player></b> froze");
+        crateDeath("lobby", "<gray>Back to the Lobby", "<gray><b><player></b> was sent back to the lobby by <killer>",
+                "<gray><b><player></b> went back to the lobby");
+        crateDeath("tower", "<red>Taken by the Tower", "<red><b><player></b> was taken by the tower, and <killer>",
+                "<red><b><player></b> was taken by the tower");
+        crateDeath("drifted", "<dark_purple>Drifted", "<dark_purple><b><player></b> was sent drifting into the void by <killer>",
+                "<dark_purple><b><player></b> drifted into the void");
+        crateDeath("bonk", "<yellow>Bonk", "<yellow><b><player></b> got bonked by <killer>",
+                "<yellow><b><player></b> got bonked");
+        crateDeath("squish", "<green>Squish", "<green><b><player></b> was squished by <killer>",
+                "<green><b><player></b> was squished");
         crateDeath("crated", "<gold>Crated", "<gold><b><player></b> was packed up by <killer>", "<gold><b><player></b> was packed up");
         crateDeath("shelved", "<gray>Shelved", "<gray><b><player></b> was put back on the shelf by <killer>",
                 "<gray><b><player></b> was put back on the shelf");

@@ -1008,18 +1008,20 @@ def boss_phases_text(mob_ids):
 
 
 CRATE_HEADER = """# ===========================================================
-# AURORA COSMETIC CRATE - generated from data/shops/crate.csv and crate_settings.csv
+# AURORA COSMETIC CRATES - generated from data/shops/crates.csv and crate.csv
 # ===========================================================
-# The Cosmetic Crate, bought with Essence in /customise. A crate rolls a rarity by its
-# weight, then one cosmetic of it; one already owned gives refund percent of the price back.
-# price: 1500, refund: 40
-# rarities: {common: 60, rare: 30, epic: 9, legendary: 1}
-# items: [{cosmetic, rarity}]
+# The Cosmetic Crates, opened from /customise (and the Gauntlet's from its menu). A
+# crate rolls a rarity by its weight, among the rarities it has prizes in, then one
+# cosmetic of it; one already owned gives refund percent of the price back.
+# crates: {classic: {name, icon, currency (essence or shards), price, refund, description,
+#          weights: {common: 60, rare: 30, epic: 9, legendary: 1}}}
+# items: [{cosmetic, crate, rarity}]
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ===========================================================
 """
 CRATE_RARITIES = ["common", "rare", "epic", "legendary"]
+CRATE_CURRENCIES = {"essence", "shards"}
 
 
 def all_java_cosmetics():
@@ -1037,28 +1039,44 @@ def all_java_cosmetics():
 
 
 def crate_text():
-    """crate.yml as text, its cosmetic count and any errors; None without crate.csv."""
-    rows = read_rows(data_path("crate.csv"))
-    if rows is None:
+    """crate.yml as text, its prize count and any errors; None without crates.csv."""
+    crates = read_rows(data_path("crates.csv"))
+    if crates is None:
         return None, 0, []
     errors = []
-    settings = {r["id"]: r["value"] for r in read_rows(data_path("crate_settings.csv")) or []}
     known = all_java_cosmetics()
-    lines = [CRATE_HEADER]
-    lines.append(f"price: {int(settings.get('price', 1500))}")
-    lines.append(f"refund: {int(settings.get('refund', 40))}")
-    lines.append("rarities:")
-    for rarity in CRATE_RARITIES:
-        lines.append(f"  {rarity}: {float(settings.get(rarity, 0))}")
+    lines = [CRATE_HEADER, "crates:"]
+    ids = set()
+    for row in crates:
+        ids.add(row["id"])
+        if row["currency"] not in CRATE_CURRENCIES:
+            errors.append(f"crate '{row['id']}': unknown currency '{row['currency']}'")
+        lines.append(f"  {row['id']}:")
+        lines.append(f"    name: \"{row['name']}\"")
+        lines.append(f"    icon: {row['icon']}")
+        lines.append(f"    currency: {row['currency']}")
+        lines.append(f"    price: {int(row['price'])}")
+        lines.append(f"    refund: {int(row['refund'])}")
+        lines.append(f"    description: \"{row.get('description') or ''}\"")
+        lines.append("    weights:")
+        for rarity in CRATE_RARITIES:
+            lines.append(f"      {rarity}: {float(row.get(rarity) or 0)}")
     lines.append("items:")
-    for row in rows:
-        cosmetic, rarity = row["id"].strip(), (row.get("rarity") or "").strip()
+    prizes = read_rows(data_path("crate.csv")) or []
+    seen = set()
+    for row in prizes:
+        cosmetic, crate, rarity = row["id"].strip(), row["crate"].strip(), row["rarity"].strip()
+        if crate not in ids:
+            errors.append(f"crate prize '{cosmetic}': no crate '{crate}' in crates.csv")
         if rarity not in CRATE_RARITIES:
-            errors.append(f"crate '{cosmetic}': unknown rarity '{rarity}'")
+            errors.append(f"crate prize '{cosmetic}': unknown rarity '{rarity}'")
         if known is not None and cosmetic not in known:
             errors.append(f"crate: no cosmetic '{cosmetic}' in Cosmetics.java")
-        lines.append(f"  - {{cosmetic: {cosmetic}, rarity: {rarity}}}")
-    return "\n".join(lines) + "\n", len(rows), errors
+        if cosmetic in seen:
+            errors.append(f"crate: '{cosmetic}' is in more than one crate")
+        seen.add(cosmetic)
+        lines.append(f"  - {{cosmetic: {cosmetic}, crate: {crate}, rarity: {rarity}}}")
+    return "\n".join(lines) + "\n", len(prizes), errors
 
 
 def split_ids(column):

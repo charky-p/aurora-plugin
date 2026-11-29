@@ -1,7 +1,0 @@
-id,value,description
-price,1500,Essence a crate costs
-refund,40,Percent of the price given back for a cosmetic already owned
-common,60,Weight of a common cosmetic
-rare,30,Weight of a rare cosmetic
-epic,9,Weight of an epic cosmetic
-legendary,1,Weight of a legendary cosmetic

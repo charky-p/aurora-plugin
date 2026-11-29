@@ -361,6 +361,7 @@ public class Aurora extends JavaPlugin {
         GauntletStore gauntletStore = new GauntletStore(db);
         this.gauntletManager = new GauntletManager(this, db, gauntletStore, players, scoreboard,
                 cosmeticManager, buildManager);
+        cosmeticManager.crate().registerWallet("shards", gauntletManager.shardWallet());
         this.gauntletWorld = new GauntletWorld(this, gauntletManager, db, gauntletStore, buildManager);
         gauntletManager.setWorld(gauntletWorld);
         this.gauntletRuns = new GauntletRuns(this, gauntletManager, spawnerManager);

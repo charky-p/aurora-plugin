@@ -76,6 +76,7 @@ public class GauntletRuns implements Listener {
     private final GauntletMerchant merchant;
     private final GauntletRunCombat combat;
     private final GauntletAbilities abilities;
+    private final GauntletRelics relics;
     private final GauntletWaves waves;
     private final GauntletCarePackage care;
     // Every player in a run, to the run they share
@@ -90,6 +91,7 @@ public class GauntletRuns implements Listener {
         this.bonuses = new GauntletBonuses(manager);
         this.combat = new GauntletRunCombat(manager, this, bonuses);
         this.abilities = new GauntletAbilities(plugin, manager, this, bonuses);
+        this.relics = new GauntletRelics(manager, this);
         this.waves = new GauntletWaves(plugin, manager, spawners, combat);
         this.care = new GauntletCarePackage(manager, bonuses);
         this.merchant = new GauntletMerchant(manager, bonuses);
@@ -98,6 +100,11 @@ public class GauntletRuns implements Listener {
     public void start() {
         task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
         plugin.getServer().getPluginManager().registerEvents(abilities, plugin);
+        plugin.getServer().getPluginManager().registerEvents(relics, plugin);
+    }
+
+    GauntletRelics relics() {
+        return relics;
     }
 
     GauntletRunCombat combat() {
@@ -1068,6 +1075,7 @@ public class GauntletRuns implements Listener {
         if (inventory.getItemInMainHand().getType() == Material.TOTEM_OF_UNDYING
                 || inventory.getItemInOffHand().getType() == Material.TOTEM_OF_UNDYING) return;
         event.setCancelled(true);
+        if (relics.lastBreath(player, run, member)) return;
         if (member.revives > 0) {
             member.revives--;
             player.setHealth(GauntletPlayers.maxHealth(player) / 2);
@@ -1120,9 +1128,13 @@ public class GauntletRuns implements Listener {
                 run.bossKills++;
                 waves.bossGone(id);
                 for (Player player : run.online()) manager.challenges().add(player, "boss_kills", 1);
+                if (base != null) relics.bossKilled(run, base);
             }
             payKill(run, base, killer, member, elite);
-            if (member != null) killHeal(member, killer);
+            if (member != null) {
+                killHeal(member, killer);
+                relics.onKill(killer);
+            }
             return;
         }
     }

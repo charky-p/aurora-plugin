@@ -70,6 +70,7 @@ final class GauntletRunCombat {
         GauntletRun run = runs.runOf(attacker);
         Member member = runs.memberOf(attacker);
         if (run == null || member == null || ranged || dealt <= 0 || !run.mobs.contains(victim.getUniqueId())) return;
+        runs.relics().afterMelee(attacker, victim);
         double cleave = bonuses.boonTotal(member, "cleave") + bonuses.perkTotal(attacker, "cleave");
         if (cleave <= 0) return;
         double splash = Math.round(dealt * cleave / 100);

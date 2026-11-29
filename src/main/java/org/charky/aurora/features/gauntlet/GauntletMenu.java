@@ -63,7 +63,12 @@ public class GauntletMenu extends PagedMenu {
                 new Button(challenges(player, profile), null),
                 new Button(achievements(profile), viewer -> new AchievementsMenu(manager).open(viewer)),
                 new Button(milestones(profile), null),
-                new Button(bestiary(profile), viewer -> new BestiaryMenu(manager).open(viewer)));
+                new Button(bestiary(profile), viewer -> new BestiaryMenu(manager).open(viewer)),
+                new Button(button(Material.HEART_OF_THE_SEA, "<gold><b>Relics", List.of(
+                        "<gray>Each boss drops a relic the", "<gray>first time you beat it.",
+                        "<gray>Equip one for a run-long", "<gray>passive. <white>" + profile.relics.size() + "/"
+                                + manager.data().extras().relics().size() + " <gray>found")),
+                        viewer -> new RelicsMenu(manager, runs).open(viewer)));
         row(buttons,
                 new Button(stats(profile), null),
                 new Button(history(profile), viewer -> new HistoryMenu(manager).open(viewer)),

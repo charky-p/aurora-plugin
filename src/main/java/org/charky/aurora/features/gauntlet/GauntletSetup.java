@@ -292,12 +292,13 @@ public class GauntletSetup implements Listener {
 
     // ---- Using it ----
 
-    // Gear and the menu, start and leave items are never dropped in the Gauntlet's world
+    // In runs, duels and the PvP zone anything can be dropped, gear included (it all
+    // comes back with the setup, and run and duel arenas are cleared after). Nothing is
+    // dropped in the lobby
     @EventHandler(ignoreCancelled = true)
     public void onDrop(PlayerDropItemEvent event) {
-        if (!manager.isHere(event.getPlayer())) return;
-        String key = keyOf(event.getItemDrop().getItemStack());
-        if (key != null && (key.startsWith(GEAR) || TOOL_SLOTS.containsKey(key))) event.setCancelled(true);
+        Player player = event.getPlayer();
+        if (manager.isHere(player) && where(player) == Where.LOBBY) event.setCancelled(true);
     }
 
     // The menu item opens the Gauntlet's menu, the start item starts a run at once, the

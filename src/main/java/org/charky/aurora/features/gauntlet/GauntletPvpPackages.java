@@ -69,7 +69,8 @@ final class GauntletPvpPackages implements Listener {
             if (random.nextDouble(100) >= loot.chance()) continue;
             ItemStack item = GauntletCarePackage.lootItem(loot.item(), random.nextInt(loot.min(), Math.max(loot.min(), loot.max()) + 1));
             if (item == null) continue;
-            item.editMeta(meta -> meta.getPersistentDataContainer().set(GauntletPvp.lootKey(), org.bukkit.persistence.PersistentDataType.BYTE, (byte) 1));
+            // Marked like the elytra's rockets, so they stack with them
+            GauntletGear.markRunItem(item);
             box.getBlockInventory().addItem(item);
         }
         chest = block.getLocation();

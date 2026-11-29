@@ -261,7 +261,15 @@ public class GauntletPvp implements Listener {
     public void onPickup(EntityPickupItemEvent event) {
         ItemStack item = event.getItem().getItemStack();
         if (!isLoot(item)) return;
-        if (!(event.getEntity() instanceof Player player) || !inZone(player)) event.setCancelled(true);
+        if (!(event.getEntity() instanceof Player player) || !inZone(player)) {
+            event.setCancelled(true);
+            return;
+        }
+        // Taken: the loot mark goes, so it stacks with the same things the player has (it
+        // still goes with the rest when they die or walk out, the setup comes back whole)
+        ItemStack taken = item.clone();
+        taken.editMeta(meta -> meta.getPersistentDataContainer().remove(LOOT_KEY));
+        event.getItem().setItemStack(taken);
     }
 
     // A death in the zone: the killer is paid, more on a streak and for ending a streak

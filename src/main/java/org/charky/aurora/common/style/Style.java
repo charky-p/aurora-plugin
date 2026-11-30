@@ -8,6 +8,7 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.minimessage.tag.Modifying;
 import net.kyori.adventure.text.minimessage.tag.Tag;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.util.TextUtils;
 
@@ -55,15 +56,53 @@ public final class Style {
             .build();
 
     // The game's own pictures drawn in text (no resource pack): the sunflower for Coins,
-    // an amethyst cluster for Essence. Block textures, which every client has
+    // a purple prismarine shard for Essence. Textures every client has
     public static final Component COINS = sprite("minecraft:block/sunflower_front");
-    public static final Component ESSENCE = sprite("minecraft:block/amethyst_cluster");
+    // Essence: a prismarine shard tinted purple, if the client colours pictures in text
+    public static final Component ESSENCE = sprite("minecraft:items", "minecraft:item/prismarine_shard")
+            .color(TextColor.color(0xB388EB));
 
     private Style() {
     }
 
     public static Component sprite(String texture) {
-        return Component.object(ObjectContents.sprite(Key.key("minecraft:blocks"), Key.key(texture)));
+        return sprite("minecraft:blocks", texture);
+    }
+
+    public static Component sprite(String atlas, String texture) {
+        return Component.object(ObjectContents.sprite(Key.key(atlas), Key.key(texture)));
+    }
+
+    // Full blocks whose texture is not named after them: the side is what shows
+    private static final java.util.Map<Material, String> BLOCK_TEXTURES = java.util.Map.ofEntries(
+            java.util.Map.entry(Material.BASALT, "basalt_side"),
+            java.util.Map.entry(Material.BONE_BLOCK, "bone_block_side"),
+            java.util.Map.entry(Material.JUNGLE_WOOD, "jungle_log"),
+            java.util.Map.entry(Material.STRIPPED_JUNGLE_WOOD, "stripped_jungle_log"),
+            java.util.Map.entry(Material.PUMPKIN, "pumpkin_side"),
+            java.util.Map.entry(Material.MELON, "melon_side"),
+            java.util.Map.entry(Material.OCHRE_FROGLIGHT, "ochre_froglight_side"),
+            java.util.Map.entry(Material.VERDANT_FROGLIGHT, "verdant_froglight_side"),
+            java.util.Map.entry(Material.PEARLESCENT_FROGLIGHT, "pearlescent_froglight_side"),
+            java.util.Map.entry(Material.QUARTZ_BLOCK, "quartz_block_side"),
+            java.util.Map.entry(Material.HAY_BLOCK, "hay_block_side"),
+            java.util.Map.entry(Material.GRASS_BLOCK, "grass_block_side"));
+    // Flat items drawn from a block texture
+    private static final java.util.Map<Material, String> FLAT_BLOCK_TEXTURES = java.util.Map.of(
+            Material.COBWEB, "cobweb",
+            Material.SUNFLOWER, "sunflower_front");
+
+    // An item's own picture for text, null for one drawn as a model (a banner, a chest).
+    // A full block shows its block texture, anything else its item texture
+    public static Component icon(Material material) {
+        if (material == null || !material.isItem()) return null;
+        String name = material.getKey().getKey();
+        if (FLAT_BLOCK_TEXTURES.containsKey(material)) return sprite("minecraft:block/" + FLAT_BLOCK_TEXTURES.get(material));
+        if (material.isBlock() && material.isSolid()) {
+            if (name.endsWith("_banner") || name.contains("chest") || name.endsWith("_bed")) return null;
+            return sprite("minecraft:block/" + BLOCK_TEXTURES.getOrDefault(material, name));
+        }
+        return sprite("minecraft:items", "minecraft:item/" + name);
     }
 
     // Plain text in small caps: "Emerald Shop" -> "ᴇᴍᴇʀᴀʟᴅ ꜱʜᴏᴘ". Digits and symbols stay

@@ -1,8 +1,8 @@
 package org.charky.aurora.features.player;
 
+import org.charky.aurora.common.util.TextUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.charky.aurora.features.rank.Ranks;
@@ -11,7 +11,6 @@ import java.util.function.Function;
 
 // The tab list: a header with who is online, and each player under their rank
 public class TabManager {
-    private final MiniMessage mm = MiniMessage.miniMessage();
     private final PlayerManager players;
     // The name as the player chose to colour it, plain white until cosmetics load
     private Function<Player, Component> names = player -> Component.text(player.getName(), NamedTextColor.WHITE);
@@ -37,8 +36,8 @@ public class TabManager {
 
         String footerStr = "<white>ɪᴘ: <aqua>ᴀᴜʀᴀᴍɪɴᴇs100.ᴍɪɴᴇꜰᴏʀᴛ.ᴄᴏᴍ</white>";
 
-        Component header = mm.deserialize(headerStr);
-        Component footer = mm.deserialize(footerStr);
+        Component header = TextUtils.parse(headerStr);
+        Component footer = TextUtils.parse(footerStr);
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.sendPlayerListHeaderAndFooter(header, footer);

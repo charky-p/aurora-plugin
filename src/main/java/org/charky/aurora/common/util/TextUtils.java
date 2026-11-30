@@ -2,19 +2,26 @@ package org.charky.aurora.common.util;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import net.kyori.adventure.text.minimessage.tag.standard.StandardTags;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.charky.aurora.common.style.Sounds;
+import org.charky.aurora.common.style.Style;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
 public final class TextUtils {
-    private static final String NAME = "<gradient:#7F7FD5:#91EAE4><b>AURORA</b></gradient>";
     private static final String SERVER = "<gradient:#7F7FD5:#91EAE4><bold>AURORAMINES</bold></gradient>";
-    private static final String PREFIX = "<gray>[" + NAME + "<gray>] <white>";
-    private static final MiniMessage mm = MiniMessage.miniMessage();
+    // Every message from the game: the name, then gray text with white values
+    private static final String PREFIX = Style.BRAND + " <dark_gray>» <gray>";
+    // MiniMessage with Aurora's own tags (<sc>, <accent>, <action>…), see Style
+    private static final MiniMessage mm = MiniMessage.builder()
+            .tags(TagResolver.resolver(StandardTags.defaults(), Style.TAGS))
+            .build();
 
     // Stop instances
     private TextUtils() {}
@@ -42,16 +49,18 @@ public final class TextUtils {
         send(sender, "<red>Usage: " + usage);
     }
 
+    // Red, with the "can't" sound for a player
     public static void error(CommandSender sender, String error) {
-        send(sender, "<red>" + error);
+        send(sender, "<bad>" + error);
+        if (sender instanceof Player player) Sounds.DENY.play(player);
     }
 
     public static void success(CommandSender sender, String success) {
-        send(sender, "<green>" + success);
+        send(sender, "<good>" + success);
     }
 
     public static void warn(CommandSender sender, String warning) {
-        send(sender, "<yellow>" + warning);
+        send(sender, "<action>" + warning);
     }
 
     public static void line(CommandSender sender, String color) {

@@ -1,0 +1,88 @@
+package org.charky.aurora.common.style;
+
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.minimessage.tag.Modifying;
+import net.kyori.adventure.text.minimessage.tag.Tag;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.inventory.ItemStack;
+import org.charky.aurora.common.util.TextUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+
+// The one look of Aurora, so every menu, item and message reads the same.
+//
+// In any text, code or the CSVs:
+//   <sc>Emerald Shop</sc>  small caps, the font of headings, names and titles
+//   <accent>  aurora teal, the colour of Aurora itself
+//   <deep>    aurora violet, its second colour
+//   <action>  yellow, what a click or key does
+//   <good> <bad>  green and red, yes and no
+// Body text is gray and the values in it white. Menu titles and button names come
+// out in small caps by themselves, see PagedMenu and GuiLoader
+public final class Style {
+    public static final TextColor ACCENT = TextColor.fromHexString("#91EAE4");
+    public static final TextColor DEEP = TextColor.fromHexString("#7F7FD5");
+    public static final TextColor ACTION = TextColor.fromHexString("#FFE14D");
+    public static final TextColor GOOD = TextColor.fromHexString("#5DEB76");
+    public static final TextColor BAD = TextColor.fromHexString("#FF5C5C");
+
+    // The name of the game, as the chat prefix and the sidebar title show it
+    public static final String BRAND = "<gradient:#7F7FD5:#91EAE4><b>ᴀᴜʀᴏʀᴀ</b></gradient>";
+
+    // Small caps by letter. q and x have none that every font draws, so they stay
+    private static final String PLAIN = "abcdefghijklmnopqrstuvwxyz";
+    private static final String SMALL = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘqʀꜱᴛᴜᴠᴡxʏᴢ";
+
+    // Every text component inside <sc> gets its letters swapped. MiniMessage visits the
+    // children itself and adds them back, so each is returned without its own
+    private static final Modifying SMALL_CAPS = (current, depth) -> {
+        Component bare = current.children(List.of());
+        return bare instanceof TextComponent text ? text.content(smallCaps(text.content())) : bare;
+    };
+
+    public static final TagResolver TAGS = TagResolver.builder()
+            .tag("sc", SMALL_CAPS)
+            .tag("accent", Tag.styling(ACCENT))
+            .tag("deep", Tag.styling(DEEP))
+            .tag("action", Tag.styling(ACTION))
+            .tag("good", Tag.styling(GOOD))
+            .tag("bad", Tag.styling(BAD))
+            .build();
+
+    private Style() {
+    }
+
+    // Plain text in small caps: "Emerald Shop" -> "ᴇᴍᴇʀᴀʟᴅ ꜱʜᴏᴘ". Digits and symbols stay
+    public static String smallCaps(String text) {
+        StringBuilder out = new StringBuilder(text.length());
+        for (char c : text.toCharArray()) {
+            int at = PLAIN.indexOf(Character.toLowerCase(c));
+            out.append(at < 0 ? c : SMALL.charAt(at));
+        }
+        return out.toString();
+    }
+
+    // What clicking does, the last line of a button: "CLICK to open"
+    public static String action(String what) {
+        return action("CLICK", what);
+    }
+
+    public static String action(String key, String what) {
+        return "<action><b>" + key + "</b> <gray>" + what;
+    }
+
+    // A copy of a menu button with its click line under the lore, after a gap
+    public static ItemStack withAction(ItemStack item, String what) {
+        ItemStack copy = item.clone();
+        copy.editMeta(meta -> {
+            List<Component> lore = meta.hasLore() ? new ArrayList<>(meta.lore()) : new ArrayList<>();
+            if (!lore.isEmpty()) lore.add(Component.empty());
+            lore.add(TextUtils.parse("<!italic>" + action(what)));
+            meta.lore(lore);
+        });
+        return copy;
+    }
+}

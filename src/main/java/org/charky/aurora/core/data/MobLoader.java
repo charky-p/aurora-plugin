@@ -1,7 +1,7 @@
 package org.charky.aurora.core.data;
 
+import org.charky.aurora.common.util.TextUtils;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
@@ -40,7 +40,7 @@ public class MobLoader {
                 return;
             }
 
-            Component displayName = MiniMessage.miniMessage().deserialize(model.display);
+            Component displayName = TextUtils.parse(model.display);
 
             // Every pool rolls, so a mob with both drop lists gets both, and a mob
             // with none simply drops nothing. Looting counts past the mob's density,

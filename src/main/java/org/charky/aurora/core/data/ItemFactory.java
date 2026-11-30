@@ -1,9 +1,10 @@
 package org.charky.aurora.core.data;
 
+import org.charky.aurora.common.style.Style;
+import org.charky.aurora.common.util.TextUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -31,17 +32,15 @@ import java.util.Map;
 public class ItemFactory {
     private static final NamespacedKey NO_ARMOR_KEY = new NamespacedKey("aurora", "no_armor");
 
-    private final MiniMessage miniMessage = MiniMessage.miniMessage();
-
     public ItemStack createResource(ResourceModel model) {
         ItemStack item = new ItemStack(Material.matchMaterial(model.material));
         item.editMeta(meta -> {
-            meta.displayName(miniMessage.deserialize(model.display).decoration(TextDecoration.ITALIC, false));
+            meta.displayName(TextUtils.parse(model.display).decoration(TextDecoration.ITALIC, false));
 
             List<Component> lore = new ArrayList<>();
             lore.add(Component.text("💎 Resource").color(NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false));
             lore.add(Component.empty());
-            for (String line : model.lore) lore.add(miniMessage.deserialize(line));
+            for (String line : model.lore) lore.add(TextUtils.parse(line));
             if (!model.lore.isEmpty()) lore.add(Component.empty());
             lore.add(world(model.world));
 
@@ -63,13 +62,13 @@ public class ItemFactory {
 
             for (Map.Entry<String, Integer> entry : model.enchants.entrySet()) {
                 EnchantData enchant = enchants.get(entry.getKey());
-                lore.add(miniMessage.deserialize("<!italic><gray>»<white> " + enchant.display() + " " + entry.getValue()));
+                lore.add(TextUtils.parse("<!italic><gray>»<white> " + enchant.display() + " " + entry.getValue()));
                 if (enchant.vanilla() != null) meta.addEnchant(enchant.vanilla(), entry.getValue(), true);
                 storeEnchant(meta, entry.getKey(), entry.getValue());
             }
             if (!model.enchants.isEmpty()) lore.add(Component.empty());
 
-            for (String line : model.lore) lore.add(miniMessage.deserialize("<!italic>" + line));
+            for (String line : model.lore) lore.add(TextUtils.parse("<!italic>" + line));
             if (!model.lore.isEmpty()) lore.add(Component.empty());
             lore.add(world(model.world));
 
@@ -86,19 +85,24 @@ public class ItemFactory {
     public ItemStack createIcon(IconModel model) {
         ItemStack item = new ItemStack(Material.matchMaterial(model.material));
         item.editMeta(meta -> {
-            meta.displayName(miniMessage.deserialize(model.display));
+            // Menu icons are buttons: named in small caps like every button
+            meta.displayName(TextUtils.parse("<!italic><sc>" + model.display));
             List<Component> lore = new ArrayList<>();
-            for (String line : model.lore) lore.add(miniMessage.deserialize(line));
+            for (String line : model.lore) lore.add(TextUtils.parse("<!italic>" + line));
+            if (model.action != null && !model.action.isBlank()) {
+                if (!lore.isEmpty()) lore.add(Component.empty());
+                lore.add(TextUtils.parse("<!italic>" + Style.action(model.action)));
+            }
 
-            if (model.glow) meta.addEnchant(Enchantment.SHARPNESS, 1, true);
-            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            if (model.glow) meta.setEnchantmentGlintOverride(true);
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
             meta.lore(lore);
         });
         return item;
     }
 
     private Component gearName(GearModel model) {
-        Component name = miniMessage.deserialize(model.display).decoration(TextDecoration.ITALIC, false);
+        Component name = TextUtils.parse(model.display).decoration(TextDecoration.ITALIC, false);
         if (model.tier == 0) return name;
 
         Component tierTag = Component.text(" [T" + model.tier + "]")

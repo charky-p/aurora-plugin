@@ -2,13 +2,14 @@ package org.charky.aurora.features.trader;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.charky.aurora.common.loot.MenuItem;
+import org.charky.aurora.common.style.Sounds;
+import org.charky.aurora.common.style.Style;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.features.keys.KeyItems;
 import org.charky.aurora.features.player.BackpackData;
@@ -43,11 +44,13 @@ public class TraderItem implements TraderNode {
         display.editMeta(meta -> {
             List<Component> lore = meta.hasLore() ? new ArrayList<>(meta.lore()) : new ArrayList<>();
             lore.add(Component.empty());
-            lore.add(TextUtils.parse("<!italic><gold>Purchase Requirements"));
+            lore.add(TextUtils.parse("<!italic><gold><sc>Cost"));
             for (MenuItem cost : costs) {
                 long have = backpack == null ? 0 : backpack.getAmount(player, cost.getId());
                 lore.add(CostLine.of(cost, have));
             }
+            lore.add(Component.empty());
+            lore.add(TextUtils.parse("<!italic>" + Style.action("to buy")));
             meta.lore(lore);
         });
         return display;
@@ -68,7 +71,7 @@ public class TraderItem implements TraderNode {
         backpack.removeItems(player, costs);
         KeyItems.obtained(player, item.getId());
         hand(player, purchase());
-        player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1f);
+        Sounds.BUY.play(player);
         refresh(player);
     }
 

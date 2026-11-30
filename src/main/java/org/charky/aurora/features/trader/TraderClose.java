@@ -12,7 +12,7 @@ public class TraderClose implements TraderNode {
     @Override
     public ItemStack getDisplayItem(Player player) {
         ItemStack item = new ItemStack(Material.BARRIER);
-        item.editMeta(meta -> meta.displayName(TextUtils.parse("<!italic><red>Close")));
+        item.editMeta(meta -> meta.displayName(TextUtils.parse("<!italic><bad><sc>Close")));
         return item;
     }
 

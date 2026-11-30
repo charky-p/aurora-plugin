@@ -337,6 +337,7 @@ ICON_HEADER = """\
 #   lore: (Optional)
 #     - "<color><b><i>Lore Line"
 #   glow: true (Enchanted)
+#   action: "to open" (Optional, the last line: CLICK to open)
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ==========================================================="""
@@ -499,6 +500,7 @@ SCHEMAS["icons"] = {
         ("material", Str(required=True)),
         ("glow",     Bool(default=False, always=True)),
         ("lore",     StrList()),
+        ("action",   Str(quote=True)),
     ]),
 }
 

@@ -1,31 +1,31 @@
-id,display,material,glow,lore
-icon_utility,<gold><b>Utility,ENDER_CHEST,false,<gray>Everything else.
-icon_origin,<green><b>Origin Isles,GRASS_BLOCK,true,<gray>Where everyone starts.
-icon_gormak,<gold><b>Gormak,SAND,true,<gray>The buried kingdom.
-icon_starter,<gray><b>Starter Gear,WOODEN_PICKAXE,false,<gray>Free. Barely works.
-icon_tomb,<dark_purple><b>Royal Tomb,GILDED_BLACKSTONE,true,"<gray>Myrmidons, pharaohs, and him."
-icon_glowmire,<#F5D76E><b>Glowmire,OCHRE_FROGLIGHT,true,"<gray>Froglights, wisps, and the Hydra."
-icon_sanctuary,<#B4462A><b>Sanctuary of the Sun,SUNFLOWER,true,"<gray>Executioners, sphinxes, and Khorvath."
-icon_arachne_cave,<#2ECC71><b>Arachne Cave,SPIDER_EYE,true,"<gray>Skeletons, webs, and Arachne."
-icon_the_crown,<#1E5631><b>The Crown,HEART_OF_THE_SEA,true,"<gray>Treants, and the Elder Treant."
-icon_throne,<#C9A227><b>Throne of Night,NETHER_STAR,true,"<gray>Set, Apep, Nephthys, and Sol."
-icon_throne_room,<#FFE680><b>Throne Room,GOLDEN_HELMET,true,"<gray>Throne guards, and the Sky King."
-icon_menu,<aqua><b>Aurora,NETHER_STAR,true,<gray>Everything in one place.
-icon_howto,<yellow><b>How to Play,BOOK,false,<gray>New here? Start here.
-icon_backpack,<gold><b>Backpack,CHEST,false,<gray>Everything you have mined.
-icon_armory,<red><b>Gear,IRON_SWORD,false,<gray>Your tools and armour and what mobs dropped.
-icon_spawn,<green><b>Spawn,ENDER_PEARL,false,<gray>Return to the hub island.
-icon_tools,<green><b>Your Tools,WOODEN_PICKAXE,false,<gray>Take your pick
-icon_upgrades,<aqua><b>Upgrades,ANVIL,true,<gray>Make the tools you carry better|<gray>a level at a time.
-icon_warps,<light_purple><b>Warps,COMPASS,false,<gray>Travel to a region you have reached.|<gold>Supporters only
-icon_collections,<gold><b>Collections,BOOKSHELF,false,<gray>Everything you have ever gathered.|<gray>Each milestone pays Essence.
-icon_customise,<light_purple><b>Customise,NAME_TAG,false,<gray>Ranks
-icon_shop,<aqua><b>Essence Shop,EMERALD,true,<gray>Spend Essence on ranks.
-icon_food,<gold><b>Camp Cook,COOKED_BEEF,false,<gray>Cheap food. Better food wants better ore.
-icon_arrows,<white><b>Arrow Trader,ARROW,false,<gray>Arrows for the bow. Every shot uses one.
-icon_khorvath,<#B4462A><b>Khorvath,CHISELED_RED_SANDSTONE,true,"<gray>Up the cliff, with a grapple."
-icon_elderwood,<dark_green><b>Elderwood Roots,JUNGLE_SAPLING,true,<gray>The world tree and its treants.
-icon_sky,<aqua><b>Sky World,FEATHER,true,<gray>Islands above the clouds.
-icon_core,<white><b>Overworld Core,HEAVY_CORE,true,"<gray>Every resource, and the Golem's shards."
-icon_leaderboard,<yellow><b>Leaderboard,GOLDEN_HELMET,false,"<gray>The top players by level, blocks, kills and more."
-icon_gauntlet,<red><b>The Gauntlet,NETHERITE_SWORD,true,"<gray>Climb the tower floor by floor.|<gray>A game of its own, with its own gear.|<gray>Milestones pay Essence and cosmetics."
+id,display,material,glow,lore,action
+icon_utility,<gold><b>Utility,ENDER_CHEST,false,<gray>Everything else.,
+icon_origin,<green><b>Origin Isles,GRASS_BLOCK,true,<gray>Where everyone starts.,
+icon_gormak,<gold><b>Gormak,SAND,true,<gray>The buried kingdom.,to open
+icon_starter,<gray><b>Starter Gear,WOODEN_PICKAXE,false,<gray>Free. Barely works.,to open
+icon_tomb,<dark_purple><b>Royal Tomb,GILDED_BLACKSTONE,true,"<gray>Myrmidons, pharaohs, and him.",to open
+icon_glowmire,<#F5D76E><b>Glowmire,OCHRE_FROGLIGHT,true,"<gray>Froglights, wisps, and the Hydra.",to open
+icon_sanctuary,<#B4462A><b>Sanctuary of the Sun,SUNFLOWER,true,"<gray>Executioners, sphinxes, and Khorvath.",to open
+icon_arachne_cave,<#2ECC71><b>Arachne Cave,SPIDER_EYE,true,"<gray>Skeletons, webs, and Arachne.",to open
+icon_the_crown,<#1E5631><b>The Crown,HEART_OF_THE_SEA,true,"<gray>Treants, and the Elder Treant.",to open
+icon_throne,<#C9A227><b>Throne of Night,NETHER_STAR,true,"<gray>Set, Apep, Nephthys, and Sol.",to open
+icon_throne_room,<#FFE680><b>Throne Room,GOLDEN_HELMET,true,"<gray>Throne guards, and the Sky King.",to open
+icon_menu,<aqua><b>Aurora,NETHER_STAR,true,<gray>Everything in one place.,to open
+icon_howto,<yellow><b>How to Play,BOOK,false,<gray>New here? Start here.,to read
+icon_backpack,<gold><b>Backpack,CHEST,false,<gray>Everything you have mined.,to open
+icon_armory,<red><b>Gear,IRON_SWORD,false,<gray>Your tools and armour and what mobs dropped.,
+icon_spawn,<green><b>Spawn,ENDER_PEARL,false,<gray>Return to the hub island.,to teleport
+icon_tools,<green><b>Your Tools,WOODEN_PICKAXE,false,<gray>Take your pick,
+icon_upgrades,<aqua><b>Upgrades,ANVIL,true,<gray>Make the tools you carry better|<gray>a level at a time.,
+icon_warps,<light_purple><b>Warps,COMPASS,false,<gray>Travel to a region you have reached.|<gold>Supporters only,to open
+icon_collections,<gold><b>Collections,BOOKSHELF,false,<gray>Everything you have ever gathered.|<gray>Each milestone pays Essence.,to open
+icon_customise,<light_purple><b>Customise,NAME_TAG,false,<gray>Ranks,to open
+icon_shop,<aqua><b>Essence Shop,EMERALD,true,<gray>Spend Essence on ranks.,to open
+icon_food,<gold><b>Camp Cook,COOKED_BEEF,false,<gray>Cheap food. Better food wants better ore.,to open
+icon_arrows,<white><b>Arrow Trader,ARROW,false,<gray>Arrows for the bow. Every shot uses one.,to open
+icon_khorvath,<#B4462A><b>Khorvath,CHISELED_RED_SANDSTONE,true,"<gray>Up the cliff, with a grapple.",
+icon_elderwood,<dark_green><b>Elderwood Roots,JUNGLE_SAPLING,true,<gray>The world tree and its treants.,to open
+icon_sky,<aqua><b>Sky World,FEATHER,true,<gray>Islands above the clouds.,to open
+icon_core,<white><b>Overworld Core,HEAVY_CORE,true,"<gray>Every resource, and the Golem's shards.",
+icon_leaderboard,<yellow><b>Leaderboard,GOLDEN_HELMET,false,"<gray>The top players by level, blocks, kills and more.",to open
+icon_gauntlet,<red><b>The Gauntlet,NETHERITE_SWORD,true,"<gray>Climb the tower floor by floor.|<gray>A game of its own, with its own gear.|<gray>Milestones pay Essence and cosmetics.",to open

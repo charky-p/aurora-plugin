@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
+import org.charky.aurora.common.style.Sounds;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -56,6 +57,7 @@ public class TraderMenu implements TraderNode, InventoryHolder {
         });
 
         player.openInventory(inv);
+        Sounds.PAGE.play(player);
     }
 
     @Override

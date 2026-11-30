@@ -28,9 +28,7 @@ import org.charky.aurora.core.database.GauntletStore;
 import org.charky.aurora.features.build.BuildManager;
 
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 
 // The Gauntlet's world kept apart from the main game. Walking in puts the player's own

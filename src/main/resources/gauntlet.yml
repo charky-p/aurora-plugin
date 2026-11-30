@@ -4474,7 +4474,17 @@ pvp_package:
     item: gear:axe@3-12
     min: 1
     max: 1
+    chance: 25.0
+  - tier: supply
+    item: gear:bow@3-12
+    min: 1
+    max: 1
     chance: 15.0
+  - tier: supply
+    item: STONE_PICKAXE
+    min: 1
+    max: 1
+    chance: 40.0
   - tier: rare
     item: WIND_CHARGE
     min: 4
@@ -4560,6 +4570,16 @@ pvp_package:
     min: 1
     max: 1
     chance: 25.0
+  - tier: rare
+    item: gear:crossbow@8-18
+    min: 1
+    max: 1
+    chance: 20.0
+  - tier: rare
+    item: IRON_PICKAXE
+    min: 1
+    max: 1
+    chance: 40.0
   - tier: epic
     item: GOLDEN_APPLE
     min: 2
@@ -4635,6 +4655,26 @@ pvp_package:
     min: 1
     max: 1
     chance: 30.0
+  - tier: epic
+    item: gear:axe@15-25
+    min: 1
+    max: 1
+    chance: 30.0
+  - tier: epic
+    item: gear:bow@15-25
+    min: 1
+    max: 1
+    chance: 30.0
+  - tier: epic
+    item: ARROW
+    min: 16
+    max: 32
+    chance: 100.0
+  - tier: epic
+    item: DIAMOND_PICKAXE
+    min: 1
+    max: 1
+    chance: 50.0
   - tier: sky
     item: ELYTRA
     min: 1
@@ -4665,6 +4705,21 @@ pvp_package:
     min: 1
     max: 1
     chance: 50.0
+  - tier: sky
+    item: gear:crossbow@15-25
+    min: 1
+    max: 1
+    chance: 30.0
+  - tier: sky
+    item: ARROW
+    min: 16
+    max: 32
+    chance: 100.0
+  - tier: sky
+    item: DIAMOND_PICKAXE
+    min: 1
+    max: 1
+    chance: 30.0
   - tier: legendary
     item: gear:mace@25
     min: 1
@@ -4697,6 +4752,21 @@ pvp_package:
     chance: 100.0
   - tier: legendary
     item: gear:trident@20-30
+    min: 1
+    max: 1
+    chance: 50.0
+  - tier: legendary
+    item: gear:crossbow@20-30
+    min: 1
+    max: 1
+    chance: 40.0
+  - tier: legendary
+    item: ARROW
+    min: 32
+    max: 48
+    chance: 100.0
+  - tier: legendary
+    item: NETHERITE_PICKAXE
     min: 1
     max: 1
     chance: 50.0

@@ -11,7 +11,9 @@ supply,gear:helmet@3-12,1,1,25
 supply,gear:boots@3-12,1,1,25
 supply,gear:chestplate@3-12,1,1,15
 supply,gear:leggings@3-12,1,1,15
-supply,gear:axe@3-12,1,1,15
+supply,gear:axe@3-12,1,1,25
+supply,gear:bow@3-12,1,1,15
+supply,STONE_PICKAXE,1,1,40
 rare,WIND_CHARGE,4,8,100
 rare,ARROW,16,32,60
 rare,GOLDEN_APPLE,1,2,100
@@ -29,6 +31,8 @@ rare,gear:shield@8-18,1,1,20
 rare,gear:sword@8-18,1,1,25
 rare,gear:helmet@8-18,1,1,25
 rare,gear:boots@8-18,1,1,25
+rare,gear:crossbow@8-18,1,1,20
+rare,IRON_PICKAXE,1,1,40
 epic,GOLDEN_APPLE,2,3,100
 epic,SPLASH_POTION@STRONG_HEALING,1,2,100
 epic,POTION@STRENGTH,1,1,70
@@ -44,12 +48,19 @@ epic,gear:trident@15-25,1,1,25
 epic,gear:helmet@15-25,1,1,40
 epic,gear:boots@15-25,1,1,40
 epic,gear:sword@15-25,1,1,30
+epic,gear:axe@15-25,1,1,30
+epic,gear:bow@15-25,1,1,30
+epic,ARROW,16,32,100
+epic,DIAMOND_PICKAXE,1,1,50
 sky,ELYTRA,1,1,100
 sky,FIREWORK_ROCKET,8,12,100
 sky,WIND_CHARGE,4,8,100
 sky,ENDER_PEARL,2,3,100
 sky,COOKED_BEEF,8,12,100
 sky,gear:bow@15-25,1,1,50
+sky,gear:crossbow@15-25,1,1,30
+sky,ARROW,16,32,100
+sky,DIAMOND_PICKAXE,1,1,30
 legendary,gear:mace@25,1,1,100
 legendary,WIND_CHARGE,8,12,100
 legendary,ENCHANTED_GOLDEN_APPLE,1,1,100
@@ -57,3 +68,6 @@ legendary,ENDER_PEARL,2,4,100
 legendary,POTION@STRONG_STRENGTH,1,1,50
 legendary,GOLDEN_CARROT,16,16,100
 legendary,gear:trident@20-30,1,1,50
+legendary,gear:crossbow@20-30,1,1,40
+legendary,ARROW,32,48,100
+legendary,NETHERITE_PICKAXE,1,1,50

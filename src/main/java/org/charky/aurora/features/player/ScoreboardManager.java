@@ -1,9 +1,8 @@
 package org.charky.aurora.features.player;
 
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.ShadowColor;
-import net.kyori.adventure.text.object.ObjectContents;
+import org.charky.aurora.common.style.Style;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
@@ -131,8 +130,8 @@ public class ScoreboardManager {
                 Component.empty(),
                 TextUtils.parse("<accent>" + player.getName() + " " + level),
                 Component.empty(),
-                SUNFLOWER.append(TextUtils.parse(" <white>Coins: <#FFD84D>" + String.format("%,d", data.getCoins()))),
-                ESSENCE.append(TextUtils.parse(" <white>Essence: <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()))),
+                Style.COINS.append(TextUtils.parse(" <white>Coins: <#FFD84D>" + String.format("%,d", data.getCoins()))),
+                Style.ESSENCE.append(TextUtils.parse(" <white>Essence: <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()))),
                 Component.empty(),
                 TextUtils.parse("<white>Rank: ").append(Ranks.get(data.getRank()).component()),
                 TextUtils.parse("<white>Mined: <aqua>" + String.format("%,d", data.getMined())),
@@ -164,15 +163,8 @@ public class ScoreboardManager {
     private static List<Component> footer() {
         return List.of(
                 Component.empty(),
-                TextUtils.parse("<#7FC8F8>" + IP));
+                TextUtils.parse("<#7FC8F8><sc>" + IP));
     }
 
-    // A texture of the game's own, drawn in the text: the sunflower for Coins, an
-    // amethyst cluster for Essence. Block textures, which every client has
-    private static Component sprite(String texture) {
-        return Component.object(ObjectContents.sprite(Key.key("minecraft:blocks"), Key.key(texture)));
-    }
 
-    private static final Component SUNFLOWER = sprite("minecraft:block/sunflower_front");
-    private static final Component ESSENCE = sprite("minecraft:block/amethyst_cluster");
 }

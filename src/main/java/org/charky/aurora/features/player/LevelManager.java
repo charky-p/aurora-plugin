@@ -11,6 +11,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerExpChangeEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.plugin.Plugin;
+import org.charky.aurora.common.style.Style;
 import org.charky.aurora.common.util.TextUtils;
 
 // Levels live on the vanilla XP bar: the number is the player's Aurora level and the
@@ -55,8 +56,12 @@ public class LevelManager implements Listener {
     }
 
     private void announce(Player player, Levels.Gain gain) {
-        TextUtils.send(player, "<gradient:#7F7FD5:#91EAE4><b>LEVEL UP!</b></gradient> <gray>You are now level <white>"
-                + gain.level() + " <dark_gray>(<#FFD84D>+" + String.format("%,d", gain.coins()) + " â›ƒ <#91EAE4>+" + gain.essence() + " ðŸ”¥<dark_gray>)");
+        player.sendMessage(TextUtils.prefixed("<gradient:#7F7FD5:#91EAE4><b>LEVEL UP!</b></gradient> <gray>You are now level <white>"
+                + gain.level() + " <dark_gray>(<#FFD84D>+" + String.format("%,d", gain.coins()) + " ")
+                .append(Style.COINS)
+                .append(TextUtils.parse(" <gradient:#7F7FD5:#91EAE4>+" + gain.essence() + " "))
+                .append(Style.ESSENCE)
+                .append(TextUtils.parse("<dark_gray>)")));
 
         if (Levels.isMilestone(gain.level())) {
             player.showTitle(Title.title(

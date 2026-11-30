@@ -1,6 +1,8 @@
 package org.charky.aurora.common.style;
 
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.object.ObjectContents;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.minimessage.tag.Modifying;
@@ -52,7 +54,16 @@ public final class Style {
             .tag("bad", Tag.styling(BAD))
             .build();
 
+    // The game's own pictures drawn in text (no resource pack): the sunflower for Coins,
+    // an amethyst cluster for Essence. Block textures, which every client has
+    public static final Component COINS = sprite("minecraft:block/sunflower_front");
+    public static final Component ESSENCE = sprite("minecraft:block/amethyst_cluster");
+
     private Style() {
+    }
+
+    public static Component sprite(String texture) {
+        return Component.object(ObjectContents.sprite(Key.key("minecraft:blocks"), Key.key(texture)));
     }
 
     // Plain text in small caps: "Emerald Shop" -> "ᴇᴍᴇʀᴀʟᴅ ꜱʜᴏᴘ". Digits and symbols stay

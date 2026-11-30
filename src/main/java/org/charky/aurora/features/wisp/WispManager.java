@@ -22,14 +22,18 @@ import java.util.concurrent.ThreadLocalRandom;
 
 // The Aurora Wisp: every player's companion, carrying pets that make them better at
 // mining. Each pet comes from a zone (wisp_pets.csv) and gives Fortune, XP Boost and
-// Coin Boost, more for later zones and a tenth more each level. Carried pets level up
+// Coin Boost, more for later zones. Each level adds a hundredth, so a level 100 pet gives
+// about twice what it did at level 1 and a pet from a mine or two later already beats it.
+// It sells for more the higher it is (sellPrice). Carried pets level up
 // from the XP of what their player mines. Pets drop now and then from their zone's
 // blocks, are bought and sold for Coins, and a player may own several of one kind.
 // The wisp is upgraded with Coins: more slots, and faster pet XP (wisp.csv).
 // Everything is loaded at start and changed on the main thread, saved as it changes
 public class WispManager {
-    static final int MAX_LEVEL = 25;
-    static final double PER_LEVEL = 0.1;
+    static final int MAX_LEVEL = 100;
+    static final double PER_LEVEL = 0.01;
+    // A level adds this share of the base sell price: a level 100 pet sells for about 6 times
+    static final double SELL_PER_LEVEL = 0.05;
     public static final String SLOTS = "slots";
     public static final String SPEED = "speed";
 
@@ -52,10 +56,15 @@ public class WispManager {
 
     // XP a pet needs from one level to the next
     public static long xpForNext(int level) {
-        return 200L * level * level;
+        return 50L * level * level;
     }
 
-    // What a pet of this kind gives of a stat at a level: its base, a tenth more a level
+    // What a pet sells for at a level: its base price, more with every level
+    public static long sellPrice(PetModel pet, int level) {
+        return Math.round(pet.sell * (1 + SELL_PER_LEVEL * (Math.max(1, level) - 1)));
+    }
+
+    // What a pet of this kind gives of a stat at a level: its base, a hundredth more a level
     public static double statAt(PetModel pet, String stat, int level) {
         double base = switch (stat) {
             case "fortune" -> pet.fortune;
@@ -139,7 +148,7 @@ public class WispManager {
         List<OwnedPet> list = pets.get(player.getUniqueId());
         if (pet == null || list == null || !list.remove(owned)) return "You don't have that pet";
         store.remove(owned.id());
-        players.addCoins(player, pet.sell);
+        players.addCoins(player, sellPrice(pet, owned.level()));
         if (owned.carried()) changed(player.getUniqueId());
         Sounds.BUY.play(player);
         return null;

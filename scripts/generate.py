@@ -626,7 +626,7 @@ PET_HEADER = """# ===========================================================
 #   name: "Coal Pet"
 #   item: COAL_ORE (what it looks like, turning around the wisp)
 #   zone: coal (mining there can drop it, and its level opens it in the shop)
-#   fortune / xp_boost / coin_boost: what it gives at level 1, each level adds a tenth
+#   fortune / xp_boost / coin_boost: what it gives at level 1, each level adds a hundredth (max level 100)
 #   price: Coins to buy it, sell: Coins it sells for
 #   drop_chance: percent a block of its zone drops it (0.05 = 1 in 2,000)
 # ===========================================================

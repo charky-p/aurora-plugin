@@ -119,7 +119,6 @@ public class UpgradeMenu extends PagedMenu {
     protected List<Component> info(Player player, List<ItemStack> entries) {
         long maxed = types.stream().filter(type -> shop.status(player, zone, type.id()) == Status.MAXED).count();
         return List.of(
-                TextUtils.parse("<!italic><gray>Your tools get better, they are never replaced."),
                 TextUtils.parse("<!italic><gray>Maxed here <white>" + maxed + "<gray>/<white>" + types.size()));
     }
 

@@ -20,7 +20,7 @@ public class SettingsMenu extends PagedMenu {
     public enum Setting {
         TIPS("tips_off", "Tips", Material.BOOK, "A tip in chat every few minutes."),
         PINGS("pings_off", "Chat pings", Material.BELL, "A sound and a line on your action bar|when someone writes @" + "your name."),
-        GAMES("chat_games_off", "Chat games", Material.FIREWORK_ROCKET, "A game in chat every few minutes:|first right answer wins Coins.");
+        GAMES("chat_games_off", "Chat games", Material.FIREWORK_ROCKET, "A game in chat every few minutes:|first right answer wins Coins and Essence.");
 
         private final String key;
         private final String name;

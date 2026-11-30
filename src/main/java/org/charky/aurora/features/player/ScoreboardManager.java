@@ -13,7 +13,6 @@ import org.bukkit.scoreboard.Score;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
 import org.charky.aurora.common.util.TextUtils;
-import org.charky.aurora.features.rank.Ranks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -133,8 +132,6 @@ public class ScoreboardManager {
                 Style.COINS.append(TextUtils.parse(" <white>Coins: <#FFD84D>" + String.format("%,d", data.getCoins()))),
                 Style.ESSENCE.append(TextUtils.parse(" <white>Essence: <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()))),
                 Component.empty(),
-                TextUtils.parse("<white>Rank: ").append(Ranks.get(data.getRank()).component()),
-                TextUtils.parse("<white>Mined: <aqua>" + String.format("%,d", data.getMined())),
                 eventLine()));
         lines.addAll(footer());
         return lines;
@@ -147,8 +144,8 @@ public class ScoreboardManager {
     // What is on: a live event in Aurora's colours, otherwise the server's stage
     private Component eventLine() {
         String now = event.get();
-        if (now != null) return TextUtils.parse("<white>Event: <gradient:#7F7FD5:#91EAE4><b>⚡ " + now);
-        return TextUtils.parse("<white>Event: <#C792EA>" + EVENT);
+        if (now != null) return TextUtils.parse("<gray>🎮 Event: <gradient:#7F7FD5:#91EAE4><b>" + now);
+        return TextUtils.parse("<gray>🎮 Event: " + EVENT);
     }
 
     // A solid black shadow under every letter, the nearest to an outline without a

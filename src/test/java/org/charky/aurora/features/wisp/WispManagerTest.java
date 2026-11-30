@@ -16,12 +16,21 @@ class WispManagerTest {
     }
 
     @Test
-    void eachLevelAddsATenthOfWhatThePetGives() {
+    void aMaxLevelPetGivesAboutTwiceWhatItDidAtLevelOne() {
         PetModel pet = coalPet();
         assertEquals(3.0, WispManager.statAt(pet, "xp_boost", 1), 1e-9);
-        assertEquals(3.0 * 1.9, WispManager.statAt(pet, "xp_boost", 10), 1e-9);
-        assertEquals(1.0 * (1 + 0.1 * (WispManager.MAX_LEVEL - 1)), WispManager.statAt(pet, "fortune", WispManager.MAX_LEVEL), 1e-9);
+        assertEquals(3.0 * 1.09, WispManager.statAt(pet, "xp_boost", 10), 1e-9);
+        assertEquals(100, WispManager.MAX_LEVEL);
+        assertEquals(1.99, WispManager.statAt(pet, "fortune", WispManager.MAX_LEVEL), 1e-9);
         assertEquals(0, WispManager.statAt(pet, "luck", 5));
+    }
+
+    @Test
+    void higherLevelPetsSellForMore() {
+        PetModel pet = coalPet();
+        pet.sell = 2_000;
+        assertEquals(2_000, WispManager.sellPrice(pet, 1));
+        assertEquals(2_000 * 5.95, WispManager.sellPrice(pet, 100), 1);
     }
 
     @Test

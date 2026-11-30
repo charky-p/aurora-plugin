@@ -10,6 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.charky.aurora.common.style.Sounds;
+import org.charky.aurora.common.style.Style;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.core.models.ChatGameModel;
@@ -24,7 +25,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
-// Every few minutes a game in chat, the first right answer wins a little: solve the
+// Every few minutes a game in chat, under Aurora's name, and the first right answer wins
+// 250 Coins and 5 Essence: solve the
 // sum, unscramble the word, type the word first, or name the country of the flag
 // (drawn in coloured blocks). Words and flags come from chat_games.csv. Answers are
 // checked as they are typed and the winning one is not shown, so nobody can copy it.
@@ -32,12 +34,11 @@ import java.util.concurrent.ThreadLocalRandom;
 public class ChatGames implements Listener {
     static final long EVERY_TICKS = 5 * 60 * 20L;
     static final long ANSWER_TICKS = 60 * 20L;
-    // The prize: Coins every time, sometimes Essence on top
+    // The prize: Coins and a little Essence
     static final long COINS = 250;
-    static final int ESSENCE = 25;
-    static final double ESSENCE_CHANCE = 0.2;
+    static final int ESSENCE = 5;
 
-    private static final String PREFIX = "<gradient:#7F7FD5:#91EAE4><b>ᴄʜᴀᴛ ɢᴀᴍᴇ</b></gradient> <dark_gray>» <gray>";
+    private static final String PREFIX = Style.BRAND + " <dark_gray>» <gray>";
     private static final String BLOCK = "█";
 
     private record Game(List<String> answers, String reveal, long startedMs) {
@@ -97,10 +98,10 @@ public class ChatGames implements Listener {
             }
         }
         current = game;
-        lines.add("<dark_gray>Prize: <#FFD84D>" + COINS + " ⛃ <dark_gray>and maybe <#91EAE4>" + ESSENCE + " 🔥 Essence");
         for (Player player : listeners()) {
             TextUtils.display(player, PREFIX + lines.getFirst());
             for (String line : lines.subList(1, lines.size())) TextUtils.display(player, line);
+            player.sendMessage(TextUtils.parse("<dark_gray>Prize: ").append(prize()));
             Sounds.CLICK.play(player);
         }
         timeout = Bukkit.getScheduler().runTaskLater(plugin, () -> {
@@ -131,16 +132,20 @@ public class ChatGames implements Listener {
     private void win(Player winner, Game game) {
         if (timeout != null) timeout.cancel();
         double seconds = (System.currentTimeMillis() - game.startedMs()) / 1000.0;
-        boolean essence = ThreadLocalRandom.current().nextDouble() < ESSENCE_CHANCE;
         players.addCoins(winner, COINS);
-        if (essence) players.addEssence(winner, ESSENCE);
-        String prize = "<#FFD84D>+" + COINS + " ⛃" + (essence ? " <#91EAE4>+" + ESSENCE + " 🔥" : "");
+        players.addEssence(winner, ESSENCE);
         for (Player player : listeners()) {
-            TextUtils.display(player, PREFIX + "<accent><b>" + winner.getName() + "</b> <gray>got it in <white>"
-                    + String.format("%.1f", seconds) + "s<gray>: <white>" + game.reveal() + " " + prize);
+            player.sendMessage(TextUtils.parse(PREFIX + "<accent><b>" + winner.getName() + "</b> <gray>got it in <white>"
+                    + String.format("%.1f", seconds) + "s<gray>: <white>" + game.reveal() + " ").append(prize()));
         }
-        if (!listeners().contains(winner)) TextUtils.display(winner, PREFIX + "You got it! " + prize);
+        if (!listeners().contains(winner)) winner.sendMessage(TextUtils.parse(PREFIX + "You got it! ").append(prize()));
         Sounds.RARE.play(winner);
+    }
+
+    // "+250 [sunflower] +5 [amethyst]", with the game's own pictures
+    private static net.kyori.adventure.text.Component prize() {
+        return TextUtils.parse("<#FFD84D>+" + COINS + " ").append(Style.COINS)
+                .append(TextUtils.parse(" <gradient:#7F7FD5:#91EAE4>+" + ESSENCE + " ")).append(Style.ESSENCE);
     }
 
     // Everyone online who has the games on

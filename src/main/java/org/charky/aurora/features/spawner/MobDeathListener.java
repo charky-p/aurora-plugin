@@ -76,8 +76,10 @@ public class MobDeathListener implements Listener {
 
         ItemStack weapon = killer.getInventory().getItemInMainHand();
         players.addKill(killer);
-        // A kill is worth the mob's health in XP, far more than a block
-        levels.addXp(killer, Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health())));
+        // A kill is worth the mob's health in XP, far more than a block, and as many Coins
+        long xp = Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health()));
+        levels.addXp(killer, xp);
+        players.addCoins(killer, xp);
         // Same roll as mining, with the sword's Luck
         int luck = ItemStats.level(weapon, "luck");
         Essence.roll(killer, luck, players);
@@ -96,6 +98,8 @@ public class MobDeathListener implements Listener {
         }
 
         backpackManager.get(killer.getUniqueId()).collect(killer, mobDrops);
+        // What it gave, unless the Looting warning above is showing
+        if (looting >= density) players.showGain(killer, xp, xp, mobDrops);
         collections.add(killer, mobDrops);
         metrics.killed(killer, mobId, mobDrops, looting < density);
     }

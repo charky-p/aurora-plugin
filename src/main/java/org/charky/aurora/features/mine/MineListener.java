@@ -163,9 +163,13 @@ public class MineListener implements Listener {
 
         players.addMined(player);
         metrics.mined(player, dropId, blockDrops);
-        // XP follows what the block gave, so Fortune and a rich block are worth more
+        // XP follows what the block gave, so Fortune and a rich block are worth more.
+        // Coins pay the same as XP for now, the balance step gives them their own numbers
         long gathered = blockDrops.stream().mapToLong(MenuItem::getAmount).sum();
-        levels.addXp(player, gathered * registry.getBlockXp(dropId));
+        long xp = gathered * registry.getBlockXp(dropId);
+        levels.addXp(player, xp);
+        players.addCoins(player, xp);
+        players.showGain(player, xp, xp, blockDrops);
         collections.add(player, blockDrops);
         block.setType(Material.AIR, false);
         manager.handleBlockBreak(block.getLocation());

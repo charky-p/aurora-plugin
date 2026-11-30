@@ -119,14 +119,13 @@ public class ScoreboardManager {
         // Profile still loading
         if (data == null) return List.of();
 
-        // Small and in one style: a heading, each stat behind a bar, then the IP.
-        // Coins come with the economy (step 3 of the rework), until then 0
+        // Small and in one style: a heading, each stat behind a bar, then the IP
         List<Component> lines = new ArrayList<>(List.of(
                 TextUtils.parse("<dark_gray>┌ <gradient:#7F7FD5:#91EAE4><b><sc>Statistics"),
                 line("Rank").append(Ranks.get(data.getRank()).component()),
                 line("Level").append(TextUtils.parse("<white>" + Style.compact(data.getLevel()))),
                 line("Mined").append(TextUtils.parse("<white>" + Style.compact(data.getMined()))),
-                line("<#FFD84D>⛃</#FFD84D> Coins").append(TextUtils.parse("<#FFD84D>" + Style.compact(0))),
+                line("<#FFD84D>⛃</#FFD84D> Coins").append(TextUtils.parse("<#FFD84D>" + Style.compact(data.getCoins()))),
                 line("<#91EAE4>🔥</#91EAE4> Essence").append(TextUtils.parse("<gradient:#7F7FD5:#91EAE4>" + Style.compact(data.getEssence()))),
                 line("<#C792EA>⚑</#C792EA> Event").append(TextUtils.parse("<#C792EA><sc>" + EVENT))));
         lines.addAll(footer());

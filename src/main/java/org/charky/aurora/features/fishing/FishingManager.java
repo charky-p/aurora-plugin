@@ -216,6 +216,7 @@ public class FishingManager implements Listener, LoadoutData {
 
         List<MenuItem> drops = List.of(new MenuItem(fish.id, item, amount));
         backpacks.get(uuid).collect(player, drops);
+        player.sendActionBar(TextUtils.parse("<white>" + amount + " ").append(item.effectiveName()));
         collections.add(player, drops);
         onCaught.accept(player, area.spot(), drops);
         if ("rare".equals(fish.tier)) {

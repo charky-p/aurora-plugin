@@ -30,7 +30,8 @@ public final class Schema {
                     "mined INTEGER DEFAULT 0, " +
                     "essence INTEGER DEFAULT 0, " +
                     "xp INTEGER DEFAULT 0, " +
-                    "playtime INTEGER DEFAULT 0)",
+                    "playtime INTEGER DEFAULT 0, " +
+                    "coins INTEGER DEFAULT 0)",
 
             // Shop ranks each player has bought
             "CREATE TABLE IF NOT EXISTS player_ranks (" +
@@ -326,6 +327,7 @@ public final class Schema {
             new String[]{"portals", "required_tag", "TEXT"},
             new String[]{"playerData", "xp", "INTEGER DEFAULT 0"},
             new String[]{"playerData", "playtime", "INTEGER DEFAULT 0"},
+            new String[]{"playerData", "coins", "INTEGER DEFAULT 0"},
             new String[]{"spawns", "main", "INTEGER DEFAULT 0"}
     );
 

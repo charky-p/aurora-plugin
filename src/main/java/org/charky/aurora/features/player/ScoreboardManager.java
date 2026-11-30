@@ -127,8 +127,8 @@ public class ScoreboardManager {
                 line("Level").append(TextUtils.parse("<white>" + Style.compact(data.getLevel()))),
                 line("Mined").append(TextUtils.parse("<white>" + Style.compact(data.getMined()))),
                 line("<#FFD84D>⛃</#FFD84D> Coins").append(TextUtils.parse("<#FFD84D>" + Style.compact(0))),
-                line("<#C792EA>✧</#C792EA> Essence").append(TextUtils.parse("<#C792EA>" + Style.compact(data.getEssence()))),
-                line("<accent>⚑</accent> Event").append(TextUtils.parse("<accent><sc>" + EVENT))));
+                line("<aqua>✧</aqua> Essence").append(TextUtils.parse("<aqua>" + Style.compact(data.getEssence()))),
+                line("<#C792EA>⚑</#C792EA> Event").append(TextUtils.parse("<#C792EA><sc>" + EVENT))));
         lines.addAll(footer());
         return lines;
     }

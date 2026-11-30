@@ -18,15 +18,15 @@ public final class Levels {
     static final int EARLY_LEVELS = 15;
     static final double LATE_GROWTH = 1.1;
     // Every level pays 1 Essence, plus 1 more for each ten levels reached, all times
-    // ESSENCE_MULTIPLIER
+    // ESSENCE_MULTIPLIER: levels 1 to 50 pay about 7,000 in all
     static final int LEVELS_PER_BONUS = 10;
-    static final int ESSENCE_MULTIPLIER = 3;
+    static final int ESSENCE_MULTIPLIER = 30;
     // A level that ends in 0 pays this many times over
     static final int MILESTONE_EVERY = 10;
     static final int MILESTONE_MULTIPLIER = 5;
     // And every hundredth pays this flat, the monumental ones
     static final int MONUMENT_EVERY = 100;
-    static final int MONUMENT_ESSENCE = 1_500;
+    static final int MONUMENT_ESSENCE = 15_000;
 
     private Levels() {
     }

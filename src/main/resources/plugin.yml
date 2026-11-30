@@ -60,6 +60,9 @@ commands:
   discord:
     description: A link to the Aurora Discord
     usage: /discord
+  tips:
+    description: Turn the chat tips off, or on again
+    usage: /tips [on|off]
   suggest:
     description: Send an idea for the server to the staff
     usage: /suggest <your idea>

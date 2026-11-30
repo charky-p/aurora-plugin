@@ -1,15 +1,22 @@
 package org.charky.aurora.features.system;
 
 import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.charky.aurora.common.util.TextUtils;
+import org.charky.aurora.features.perk.PerkManager;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 // A tip in chat for everyone online every five minutes, in order, round and round. Only
-// about what is released: Origin Isles, Gormak and Verdant Groves
-public final class Tips {
+// about what is released: Origin Isles, Gormak and Verdant Groves. /tips turns them off
+// or on for a player, kept with their saved counts (PerkManager.raw)
+public final class Tips implements CommandExecutor {
+    private static final String OFF = "tips_off";
     private static final long EVERY_TICKS = 5 * 60 * 20L;
     private static final String PREFIX = "<gradient:#7F7FD5:#91EAE4><b>TIP</b></gradient> <dark_gray>» <gray>";
 
@@ -37,22 +44,42 @@ public final class Tips {
             "In the Royal Tomb, a Tomb Key summons Gormak the Eternal. His Ancient Hearts pay for the Tomb's last upgrades.",
             "<white>/gauntlet<gray> is a tower of mob floors with its own gear. Climb as high as you can and spend the Shards you earn in the forge.",
             "The Gauntlet has a PvP zone and 1v1 duels with <white>/gauntlet duel<gray>. Your main gear stays safe, everyone fights with Gauntlet gear.",
-            "Have an idea? Send it with <white>/suggest<gray>, or join us on <white>/discord<gray>.");
+            "Have an idea? Send it with <white>/suggest<gray>, or join us on <white>/discord<gray>.",
+            "Seen enough tips? <white>/tips<gray> turns them off, and on again.");
 
+    private final PerkManager perks;
     private int next;
 
-    private Tips(Plugin plugin) {
+    private Tips(Plugin plugin, PerkManager perks) {
+        this.perks = perks;
         Bukkit.getScheduler().runTaskTimer(plugin, this::broadcast, EVERY_TICKS, EVERY_TICKS);
     }
 
-    public static void start(Plugin plugin) {
-        new Tips(plugin);
+    // Starts the tips, and the /tips command
+    public static CommandExecutor start(Plugin plugin, PerkManager perks) {
+        return new Tips(plugin, perks);
+    }
+
+    private boolean off(Player player) {
+        return perks.raw(player.getUniqueId(), OFF) > 0;
+    }
+
+    // /tips switches them, /tips on and /tips off set them
+    @Override
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command,
+                             @NotNull String label, @NotNull String @NotNull [] args) {
+        if (!(sender instanceof Player player)) return true;
+        boolean turnOff = args.length > 0 ? args[0].equalsIgnoreCase("off") : !off(player);
+        perks.setRaw(player.getUniqueId(), OFF, turnOff ? 1 : 0);
+        TextUtils.send(player, turnOff ? "<gray>Tips are off. <white>/tips<gray> turns them on again."
+                : "<gray>Tips are on. <white>/tips<gray> turns them off.");
+        return true;
     }
 
     private void broadcast() {
         if (Bukkit.getOnlinePlayers().isEmpty()) return;
         String tip = PREFIX + TIPS.get(next);
         next = (next + 1) % TIPS.size();
-        for (Player player : Bukkit.getOnlinePlayers()) player.sendMessage(TextUtils.parse(tip));
+        for (Player player : Bukkit.getOnlinePlayers()) if (!off(player)) player.sendMessage(TextUtils.parse(tip));
     }
 }

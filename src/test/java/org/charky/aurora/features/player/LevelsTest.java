@@ -99,13 +99,13 @@ class LevelsTest {
         assertFalse(Levels.isMilestone(Levels.MILESTONE_EVERY + 1));
     }
 
-    // Levels alone should buy a perk or a few cosmetics by the end of Gormak, never the best
+    // Levels alone buy a few perks or mounts by the end of Gormak
     @Test
-    void levelsToFiftyPayAboutSevenHundredEssence() {
+    void levelsToFiftyPayAboutSevenThousandEssence() {
         int essence = 0;
         for (int level = 1; level <= 50; level++) essence += Levels.essenceFor(level);
 
-        assertTrue(essence >= 650 && essence <= 750, "got " + essence);
+        assertTrue(essence >= 6_500 && essence <= 7_500, "got " + essence);
     }
 
     @Test

@@ -215,7 +215,7 @@ public class Aurora extends JavaPlugin {
         registerListeners();
 
         SustenanceTask.start(this);
-        Tips.start(this);
+        command("tips", Tips.start(this, perkManager));
         LeftoverMobListener.sweepLoaded();
         traderManager.startRespawning();
 

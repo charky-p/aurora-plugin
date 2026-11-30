@@ -1,6 +1,7 @@
 package org.charky.aurora.features.gauntlet;
 
 import org.charky.aurora.features.metrics.Metrics;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -10,8 +11,10 @@ import org.bukkit.plugin.Plugin;
 import org.charky.aurora.common.util.TextUtils;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 // King of the Hill in the PvP zone (/aurora gauntlet hill): while koth_min_players are in
@@ -25,6 +28,8 @@ final class GauntletPvpHill {
     private final GauntletManager manager;
     private final GauntletPvp pvp;
     private final Map<UUID, Integer> meters = new HashMap<>();
+    // Who is being told the round needs more players: only someone standing on the hill
+    private final Set<UUID> toldWaiting = new HashSet<>();
     private long breakUntil;
 
     GauntletPvpHill(Plugin plugin, GauntletManager manager, GauntletPvp pvp) {
@@ -50,11 +55,12 @@ final class GauntletPvpHill {
             show(zone, "<gold>King of the Hill <gray>next round in <white>" + (breakUntil - now + 999) / 1000 + "s");
             return;
         }
+        List<Player> onHill = zone.stream().filter(player -> arena.inHill(player.getLocation())).toList();
         if (zone.size() < data().setting("koth_min_players", 2)) {
-            show(zone, "<gold>King of the Hill <gray>needs <white>" + (int) data().setting("koth_min_players", 2) + "</white> players in the zone");
+            waiting(zone, onHill);
             return;
         }
-        List<Player> onHill = zone.stream().filter(player -> arena.inHill(player.getLocation())).toList();
+        waiting(zone, List.of());
         int goal = (int) data().setting("koth_goal", 60);
         if (onHill.size() == 1) {
             Player king = onHill.getFirst();
@@ -86,6 +92,19 @@ final class GauntletPvpHill {
         for (Player player : zone) {
             TextUtils.send(player, "<gold><b>KING OF THE HILL</b> <white>" + king.getName() + " <gray>won the round <aqua>+" + shards + " Shards"
                     + (cores > 0 ? " <light_purple>+" + cores + " Core" + (cores == 1 ? "" : "s") : ""));
+        }
+    }
+
+    // Too few players for a round: said only on the hill, and cleared the moment they step off
+    private void waiting(List<Player> zone, List<Player> onHill) {
+        for (Player player : zone) {
+            if (onHill.contains(player)) {
+                toldWaiting.add(player.getUniqueId());
+                player.sendActionBar(TextUtils.parse("<gold>King of the Hill <gray>needs <white>"
+                        + (int) data().setting("koth_min_players", 2) + "</white> players in the zone"));
+            } else if (toldWaiting.remove(player.getUniqueId())) {
+                player.sendActionBar(Component.empty());
+            }
         }
     }
 

@@ -56,8 +56,11 @@ public class ItemFactory {
             meta.displayName(gearName(model));
 
             List<Component> lore = new ArrayList<>();
-            lore.add(type(model.type));
-            lore.add(Component.empty());
+            Component typeLine = type(model.type);
+            if (typeLine != null) {
+                lore.add(typeLine);
+                lore.add(Component.empty());
+            }
 
             Map<String, Double> shown = new LinkedHashMap<>();
             for (StatData stat : stats.values()) {
@@ -177,14 +180,15 @@ public class ItemFactory {
     }
 
     private static Component type(String type) {
+        if (type == null) return null;
         String display = switch (type) {
             case "combat" -> "🗡 Combat";
             case "mining" -> "⛏ Mining";
             case "armor" -> "🛡 Armor";
             case "movement" -> "➶ Movement";
-            default -> "";
+            default -> null;
         };
-        return Component.text(display).color(NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false);
+        return display == null ? null : Component.text(display).color(NamedTextColor.DARK_GRAY).decoration(TextDecoration.ITALIC, false);
     }
 
     private static Component world(String world) {

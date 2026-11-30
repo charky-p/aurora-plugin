@@ -8,8 +8,8 @@
 #   type: "armor" (Options: armor, combat, mining)
 #   world: "overworld" (Options: "overworld")
 #   region: "origin_isles"
-#   enchants: (Optional)
-#     [enchant_id]: 1 (Default, e.g. sharpness: 5)
+#   stats: (Optional)
+#     [stat_id]: 1.0 (Default 1, e.g. sharpness: 5, see stats.csv)
 #   lore: (Optional)
 #     - "<gray>Example lore about gear"
 # ===========================================================
@@ -33,9 +33,9 @@ items:
     type: ''
     world: "overworld"
     region: "gormak_tomb"
-    enchants:
-      luck: 10
-      bloodlust: 1
+    stats:
+      luck: 10.0
+      bloodlust: 1.0
     lore:
       - "<gray>Held in the off hand."
       - "<gray>Carries the weight of the tomb."

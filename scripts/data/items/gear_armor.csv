@@ -1,4 +1,4 @@
-id,display,material,tier,type,world,region,enchants,lore
+id,display,material,tier,type,world,region,stats,lore
 serf_helmet_1,<gray>Serf Helmet,LEATHER_HELMET,1,armor,overworld,gormak_city,protection:4,<dark_gray>Worn by the fallen.
 serf_chestplate_1,<gray>Serf Chestplate,LEATHER_CHESTPLATE,1,armor,overworld,gormak_city,protection:4,<dark_gray>Worn by the fallen.
 scavenger_helmet_1,<gray>Scavenger Helmet,CHAINMAIL_HELMET,1,armor,overworld,gormak_city,protection:5,<dark_gray>Worn by the fallen.

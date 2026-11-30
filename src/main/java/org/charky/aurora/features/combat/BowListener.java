@@ -13,7 +13,7 @@ import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.features.tool.ToolManager;
 
 // The bow, bought at the Dunes and upgraded with Power like the sword with Sharpness.
@@ -39,7 +39,7 @@ public class BowListener implements Listener {
 
         arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
         PersistentDataContainer pdc = arrow.getPersistentDataContainer();
-        pdc.set(POWER_KEY, PersistentDataType.INTEGER, Enchants.level(event.getBow(), "power"));
+        pdc.set(POWER_KEY, PersistentDataType.INTEGER, ItemStats.level(event.getBow(), "power"));
         pdc.set(FORCE_KEY, PersistentDataType.FLOAT, event.getForce());
         pdc.set(SHARE_KEY, PersistentDataType.INTEGER, shareOf(event.getBow()));
     }
@@ -61,7 +61,7 @@ public class BowListener implements Listener {
         ItemStack item = trident.getItemStack();
         if (!item.hasItemMeta() || !item.getItemMeta().getPersistentDataContainer().has(GAUNTLET_KEY, PersistentDataType.STRING)) return;
         PersistentDataContainer pdc = trident.getPersistentDataContainer();
-        pdc.set(POWER_KEY, PersistentDataType.INTEGER, Enchants.level(item, "power"));
+        pdc.set(POWER_KEY, PersistentDataType.INTEGER, ItemStats.level(item, "power"));
         pdc.set(FORCE_KEY, PersistentDataType.FLOAT, 1f);
         pdc.set(SHARE_KEY, PersistentDataType.INTEGER, shareOf(item));
     }

@@ -239,7 +239,7 @@ public class GauntletWorld implements Listener {
                 ItemStack item = inventory.getItem(slot);
                 if (item == null || !item.hasItemMeta() || GauntletGear.gearId(item) != null || GauntletGear.isKit(item)) continue;
                 var pdc = item.getItemMeta().getPersistentDataContainer();
-                if (pdc.has(DataKeys.ENCHANT_KEY, PersistentDataType.TAG_CONTAINER)
+                if (pdc.has(DataKeys.STAT_KEY, PersistentDataType.TAG_CONTAINER)
                         || pdc.has(DataKeys.TOOL_KEY, PersistentDataType.STRING)) {
                     inventory.setItem(slot, null);
                 }

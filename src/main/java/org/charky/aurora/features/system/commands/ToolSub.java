@@ -102,8 +102,8 @@ public class ToolSub implements AuroraSubCommand {
                 return;
             }
         } else {
-            if (!registry.hasEnchant(stat)) {
-                TextUtils.error(sender, "No enchant called " + stat);
+            if (!registry.hasStat(stat)) {
+                TextUtils.error(sender, "No stat called " + stat);
                 return;
             }
             try {
@@ -136,7 +136,7 @@ public class ToolSub implements AuroraSubCommand {
         if (!args[1].equalsIgnoreCase("set")) return List.of();
 
         if (args.length == 4) {
-            List<String> stats = new ArrayList<>(registry.getEnchantIds());
+            List<String> stats = new ArrayList<>(registry.getStatIds());
             stats.add(ToolLevels.MATERIAL);
             return TextUtils.getCompletions(args[3], stats);
         }

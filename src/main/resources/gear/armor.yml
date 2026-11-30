@@ -8,8 +8,8 @@
 #   type: "armor" (Options: armor, combat, mining)
 #   world: "overworld" (Options: "overworld")
 #   region: "origin_isles"
-#   enchants: (Optional)
-#     [enchant_id]: 1 (Default, e.g. sharpness: 5)
+#   stats: (Optional)
+#     [stat_id]: 1.0 (Default 1, e.g. sharpness: 5, see stats.csv)
 #   lore: (Optional)
 #     - "<gray>Example lore about gear"
 # ===========================================================
@@ -24,8 +24,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_city"
-    enchants:
-      protection: 4
+    stats:
+      protection: 4.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -36,8 +36,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_city"
-    enchants:
-      protection: 4
+    stats:
+      protection: 4.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -48,8 +48,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_city"
-    enchants:
-      protection: 5
+    stats:
+      protection: 5.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -60,8 +60,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_city"
-    enchants:
-      protection: 5
+    stats:
+      protection: 5.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -72,8 +72,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_city"
-    enchants:
-      protection: 5
+    stats:
+      protection: 5.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -84,8 +84,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_dunes"
-    enchants:
-      protection: 7
+    stats:
+      protection: 7.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -96,8 +96,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_dunes"
-    enchants:
-      protection: 7
+    stats:
+      protection: 7.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -108,8 +108,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_dunes"
-    enchants:
-      protection: 7
+    stats:
+      protection: 7.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -120,8 +120,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_dunes"
-    enchants:
-      protection: 8
+    stats:
+      protection: 8.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -132,8 +132,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_dunes"
-    enchants:
-      protection: 8
+    stats:
+      protection: 8.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -144,8 +144,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_dunes"
-    enchants:
-      protection: 8
+    stats:
+      protection: 8.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -156,8 +156,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      protection: 10
+    stats:
+      protection: 10.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -168,8 +168,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      protection: 10
+    stats:
+      protection: 10.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -180,8 +180,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      protection: 10
+    stats:
+      protection: 10.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -192,8 +192,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      protection: 12
+    stats:
+      protection: 12.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -204,8 +204,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      protection: 12
+    stats:
+      protection: 12.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -216,8 +216,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      protection: 12
+    stats:
+      protection: 12.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -228,8 +228,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      protection: 12
+    stats:
+      protection: 12.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -240,8 +240,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_temple"
-    enchants:
-      protection: 14
+    stats:
+      protection: 14.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -252,8 +252,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_temple"
-    enchants:
-      protection: 14
+    stats:
+      protection: 14.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -264,8 +264,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_temple"
-    enchants:
-      protection: 14
+    stats:
+      protection: 14.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -276,8 +276,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_temple"
-    enchants:
-      protection: 14
+    stats:
+      protection: 14.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -288,8 +288,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_temple"
-    enchants:
-      protection: 13
+    stats:
+      protection: 13.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -300,8 +300,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_temple"
-    enchants:
-      protection: 13
+    stats:
+      protection: 13.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -312,8 +312,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      protection: 18
+    stats:
+      protection: 18.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -324,8 +324,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      protection: 18
+    stats:
+      protection: 18.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -336,8 +336,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      protection: 18
+    stats:
+      protection: 18.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -348,8 +348,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      protection: 18
+    stats:
+      protection: 18.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -360,9 +360,9 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      protection: 20
-      thorns: 1
+    stats:
+      protection: 20.0
+      thorns: 1.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -373,9 +373,9 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      protection: 20
-      thorns: 1
+    stats:
+      protection: 20.0
+      thorns: 1.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -386,9 +386,9 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      protection: 20
-      thorns: 1
+    stats:
+      protection: 20.0
+      thorns: 1.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -399,9 +399,9 @@ items:
     type: "armor"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      protection: 20
-      thorns: 1
+    stats:
+      protection: 20.0
+      thorns: 1.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -412,9 +412,9 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_tomb"
-    enchants:
-      protection: 25
-      thorns: 2
+    stats:
+      protection: 25.0
+      thorns: 2.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -425,9 +425,9 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_tomb"
-    enchants:
-      protection: 25
-      thorns: 2
+    stats:
+      protection: 25.0
+      thorns: 2.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -438,9 +438,9 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_tomb"
-    enchants:
-      protection: 25
-      thorns: 2
+    stats:
+      protection: 25.0
+      thorns: 2.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -451,9 +451,9 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak_tomb"
-    enchants:
-      protection: 25
-      thorns: 2
+    stats:
+      protection: 25.0
+      thorns: 2.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -464,8 +464,8 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak"
-    enchants:
-      protection: 15
+    stats:
+      protection: 15.0
     lore:
       - "<dark_gray>Worn by the fallen."
 
@@ -476,7 +476,7 @@ items:
     type: "armor"
     world: "overworld"
     region: "gormak"
-    enchants:
-      protection: 15
+    stats:
+      protection: 15.0
     lore:
       - "<dark_gray>Worn by the fallen."

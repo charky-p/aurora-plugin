@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.charky.aurora.common.util.TextUtils;
+import org.charky.aurora.core.data.StatData;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.player.BackpackData;
@@ -142,7 +143,7 @@ public class UpgradeShop {
         return true;
     }
 
-    // "Fortune 8", or "Iron Pickaxe" for a material. The number is what the tool
+    // "☘ Fortune +8", or "Iron Pickaxe" for a material. The number is what the tool
     // will have in all once the step is bought, not the level within the zone's
     // realm, since realms add up
     public Component describe(Player player, UpgradeZone zone, ToolType tool, UpgradeZone.Step step) {
@@ -154,7 +155,8 @@ public class UpgradeShop {
         Realm realm = tools.realmOf(player);
         int total = realm == null ? 0 : tools.effective(player.getUniqueId(), realm, tool.id()).getOrDefault(step.stat(), 0);
         int after = total - own(player, zone, tool.id(), step.stat()) + step.level();
-        return TextUtils.parse(registry.getEnchantDisplay(step.stat()) + " " + after);
+        StatData stat = registry.getStat(step.stat());
+        return TextUtils.parse(stat == null ? step.stat() + " " + after : stat.line(after));
     }
 
     // Null if the next step of the tool's chain was bought, otherwise why not

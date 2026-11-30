@@ -7,7 +7,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.charky.aurora.common.util.DataKeys;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.features.spawner.MobData;
 
 // What a mob's hit does to a player: hearts from the mob's attack level less the
@@ -29,22 +29,22 @@ public final class MobDamage {
 
     // Average Protection over the four armour slots
     static double protection(Player player) {
-        return Enchants.average(player.getInventory().getArmorContents(), "protection");
+        return ItemStats.average(player.getInventory().getArmorContents(), "protection");
     }
 
     // Defence adds up: every armour piece worn, and the best shield carried anywhere,
     // held or not
     static int defence(Player player) {
         int total = shieldDefence(player);
-        for (ItemStack piece : player.getInventory().getArmorContents()) total += Enchants.level(piece, "defence");
+        for (ItemStack piece : player.getInventory().getArmorContents()) total += ItemStats.level(piece, "defence");
         return total;
     }
 
     private static int shieldDefence(Player player) {
-        int best = Enchants.level(player.getInventory().getItemInOffHand(), "defence");
+        int best = ItemStats.level(player.getInventory().getItemInOffHand(), "defence");
         for (ItemStack item : player.getInventory().getStorageContents()) {
             if (item != null && item.getType() == Material.SHIELD) {
-                best = Math.max(best, Enchants.level(item, "defence"));
+                best = Math.max(best, ItemStats.level(item, "defence"));
             }
         }
         return best;

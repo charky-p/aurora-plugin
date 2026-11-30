@@ -2,7 +2,7 @@ package org.charky.aurora.features.combat;
 
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.core.DataRegistry;
 
 // Hurts the mob that hit the wearer by a set amount per level of average Thorns
@@ -19,7 +19,7 @@ public class Thorns {
     }
 
     public void reflect(Player player, LivingEntity source) {
-        double thorns = Enchants.average(player.getInventory().getArmorContents(), "thorns");
+        double thorns = ItemStats.average(player.getInventory().getArmorContents(), "thorns");
         if (thorns <= 0) return;
 
         double reflected = Math.round(DAMAGE_PER_LEVEL * thorns);

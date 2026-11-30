@@ -5,7 +5,7 @@ Aurora data generator. Reads CSV files from data/ and writes YAML resources to /
 CSV cell syntax for nested data
 -------------------------------
   lore            Wither Bones|<gray>Dropped by the tomb guard
-  enchants        efficiency:3|fortune:2
+  stats           efficiency:3|fortune:2.5
   equip           head:iron_helmet|hand:bow
   attributes      MAX_HEALTH:35|ATTACK_DAMAGE:8
   drops           coal:100:1-3|diamond:5        (id : chance : min-max)
@@ -287,8 +287,8 @@ GEAR_HEADER = """\
 #   type: "armor" (Options: armor, combat, mining)
 #   world: "overworld" (Options: "overworld")
 #   region: "origin_isles"
-#   enchants: (Optional)
-#     [enchant_id]: 1 (Default, e.g. sharpness: 5)
+#   stats: (Optional)
+#     [stat_id]: 1.0 (Default 1, e.g. sharpness: 5, see stats.csv)
 #   lore: (Optional)
 #     - "<gray>Example lore about gear"
 # ===========================================================
@@ -382,13 +382,16 @@ TRADER_HEADER = """\
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ==========================================================="""
 
-ENCHANT_HEADER = """\
+STAT_HEADER = """# ===========================================================
+# AURORA STAT TEMPLATE - generated from data/stats.csv
 # ===========================================================
-# AURORA ENCHANT TEMPLATE - generated from data/enchants.csv
-# ===========================================================
-# [enchant_id]:
-#   display: "<color><b><i>Example Enchant"
-#   enchant: [BUKKIT_ENCHANTMENT] (Optional, null implies custom enchant)
+# Everything an item, pet or boost can give is a stat; there are no enchants.
+# Items show each as "<symbol> <name> +<value>" in the stat's colour.
+# [stat_id]:
+#   name: "Mining Speed"
+#   symbol: "⛏"
+#   colour: "#FFD84D"
+#   decimals: 0 (how many decimals the value shows with)
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ==========================================================="""
@@ -404,7 +407,7 @@ def gear_schema(csv_name, out_name, gear_type):
             ("type",     Str(quote=True, default=gear_type, always=True)),
             ("world",    Str(quote=True, default="overworld", always=True)),
             ("region",   Str(quote=True, default="", always=True)),
-            ("enchants", PairMap(value=int)),
+            ("stats",    PairMap(value=float)),
             ("lore",     StrList()),
         ]),
     }
@@ -592,13 +595,15 @@ SCHEMAS["tools"] = {
     ]),
 }
 
-SCHEMAS["enchants"] = {
-    "csv": "enchants.csv",
-    "out": "enchants.yml",
-    "header": ENCHANT_HEADER,
+SCHEMAS["stats"] = {
+    "csv": "stats.csv",
+    "out": "stats.yml",
+    "header": STAT_HEADER,
     "fields": OrderedDict([
-        ("display", Str(quote=True, required=True)),
-        ("enchant", Str()),
+        ("name",     Str(quote=True, required=True)),
+        ("symbol",   Str(quote=True, required=True)),
+        ("colour",   Str(quote=True, required=True)),
+        ("decimals", Int(default=0, always=True)),
     ]),
 }
 
@@ -764,7 +769,7 @@ def validate(built):
     for name in ("armor", "weapons", "other"):
         gear.update(get(name))
     items = set(resources) | set(gear)
-    enchants = set(get("enchants"))
+    stats = set(get("stats"))
     icons = set(get("icons"))
     guis = get("gui_shops")
     mobs = {}
@@ -779,9 +784,13 @@ def validate(built):
             errors.append(f"special resource '{rid}' summons unknown mob '{entry['summons']}'")
 
     for gid, entry in gear.items():
-        for enchant in (entry.get("enchants") or {}):
-            if enchant not in enchants:
-                errors.append(f"gear '{gid}': unknown enchant '{enchant}'")
+        for stat in (entry.get("stats") or {}):
+            if stat not in stats:
+                errors.append(f"gear '{gid}': unknown stat '{stat}'")
+
+    for sid, entry in get("stats").items():
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(entry.get("colour"))):
+            errors.append(f"stat '{sid}': colour '{entry.get('colour')}' is not #RRGGBB")
 
     mined = set()
     for bid, entry in get("blocks").items():

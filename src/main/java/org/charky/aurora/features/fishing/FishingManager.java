@@ -18,6 +18,7 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.charky.aurora.common.loot.MenuItem;
 import org.charky.aurora.common.util.DataKeys;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.common.util.Swaps;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.DataRegistry;
@@ -51,7 +52,6 @@ import java.util.concurrent.ThreadLocalRandom;
 public class FishingManager implements Listener, LoadoutData {
     public static final String ROD_ID = "fishing_rod";
     public static final List<String> STATS = List.of("fortune", "luck", "lure");
-    private static final NamespacedKey ENCHANT_PREFIX = DataKeys.ENCHANT_KEY;
 
     private final DataRegistry registry;
     private final Database db;
@@ -112,11 +112,9 @@ public class FishingManager implements Listener, LoadoutData {
             meta.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
             PersistentDataContainer pdc = meta.getPersistentDataContainer();
             pdc.set(DataKeys.ITEM_KEY, PersistentDataType.STRING, ROD_ID);
-            PersistentDataContainer enchants = pdc.getAdapterContext().newPersistentDataContainer();
-            for (String stat : STATS) {
-                enchants.set(new NamespacedKey("aurora", stat), PersistentDataType.INTEGER, level(uuid, stat));
-            }
-            pdc.set(ENCHANT_PREFIX, PersistentDataType.TAG_CONTAINER, enchants);
+            Map<String, Integer> stats = new java.util.LinkedHashMap<>();
+            for (String stat : STATS) stats.put(stat, level(uuid, stat));
+            ItemStats.write(meta, stats);
         });
         return item;
     }

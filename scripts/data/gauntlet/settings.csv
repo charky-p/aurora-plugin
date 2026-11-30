@@ -122,7 +122,7 @@ infusion_weapon,1,Percent more damage a weapon's infusion level gives while it i
 infusion_armor,0.5,Percent less damage each armour or shield infusion level gives, in runs
 grapple_cooldown,30,Seconds the grapple waits between throws in the Gauntlet, whatever its Recharge
 pvp_package_gear_bonus,2,Levels above the best gear of anyone in the PvP zone that gear from a PvP care package (the legendary mace) is made at
-pvp_package_minutes,1,Minutes between care packages in the PvP zone, while someone is in it; they stack up, one to a spot, until every spot has one
+pvp_package_minutes,1,Minutes between care packages in the PvP zone, whether anyone is there or not; they stack up, one to a spot, until every spot has one
 pvp_package_seconds,600,Seconds a PvP zone care package waits to be emptied before it goes
 pvp_block_seconds,90,Seconds a block placed in the PvP zone stays before it goes by itself
 koth_goal,60,Seconds alone on the hill that win a King of the Hill round

@@ -24,12 +24,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
-// Care packages in the PvP zone: every pvp_package_minutes, while someone is in the zone,
-// a chest lands at one of its spots (/aurora gauntlet pvppackage). Its tier is rolled by
+// Care packages in the PvP zone: every pvp_package_minutes, whether anyone is there or
+// not, a chest lands at one of its spots (/aurora gauntlet pvppackage). Its tier is rolled by
 // weight (pvp_package_tiers.csv), from a supply drop to the rare Sky Package (the zone's
 // only elytra) and the legendary one with a mace, then filled with that tier's loot
 // (pvp_package.csv). Gear in it is made pvp_package_gear_bonus levels above the best of
-// anyone in the zone. While it lies, a beam and a turning ring of its tier's colour mark
+// anyone in the zone (anyone online when the zone is empty). While it lies, a beam and a turning ring of its tier's colour mark
 // it. They stack up, one to a spot, until every spot has one; each goes once emptied,
 // or after pvp_package_seconds.
 // What is in it is PvP loot like the rest, gone when whoever took it dies or leaves the zone
@@ -88,11 +88,6 @@ final class GauntletPvpPackages implements Listener {
         }
         List<Location> spots = manager.arena().pvpPackages();
         if (spots.isEmpty() || spots.getFirst().getWorld() == null) return;
-        boolean anyone = spots.getFirst().getWorld().getPlayers().stream().anyMatch(pvp::inZone);
-        if (!anyone) {
-            next = 0;
-            return;
-        }
         long every = (long) (data().setting("pvp_package_minutes", 1) * 60_000);
         if (next == 0) next = now + every;
         if (now < next) return;
@@ -131,11 +126,12 @@ final class GauntletPvpPackages implements Listener {
         return level == null ? null : GauntletGear.build(manager.registry(), gear, level);
     }
 
-    // The best level of anyone's gear in the zone, and pvp_package_gear_bonus more
+    // The best level of anyone's gear in the zone, or of anyone online with the zone
+    // empty, and pvp_package_gear_bonus more
     private int gearLevel() {
+        List<Player> zone = Bukkit.getOnlinePlayers().stream().filter(pvp::inZone).map(Player.class::cast).toList();
         int best = 0;
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            if (!pvp.inZone(player)) continue;
+        for (Player player : zone.isEmpty() ? List.copyOf(Bukkit.getOnlinePlayers()) : zone) {
             for (int level : manager.profile(player).gear.values()) best = Math.max(best, level);
         }
         return best + (int) data().setting("pvp_package_gear_bonus", 2);

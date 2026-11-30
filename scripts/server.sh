@@ -2,6 +2,7 @@
 # Build and run the local test server from Git Bash
 #   scripts/server.sh build            mvn package, copies the jar and YAML into LocalServer
 #   scripts/server.sh start            starts in the background, returns once it is Done
+#     (JAVA_OPTS="..." scripts/server.sh start adds JVM flags, e.g. for memory tracking)
 #   scripts/server.sh stop             clean stop, so onDisable saves everything
 #   scripts/server.sh restart          stop, build, start
 #   scripts/server.sh cmd "<command>"  runs a console command, e.g. "op Charky"
@@ -58,7 +59,7 @@ start() {
     : > "$OUTPUT"
     cd "$SERVER"
     # Detached from this script's output, or anything piping it would wait on the server
-    tail -n 0 -f "$CONSOLE" 2>/dev/null < /dev/null | "$SERVER_JAVA" -Xms2G -Xmx"$MEMORY" -jar "$PAPER_JAR" nogui > "$OUTPUT" 2>&1 &
+    tail -n 0 -f "$CONSOLE" 2>/dev/null < /dev/null | "$SERVER_JAVA" -Xms2G -Xmx"$MEMORY" $JAVA_OPTS -jar "$PAPER_JAR" nogui > "$OUTPUT" 2>&1 &
     echo $! > "$PIDFILE"
 
     for _ in $(seq 1 180); do

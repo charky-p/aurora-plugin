@@ -136,6 +136,7 @@ import org.charky.aurora.features.fishing.FishMerchantMenu;
 import org.charky.aurora.core.database.FishingStore;
 import org.charky.aurora.features.moderation.StaffPermissions;
 import org.charky.aurora.features.moderation.ModerationManager;
+import org.charky.aurora.features.moderation.ChatFilter;
 import org.charky.aurora.features.moderation.ModerationCommand;
 import org.charky.aurora.core.database.PunishmentStore;
 import org.charky.aurora.features.pvp.KillStreakListener;
@@ -551,6 +552,7 @@ public class Aurora extends JavaPlugin {
                 mountManager,
                 new BackpackItemListener(this),
                 new ChatShowcase(),
+                new ChatFilter(),
                 new ChatPings(this, perkManager),
                 new ServerMessages(registry, cosmeticManager, toolManager::giveStarters),
                 new CombatListener(this),

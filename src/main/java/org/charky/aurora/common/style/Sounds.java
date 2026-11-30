@@ -1,7 +1,9 @@
 package org.charky.aurora.common.style;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
 // One sound for each kind of moment, so the same thing always sounds the same
 public enum Sounds {
@@ -29,8 +31,9 @@ public enum Sounds {
         this.pitch = pitch;
     }
 
-    // Only the player hears it
+    // Only the player hears it. Safe from chat threads too: it is played on the main thread
     public void play(Player player) {
-        player.playSound(player, sound, volume, pitch);
+        if (Bukkit.isPrimaryThread()) player.playSound(player, sound, volume, pitch);
+        else Bukkit.getScheduler().runTask(JavaPlugin.getProvidingPlugin(Sounds.class), () -> play(player));
     }
 }

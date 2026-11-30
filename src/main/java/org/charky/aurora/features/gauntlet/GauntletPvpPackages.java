@@ -28,8 +28,8 @@ import java.util.concurrent.ThreadLocalRandom;
 // not, a chest lands at one of its spots (/aurora gauntlet pvppackage). Its tier is rolled by
 // weight (pvp_package_tiers.csv), from a supply drop to the rare Sky Package (the zone's
 // only elytra) and the legendary one with a mace, then filled with that tier's loot
-// (pvp_package.csv). Gear in it is made pvp_package_gear_bonus levels above the best of
-// anyone in the zone (anyone online when the zone is empty). While it lies, a beam and a turning ring of its tier's colour mark
+// (pvp_package.csv): gear, food and supplies. All gear in it is made at one level,
+// pvp_package_gear_level (midgame), whoever finds it. While it lies, a beam and a turning ring of its tier's colour mark
 // it. They stack up, one to a spot, until every spot has one; each goes once emptied,
 // or after pvp_package_seconds.
 // What is in it is PvP loot like the rest, gone when whoever took it dies or leaves the zone
@@ -122,19 +122,8 @@ final class GauntletPvpPackages implements Listener {
         GauntletData.Gear gear = data().gear().get(id.substring("gear:".length()));
         if (gear == null) return null;
         GauntletData.GearLevel level = null;
-        for (int l = gearLevel(); l >= 0 && level == null; l--) level = data().level(l);
+        for (int l = (int) data().setting("pvp_package_gear_level", 25); l >= 0 && level == null; l--) level = data().level(l);
         return level == null ? null : GauntletGear.build(manager.registry(), gear, level);
-    }
-
-    // The best level of anyone's gear in the zone, or of anyone online with the zone
-    // empty, and pvp_package_gear_bonus more
-    private int gearLevel() {
-        List<Player> zone = Bukkit.getOnlinePlayers().stream().filter(pvp::inZone).map(Player.class::cast).toList();
-        int best = 0;
-        for (Player player : zone.isEmpty() ? List.copyOf(Bukkit.getOnlinePlayers()) : zone) {
-            for (int level : manager.profile(player).gear.values()) best = Math.max(best, level);
-        }
-        return best + (int) data().setting("pvp_package_gear_bonus", 2);
     }
 
     private void land(Location at, PackageTier tier) {

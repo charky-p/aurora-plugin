@@ -3955,7 +3955,7 @@ settings:
   infusion_weapon: 1.0
   infusion_armor: 0.5
   grapple_cooldown: 30.0
-  pvp_package_gear_bonus: 2.0
+  pvp_package_gear_level: 25.0
   pvp_package_minutes: 1.0
   pvp_package_seconds: 600.0
   pvp_block_seconds: 90.0
@@ -4440,6 +4440,26 @@ pvp_package:
     min: 1
     max: 1
     chance: 40.0
+  - tier: supply
+    item: COOKED_BEEF
+    min: 4
+    max: 8
+    chance: 100.0
+  - tier: supply
+    item: gear:sword
+    min: 1
+    max: 1
+    chance: 15.0
+  - tier: supply
+    item: gear:helmet
+    min: 1
+    max: 1
+    chance: 15.0
+  - tier: supply
+    item: gear:boots
+    min: 1
+    max: 1
+    chance: 15.0
   - tier: rare
     item: WIND_CHARGE
     min: 4
@@ -4475,6 +4495,41 @@ pvp_package:
     min: 1
     max: 1
     chance: 50.0
+  - tier: rare
+    item: COOKED_BEEF
+    min: 8
+    max: 12
+    chance: 100.0
+  - tier: rare
+    item: GOLDEN_CARROT
+    min: 4
+    max: 8
+    chance: 50.0
+  - tier: rare
+    item: gear:chestplate
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: rare
+    item: gear:leggings
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: rare
+    item: gear:bow
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: rare
+    item: gear:axe
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: rare
+    item: gear:shield
+    min: 1
+    max: 1
+    chance: 20.0
   - tier: epic
     item: GOLDEN_APPLE
     min: 2
@@ -4505,6 +4560,36 @@ pvp_package:
     min: 1
     max: 2
     chance: 100.0
+  - tier: epic
+    item: GOLDEN_CARROT
+    min: 8
+    max: 16
+    chance: 100.0
+  - tier: epic
+    item: gear:chestplate
+    min: 1
+    max: 1
+    chance: 40.0
+  - tier: epic
+    item: gear:leggings
+    min: 1
+    max: 1
+    chance: 40.0
+  - tier: epic
+    item: gear:crossbow
+    min: 1
+    max: 1
+    chance: 40.0
+  - tier: epic
+    item: gear:spear
+    min: 1
+    max: 1
+    chance: 40.0
+  - tier: epic
+    item: gear:trident
+    min: 1
+    max: 1
+    chance: 25.0
   - tier: sky
     item: ELYTRA
     min: 1
@@ -4525,6 +4610,16 @@ pvp_package:
     min: 2
     max: 3
     chance: 100.0
+  - tier: sky
+    item: COOKED_BEEF
+    min: 8
+    max: 12
+    chance: 100.0
+  - tier: sky
+    item: gear:bow
+    min: 1
+    max: 1
+    chance: 50.0
   - tier: legendary
     item: gear:mace
     min: 1
@@ -4547,6 +4642,16 @@ pvp_package:
     chance: 100.0
   - tier: legendary
     item: POTION@STRONG_STRENGTH
+    min: 1
+    max: 1
+    chance: 50.0
+  - tier: legendary
+    item: GOLDEN_CARROT
+    min: 16
+    max: 16
+    chance: 100.0
+  - tier: legendary
+    item: gear:trident
     min: 1
     max: 1
     chance: 50.0

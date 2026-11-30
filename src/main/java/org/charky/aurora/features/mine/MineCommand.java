@@ -25,6 +25,7 @@ public class MineCommand extends SubCommandRouter {
         register(new MineRenameSub(plugin));
         register(new MineWandCreateSub(plugin));
         register(new MineAutomineSub(plugin));
+        register(new MineQuickSub(plugin));
     }
 
     // A builder's setup command

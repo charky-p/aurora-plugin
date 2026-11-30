@@ -27,7 +27,7 @@ public class WispMenu extends PagedMenu {
     private static final int SLOTS_SLOT = 46;
     private static final int SPEED_SLOT = 52;
     // The stats a pet gives, in the order they are listed
-    static final List<String> STATS = List.of("fortune", "xp_boost", "coin_boost");
+    static final List<String> STATS = List.of("fortune", "xp_boost", "coin_boost", "essence_boost");
 
     private final WispManager wisps;
     private final PlayerManager players;

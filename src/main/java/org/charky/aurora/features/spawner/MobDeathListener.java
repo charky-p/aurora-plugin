@@ -82,8 +82,9 @@ public class MobDeathListener implements Listener {
 
         ItemStack weapon = killer.getInventory().getItemInMainHand();
         players.addKill(killer);
-        // A kill is worth the mob's health in XP, far more than a block, and as many Coins
-        long base = Math.round(Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health())) * plugin.getStorms().multiplier());
+        // A kill pays sqrt(health) * 2 XP so kills stay ahead of blocks without exploding at high HP
+        long killXp = Math.max(MIN_KILL_XP, Math.round(Math.sqrt(registry.getMob(mobId).health()) * 2.0));
+        long base = Math.round(killXp * plugin.getStorms().multiplier());
         WispManager wisps = plugin.getWispManager();
         int prestige = players.get(killer) == null ? 0 : players.get(killer).getPrestige();
         long xp = Math.round(base * (wisps.bonus(killer.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
@@ -92,7 +93,7 @@ public class MobDeathListener implements Listener {
         players.addCoins(killer, coins);
         // Same roll as mining, with the sword's Luck
         int luck = ItemStats.level(weapon, "luck");
-        Essence.roll(killer, luck, players);
+        Essence.roll(killer, luck, wisps.bonus(killer.getUniqueId(), "essence_boost"), players);
         scoreboard.updateBoard(killer);
 
         // Resources stack in the backpack, gear is unlocked in the Armory

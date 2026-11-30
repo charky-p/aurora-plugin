@@ -70,6 +70,7 @@ public class WispManager {
             case "fortune" -> pet.fortune;
             case "xp_boost" -> pet.xp_boost;
             case "coin_boost" -> pet.coin_boost;
+            case "essence_boost" -> pet.essence_boost;
             default -> 0;
         };
         return base * (1 + PER_LEVEL * (Math.max(1, level) - 1));

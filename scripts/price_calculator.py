@@ -122,11 +122,11 @@ def calc_mob_price(
 
 
 # Fortune formula, common/loot/Fortune.java is the same in Java
-def fortune(level: int, density: int) -> float:
+def fortune(level: float, density: int) -> float:
     effective_level = level - density
     if effective_level < 0:
         return 0.0
-    return 1 + 0.75 * effective_level + 0.25 * effective_level ** 2
+    return 1.0 + 0.5 * effective_level
 
 
 # Rare drops (under 100% chance) grow with the cube root, Fortune.rareMultiplier

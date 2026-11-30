@@ -22,8 +22,8 @@ import java.util.function.Consumer;
 // for good, and opens the next world at the end of the line (regions.csv prestige)
 public final class Prestige {
     public static final int LEVEL = 350;
-    // Coins a block or kill pays for each XP it gives, before boosts: cobblestone 0.01
-    public static final double COINS_PER_XP = 0.01;
+    // Coins a block or kill pays for each XP it gives, before boosts
+    public static final double COINS_PER_XP = 0.05;
     static final double COINS_PER_PRESTIGE = 0.10;
     static final double XP_PER_PRESTIGE = 0.05;
 

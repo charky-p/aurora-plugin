@@ -41,8 +41,8 @@ class FishingRulesTest {
     void aFishBelowTheRodsFortuneGetsAway() {
         assertEquals(0, FishingRules.amount(POND.get(3), 1, 1));
         assertEquals(1, FishingRules.amount(POND.get(3), 1, 2));
-        // Past the density, the block Fortune curve: 1, 2, 3.5 ...
-        assertEquals(4, FishingRules.amount(POND.get(1), 2, 1));
+        // Past the density, the block Fortune curve: 1, 1.5, 2.0 ...
+        assertEquals(3, FishingRules.amount(POND.get(1), 2, 1));
     }
 
     @Test

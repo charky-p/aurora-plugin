@@ -7,15 +7,15 @@ public final class Fortune {
     private Fortune() {
     }
 
-    // Nothing below the block's density, then 1, 2, 3.5, 5.5, 8, 11 ... for every level past it
-    public static double multiplier(int fortune, int density) {
-        int level = fortune - density;
+    // Nothing below the block's density, then +50% per Fortune level past it (supports decimals)
+    public static double multiplier(double fortune, int density) {
+        double level = fortune - density;
         if (level < 0) return 0;
-        return 1.0 + 0.75 * level + 0.25 * level * level;
+        return 1.0 + 0.5 * level;
     }
 
-    // Rare drops grow with the cube root of it, so 116x on a common drop is about 5x on a rare one
-    public static double rareMultiplier(int fortune, int density) {
+    // Rare drops grow with the cube root of it, so 11x on a common drop is ~2.2x on a rare one
+    public static double rareMultiplier(double fortune, int density) {
         return Math.cbrt(multiplier(fortune, density));
     }
 

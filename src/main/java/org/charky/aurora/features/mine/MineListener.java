@@ -164,7 +164,7 @@ public class MineListener implements Listener {
             player.sendActionBar(TextUtils.parse("<bad><b>Requires ⛏ Efficiency " + density));
             return;
         }
-        int fortune = ItemStats.level(pick, "fortune") + (int) Math.floor(wisps.bonus(player.getUniqueId(), "fortune"));
+        double fortune = ItemStats.level(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune");
         List<MenuItem> blockDrops = registry.getBlockDrops(dropId, fortune);
         // The Crit Rate perk, on top of Fortune and never a way past density
         if (!blockDrops.isEmpty() && perks.rollCrit(player)) {
@@ -174,8 +174,8 @@ public class MineListener implements Listener {
         backpackManager.get(player.getUniqueId()).collect(player, blockDrops);
         tutorial.mined(player, blockDrops);
 
-        // Luck is about Coins now (below), Essence's rare roll is the same for everyone
-        Essence.roll(player, 0, players);
+        // Luck is about Coins now (below), Essence's rare roll scales with Essence Boost pets
+        Essence.roll(player, 0, wisps.bonus(player.getUniqueId(), "essence_boost"), players);
 
         // Only break if it is a block with a drop. Counted towards the reset only
         // once broken, or swinging at a block you can't mine would reset the mine
@@ -183,11 +183,9 @@ public class MineListener implements Listener {
 
         players.addMined(player);
         metrics.mined(player, dropId, blockDrops);
-        // XP follows what the block gave, so Fortune and a rich block are worth more.
-        // Coins pay the same as XP for now, the balance step gives them their own numbers
-        long gathered = blockDrops.stream().mapToLong(MenuItem::getAmount).sum();
-        // An Aurora Storm multiplies both
-        long base = Math.round(gathered * registry.getBlockXp(dropId) * plugin.getStorms().multiplier());
+        // XP and Coins come from the block's own xp (not Fortune-inflated drops),
+        // scaled by Aurora Storms, Wisp pets and Prestige
+        long base = Math.round(registry.getBlockXp(dropId) * plugin.getStorms().multiplier());
         // The wisp's pets boost both by their percent
         int prestige = players.get(player) == null ? 0 : players.get(player).getPrestige();
         long xp = Math.round(base * (wisps.bonus(player.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));

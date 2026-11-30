@@ -9,23 +9,24 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FortuneTest {
     @Test
-    void nothingBelowTheDensityThenTheSoftQuadratic() {
+    void nothingBelowTheDensityThenLinear() {
         assertEquals(0, Fortune.multiplier(2, 3));
         assertEquals(1, Fortune.multiplier(3, 3));
-        assertEquals(3.5, Fortune.multiplier(5, 3));
-        assertEquals(116, Fortune.multiplier(20, 0));
+        assertEquals(2.0, Fortune.multiplier(5, 3));
+        assertEquals(1.25, Fortune.multiplier(0.5, 0));
+        assertEquals(11.0, Fortune.multiplier(20, 0));
     }
 
     @Test
     void rareDropsGrowWithTheCubeRoot() {
         assertEquals(1, Fortune.rareMultiplier(0, 0));
-        assertEquals(Math.cbrt(116), Fortune.rareMultiplier(20, 0), 1e-9);
+        assertEquals(Math.cbrt(11), Fortune.rareMultiplier(20, 0), 1e-9);
         assertEquals(0, Fortune.rareMultiplier(0, 1));
     }
 
     @Test
     void commonDropsRoundAndNeverFallBelowOne() {
-        assertEquals(580, Fortune.scale(5, 116));
+        assertEquals(55, Fortune.scale(5, 11));
         assertEquals(1, Fortune.scale(1, 0.1));
     }
 
@@ -36,8 +37,8 @@ class FortuneTest {
         for (int i = 0; i < 1000; i++) {
             int one = Fortune.scaleRare(1, multiplier, random);
             int two = Fortune.scaleRare(2, multiplier, random);
-            assertTrue(one == 4 || one == 5, "1 became " + one);
-            assertTrue(two == 9 || two == 10, "2 became " + two);
+            assertTrue(one == 2 || one == 3, "1 became " + one);
+            assertTrue(two == 4 || two == 5, "2 became " + two);
         }
     }
 

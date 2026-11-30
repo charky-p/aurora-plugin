@@ -53,6 +53,8 @@ public class MineListener implements Listener {
 
     private final TutorialManager tutorial;
     private final MiningMobs miningMobs;
+    // For the storm, made after the listeners
+    private final Aurora plugin;
     private final WispManager wisps;
     private final BuildManager build;
 
@@ -61,6 +63,7 @@ public class MineListener implements Listener {
         this.players = plugin.getPlayerManager();
         this.tutorial = plugin.getTutorialManager();
         this.miningMobs = plugin.getMiningMobs();
+        this.plugin = plugin;
         this.wisps = plugin.getWispManager();
         this.scoreboard = plugin.getScoreboardManager();
         this.registry = plugin.getRegistry();
@@ -172,7 +175,8 @@ public class MineListener implements Listener {
         // XP follows what the block gave, so Fortune and a rich block are worth more.
         // Coins pay the same as XP for now, the balance step gives them their own numbers
         long gathered = blockDrops.stream().mapToLong(MenuItem::getAmount).sum();
-        long base = gathered * registry.getBlockXp(dropId);
+        // An Aurora Storm multiplies both
+        long base = Math.round(gathered * registry.getBlockXp(dropId) * plugin.getStorms().multiplier());
         // The wisp's pets boost both by their percent
         long xp = Math.round(base * (1 + wisps.bonus(player.getUniqueId(), "xp_boost") / 100));
         long coins = Math.round(base * (1 + wisps.bonus(player.getUniqueId(), "coin_boost") / 100));

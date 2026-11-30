@@ -72,6 +72,7 @@ import org.charky.aurora.features.player.BackpackCommand;
 import org.charky.aurora.features.player.BackpackItemListener;
 import org.charky.aurora.features.player.BackpackManager;
 import org.charky.aurora.features.chat.ChatGames;
+import org.charky.aurora.features.event.AuroraStorms;
 import org.charky.aurora.features.player.ChatPings;
 import org.charky.aurora.features.player.ProfileMenu;
 import org.charky.aurora.features.system.SettingsMenu;
@@ -183,6 +184,7 @@ public class Aurora extends JavaPlugin {
     private QuestManager questManager;
     private GauntletManager gauntletManager;
     private WispManager wispManager;
+    private AuroraStorms storms;
     private WispFollower wispFollower;
     private GauntletRuns gauntletRuns;
     private GauntletSetup gauntletSetup;
@@ -231,6 +233,10 @@ public class Aurora extends JavaPlugin {
 
         SustenanceTask.start(this);
         command("tips", Tips.start(this, perkManager));
+        storms = new AuroraStorms(this, player -> gauntletManager != null && gauntletManager.isHere(player));
+        storms.start();
+        scoreboard.setEvent(storms::event);
+        miningMobs.setBoost(() -> storms.active() ? AuroraStorms.STORM_MOBS : 1.0);
         ChatGames chatGames = new ChatGames(this, registry, players, perkManager);
         getServer().getPluginManager().registerEvents(chatGames, this);
         chatGames.start();
@@ -591,6 +597,10 @@ public class Aurora extends JavaPlugin {
             return;
         }
         command.setExecutor(executor);
+    }
+
+    public AuroraStorms getStorms() {
+        return storms;
     }
 
     public WispManager getWispManager() {

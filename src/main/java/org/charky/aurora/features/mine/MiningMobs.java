@@ -33,6 +33,12 @@ public class MiningMobs {
     private final SpawnerManager spawners;
     // The one each player has out, so mining fast never fills a mine with them
     private final Map<UUID, UUID> out = new HashMap<>();
+    // How many times as often right now, more during an Aurora Storm
+    private java.util.function.DoubleSupplier boost = () -> 1.0;
+
+    public void setBoost(java.util.function.DoubleSupplier boost) {
+        this.boost = boost;
+    }
 
     public MiningMobs(Plugin plugin, DataRegistry registry, SpawnerManager spawners) {
         this.plugin = plugin;
@@ -44,7 +50,7 @@ public class MiningMobs {
     public void rolled(Player player, String blockId, Block where, int luck) {
         UUID current = out.get(player.getUniqueId());
         if (current != null && Bukkit.getEntity(current) instanceof LivingEntity alive && alive.isValid()) return;
-        if (ThreadLocalRandom.current().nextDouble() >= chance(luck)) return;
+        if (ThreadLocalRandom.current().nextDouble() >= chance(luck) * boost.getAsDouble()) return;
 
         List<String> zones = registry.getZoneSources().zonesOfBlock(blockId);
         if (zones.isEmpty()) return;

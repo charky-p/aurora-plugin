@@ -82,7 +82,7 @@ public class MobDeathListener implements Listener {
         ItemStack weapon = killer.getInventory().getItemInMainHand();
         players.addKill(killer);
         // A kill is worth the mob's health in XP, far more than a block, and as many Coins
-        long base = Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health()));
+        long base = Math.round(Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health())) * plugin.getStorms().multiplier());
         WispManager wisps = plugin.getWispManager();
         long xp = Math.round(base * (1 + wisps.bonus(killer.getUniqueId(), "xp_boost") / 100));
         long coins = Math.round(base * (1 + wisps.bonus(killer.getUniqueId(), "coin_boost") / 100));

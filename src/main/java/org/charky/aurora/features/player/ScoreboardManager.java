@@ -31,6 +31,8 @@ public class ScoreboardManager {
     private static final String HEALTH = "health";
     // What is on right now, and where to join
     private static final String EVENT = "Alpha";
+    // An event that is on right now (an Aurora Storm), null for none
+    private java.util.function.Supplier<String> event = () -> null;
     private static final String IP = "auramines100.minefort.com";
 
     private final Map<UUID, Scoreboard> boards = new ConcurrentHashMap<>();
@@ -127,9 +129,20 @@ public class ScoreboardManager {
                 line("Mined").append(TextUtils.parse("<white>" + Style.compact(data.getMined()))),
                 line("<#FFD84D>⛃</#FFD84D> Coins").append(TextUtils.parse("<#FFD84D>" + Style.compact(data.getCoins()))),
                 line("<#91EAE4>🔥</#91EAE4> Essence").append(TextUtils.parse("<gradient:#7F7FD5:#91EAE4>" + Style.compact(data.getEssence()))),
-                line("<#C792EA>⚑</#C792EA> Event").append(TextUtils.parse("<#C792EA><sc>" + EVENT))));
+                eventLine()));
         lines.addAll(footer());
         return lines;
+    }
+
+    public void setEvent(java.util.function.Supplier<String> event) {
+        this.event = event;
+    }
+
+    // What is on: a live event in Aurora's colours, otherwise the server's stage
+    private Component eventLine() {
+        String now = event.get();
+        if (now != null) return line("<accent>⚡</accent> Event").append(TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b><sc>" + now));
+        return line("<#C792EA>⚑</#C792EA> Event").append(TextUtils.parse("<#C792EA><sc>" + EVENT));
     }
 
     // "│ Level: ", the label in small caps, the value appended after it

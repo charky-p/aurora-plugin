@@ -17,6 +17,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.util.ItemStats;
+import org.charky.aurora.features.wisp.WispManager;
 import org.charky.aurora.common.util.MiningTool;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.features.build.BuildManager;
@@ -52,6 +53,7 @@ public class MineListener implements Listener {
 
     private final TutorialManager tutorial;
     private final MiningMobs miningMobs;
+    private final WispManager wisps;
     private final BuildManager build;
 
     public MineListener(Aurora plugin) {
@@ -59,6 +61,7 @@ public class MineListener implements Listener {
         this.players = plugin.getPlayerManager();
         this.tutorial = plugin.getTutorialManager();
         this.miningMobs = plugin.getMiningMobs();
+        this.wisps = plugin.getWispManager();
         this.scoreboard = plugin.getScoreboardManager();
         this.registry = plugin.getRegistry();
         this.backpackManager = plugin.getBackpackManager();
@@ -141,7 +144,8 @@ public class MineListener implements Listener {
             return;
         }
         // Fortune, Luck and the rest come from the held tool
-        int fortune = ItemStats.level(pick, "fortune");
+        // Fortune, Luck and the rest come from the held tool, and Fortune from the wisp's pets too
+        int fortune = ItemStats.level(pick, "fortune") + (int) Math.floor(wisps.bonus(player.getUniqueId(), "fortune"));
         if (fortune < density) {
             metrics.gatedBlock(player, dropId);
             player.sendActionBar(Component.text("Requires Fortune " + density, NamedTextColor.RED, TextDecoration.BOLD));
@@ -168,10 +172,14 @@ public class MineListener implements Listener {
         // XP follows what the block gave, so Fortune and a rich block are worth more.
         // Coins pay the same as XP for now, the balance step gives them their own numbers
         long gathered = blockDrops.stream().mapToLong(MenuItem::getAmount).sum();
-        long xp = gathered * registry.getBlockXp(dropId);
+        long base = gathered * registry.getBlockXp(dropId);
+        // The wisp's pets boost both by their percent
+        long xp = Math.round(base * (1 + wisps.bonus(player.getUniqueId(), "xp_boost") / 100));
+        long coins = Math.round(base * (1 + wisps.bonus(player.getUniqueId(), "coin_boost") / 100));
         levels.addXp(player, xp);
-        players.addCoins(player, xp);
-        players.showGain(player, xp, xp, blockDrops);
+        players.addCoins(player, coins);
+        players.showGain(player, xp, coins, blockDrops);
+        wisps.mined(player, dropId, base, ItemStats.level(pick, "luck"));
         collections.add(player, blockDrops);
         block.setType(Material.AIR, false);
         manager.handleBlockBreak(block.getLocation());

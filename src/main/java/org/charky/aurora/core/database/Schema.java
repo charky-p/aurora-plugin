@@ -51,6 +51,21 @@ public final class Schema {
                     "cosmetic_id TEXT NOT NULL, " +
                     "PRIMARY KEY (uuid, slot))",
 
+            // Every pet a player owns, several of one kind allowed; slot -1 when the wisp is not carrying it
+            "CREATE TABLE IF NOT EXISTS player_pets (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "uuid VARCHAR(36) NOT NULL, " +
+                    "pet TEXT NOT NULL, " +
+                    "level INTEGER DEFAULT 1, " +
+                    "xp INTEGER DEFAULT 0, " +
+                    "slot INTEGER DEFAULT -1)",
+
+            // How far each player's wisp is upgraded, as levels of wisp.csv
+            "CREATE TABLE IF NOT EXISTS player_wisp (" +
+                    "uuid VARCHAR(36) PRIMARY KEY, " +
+                    "slots INTEGER DEFAULT 1, " +
+                    "speed INTEGER DEFAULT 1)",
+
             // Tools live here, not on the item: every stat of every tool, per realm
             "CREATE TABLE IF NOT EXISTS player_tools (" +
                     "uuid VARCHAR(36) NOT NULL, " +

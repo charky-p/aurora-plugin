@@ -171,7 +171,7 @@ items:
     rows: 6
     layout:
       - "BBBBBBBBB"
-      - "B   p   B"
+      - "B  p q  B"
       - "B 1 4 6 B"
       - "B 7 s w B"
       - "B 9 g l B"
@@ -185,6 +185,10 @@ items:
         type: ACTION
         id: settings
         icon: icon_settings
+      q:
+        type: ACTION
+        id: wisp
+        icon: icon_wisp
       '1':
         type: ACTION
         id: howto

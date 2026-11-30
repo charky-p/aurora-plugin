@@ -63,6 +63,10 @@ import org.charky.aurora.features.movement.GrappleListener;
 import org.charky.aurora.features.movement.MountManager;
 import org.charky.aurora.features.mine.MineHolograms;
 import org.charky.aurora.features.mine.MiningMobs;
+import org.charky.aurora.features.wisp.WispFollower;
+import org.charky.aurora.features.wisp.WispManager;
+import org.charky.aurora.features.wisp.WispMenu;
+import org.charky.aurora.core.database.PetStore;
 import org.charky.aurora.features.mine.MineManager;
 import org.charky.aurora.features.player.BackpackCommand;
 import org.charky.aurora.features.player.BackpackItemListener;
@@ -178,6 +182,8 @@ public class Aurora extends JavaPlugin {
     private TutorialManager tutorialManager;
     private QuestManager questManager;
     private GauntletManager gauntletManager;
+    private WispManager wispManager;
+    private WispFollower wispFollower;
     private GauntletRuns gauntletRuns;
     private GauntletSetup gauntletSetup;
     private GauntletPvp gauntletPvp;
@@ -231,6 +237,9 @@ public class Aurora extends JavaPlugin {
         LeftoverMobListener.sweepLoaded();
         traderManager.startRespawning();
         mineHolograms = new MineHolograms(this, mineManager, registry);
+        // The wisp is the main game's: never shown in the Gauntlet
+        wispFollower = new WispFollower(this, wispManager, registry, player -> gauntletManager != null && gauntletManager.isHere(player));
+        getServer().getPluginManager().registerEvents(wispFollower, this);
         mineHolograms.start();
 
         getLogger().info("AuroraMines has been enabled!");
@@ -299,6 +308,7 @@ public class Aurora extends JavaPlugin {
         this.collectionManager = new CollectionManager(this, registry, db, new CollectionStore(db), players, scoreboard);
         this.cosmeticManager = new CosmeticManager(this, db, new CosmeticStore(db), players, rankManager, scoreboard, tabManager);
         this.perkManager = new PerkManager(this, db, new PerkStore(db), players, scoreboard);
+        this.wispManager = new WispManager(registry, new PetStore(db), players);
         armoryManager.setKeyring(perkManager::hasKeyring);
         armoryManager.setEssence((player, amount) -> {
             PlayerData data = players.get(player);
@@ -428,8 +438,9 @@ public class Aurora extends JavaPlugin {
 
     // What the ACTION buttons in the menu files do. Looked up when clicked, see MenuActions
     private void registerMenuActions() {
-        registry.registerAction("profile", player -> new ProfileMenu(registry, players).open(player));
+        registry.registerAction("profile", player -> new ProfileMenu(registry, players, (who, stat) -> wispManager.bonus(who.getUniqueId(), stat)).open(player));
         registry.registerAction("settings", player -> new SettingsMenu(registry, perkManager).open(player));
+        registry.registerAction("wisp", player -> new WispMenu(registry, wispManager, players).open(player));
         registry.registerAction("collections", collectionManager::open);
         // Gear lives in Collections, this is its tab
         registry.registerAction("armory", collectionManager::openGear);
@@ -580,6 +591,10 @@ public class Aurora extends JavaPlugin {
             return;
         }
         command.setExecutor(executor);
+    }
+
+    public WispManager getWispManager() {
+        return wispManager;
     }
 
     public MiningMobs getMiningMobs() {
@@ -763,6 +778,7 @@ public class Aurora extends JavaPlugin {
         if (bossManager != null) bossManager.shutdown();
         if (spawnerManager != null) spawnerManager.shutdown();
         if (traderManager != null) traderManager.shutdown();
+        if (wispFollower != null) wispFollower.shutdown();
         if (backpackManager != null) backpackManager.shutdown();
         if (rankManager != null) rankManager.shutdown();
         if (cosmeticManager != null) cosmeticManager.shutdown();

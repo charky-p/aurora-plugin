@@ -51,6 +51,9 @@ public class DataRegistry {
     private final MenuActions actions = new MenuActions();
 
     private final Map<String, ItemStack> items = new HashMap<>(); // resources + gear
+    // The Aurora Wisp's pets, in wisp_pets.csv order, and its upgrade levels
+    private final Map<String, PetModel> pets = new LinkedHashMap<>();
+    private final List<WispModel> wispLevels = new ArrayList<>();
     // The words and flags of the chat games
     private final List<ChatGameModel> chatGames = new ArrayList<>();
     // In stats.csv order, the order items list them in
@@ -148,6 +151,10 @@ public class DataRegistry {
         traders.putAll(new TraderLoader(plugin.getLogger()).load(yaml.load("traders.yml", TraderModel.class), guis, actions));
         loadWarps();
         fishingSpots.putAll(yaml.load("fishing.yml", FishingSpotModel.class));
+        pets.clear();
+        yaml.load("wisp_pets.yml", PetModel.class).forEach((id, model) -> pets.put(id.toLowerCase(), model));
+        wispLevels.clear();
+        wispLevels.addAll(yaml.load("wisp.yml", WispModel.class).values());
         chatGames.clear();
         chatGames.addAll(yaml.load("chat_games.yml", ChatGameModel.class).values());
         loadProgression();
@@ -231,6 +238,20 @@ public class DataRegistry {
 
     public List<String> getStatIds() {
         return new ArrayList<>(stats.keySet());
+    }
+
+    public Map<String, PetModel> getPets() {
+        return java.util.Collections.unmodifiableMap(pets);
+    }
+
+    // Null for an id that is not a pet
+    public PetModel getPet(String id) {
+        return id == null ? null : pets.get(id.toLowerCase());
+    }
+
+    // The levels of one wisp upgrade (slots or speed), cheapest first
+    public List<WispModel> getWispLevels(String kind) {
+        return wispLevels.stream().filter(level -> kind.equals(level.kind)).sorted(java.util.Comparator.comparingInt(level -> level.value)).toList();
     }
 
     public List<ChatGameModel> getChatGames() {

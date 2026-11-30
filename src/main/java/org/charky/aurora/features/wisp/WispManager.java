@@ -1,0 +1,231 @@
+package org.charky.aurora.features.wisp;
+
+import net.kyori.adventure.title.Title;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.charky.aurora.common.style.Sounds;
+import org.charky.aurora.common.util.TextUtils;
+import org.charky.aurora.core.DataRegistry;
+import org.charky.aurora.core.database.PetStore;
+import org.charky.aurora.core.models.PetModel;
+import org.charky.aurora.core.models.WispModel;
+import org.charky.aurora.features.player.PlayerData;
+import org.charky.aurora.features.player.PlayerManager;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
+// The Aurora Wisp: every player's companion, carrying pets that make them better at
+// mining. Each pet comes from a zone (wisp_pets.csv) and gives Fortune, XP Boost and
+// Coin Boost, more for later zones and a tenth more each level. Carried pets level up
+// from the XP of what their player mines. Pets drop now and then from their zone's
+// blocks, are bought and sold for Coins, and a player may own several of one kind.
+// The wisp is upgraded with Coins: more slots, and faster pet XP (wisp.csv).
+// Everything is loaded at start and changed on the main thread, saved as it changes
+public class WispManager {
+    static final int MAX_LEVEL = 25;
+    static final double PER_LEVEL = 0.1;
+    public static final String SLOTS = "slots";
+    public static final String SPEED = "speed";
+
+    private final DataRegistry registry;
+    private final PetStore store;
+    private final PlayerManager players;
+    private final Map<UUID, List<OwnedPet>> pets;
+    // uuid -> {slots level, speed level}, both from 1
+    private final Map<UUID, int[]> wisps;
+    // Bumped whenever what a player carries changes, so the wisp redraws its pets
+    private final Map<UUID, Integer> versions = new HashMap<>();
+
+    public WispManager(DataRegistry registry, PetStore store, PlayerManager players) {
+        this.registry = registry;
+        this.store = store;
+        this.players = players;
+        this.pets = store.loadPets();
+        this.wisps = store.loadWisps();
+    }
+
+    // XP a pet needs from one level to the next
+    public static long xpForNext(int level) {
+        return 200L * level * level;
+    }
+
+    // What a pet of this kind gives of a stat at a level: its base, a tenth more a level
+    public static double statAt(PetModel pet, String stat, int level) {
+        double base = switch (stat) {
+            case "fortune" -> pet.fortune;
+            case "xp_boost" -> pet.xp_boost;
+            case "coin_boost" -> pet.coin_boost;
+            default -> 0;
+        };
+        return base * (1 + PER_LEVEL * (Math.max(1, level) - 1));
+    }
+
+    public List<OwnedPet> owned(UUID uuid) {
+        return List.copyOf(pets.getOrDefault(uuid, List.of()));
+    }
+
+    // The pets the wisp carries, in slot order
+    public List<OwnedPet> carried(UUID uuid) {
+        return pets.getOrDefault(uuid, List.of()).stream().filter(OwnedPet::carried)
+                .sorted(Comparator.comparingInt(OwnedPet::slot)).toList();
+    }
+
+    public int version(UUID uuid) {
+        return versions.getOrDefault(uuid, 0);
+    }
+
+    // What every carried pet adds to a stat together (fortune, xp_boost, coin_boost)
+    public double bonus(UUID uuid, String stat) {
+        double total = 0;
+        for (OwnedPet pet : carried(uuid)) {
+            PetModel model = registry.getPet(pet.pet());
+            if (model != null) total += statAt(model, stat, pet.level());
+        }
+        return total;
+    }
+
+    // The level of an upgrade (1 for none bought) and what it is worth
+    public int upgradeLevel(UUID uuid, String kind) {
+        int[] wisp = wisps.getOrDefault(uuid, new int[]{1, 1});
+        return Math.max(1, kind.equals(SLOTS) ? wisp[0] : wisp[1]);
+    }
+
+    public int upgradeValue(UUID uuid, String kind) {
+        List<WispModel> levels = registry.getWispLevels(kind);
+        if (levels.isEmpty()) return kind.equals(SLOTS) ? 1 : 100;
+        return levels.get(Math.min(upgradeLevel(uuid, kind), levels.size()) - 1).value;
+    }
+
+    // The next level of an upgrade, null when it is maxed
+    public WispModel nextUpgrade(UUID uuid, String kind) {
+        List<WispModel> levels = registry.getWispLevels(kind);
+        int level = upgradeLevel(uuid, kind);
+        return level < levels.size() ? levels.get(level) : null;
+    }
+
+    // Null when bought, otherwise why not
+    public String upgrade(Player player, String kind) {
+        UUID uuid = player.getUniqueId();
+        WispModel next = nextUpgrade(uuid, kind);
+        if (next == null) return "That is already maxed";
+        if (!spend(player, next.cost)) return "Not enough Coins";
+        int[] wisp = wisps.computeIfAbsent(uuid, k -> new int[]{1, 1});
+        if (kind.equals(SLOTS)) wisp[0] = upgradeLevel(uuid, SLOTS) + 1;
+        else wisp[1] = upgradeLevel(uuid, SPEED) + 1;
+        store.saveWisp(uuid, wisp[0], wisp[1]);
+        Sounds.RARE.play(player);
+        return null;
+    }
+
+    // Null when bought, otherwise why not
+    public String buy(Player player, String petId) {
+        PetModel pet = registry.getPet(petId);
+        if (pet == null) return "There is no such pet";
+        if (!spend(player, pet.price)) return "Not enough Coins";
+        if (give(player, petId) == null) return "Could not save the pet, try again";
+        Sounds.BUY.play(player);
+        return null;
+    }
+
+    // Null when sold, otherwise why not. A carried pet is taken off the wisp first
+    public String sell(Player player, OwnedPet owned) {
+        PetModel pet = registry.getPet(owned.pet());
+        List<OwnedPet> list = pets.get(player.getUniqueId());
+        if (pet == null || list == null || !list.remove(owned)) return "You don't have that pet";
+        store.remove(owned.id());
+        players.addCoins(player, pet.sell);
+        if (owned.carried()) changed(player.getUniqueId());
+        Sounds.BUY.play(player);
+        return null;
+    }
+
+    // Puts a pet on the wisp's first free slot, or takes it off. Null when done
+    public String toggle(Player player, OwnedPet owned) {
+        UUID uuid = player.getUniqueId();
+        if (owned.carried()) {
+            owned.setSlot(-1);
+        } else {
+            List<Integer> taken = carried(uuid).stream().map(OwnedPet::slot).toList();
+            int free = -1;
+            for (int slot = 0; slot < upgradeValue(uuid, SLOTS); slot++) {
+                if (!taken.contains(slot)) {
+                    free = slot;
+                    break;
+                }
+            }
+            if (free < 0) return "Your wisp is full, take a pet off or buy another slot";
+            owned.setSlot(free);
+        }
+        store.save(owned);
+        changed(uuid);
+        Sounds.CLICK.play(player);
+        return null;
+    }
+
+    // After a block is mined: its XP feeds every carried pet (faster with the speed
+    // upgrade), and its zone's pet may drop, likelier with Luck
+    public void mined(Player player, String blockId, long xp, int luck) {
+        UUID uuid = player.getUniqueId();
+        long petXp = Math.round(xp * upgradeValue(uuid, SPEED) / 100.0);
+        for (OwnedPet pet : carried(uuid)) {
+            if (pet.level() >= MAX_LEVEL) continue;
+            int level = pet.level();
+            long into = pet.xp() + petXp;
+            while (level < MAX_LEVEL && into >= xpForNext(level)) {
+                into -= xpForNext(level);
+                level++;
+            }
+            boolean up = level > pet.level();
+            pet.setProgress(level, level >= MAX_LEVEL ? 0 : into);
+            store.save(pet);
+            if (up) {
+                PetModel model = registry.getPet(pet.pet());
+                TextUtils.send(player, "<accent><b>PET LEVEL UP!</b> <white>" + (model == null ? pet.pet() : model.name)
+                        + " <gray>is now level <white>" + level);
+                Sounds.LEVEL_UP.play(player);
+            }
+        }
+
+        for (String zone : registry.getZoneSources().zonesOfBlock(blockId)) {
+            for (Map.Entry<String, PetModel> entry : registry.getPets().entrySet()) {
+                PetModel pet = entry.getValue();
+                if (!pet.zone.equalsIgnoreCase(zone)) continue;
+                double chance = pet.drop_chance / 100 * (1 + Math.max(0, luck) * 0.05);
+                if (ThreadLocalRandom.current().nextDouble() >= chance) continue;
+                if (give(player, entry.getKey()) == null) continue;
+                player.showTitle(Title.title(TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b>PET FOUND!"),
+                        TextUtils.parse("<white>" + pet.name)));
+                Sounds.RARE.play(player);
+                for (Player online : Bukkit.getOnlinePlayers()) {
+                    TextUtils.send(online, "<accent><b>" + player.getName() + "</b> <gray>found a <white>" + pet.name + "<gray>!");
+                }
+            }
+        }
+    }
+
+    // A new pet in the player's collection, carried at once when the wisp has room
+    private OwnedPet give(Player player, String petId) {
+        UUID uuid = player.getUniqueId();
+        int id = store.add(uuid, petId);
+        if (id < 0) return null;
+        OwnedPet pet = new OwnedPet(id, petId, 1, 0, -1);
+        pets.computeIfAbsent(uuid, k -> new ArrayList<>()).add(pet);
+        if (carried(uuid).size() < upgradeValue(uuid, SLOTS)) toggle(player, pet);
+        return pet;
+    }
+
+    private boolean spend(Player player, long coins) {
+        PlayerData data = players.get(player);
+        return data != null && data.spendCoins(coins);
+    }
+
+    private void changed(UUID uuid) {
+        versions.merge(uuid, 1, Integer::sum);
+    }
+}

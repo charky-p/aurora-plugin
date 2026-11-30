@@ -618,6 +618,60 @@ SCHEMAS["chat_games"] = {
     ]),
 }
 
+PET_HEADER = """# ===========================================================
+# AURORA PETS - generated from data/pets/wisp_pets.csv
+# ===========================================================
+# One pet per zone, carried by the Aurora Wisp. Later zones' pets give more.
+# [pet_id]:
+#   name: "Coal Pet"
+#   item: COAL_ORE (what it looks like, turning around the wisp)
+#   zone: coal (mining there can drop it, and its level opens it in the shop)
+#   fortune / xp_boost / coin_boost: what it gives at level 1, each level adds a tenth
+#   price: Coins to buy it, sell: Coins it sells for
+#   drop_chance: percent a block of its zone drops it (0.05 = 1 in 2,000)
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["wisp_pets"] = {
+    "csv": "wisp_pets.csv",
+    "out": "wisp_pets.yml",
+    "header": PET_HEADER,
+    "fields": OrderedDict([
+        ("name",        Str(quote=True, required=True)),
+        ("item",        Str(required=True)),
+        ("zone",        Str(required=True)),
+        ("fortune",     Float(default=0.0, always=True)),
+        ("xp_boost",    Float(default=0.0, always=True)),
+        ("coin_boost",  Float(default=0.0, always=True)),
+        ("price",       Int(default=0, always=True)),
+        ("sell",        Int(default=0, always=True)),
+        ("drop_chance", Float(default=0.0, always=True)),
+    ]),
+}
+
+WISP_HEADER = """# ===========================================================
+# AURORA WISP UPGRADES - generated from data/pets/wisp.csv
+# ===========================================================
+# [id]:
+#   kind: slots (how many pets it carries) or speed (pet XP, 100 = normal)
+#   value: what that level is worth
+#   cost: Coins to buy it, 0 for the level everyone starts with
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["wisp"] = {
+    "csv": "wisp.csv",
+    "out": "wisp.yml",
+    "header": WISP_HEADER,
+    "fields": OrderedDict([
+        ("kind",  Str(required=True)),
+        ("value", Int(required=True)),
+        ("cost",  Int(default=0, always=True)),
+    ]),
+}
+
 SCHEMAS["stats"] = {
     "csv": "stats.csv",
     "out": "stats.yml",
@@ -768,7 +822,7 @@ _Dumper.add_representer(Quoted, _quoted_representer)
 GUI_SPECIAL = set("BIX ")
 UPGRADES_ACTION = "upgrades:"
 FISHING_ACTION = "fishing:"
-ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings"}       # MenuActions.java
+ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings", "wisp"}       # MenuActions.java
 EQUIP_SLOTS = {"head", "chest", "legs", "feet", "hand", "off_hand"}
 
 def _drop_ids(entry):
@@ -811,6 +865,14 @@ def validate(built):
         for stat in (entry.get("stats") or {}):
             if stat not in stats:
                 errors.append(f"gear '{gid}': unknown stat '{stat}'")
+
+    zone_ids = {row["id"] for row in read_rows(data_path("zones.csv")) or []}
+    for pid, entry in get("wisp_pets").items():
+        if entry.get("zone") not in zone_ids:
+            errors.append(f"pet '{pid}': unknown zone '{entry.get('zone')}'")
+    for wid, entry in get("wisp").items():
+        if entry.get("kind") not in ("slots", "speed"):
+            errors.append(f"wisp '{wid}': kind must be slots or speed")
 
     for gid, entry in get("chat_games").items():
         if entry.get("kind") not in ("word", "flag"):

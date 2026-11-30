@@ -1,0 +1,61 @@
+# ===========================================================
+# AURORA WISP UPGRADES - generated from data/pets/wisp.csv
+# ===========================================================
+# [id]:
+#   kind: slots (how many pets it carries) or speed (pet XP, 100 = normal)
+#   value: what that level is worth
+#   cost: Coins to buy it, 0 for the level everyone starts with
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  slots_1:
+    kind: slots
+    value: 1
+    cost: 0
+
+  slots_2:
+    kind: slots
+    value: 2
+    cost: 25000
+
+  slots_3:
+    kind: slots
+    value: 3
+    cost: 250000
+
+  slots_4:
+    kind: slots
+    value: 4
+    cost: 1500000
+
+  slots_5:
+    kind: slots
+    value: 5
+    cost: 8000000
+
+  speed_1:
+    kind: speed
+    value: 100
+    cost: 0
+
+  speed_2:
+    kind: speed
+    value: 125
+    cost: 20000
+
+  speed_3:
+    kind: speed
+    value: 150
+    cost: 150000
+
+  speed_4:
+    kind: speed
+    value: 200
+    cost: 1000000
+
+  speed_5:
+    kind: speed
+    value: 300
+    cost: 6000000

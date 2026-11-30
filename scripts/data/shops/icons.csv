@@ -31,3 +31,4 @@ icon_leaderboard,<yellow><b>Leaderboard,GOLDEN_HELMET,false,"<gray>The top playe
 icon_gauntlet,<red><b>The Gauntlet,NETHERITE_SWORD,true,"<gray>Climb the tower floor by floor.|<gray>A game of its own, with its own gear.|<gray>Milestones pay Essence and cosmetics.",to open
 icon_profile,<accent><b>Profile,PLAYER_HEAD,false,<gray>Your level and every stat you have|<gray>and where each one comes from.,to open
 icon_settings,<gray><b>Settings,COMPARATOR,false,<gray>Tips and chat pings on or off.,to open
+icon_wisp,<gradient:#7F7FD5:#91EAE4><b>Aurora Wisp,END_CRYSTAL,true,<gray>Your companion and its pets.|<gray>Pets give Fortune and boost|<gray>your XP and Coins.,to open

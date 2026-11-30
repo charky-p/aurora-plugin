@@ -1,0 +1,46 @@
+id,name,item,zone,fortune,xp_boost,coin_boost,price,sell,drop_chance
+cobblestone_pet,Cobblestone Pet,COBBLESTONE,cobble,1,2,2,2000,500,0.05
+coal_pet,Coal Pet,COAL_ORE,coal,1,3,3,8000,2000,0.05
+copper_pet,Copper Pet,COPPER_ORE,copper,1,4,4,18000,4500,0.05
+iron_pet,Iron Pet,IRON_ORE,iron,1,5,5,32000,8000,0.05
+gold_pet,Gold Pet,GOLD_ORE,gold,2,6,6,50000,12500,0.05
+carved_brick_pet,Carved Brick Pet,STONE_BRICKS,city,2,7,7,72000,18000,0.05
+sunbaked_sand_pet,Sunbaked Sand Pet,SANDSTONE,dunes,2,8,8,98000,24500,0.05
+raw_gold_pet,Raw Gold Pet,RAW_GOLD_BLOCK,temple,2,9,9,128000,32000,0.05
+oak_log_pet,Oak Log Pet,OAK_LOG,oak,3,10,10,162000,40500,0.05
+birch_log_pet,Birch Log Pet,BIRCH_LOG,birch,3,11,11,200000,50000,0.05
+spruce_log_pet,Spruce Log Pet,SPRUCE_LOG,spruce,3,12,12,242000,60500,0.05
+dark_oak_log_pet,Dark Oak Log Pet,DARK_OAK_LOG,darkoak,3,13,13,288000,72000,0.05
+crimson_sand_pet,Crimson Sand Pet,RED_SANDSTONE,canyons,4,14,14,338000,84500,0.05
+relic_stone_pet,Relic Stone Pet,CHISELED_RED_SANDSTONE,ruins,4,15,15,392000,98000,0.05
+ossuary_bone_pet,Ossuary Bone Pet,BONE_BLOCK,catacombs,4,16,16,450000,112500,0.05
+jungle_log_pet,Jungle Log Pet,JUNGLE_LOG,jungle,4,17,17,512000,128000,0.05
+bamboo_pet,Bamboo Pet,BAMBOO_BLOCK,bamboo,5,18,18,578000,144500,0.05
+elderbark_pet,Elderbark Pet,JUNGLE_WOOD,amber,5,19,19,648000,162000,0.05
+packed_mud_pet,Packed Mud Pet,PACKED_MUD,mudflats,5,20,20,722000,180500,0.05
+bog_slime_pet,Bog Slime Pet,SLIME_BLOCK,slime_hollow,5,21,21,800000,200000,0.05
+bog_stone_pet,Bog Stone Pet,MOSSY_COBBLESTONE,fens,6,22,22,882000,220500,0.05
+verdigris_pet,Verdigris Pet,OXIDIZED_COPPER,sunken_ruins,6,23,23,968000,242000,0.05
+ochre_froglight_pet,Ochre Froglight Pet,OCHRE_FROGLIGHT,glowmire,6,24,24,1058000,264500,0.05
+dirt_pet,Dirt Pet,DIRT,foothills,6,25,25,1152000,288000,0.05
+melon_pet,Melon Pet,MELON,stony_crags,7,26,26,1250000,312500,0.05
+snow_pet,Snow Pet,SNOW_BLOCK,frozen_slopes,7,27,27,1352000,338000,0.05
+redstone_pet,Redstone Pet,REDSTONE_ORE,redstone_grotto,7,28,28,1458000,364500,0.05
+emerald_pet,Emerald Pet,EMERALD_ORE,emerald_depths,7,29,29,1568000,392000,0.05
+basalt_pet,Basalt Pet,BASALT,ashen,8,30,30,1682000,420500,0.05
+scale_gold_pet,Scale Gold Pet,POLISHED_BLACKSTONE_BRICKS,judgement,8,31,31,1800000,450000,0.05
+solar_slag_pet,Solar Slag Pet,MAGMA_BLOCK,forge,8,32,32,1922000,480500,0.05
+nightstone_pet,Nightstone Pet,BLACK_CONCRETE,throne,8,33,33,2048000,512000,0.05
+heartwood_log_pet,Heartwood Log Pet,STRIPPED_JUNGLE_WOOD,root_cellar,9,34,34,2178000,544500,0.05
+elder_vine_pet,Elder Vine Pet,MUSHROOM_STEM,vine_halls,9,35,35,2312000,578000,0.05
+wax_comb_pet,Wax Comb Pet,BEEHIVE,hive_chambers,9,36,36,2450000,612500,0.05
+cloudstone_pet,Cloudstone Pet,WHITE_CONCRETE,cloudbank,9,37,37,2592000,648000,0.05
+skyshard_pet,Skyshard Pet,LIGHT_BLUE_GLAZED_TERRACOTTA,skyshard_spires,10,38,38,2738000,684500,0.05
+storm_copper_pet,Storm Copper Pet,WEATHERED_CUT_COPPER,storm_front,10,39,39,2888000,722000,0.05
+royal_quartz_pet,Royal Quartz Pet,QUARTZ_BRICKS,outer_walls,10,40,40,3042000,760500,0.05
+cherry_log_pet,Cherry Log Pet,CHERRY_LOG,gilded_gardens,10,41,41,3200000,800000,0.05
+celestine_pet,Celestine Pet,LIGHT_BLUE_CONCRETE,royal_treasury,11,42,42,3362000,840500,0.05
+gravel_pet,Gravel Pet,GRAVEL,gravel_pits,11,43,43,3528000,882000,0.05
+pale_log_pet,Pale Log Pet,PALE_OAK_LOG,pale_woods,11,44,44,3698000,924500,0.05
+maple_pet,Maple Pet,MANGROVE_LOG,maple_grove,11,45,45,3872000,968000,0.05
+diamond_pet,Diamond Pet,DIAMOND_ORE,diamond_depths,12,46,46,4050000,1012500,0.05

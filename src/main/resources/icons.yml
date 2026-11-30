@@ -267,3 +267,13 @@ items:
     lore:
       - "<gray>Tips and chat pings on or off."
     action: "to open"
+
+  icon_wisp:
+    display: "<gradient:#7F7FD5:#91EAE4><b>Aurora Wisp"
+    material: END_CRYSTAL
+    glow: true
+    lore:
+      - "<gray>Your companion and its pets."
+      - "<gray>Pets give Fortune and boost"
+      - "<gray>your XP and Coins."
+    action: "to open"

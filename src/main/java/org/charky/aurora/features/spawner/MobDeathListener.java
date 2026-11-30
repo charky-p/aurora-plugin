@@ -17,6 +17,7 @@ import org.charky.aurora.common.util.DataKeys;
 import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.features.mine.MiningMobs;
+import org.charky.aurora.features.wisp.WispManager;
 import org.charky.aurora.features.armory.ArmoryManager;
 import org.charky.aurora.features.player.BackpackManager;
 import org.charky.aurora.features.metrics.MetricsManager;
@@ -31,6 +32,7 @@ import java.util.List;
 
 public class MobDeathListener implements Listener {
     private static final long MIN_KILL_XP = 10;
+    private final Aurora plugin;
     private final DataRegistry registry;
     private final BackpackManager backpackManager;
     private final ArmoryManager armoryManager;
@@ -41,6 +43,7 @@ public class MobDeathListener implements Listener {
     private final MetricsManager metrics;
 
     public MobDeathListener(Aurora plugin) {
+        this.plugin = plugin;
         this.registry = plugin.getRegistry();
         this.backpackManager = plugin.getBackpackManager();
         this.armoryManager = plugin.getArmoryManager();
@@ -79,9 +82,12 @@ public class MobDeathListener implements Listener {
         ItemStack weapon = killer.getInventory().getItemInMainHand();
         players.addKill(killer);
         // A kill is worth the mob's health in XP, far more than a block, and as many Coins
-        long xp = Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health()));
+        long base = Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health()));
+        WispManager wisps = plugin.getWispManager();
+        long xp = Math.round(base * (1 + wisps.bonus(killer.getUniqueId(), "xp_boost") / 100));
+        long coins = Math.round(base * (1 + wisps.bonus(killer.getUniqueId(), "coin_boost") / 100));
         levels.addXp(killer, xp);
-        players.addCoins(killer, xp);
+        players.addCoins(killer, coins);
         // Same roll as mining, with the sword's Luck
         int luck = ItemStats.level(weapon, "luck");
         Essence.roll(killer, luck, players);
@@ -106,7 +112,7 @@ public class MobDeathListener implements Listener {
 
         backpackManager.get(killer.getUniqueId()).collect(killer, mobDrops);
         // What it gave, unless the Looting warning above is showing
-        if (looting >= density) players.showGain(killer, xp, xp, mobDrops);
+        if (looting >= density) players.showGain(killer, xp, coins, mobDrops);
         collections.add(killer, mobDrops);
         metrics.killed(killer, mobId, mobDrops, looting < density);
     }

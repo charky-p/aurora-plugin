@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiFunction;
 
 // /a -> Profile: who you are (level, Coins, Essence...) on your head at the top, and
 // every stat you have, each with its total and where it comes from. What you wear
@@ -27,6 +28,8 @@ public class ProfileMenu extends PagedMenu {
     private static final int HEAD_SLOT = 4;
 
     private final PlayerManager players;
+    // What the wisp's pets add to a stat, 0 for one they never give
+    private final BiFunction<Player, String, Double> pets;
 
     // One line of where a stat comes from
     private record Source(String item, double value) {
@@ -35,9 +38,10 @@ public class ProfileMenu extends PagedMenu {
     private record Total(StatData stat, double value, List<Source> sources) {
     }
 
-    public ProfileMenu(DataRegistry registry, PlayerManager players) {
+    public ProfileMenu(DataRegistry registry, PlayerManager players, BiFunction<Player, String, Double> pets) {
         super(registry, "<accent><b>Profile");
         this.players = players;
+        this.pets = pets;
     }
 
     @Override
@@ -110,6 +114,8 @@ public class ProfileMenu extends PagedMenu {
                 }
             }
             if (best != null) sources.add(new Source(name(best), bestValue));
+            double fromPets = group.stream().mapToDouble(stat -> pets.apply(player, stat.id())).sum();
+            if (fromPets > 0) sources.add(new Source("Wisp pets", fromPets));
             double sum = sources.stream().mapToDouble(Source::value).sum();
             if (sum > 0) totals.add(new Total(group.getFirst(), sum, sources));
         }

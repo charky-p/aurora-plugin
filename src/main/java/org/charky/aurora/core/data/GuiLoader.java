@@ -1,6 +1,6 @@
 package org.charky.aurora.core.data;
 
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.charky.aurora.common.util.TextUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.loot.MenuItem;
@@ -34,7 +34,7 @@ public class GuiLoader {
         // Every menu exists before any is filled, so menus can link to each other
         Map<String, TraderMenu> guis = new HashMap<>();
         data.forEach((id, model) -> guis.put(id, new TraderMenu(id,
-                MiniMessage.miniMessage().deserialize(model.title), model.rows, new HashMap<>(), icons.get(model.icon))));
+                TextUtils.parse("<sc>" + model.title), model.rows, new HashMap<>(), icons.get(model.icon))));
 
         data.forEach((id, model) -> guis.get(id).setContents(contents(id, model, guis)));
         return guis;

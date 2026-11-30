@@ -113,7 +113,10 @@ public class TraderManager {
         if (uuid == null) return;
 
         Entity entity = Bukkit.getEntity(uuid);
-        if (entity != null) entity.remove();
+        if (entity == null) return;
+        // Its name label rides on it
+        entity.getPassengers().forEach(Entity::remove);
+        entity.remove();
     }
 
     public TraderSpot getSpot(int id) {

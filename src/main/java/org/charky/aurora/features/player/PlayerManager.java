@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
+import org.charky.aurora.common.loot.MenuItem;
 import org.charky.aurora.core.database.Database;
 import org.charky.aurora.core.database.PlayerStore;
 
@@ -31,6 +32,7 @@ public class PlayerManager {
     private final Database db;
     private final PlayerStore store;
     private final BukkitTask autosave;
+    private final GainLine gains = new GainLine();
 
     public PlayerManager(Plugin plugin, Database db, PlayerStore store) {
         this.plugin = plugin;
@@ -66,6 +68,7 @@ public class PlayerManager {
     public void handleQuit(Player player) {
         UUID uuid = player.getUniqueId();
         loads.remove(uuid);
+        gains.forget(uuid);
         PlayerData data = profiles.remove(uuid);
         if (data != null) db.async(() -> store.save(uuid, data));
     }
@@ -168,6 +171,16 @@ public class PlayerManager {
     public void addEssence(Player player, int essence) {
         PlayerData data = get(player);
         if (data != null) data.addEssence(essence);
+    }
+
+    public void addCoins(Player player, long coins) {
+        PlayerData data = get(player);
+        if (data != null) data.addCoins(coins);
+    }
+
+    // "+12 XP | +12 ⛃ | 3 Coal" on the action bar, see GainLine
+    public void showGain(Player player, long xp, long coins, List<MenuItem> drops) {
+        gains.show(player, xp, coins, drops);
     }
 
     public void shutdown() {

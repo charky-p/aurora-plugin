@@ -7,6 +7,7 @@
 #   lore: (Optional)
 #     - "<color><b><i>Lore Line"
 #   glow: true (Enchanted)
+#   action: "to open" (Optional, the last line: CLICK to open)
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ===========================================================
@@ -32,6 +33,7 @@ items:
     glow: true
     lore:
       - "<gray>The buried kingdom."
+    action: "to open"
 
   icon_starter:
     display: "<gray><b>Starter Gear"
@@ -39,6 +41,7 @@ items:
     glow: false
     lore:
       - "<gray>Free. Barely works."
+    action: "to open"
 
   icon_tomb:
     display: "<dark_purple><b>Royal Tomb"
@@ -46,6 +49,7 @@ items:
     glow: true
     lore:
       - "<gray>Myrmidons, pharaohs, and him."
+    action: "to open"
 
   icon_glowmire:
     display: "<#F5D76E><b>Glowmire"
@@ -53,6 +57,7 @@ items:
     glow: true
     lore:
       - "<gray>Froglights, wisps, and the Hydra."
+    action: "to open"
 
   icon_sanctuary:
     display: "<#B4462A><b>Sanctuary of the Sun"
@@ -60,6 +65,7 @@ items:
     glow: true
     lore:
       - "<gray>Executioners, sphinxes, and Khorvath."
+    action: "to open"
 
   icon_arachne_cave:
     display: "<#2ECC71><b>Arachne Cave"
@@ -67,6 +73,7 @@ items:
     glow: true
     lore:
       - "<gray>Skeletons, webs, and Arachne."
+    action: "to open"
 
   icon_the_crown:
     display: "<#1E5631><b>The Crown"
@@ -74,6 +81,7 @@ items:
     glow: true
     lore:
       - "<gray>Treants, and the Elder Treant."
+    action: "to open"
 
   icon_throne:
     display: "<#C9A227><b>Throne of Night"
@@ -81,6 +89,7 @@ items:
     glow: true
     lore:
       - "<gray>Set, Apep, Nephthys, and Sol."
+    action: "to open"
 
   icon_throne_room:
     display: "<#FFE680><b>Throne Room"
@@ -88,6 +97,7 @@ items:
     glow: true
     lore:
       - "<gray>Throne guards, and the Sky King."
+    action: "to open"
 
   icon_menu:
     display: "<aqua><b>Aurora"
@@ -95,6 +105,7 @@ items:
     glow: true
     lore:
       - "<gray>Everything in one place."
+    action: "to open"
 
   icon_howto:
     display: "<yellow><b>How to Play"
@@ -102,6 +113,7 @@ items:
     glow: false
     lore:
       - "<gray>New here? Start here."
+    action: "to read"
 
   icon_backpack:
     display: "<gold><b>Backpack"
@@ -109,6 +121,7 @@ items:
     glow: false
     lore:
       - "<gray>Everything you have mined."
+    action: "to open"
 
   icon_armory:
     display: "<red><b>Gear"
@@ -123,6 +136,7 @@ items:
     glow: false
     lore:
       - "<gray>Return to the hub island."
+    action: "to teleport"
 
   icon_tools:
     display: "<green><b>Your Tools"
@@ -146,6 +160,7 @@ items:
     lore:
       - "<gray>Travel to a region you have reached."
       - "<gold>Supporters only"
+    action: "to open"
 
   icon_collections:
     display: "<gold><b>Collections"
@@ -154,6 +169,7 @@ items:
     lore:
       - "<gray>Everything you have ever gathered."
       - "<gray>Each milestone pays Essence."
+    action: "to open"
 
   icon_customise:
     display: "<light_purple><b>Customise"
@@ -161,6 +177,7 @@ items:
     glow: false
     lore:
       - "<gray>Ranks"
+    action: "to open"
 
   icon_shop:
     display: "<aqua><b>Essence Shop"
@@ -168,6 +185,7 @@ items:
     glow: true
     lore:
       - "<gray>Spend Essence on ranks."
+    action: "to open"
 
   icon_food:
     display: "<gold><b>Camp Cook"
@@ -175,6 +193,7 @@ items:
     glow: false
     lore:
       - "<gray>Cheap food. Better food wants better ore."
+    action: "to open"
 
   icon_arrows:
     display: "<white><b>Arrow Trader"
@@ -182,6 +201,7 @@ items:
     glow: false
     lore:
       - "<gray>Arrows for the bow. Every shot uses one."
+    action: "to open"
 
   icon_khorvath:
     display: "<#B4462A><b>Khorvath"
@@ -196,6 +216,7 @@ items:
     glow: true
     lore:
       - "<gray>The world tree and its treants."
+    action: "to open"
 
   icon_sky:
     display: "<aqua><b>Sky World"
@@ -203,6 +224,7 @@ items:
     glow: true
     lore:
       - "<gray>Islands above the clouds."
+    action: "to open"
 
   icon_core:
     display: "<white><b>Overworld Core"
@@ -217,6 +239,7 @@ items:
     glow: false
     lore:
       - "<gray>The top players by level, blocks, kills and more."
+    action: "to open"
 
   icon_gauntlet:
     display: "<red><b>The Gauntlet"
@@ -226,3 +249,4 @@ items:
       - "<gray>Climb the tower floor by floor."
       - "<gray>A game of its own, with its own gear."
       - "<gray>Milestones pay Essence and cosmetics."
+    action: "to open"

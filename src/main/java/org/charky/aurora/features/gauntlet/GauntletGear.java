@@ -50,7 +50,7 @@ public final class GauntletGear {
         if (Material.matchMaterial(model.material) == null) model.material = gear.item();
         model.type = gear.armor() || gear.kind().equals("shield") ? "armor" : "combat";
         model.world = WORLD;
-        model.enchants = stats(gear, level);
+        stats(gear, level).forEach((stat, value) -> model.stats.put(stat, value.doubleValue()));
         Map<String, Integer> vanilla = gear.enchantsAt(level.level());
         List<String> lore = new ArrayList<>();
         vanilla.forEach((enchant, amount) -> lore.add("<gray>»<aqua> " + enchantName(enchant, amount)));

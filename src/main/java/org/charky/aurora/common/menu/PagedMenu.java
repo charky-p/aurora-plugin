@@ -3,13 +3,13 @@ package org.charky.aurora.common.menu;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.charky.aurora.common.style.Sounds;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.system.commands.MenuCommand;
@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // A 6 row chest with a glass border, 28 entries a page and a row of controls.
+// Its title and every button name are in small caps (Style), the same as every menu.
 // View only, PagedMenuListener cancels every click and passes it here
 public abstract class PagedMenu implements InventoryHolder {
     private static final int SIZE = 54;
@@ -43,7 +44,7 @@ public abstract class PagedMenu implements InventoryHolder {
     protected PagedMenu(DataRegistry registry, String name) {
         this.registry = registry;
         this.name = TextUtils.parse("<!italic>" + name);
-        this.inventory = Bukkit.createInventory(this, SIZE, TextUtils.parse("<dark_gray>" + name));
+        this.inventory = Bukkit.createInventory(this, SIZE, TextUtils.parse("<dark_gray><sc>" + name));
     }
 
     // What fills the pages, built fresh on every draw
@@ -74,6 +75,7 @@ public abstract class PagedMenu implements InventoryHolder {
     public void open(Player player) {
         render(player);
         player.openInventory(inventory);
+        Sounds.PAGE.play(player);
     }
 
     public void handleClick(Player player, int slot, boolean rightClick) {
@@ -94,7 +96,7 @@ public abstract class PagedMenu implements InventoryHolder {
     protected void render(Player player) {
         inventory.clear();
 
-        ItemStack glass = button(Material.GRAY_STAINED_GLASS_PANE, null);
+        ItemStack glass = button(Material.BLACK_STAINED_GLASS_PANE, null);
         for (int slot = 0; slot < SIZE; slot++) {
             int row = slot / 9, col = slot % 9;
             if (row == 0 || row == 5 || col == 0 || col == 8) inventory.setItem(slot, glass);
@@ -109,13 +111,13 @@ public abstract class PagedMenu implements InventoryHolder {
             inventory.setItem(ENTRY_SLOTS[i], entries.get(start + i));
         }
 
-        if (page > 0) inventory.setItem(PREVIOUS_SLOT, button(Material.ARROW, "<yellow>Previous Page"));
-        if (page < pages - 1) inventory.setItem(NEXT_SLOT, button(Material.ARROW, "<yellow>Next Page"));
+        if (page > 0) inventory.setItem(PREVIOUS_SLOT, button(Material.ARROW, "<action>Previous Page"));
+        if (page < pages - 1) inventory.setItem(NEXT_SLOT, button(Material.ARROW, "<action>Next Page"));
 
-        inventory.setItem(BACK_SLOT, button(Material.ARROW, "<red>Back"));
+        inventory.setItem(BACK_SLOT, button(Material.ARROW, "<bad>Back"));
 
         List<Component> lore = new ArrayList<>(info(player, entries));
-        lore.add(TextUtils.parse("<!italic><gray>Page: <white>" + (page + 1) + "/" + pages));
+        lore.add(TextUtils.parse("<!italic><gray>Page <white>" + (page + 1) + "<gray>/<white>" + pages));
         ItemStack info = new ItemStack(Material.BOOK);
         info.editMeta(meta -> {
             meta.displayName(name);
@@ -123,7 +125,7 @@ public abstract class PagedMenu implements InventoryHolder {
         });
         inventory.setItem(INFO_SLOT, info);
 
-        inventory.setItem(CLOSE_SLOT, button(Material.BARRIER, "<red>Close"));
+        inventory.setItem(CLOSE_SLOT, button(Material.BARRIER, "<bad>Close"));
         decorate(player, inventory);
     }
 
@@ -132,7 +134,7 @@ public abstract class PagedMenu implements InventoryHolder {
 
         page = target;
         render(player);
-        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1f);
+        Sounds.PAGE.play(player);
     }
 
     // For a menu with tabs: a new tab starts on its first page
@@ -156,7 +158,7 @@ public abstract class PagedMenu implements InventoryHolder {
         ItemStack item = new ItemStack(material);
         item.editMeta(meta -> {
             if (name == null) meta.setHideTooltip(true);
-            else meta.displayName(TextUtils.parse("<!italic>" + name));
+            else meta.displayName(TextUtils.parse("<!italic><sc>" + name));
         });
         return item;
     }
@@ -172,10 +174,10 @@ public abstract class PagedMenu implements InventoryHolder {
         return dress(new ItemStack(material), name, lore, glow);
     }
 
-    // An item made into a menu button: named, lore, vanilla tooltip lines hidden
+    // An item made into a menu button: named in small caps, lore, vanilla tooltip lines hidden
     public static ItemStack dress(ItemStack item, String name, List<String> lore, boolean glow) {
         item.editMeta(meta -> {
-            meta.displayName(TextUtils.parse("<!italic>" + name));
+            meta.displayName(TextUtils.parse("<!italic><sc>" + name));
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
             meta.lore(lore(lore));
             if (glow) meta.setEnchantmentGlintOverride(true);

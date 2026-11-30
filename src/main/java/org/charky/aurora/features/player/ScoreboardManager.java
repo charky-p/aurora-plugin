@@ -10,6 +10,7 @@ import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Score;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
+import org.charky.aurora.common.style.Style;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.features.rank.Ranks;
 
@@ -28,6 +29,9 @@ public class ScoreboardManager {
     private static final int MAX_LINES = 15;
 
     private static final String HEALTH = "health";
+    // What is on right now, and where to join
+    private static final String EVENT = "Alpha";
+    private static final String IP = "auramines100.minefort.com";
 
     private final Map<UUID, Scoreboard> boards = new ConcurrentHashMap<>();
     private final PlayerManager players;
@@ -61,6 +65,8 @@ public class ScoreboardManager {
         Scoreboard board = Bukkit.getScoreboardManager().getNewScoreboard();
         Objective obj = board.registerNewObjective("aurora", Criteria.DUMMY, TextUtils.getServer());
         obj.setDisplaySlot(DisplaySlot.SIDEBAR);
+        // No red score numbers down the right, only the lines
+        obj.numberFormat(NumberFormat.blank());
         Objective health = board.registerNewObjective(HEALTH, Criteria.DUMMY, TextUtils.parse("<red>❤"));
         health.setDisplaySlot(DisplaySlot.BELOW_NAME);
 
@@ -113,24 +119,28 @@ public class ScoreboardManager {
         // Profile still loading
         if (data == null) return List.of();
 
+        // Small and in one style: a heading, each stat behind a bar, then the IP
         List<Component> lines = new ArrayList<>(List.of(
-                TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b>PROFILE</b></gradient>"),
-                TextUtils.parse("<gray>• RANK: ").append(Ranks.get(data.getRank()).component()),
-                TextUtils.parse("<gray>• LEVEL: <white>" + data.getLevel()),
-                Component.empty(),
-                TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b>STATS</b></gradient>"),
-                TextUtils.parse("<gray>• KILLS: <red>" + data.getKills()),
-                TextUtils.parse("<gray>• MINED: <green>" + data.getMined()),
-                TextUtils.parse("<gray>• ESSENCE: <gold>" + data.getEssence())));
+                TextUtils.parse("<dark_gray>┌ <gradient:#7F7FD5:#91EAE4><b><sc>Statistics"),
+                line("Rank").append(Ranks.get(data.getRank()).component()),
+                line("Level").append(TextUtils.parse("<white>" + Style.compact(data.getLevel()))),
+                line("Mined").append(TextUtils.parse("<white>" + Style.compact(data.getMined()))),
+                line("<#FFD84D>⛃</#FFD84D> Coins").append(TextUtils.parse("<#FFD84D>" + Style.compact(data.getCoins()))),
+                line("<#91EAE4>🔥</#91EAE4> Essence").append(TextUtils.parse("<gradient:#7F7FD5:#91EAE4>" + Style.compact(data.getEssence()))),
+                line("<#C792EA>⚑</#C792EA> Event").append(TextUtils.parse("<#C792EA><sc>" + EVENT))));
         lines.addAll(footer());
         return lines;
     }
 
-    // The last lines of every sidebar
+    // "│ Level: ", the label in small caps, the value appended after it
+    private static Component line(String label) {
+        return TextUtils.parse("<dark_gray>│ <gray><sc>" + label + ":</sc> ");
+    }
+
+    // The last lines of every sidebar: a gap and the IP, bold in Aurora's colours to stand out
     private static List<Component> footer() {
         return List.of(
                 Component.empty(),
-                TextUtils.parse("<light_purple>🎮 <gray>EVENT: ALPHA"),
-                TextUtils.parse("<aqua>ᴀᴜʀᴀᴍɪɴᴇs100.ᴍɪɴᴇꜰᴏʀᴛ.ᴄᴏᴍ"));
+                TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b><sc>" + IP));
     }
 }

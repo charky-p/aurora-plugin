@@ -13,7 +13,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.tool.ToolManager;
@@ -75,12 +75,12 @@ public class GrappleListener implements Listener {
             return;
         }
         if (player.hasCooldown(Material.FISHING_ROD)) return;
-        int recharge = Enchants.level(rod, "recharge");
+        int recharge = ItemStats.level(rod, "recharge");
         int cooldown = Math.max(MIN_COOLDOWN_TICKS, BASE_COOLDOWN_TICKS - TICKS_PER_RECHARGE * recharge);
         // The Gauntlet keeps it for getting out of a spot, not for flying about
         if (plugin.getGauntletManager() != null) cooldown = Math.max(cooldown, plugin.getGauntletManager().grappleCooldown(player) * 20);
         player.setCooldown(Material.FISHING_ROD, cooldown);
-        double power = power(Enchants.level(rod, "thrust"));
+        double power = power(ItemStats.level(rod, "thrust"));
 
         Vector direction = player.getLocation().getDirection().normalize();
         player.setVelocity(widen(direction.clone().multiply(SPEED * power)).add(new Vector(0, LIFT, 0)));

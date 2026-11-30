@@ -1,0 +1,158 @@
+# ===========================================================
+# AURORA STAT TEMPLATE - generated from data/stats.csv
+# ===========================================================
+# Everything an item, pet or boost can give is a stat; there are no enchants.
+# Items show each as "<symbol> <name> +<value>" in the stat's colour.
+# [stat_id]:
+#   name: "Mining Speed"
+#   symbol: "⛏"
+#   colour: "#FFD84D"
+#   decimals: 0 (how many decimals the value shows with)
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  efficiency:
+    name: "Mining Speed"
+    symbol: "⛏"
+    colour: "#FFD84D"
+    decimals: 0
+
+  fortune:
+    name: "Fortune"
+    symbol: "☘"
+    colour: "#5DEB76"
+    decimals: 0
+
+  blast:
+    name: "Blast"
+    symbol: "✹"
+    colour: "#FF9F43"
+    decimals: 0
+
+  luck:
+    name: "Luck"
+    symbol: "✦"
+    colour: "#91EAE4"
+    decimals: 0
+
+  xp_boost:
+    name: "XP Boost"
+    symbol: "✯"
+    colour: "#B8F26B"
+    decimals: 0
+
+  coin_boost:
+    name: "Coin Boost"
+    symbol: "⛃"
+    colour: "#FFD84D"
+    decimals: 0
+
+  essence_boost:
+    name: "Essence Boost"
+    symbol: "\U0001F525"
+    colour: "#91EAE4"
+    decimals: 0
+
+  sharpness:
+    name: "Damage"
+    symbol: "⚔"
+    colour: "#FF5C5C"
+    decimals: 0
+
+  power:
+    name: "Damage"
+    symbol: "⚔"
+    colour: "#FF5C5C"
+    decimals: 0
+
+  looting:
+    name: "Loot"
+    symbol: "❖"
+    colour: "#C792EA"
+    decimals: 0
+
+  bloodlust:
+    name: "Bloodlust"
+    symbol: "☠"
+    colour: "#B22222"
+    decimals: 0
+
+  health:
+    name: "Health"
+    symbol: "❤"
+    colour: "#FF5C8A"
+    decimals: 0
+
+  protection:
+    name: "Protection"
+    symbol: "⛨"
+    colour: "#5DA9FF"
+    decimals: 0
+
+  defence:
+    name: "Defence"
+    symbol: "❈"
+    colour: "#5DA9FF"
+    decimals: 0
+
+  deflection:
+    name: "Deflection"
+    symbol: "⛉"
+    colour: "#5DA9FF"
+    decimals: 0
+
+  regen:
+    name: "Regen"
+    symbol: "✚"
+    colour: "#FF5C8A"
+    decimals: 0
+
+  sustenance:
+    name: "Sustenance"
+    symbol: "✿"
+    colour: "#5DEB76"
+    decimals: 0
+
+  lifesteal:
+    name: "Lifesteal"
+    symbol: "❣"
+    colour: "#B22222"
+    decimals: 0
+
+  thorns:
+    name: "Thorns"
+    symbol: "✴"
+    colour: "#2E8B57"
+    decimals: 0
+
+  speed:
+    name: "Speed"
+    symbol: "➶"
+    colour: "#FFFFFF"
+    decimals: 0
+
+  thrust:
+    name: "Thrust"
+    symbol: "➹"
+    colour: "#91EAE4"
+    decimals: 0
+
+  recharge:
+    name: "Recharge"
+    symbol: "⟳"
+    colour: "#91EAE4"
+    decimals: 0
+
+  mount_speed:
+    name: "Gallop"
+    symbol: "♞"
+    colour: "#91EAE4"
+    decimals: 0
+
+  mount_jump:
+    name: "Leap"
+    symbol: "⤊"
+    colour: "#91EAE4"
+    decimals: 0

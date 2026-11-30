@@ -13,6 +13,7 @@ public class GearModel {
     public String world;
     public String region;
 
-    public Map<String, Integer> enchants = new HashMap<>();
+    // stat id -> value, see stats.csv
+    public Map<String, Double> stats = new HashMap<>();
     public List<String> lore = new ArrayList<>();
 }

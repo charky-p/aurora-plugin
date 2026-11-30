@@ -1,6 +1,6 @@
 package org.charky.aurora.core.data;
 
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.charky.aurora.common.util.TextUtils;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
@@ -41,7 +41,7 @@ public class TraderLoader {
                 return;
             }
 
-            traders.put(id, new Trader(id, MiniMessage.miniMessage().deserialize(model.display), type, opens,
+            traders.put(id, new Trader(id, TextUtils.parse(model.display), type, opens,
                     lookup(Registry.VILLAGER_PROFESSION, model.profession, id),
                     lookup(Registry.VILLAGER_TYPE, model.biome, id)));
         });

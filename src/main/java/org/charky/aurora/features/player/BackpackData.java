@@ -1,8 +1,5 @@
 package org.charky.aurora.features.player;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.loot.MenuItem;
@@ -29,9 +26,9 @@ public class BackpackData {
         backpack.put(item, Math.max(backpack.getOrDefault(item, 0L) - amount, 0));
     }
 
-    // Adds mined or looted drops and shows the last one on the action bar with the
-    // total the player now holds. A key is not a resource, it goes to the inventory
-    // where it is used, or to the ground when that is full
+    // Adds mined or looted drops. What they were shows on the action bar, by whoever
+    // gave them (GainLine). A key is not a resource, it goes to the inventory where it
+    // is used, or to the ground when that is full
     public void collect(Player player, List<MenuItem> drops) {
         for (MenuItem drop : drops) {
             if (!registry.getKeys().isKey(drop.getId())) {
@@ -46,11 +43,6 @@ public class BackpackData {
             if (!left.isEmpty()) TextUtils.warn(player, "Inventory full - dropped at your feet");
             left.values().forEach(rest -> player.getWorld().dropItemNaturally(player.getLocation(), rest));
         }
-        if (drops.isEmpty()) return;
-
-        MenuItem last = drops.getLast();
-        player.sendActionBar(last.getItem().displayName().append(
-                Component.text(" " + getAmount(player, last.getId()), NamedTextColor.GRAY, TextDecoration.BOLD)));
     }
 
     public void removeItems(Player player, List<MenuItem> costs) {

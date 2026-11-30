@@ -14,7 +14,7 @@ import org.charky.aurora.common.loot.MenuItem;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.common.util.DataKeys;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.features.armory.ArmoryManager;
 import org.charky.aurora.features.player.BackpackManager;
 import org.charky.aurora.features.metrics.MetricsManager;
@@ -76,15 +76,17 @@ public class MobDeathListener implements Listener {
 
         ItemStack weapon = killer.getInventory().getItemInMainHand();
         players.addKill(killer);
-        // A kill is worth the mob's health in XP, far more than a block
-        levels.addXp(killer, Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health())));
+        // A kill is worth the mob's health in XP, far more than a block, and as many Coins
+        long xp = Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health()));
+        levels.addXp(killer, xp);
+        players.addCoins(killer, xp);
         // Same roll as mining, with the sword's Luck
-        int luck = Enchants.level(weapon, "luck");
+        int luck = ItemStats.level(weapon, "luck");
         Essence.roll(killer, luck, players);
         scoreboard.updateBoard(killer);
 
         // Resources stack in the backpack, gear is unlocked in the Armory
-        int looting = Enchants.level(weapon, "looting");
+        int looting = ItemStats.level(weapon, "looting");
         int density = registry.getMob(mobId).density();
         if (looting < density) {
             killer.sendActionBar(Component.text("Requires Looting " + density, NamedTextColor.RED, TextDecoration.BOLD));
@@ -96,6 +98,8 @@ public class MobDeathListener implements Listener {
         }
 
         backpackManager.get(killer.getUniqueId()).collect(killer, mobDrops);
+        // What it gave, unless the Looting warning above is showing
+        if (looting >= density) players.showGain(killer, xp, xp, mobDrops);
         collections.add(killer, mobDrops);
         metrics.killed(killer, mobId, mobDrops, looting < density);
     }

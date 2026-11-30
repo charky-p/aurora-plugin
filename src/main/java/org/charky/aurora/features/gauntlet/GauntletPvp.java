@@ -24,7 +24,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.features.combat.BowListener;
@@ -223,7 +223,7 @@ public class GauntletPvp implements Listener {
             ItemStack weapon = attacker.getInventory().getItemInMainHand();
             GauntletData.Gear gear = data.gear().get(GauntletGear.gearId(weapon));
             share = gear == null ? GauntletPvpFormula.BARE_SHARE : gear.damage() / 100.0;
-            level = Enchants.level(weapon, "sharpness") / GauntletPvpFormula.STAT_PER_LEVEL;
+            level = ItemStats.level(weapon, "sharpness") / GauntletPvpFormula.STAT_PER_LEVEL;
             // A sweep is a splash of the swing that already landed, not a swing of its own
             quality = event.getCause() == EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK ? GauntletPvpFormula.SWEEP_SHARE
                     : swings.swing(attacker) * (event.isCritical() ? CombatFormulas.CRIT_MULTIPLIER : 1)
@@ -231,7 +231,7 @@ public class GauntletPvp implements Listener {
         }
         PotionEffect strength = attacker.getPotionEffect(PotionEffectType.STRENGTH);
         if (strength != null) quality *= 1 + STRENGTH_PER_LEVEL * (strength.getAmplifier() + 1);
-        double armour = Enchants.average(victim.getInventory().getArmorContents(), "protection") / GauntletPvpFormula.STAT_PER_LEVEL;
+        double armour = ItemStats.average(victim.getInventory().getArmorContents(), "protection") / GauntletPvpFormula.STAT_PER_LEVEL;
         double damage = GauntletPvpFormula.damage(data.setting("pvp_base_damage", 2), share, quality, level, armour,
                 data.setting("pvp_level_effect", 3) / 100);
         event.setDamage(damage);

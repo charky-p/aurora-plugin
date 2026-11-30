@@ -7,7 +7,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.charky.aurora.common.util.DataKeys;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 
 // Sustenance slowly restores hunger, one point every SECONDS_PER_POINT divided by
 // the average Sustenance on the armour. A full Sustenance 1 set feeds a point every
@@ -24,7 +24,7 @@ public class SustenanceTask extends BukkitRunnable {
     @Override
     public void run() {
         for (Player player : Bukkit.getOnlinePlayers()) {
-            double level = Enchants.average(player.getInventory().getArmorContents(), "sustenance");
+            double level = ItemStats.average(player.getInventory().getArmorContents(), "sustenance");
             if (level <= 0 || player.getFoodLevel() >= MAX_FOOD) continue;
 
             PersistentDataContainer pdc = player.getPersistentDataContainer();

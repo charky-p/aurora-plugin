@@ -2,8 +2,6 @@ package org.charky.aurora.core;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -53,7 +51,8 @@ public class DataRegistry {
     private final MenuActions actions = new MenuActions();
 
     private final Map<String, ItemStack> items = new HashMap<>(); // resources + gear
-    private final Map<String, EnchantData> enchants = new HashMap<>();
+    // In stats.csv order, the order items list them in
+    private final Map<String, StatData> stats = new LinkedHashMap<>();
     private final Map<String, BlockData> blocks = new HashMap<>();
     private final Map<String, MobData> mobs = new HashMap<>();
     private final Map<String, ItemStack> icons = new HashMap<>();
@@ -107,10 +106,10 @@ public class DataRegistry {
         actions.register(id, action);
     }
 
-    // Order matters: gear needs enchants, drops need items, menus need icons and items
+    // Order matters: gear needs stats, drops need items, menus need icons and items
     public void loadAll() {
         items.clear();
-        enchants.clear();
+        stats.clear();
         blocks.clear();
         mobs.clear();
         icons.clear();
@@ -132,7 +131,7 @@ public class DataRegistry {
         LootPoolBuilder loot = new LootPoolBuilder(plugin.getLogger(), items, this::isLootable, id -> !isResource(id));
 
         loadResources();
-        loadEnchants();
+        loadStats();
         loadGear("armor.yml");
         loadGear("weapons.yml");
         loadGear("other.yml");
@@ -155,7 +154,7 @@ public class DataRegistry {
     private void loadProgression() {
         ProgressionLoader.Progression progression = new ProgressionLoader(plugin.getLogger()).load(
                 yaml.load("realms.yml", RealmModel.class), yaml.load("tools.yml", ToolModel.class),
-                yaml.load("upgrades.yml", UpgradeModel.class), items, enchants::containsKey);
+                yaml.load("upgrades.yml", UpgradeModel.class), items, stats::containsKey);
         realms = progression.realms();
         toolTypes.putAll(progression.tools());
         upgradeZones.putAll(progression.zones());
@@ -200,10 +199,9 @@ public class DataRegistry {
         return id == null ? null : upgradeZones.get(id.toLowerCase());
     }
 
-    // "Fortune" as the enchant file shows it, the id for one that is not there
-    public String getEnchantDisplay(String id) {
-        EnchantData enchant = enchants.get(id.toLowerCase());
-        return enchant == null ? id : enchant.display();
+    // Null for an id that is not in stats.csv
+    public StatData getStat(String id) {
+        return id == null ? null : stats.get(id.toLowerCase());
     }
 
     public void registerAction(String name, BiConsumer<Player, String> action) {
@@ -223,31 +221,31 @@ public class DataRegistry {
         return new ArrayList<>(toolTypes.keySet());
     }
 
-    public boolean hasEnchant(String id) {
-        return enchants.containsKey(id.toLowerCase());
+    public boolean hasStat(String id) {
+        return stats.containsKey(id.toLowerCase());
     }
 
-    public List<String> getEnchantIds() {
-        return new ArrayList<>(enchants.keySet());
+    public List<String> getStatIds() {
+        return new ArrayList<>(stats.keySet());
     }
 
     // The item a tool is drawn as: the material its level stands for, and every
-    // enchant level written on it the way gear from the files has them, so mining
+    // stat written on it the way gear from the files has them, so mining
     // and combat read it like any other item. The realm may be null
-    public ItemStack createTool(ToolType tool, Map<String, Integer> stats, Realms.Realm realm) {
-        return createTool(tool, stats, realm, null);
+    public ItemStack createTool(ToolType tool, Map<String, Integer> levels, Realms.Realm realm) {
+        return createTool(tool, levels, realm, null);
     }
 
     // Drawn in the look's material when the player has bought it for this tool, the
     // best one owned otherwise. It digs at the best one's speed whatever it shows
-    public ItemStack createTool(ToolType tool, Map<String, Integer> stats, Realms.Realm realm, String look) {
-        return createTool(tool, stats, realm == null ? "overworld" : realm.id(), look);
+    public ItemStack createTool(ToolType tool, Map<String, Integer> levels, Realms.Realm realm, String look) {
+        return createTool(tool, levels, realm == null ? "overworld" : realm.id(), look);
     }
 
     // As above, the lore's last line naming the world these levels are for: a realm, or
     // the Gauntlet for the tools its starting kit hands out
-    public ItemStack createTool(ToolType tool, Map<String, Integer> stats, String world, String look) {
-        int owned = stats.getOrDefault(ToolLevels.MATERIAL, 0);
+    public ItemStack createTool(ToolType tool, Map<String, Integer> levels, String world, String look) {
+        int owned = levels.getOrDefault(ToolLevels.MATERIAL, 0);
         String best = ToolLevels.material(tool.materials(), owned);
         int lookLevel = look == null ? -1 : ToolLevels.materialLevel(tool.materials(), look);
         String material = lookLevel >= 0 && lookLevel <= owned ? tool.materials().get(lookLevel) : best;
@@ -263,12 +261,11 @@ public class DataRegistry {
         model.type = tool.kind();
         // The last line of the lore, the world these levels are for
         model.world = world;
-        model.enchants = new LinkedHashMap<>();
-        stats.forEach((stat, level) -> {
-            if (level > 0 && enchants.containsKey(stat)) model.enchants.put(stat, level);
+        levels.forEach((stat, level) -> {
+            if (level > 0 && stats.containsKey(stat)) model.stats.put(stat, level.doubleValue());
         });
 
-        ItemStack item = itemFactory.createGear(model, enchants);
+        ItemStack item = itemFactory.createGear(model, stats);
         if (!material.equals(best)) {
             Material speed = Material.matchMaterial(best + "_" + tool.item());
             if (speed != null) ItemFactory.setSpeed(item, speed);
@@ -321,14 +318,14 @@ public class DataRegistry {
         });
     }
 
-    private void loadEnchants() {
-        yaml.load("enchants.yml", EnchantModel.class).forEach((id, model) -> enchants.put(id, new EnchantData(model.display,
-                model.enchant == null ? null : Registry.ENCHANTMENT.get(NamespacedKey.minecraft(model.enchant.toLowerCase())))));
+    private void loadStats() {
+        yaml.load("stats.yml", StatModel.class).forEach((id, model) -> stats.put(id.toLowerCase(),
+                new StatData(id.toLowerCase(), model.name, model.symbol, model.colour, model.decimals)));
     }
 
     private void loadGear(String file) {
         yaml.load("gear/" + file, GearModel.class).forEach((id, model) -> {
-            putItem(id, itemFactory.createGear(model, enchants));
+            putItem(id, itemFactory.createGear(model, stats));
             if (model.region != null) itemRegions.put(id.toLowerCase(), model.region.toLowerCase());
         });
     }
@@ -428,9 +425,9 @@ public class DataRegistry {
         return gauntlet;
     }
 
-    // An Aurora gear item drawn from a model, with its enchants stored like any other
+    // An Aurora gear item drawn from a model, with its stats stored like any other
     public ItemStack createGear(GearModel model) {
-        return itemFactory.createGear(model, enchants);
+        return itemFactory.createGear(model, stats);
     }
 
     public List<String> getMobs() {

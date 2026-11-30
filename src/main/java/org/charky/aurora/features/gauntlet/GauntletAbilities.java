@@ -26,7 +26,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.features.combat.CombatFormulas;
 import org.charky.aurora.features.combat.CustomHealth;
@@ -149,7 +149,7 @@ final class GauntletAbilities implements Listener {
 
     // The weapon's own hit: 10 and its Sharpness (melee) or Power (ranged) bonus
     private static double hitOf(ItemStack weapon) {
-        int stat = Math.max(Enchants.level(weapon, "sharpness"), Enchants.level(weapon, "power"));
+        int stat = Math.max(ItemStats.level(weapon, "sharpness"), ItemStats.level(weapon, "power"));
         return CombatFormulas.BASE_DAMAGE + CombatFormulas.sharpnessBonus(stat);
     }
 

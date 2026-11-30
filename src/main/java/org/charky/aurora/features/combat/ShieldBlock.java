@@ -10,7 +10,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.features.spawner.MobData;
 
 import java.util.function.ToDoubleFunction;
@@ -48,7 +48,7 @@ public final class ShieldBlock {
     // through the shield
     public static boolean take(Player player, MobData mob, double unblocked) {
         ItemStack shield = player.getActiveItem();
-        int deflection = Enchants.level(shield, "deflection");
+        int deflection = ItemStats.level(shield, "deflection");
         double gap = CombatFormulas.deflectionGap(mob.attack(), deflection);
 
         if (CombatFormulas.breaksShield(gap)) {
@@ -74,7 +74,7 @@ public final class ShieldBlock {
     // Sharpness or Power of what is in their hand
     public static double deflected(Player player) {
         ItemStack weapon = player.getInventory().getItemInMainHand();
-        int stat = Math.max(Enchants.level(weapon, "sharpness"), Enchants.level(weapon, "power"));
+        int stat = Math.max(ItemStats.level(weapon, "sharpness"), ItemStats.level(weapon, "power"));
         return Math.round(share.applyAsDouble(player) * (CombatFormulas.BASE_DAMAGE + CombatFormulas.sharpnessBonus(stat)));
     }
 }

@@ -8,4 +8,6 @@ public class IconModel {
     public String material;
     public List<String> lore = new ArrayList<>();
     public boolean glow;
+    // What clicking it does ("to open"), shown as the last line: CLICK to open
+    public String action;
 }

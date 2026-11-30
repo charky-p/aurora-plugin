@@ -8,8 +8,8 @@
 #   type: "armor" (Options: armor, combat, mining)
 #   world: "overworld" (Options: "overworld")
 #   region: "origin_isles"
-#   enchants: (Optional)
-#     [enchant_id]: 1 (Default, e.g. sharpness: 5)
+#   stats: (Optional)
+#     [stat_id]: 1.0 (Default 1, e.g. sharpness: 5, see stats.csv)
 #   lore: (Optional)
 #     - "<gray>Example lore about gear"
 # ===========================================================
@@ -24,10 +24,10 @@ items:
     type: "combat"
     world: "overworld"
     region: "gormak_city"
-    enchants:
-      sharpness: 19
-      luck: 6
-      looting: 3
+    stats:
+      sharpness: 19.0
+      luck: 6.0
+      looting: 3.0
     lore:
       - "<gray>Notched from a thousand years of labour."
       - "<dark_gray>Dropped by Hollowed Serfs"
@@ -39,10 +39,10 @@ items:
     type: "combat"
     world: "overworld"
     region: "gormak_city"
-    enchants:
-      sharpness: 18
-      luck: 7
-      looting: 4
+    stats:
+      sharpness: 18.0
+      luck: 7.0
+      looting: 4.0
     lore:
       - "<gray>Rusted, but it still finds the gaps."
       - "<dark_gray>Dropped by Scavenger Husks"
@@ -54,11 +54,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "gormak_dunes"
-    enchants:
-      sharpness: 21
-      luck: 7
-      looting: 4
-      bloodlust: 1
+    stats:
+      sharpness: 21.0
+      luck: 7.0
+      looting: 4.0
+      bloodlust: 1.0
     lore:
       - "<gray>Light enough to run with."
       - "<dark_gray>Dropped by Dune Scouts"
@@ -70,11 +70,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "gormak_dunes"
-    enchants:
-      sharpness: 22
-      luck: 6
-      looting: 5
-      bloodlust: 1
+    stats:
+      sharpness: 22.0
+      luck: 6.0
+      looting: 5.0
+      bloodlust: 1.0
     lore:
       - "<gray>It was never a blade. It was a tooth."
       - "<dark_gray>Dropped by Sand Stalkers"
@@ -86,11 +86,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      sharpness: 23
-      luck: 8
-      looting: 5
-      bloodlust: 1
+    stats:
+      sharpness: 23.0
+      luck: 8.0
+      looting: 5.0
+      bloodlust: 1.0
     lore:
       - "<gray>The hooked blade of the beetle-priests."
       - "<dark_gray>Dropped by Scarab Zealots"
@@ -102,11 +102,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "khorvath_canyons"
-    enchants:
-      sharpness: 24
-      luck: 7
-      looting: 5
-      bloodlust: 1
+    stats:
+      sharpness: 24.0
+      luck: 7.0
+      looting: 5.0
+      bloodlust: 1.0
     lore:
       - "<gray>A spear for a line that never broke."
       - "<dark_gray>Dropped by Hollowed Legionnaires"
@@ -118,11 +118,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "gormak_temple"
-    enchants:
-      sharpness: 25
-      luck: 9
-      looting: 6
-      bloodlust: 1
+    stats:
+      sharpness: 25.0
+      luck: 9.0
+      looting: 6.0
+      bloodlust: 1.0
     lore:
       - "<gray>Still standing its post."
       - "<dark_gray>Dropped by Tomb Guards"
@@ -134,10 +134,10 @@ items:
     type: "combat"
     world: "overworld"
     region: "gormak_temple"
-    enchants:
-      sharpness: 25
-      luck: 10
-      looting: 6
+    stats:
+      sharpness: 25.0
+      luck: 10.0
+      looting: 6.0
     lore:
       - "<gray>Arrows that remember their target."
       - "<dark_gray>Dropped by Vizier Mages"
@@ -149,11 +149,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      sharpness: 27
-      luck: 10
-      looting: 7
-      bloodlust: 1
+    stats:
+      sharpness: 27.0
+      luck: 10.0
+      looting: 7.0
+      bloodlust: 1.0
     lore:
       - "<gray>Forged for the ones who never left."
       - "<dark_gray>Dropped by Royal Myrmidons"
@@ -165,11 +165,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "khorvath_catacombs"
-    enchants:
-      sharpness: 27
-      luck: 10
-      looting: 8
-      bloodlust: 1
+    stats:
+      sharpness: 27.0
+      luck: 10.0
+      looting: 8.0
+      bloodlust: 1.0
     lore:
       - "<gray>It ruled before it killed."
       - "<dark_gray>Dropped by Pharaohs"
@@ -181,11 +181,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "gormak_tomb"
-    enchants:
-      sharpness: 29
-      luck: 12
-      looting: 9
-      bloodlust: 2
+    stats:
+      sharpness: 29.0
+      luck: 12.0
+      looting: 9.0
+      bloodlust: 2.0
     lore:
       - "<gray>The only thing that outlasted him."
       - "<dark_gray>Dropped by Gormak the Eternal"
@@ -207,11 +207,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "gormak"
-    enchants:
-      sharpness: 26
-      luck: 15
-      looting: 8
-      bloodlust: 1
+    stats:
+      sharpness: 26.0
+      luck: 15.0
+      looting: 8.0
+      bloodlust: 1.0
     lore:
       - "<gray>You are not certain you are holding it."
       - "<dark_gray>Dropped by the Mirage"
@@ -223,11 +223,11 @@ items:
     type: "combat"
     world: "overworld"
     region: "skyisles_harbour"
-    enchants:
-      sharpness: 74
-      luck: 12
-      looting: 44
-      bloodlust: 6
+    stats:
+      sharpness: 74.0
+      luck: 12.0
+      looting: 44.0
+      bloodlust: 6.0
     lore:
       - "<gray>Forged in the eye of a sky storm."
       - "<dark_gray>Dropped by Pirate Captains"

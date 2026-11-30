@@ -11,21 +11,28 @@ public class PlayerData {
     private int kills;
     private int mined;
     private int essence;
+    // The everyday currency, from every block and kill
+    private long coins;
     // Seconds online, what the playtime ranks are earned with
     private long playtime;
     private boolean dirty = false;
 
     public PlayerData(String rank, int level, int kills, int mined, int essence) {
-        this(rank, level, 0, kills, mined, essence, 0);
+        this(rank, level, 0, kills, mined, essence, 0, 0);
     }
 
     public PlayerData(String rank, int level, long xp, int kills, int mined, int essence, long playtime) {
+        this(rank, level, xp, kills, mined, essence, 0, playtime);
+    }
+
+    public PlayerData(String rank, int level, long xp, int kills, int mined, int essence, long coins, long playtime) {
         this.rank = rank;
         this.level = level;
         this.xp = xp;
         this.kills = kills;
         this.mined = mined;
         this.essence = essence;
+        this.coins = coins;
         this.playtime = playtime;
     }
 
@@ -51,6 +58,10 @@ public class PlayerData {
 
     public synchronized int getEssence() {
         return this.essence;
+    }
+
+    public synchronized long getCoins() {
+        return this.coins;
     }
 
     public synchronized long getPlaytime() {
@@ -92,6 +103,25 @@ public class PlayerData {
         this.essence -= price;
         this.dirty = true;
         return true;
+    }
+
+    public synchronized void addCoins(long coins) {
+        this.coins += coins;
+        this.dirty = true;
+    }
+
+    // False, and nothing taken, when there is not enough
+    public synchronized boolean spendCoins(long price) {
+        if (price < 0 || this.coins < price) return false;
+
+        this.coins -= price;
+        this.dirty = true;
+        return true;
+    }
+
+    public synchronized void setCoins(long coins) {
+        this.coins = coins;
+        this.dirty = true;
     }
 
     public synchronized void addPlaytime(long seconds) {

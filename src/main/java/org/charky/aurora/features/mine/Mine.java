@@ -38,6 +38,10 @@ public class Mine {
         this.blocks = blocks;
     }
 
+    public List<MineBlock> getBlocks() {
+        return blocks;
+    }
+
     public void setThreshold(double threshold) {
         data.setThreshold(threshold);
     }

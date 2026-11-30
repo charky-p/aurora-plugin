@@ -469,8 +469,10 @@ public final class Cosmetics {
     }
 
     private static void join(String name, String display, Source source, long essence, String message) {
+        // The one everyone starts with has the plain green +, like a first join
+        String line = source == Source.DEFAULT ? "<dark_gray>[<green>+<dark_gray>] <reset>" + message : joinLine(display, message);
         add("join_" + name, Type.JOIN_MESSAGE, display, Material.OAK_SIGN, source, essence,
-                source == Source.GRANT ? DONOR_NOTE : null, joinLine(display, message), null);
+                source == Source.GRANT ? DONOR_NOTE : null, line, null);
     }
 
     // Every join message starts "[+]", the + in the cosmetic's own colour: its display's

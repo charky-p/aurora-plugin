@@ -16,7 +16,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
 import org.bukkit.inventory.ItemStack;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.common.util.MiningTool;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.features.build.BuildManager;
@@ -85,7 +85,7 @@ public class MineListener implements Listener {
         ItemStack pick = player.getInventory().getItemInMainHand();
         processBlock(player, pick, event.getBlock());
 
-        int blast = Enchants.level(pick, "blast");
+        int blast = ItemStats.level(pick, "blast");
         if (blast > 0) {
             for (Block target : blastArea(player, event.getBlock(), blast)) {
                 if (target.getType() != Material.BEDROCK && target.getType() != Material.AIR) {
@@ -139,7 +139,7 @@ public class MineListener implements Listener {
             return;
         }
         // Fortune, Luck and the rest come from the held tool
-        int fortune = Enchants.level(pick, "fortune");
+        int fortune = ItemStats.level(pick, "fortune");
         if (fortune < density) {
             metrics.gatedBlock(player, dropId);
             player.sendActionBar(Component.text("Requires Fortune " + density, NamedTextColor.RED, TextDecoration.BOLD));
@@ -155,7 +155,7 @@ public class MineListener implements Listener {
         backpackManager.get(player.getUniqueId()).collect(player, blockDrops);
         tutorial.mined(player, blockDrops);
 
-        Essence.roll(player, Enchants.level(pick, "luck"), players);
+        Essence.roll(player, ItemStats.level(pick, "luck"), players);
 
         // Only break if it is a block with a drop. Counted towards the reset only
         // once broken, or swinging at a block you can't mine would reset the mine
@@ -163,9 +163,13 @@ public class MineListener implements Listener {
 
         players.addMined(player);
         metrics.mined(player, dropId, blockDrops);
-        // XP follows what the block gave, so Fortune and a rich block are worth more
+        // XP follows what the block gave, so Fortune and a rich block are worth more.
+        // Coins pay the same as XP for now, the balance step gives them their own numbers
         long gathered = blockDrops.stream().mapToLong(MenuItem::getAmount).sum();
-        levels.addXp(player, gathered * registry.getBlockXp(dropId));
+        long xp = gathered * registry.getBlockXp(dropId);
+        levels.addXp(player, xp);
+        players.addCoins(player, xp);
+        players.showGain(player, xp, xp, blockDrops);
         collections.add(player, blockDrops);
         block.setType(Material.AIR, false);
         manager.handleBlockBreak(block.getLocation());

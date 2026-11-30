@@ -29,7 +29,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.charky.aurora.common.util.DataKeys;
-import org.charky.aurora.common.util.Enchants;
+import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.spawner.MobData;
@@ -183,7 +183,7 @@ public class CombatListener implements Listener {
         Player killer = victim.getKiller();
         if (killer == null || !CustomHealth.isTracked(victim)) return;
 
-        if (Enchants.level(killer.getInventory().getItemInMainHand(), "bloodlust") > 0) Bloodlust.addStack(killer);
+        if (ItemStats.level(killer.getInventory().getItemInMainHand(), "bloodlust") > 0) Bloodlust.addStack(killer);
     }
 
     // Swing timings are per player, drop them when the player leaves

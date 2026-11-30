@@ -32,6 +32,9 @@ PAPER_JAR="versions/26.3/paper-26.3-248.jar"
 CONSOLE="$SERVER/console.in"
 OUTPUT="$SERVER/console.out"
 PIDFILE="$SERVER/server.pid"
+# The port in server.properties, so a second copy (the rework's, on 25566) runs beside this one
+PORT="$(grep -m1 '^server-port=' "$SERVER/server.properties" 2>/dev/null | cut -d= -f2 | tr -d '\r')"
+PORT="${PORT:-25565}"
 
 running() {
     [[ -f "$PIDFILE" ]] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null
@@ -39,7 +42,7 @@ running() {
 
 # Catches a server this script did not start, e.g. one from start.bat or IntelliJ
 port_in_use() {
-    netstat -ano | grep -qE ":25565 .*LISTENING"
+    netstat -ano | grep -qE ":$PORT .*LISTENING"
 }
 
 build() {
@@ -53,7 +56,7 @@ build() {
 
 start() {
     if running; then echo "Already running"; return; fi
-    if port_in_use; then echo "Port 25565 is taken by a server this script did not start"; exit 1; fi
+    if port_in_use; then echo "Port $PORT is taken by a server this script did not start"; exit 1; fi
 
     : > "$CONSOLE"
     : > "$OUTPUT"

@@ -1,4 +1,4 @@
-id,display,material,tier,type,world,region,enchants,lore
+id,display,material,tier,type,world,region,stats,lore
 serf_cleaver,<gray><b>Serf Cleaver,GOLDEN_SWORD,5,combat,overworld,gormak_city,sharpness:19|luck:6|looting:3,<gray>Notched from a thousand years of labour.|<dark_gray>Dropped by Hollowed Serfs
 scavenger_shiv,<gray><b>Scavenger Shiv,GOLDEN_SWORD,5,combat,overworld,gormak_city,sharpness:18|luck:7|looting:4,"<gray>Rusted, but it still finds the gaps.|<dark_gray>Dropped by Scavenger Husks"
 scout_blade,<yellow><b>Dune Scout Blade,GOLDEN_SWORD,5,combat,overworld,gormak_dunes,sharpness:21|luck:7|looting:4|bloodlust:1,<gray>Light enough to run with.|<dark_gray>Dropped by Dune Scouts

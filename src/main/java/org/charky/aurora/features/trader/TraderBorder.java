@@ -7,7 +7,10 @@ import org.bukkit.inventory.ItemStack;
 public class TraderBorder implements TraderNode {
     @Override
     public ItemStack getDisplayItem(Player player) {
-        return new ItemStack(Material.RED_STAINED_GLASS_PANE);
+        // The same border as every menu, with no tooltip
+        ItemStack glass = new ItemStack(Material.BLACK_STAINED_GLASS_PANE);
+        glass.editMeta(meta -> meta.setHideTooltip(true));
+        return glass;
     }
 
     @Override

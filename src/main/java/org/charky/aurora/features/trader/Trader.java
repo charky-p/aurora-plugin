@@ -2,13 +2,19 @@ package org.charky.aurora.features.trader;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Villager;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.TextDisplay;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.util.Transformation;
 import org.charky.aurora.common.util.DataKeys;
+import org.charky.aurora.common.util.TextUtils;
+import org.joml.AxisAngle4f;
+import org.joml.Vector3f;
 
 import java.util.function.Consumer;
 
@@ -41,13 +47,14 @@ public class Trader {
     }
 
     // Never saved with the chunk, the traders table is what keeps them, so a trader
-    // is respawned at its spot instead of being lost or duplicated
+    // is respawned at its spot instead of being lost or duplicated. Its name is a text
+    // riding on its head, two lines: the shop's name, then CLICK in bold yellow
     public Entity spawn(Location location, int spotId) {
         if (location.getWorld() == null) return null;
 
-        return location.getWorld().spawn(location, this.type.getEntityClass(), entity -> {
+        Entity trader = location.getWorld().spawn(location, this.type.getEntityClass(), entity -> {
             entity.customName(displayName);
-            entity.setCustomNameVisible(true);
+            entity.setCustomNameVisible(false);
 
             entity.setInvulnerable(true);
             entity.setPersistent(false);
@@ -76,5 +83,17 @@ public class Trader {
                     spotId
             );
         });
+        TextDisplay label = location.getWorld().spawn(location, TextDisplay.class, text -> {
+            text.text(Component.empty().append(displayName).appendNewline().append(CLICK));
+            text.setBillboard(Display.Billboard.CENTER);
+            text.setShadowed(true);
+            text.setPersistent(false);
+            // A little above the head, where a name tag would be
+            text.setTransformation(new Transformation(new Vector3f(0, 0.25f, 0), new AxisAngle4f(), new Vector3f(1, 1, 1), new AxisAngle4f()));
+        });
+        trader.addPassenger(label);
+        return trader;
     }
+
+    private static final Component CLICK = TextUtils.parse("<action><b>CLICK");
 }

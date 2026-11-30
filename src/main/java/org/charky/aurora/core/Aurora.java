@@ -61,6 +61,7 @@ import org.charky.aurora.features.movement.DashListener;
 import org.charky.aurora.features.movement.DoubleJumpListener;
 import org.charky.aurora.features.movement.GrappleListener;
 import org.charky.aurora.features.movement.MountManager;
+import org.charky.aurora.features.mine.MineHolograms;
 import org.charky.aurora.features.mine.MineManager;
 import org.charky.aurora.features.player.BackpackCommand;
 import org.charky.aurora.features.player.BackpackItemListener;
@@ -151,6 +152,7 @@ public class Aurora extends JavaPlugin {
     private Database db;
     private SpawnStore spawnStore;
     private MineManager mineManager;
+    private MineHolograms mineHolograms;
     private PlayerManager players;
     private ScoreboardManager scoreboard;
     private SpawnerManager spawnerManager;
@@ -218,6 +220,8 @@ public class Aurora extends JavaPlugin {
         command("tips", Tips.start(this, perkManager));
         LeftoverMobListener.sweepLoaded();
         traderManager.startRespawning();
+        mineHolograms = new MineHolograms(this, mineManager, registry);
+        mineHolograms.start();
 
         getLogger().info("AuroraMines has been enabled!");
     }
@@ -734,6 +738,7 @@ public class Aurora extends JavaPlugin {
         }
 
         getLogger().info("Purged " + count + " mobs before shutdown.");
+        if (mineHolograms != null) mineHolograms.stop();
         if (mineManager != null) mineManager.shutdown();
         if (players != null) players.shutdown();
         if (bossManager != null) bossManager.shutdown();

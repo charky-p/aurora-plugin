@@ -14,8 +14,8 @@ import java.util.logging.Level;
 // The playerData table behind the scoreboard
 public class PlayerStore {
     private static final String UPSERT_PLAYER = """
-            INSERT INTO playerData (uuid, rank, level, kills, mined, essence, xp, playtime)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO playerData (uuid, rank, level, kills, mined, essence, xp, playtime, coins)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(uuid) DO UPDATE SET
                 rank = excluded.rank,
                 level = excluded.level,
@@ -23,7 +23,8 @@ public class PlayerStore {
                 mined = excluded.mined,
                 essence = excluded.essence,
                 xp = excluded.xp,
-                playtime = excluded.playtime;
+                playtime = excluded.playtime,
+                coins = excluded.coins;
             """;
 
     // Every main loadout (slot 1), under its player's own id: the one in play, or the one
@@ -112,6 +113,7 @@ public class PlayerStore {
                         rs.getInt("kills"),
                         rs.getInt("mined"),
                         rs.getInt("essence"),
+                        rs.getLong("coins"),
                         rs.getLong("playtime"))));
 
         return found.isEmpty() ? new PlayerData("MEMBER", 0, 0, 0, 0) : found.getFirst();
@@ -126,5 +128,6 @@ public class PlayerStore {
         pst.setInt(6, data.getEssence());
         pst.setLong(7, data.getXp());
         pst.setLong(8, data.getPlaytime());
+        pst.setLong(9, data.getCoins());
     }
 }

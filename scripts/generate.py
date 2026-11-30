@@ -1249,7 +1249,7 @@ GAUNTLET_HEADER = """# =========================================================
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
 # pvp_package: what a PvP zone care package can hold [{tier, item, min, max, chance (percent)}]; item is
-#              care loot, or gear:<id> for gauntlet gear made at the zone's best level
+#              care loot, or gear:<id>@<level or low-high> for gauntlet gear at that level
 # pvp_package_tiers: how good a PvP zone care package is [{tier, name, weight (how often it lands),
 #                    colour (#RRGGBB, of the particles around its chest)}]
 # pvp_streaks: what a kill streak in the PvP zone hands out [{streak, reward: item:<ITEM>:<amount> or
@@ -1574,7 +1574,7 @@ def gauntlet_text(mobs, cosmetics):
     for row in _gauntlet_rows("pvp_package.csv") or []:
         if row["tier"] not in tier_ids:
             errors.append(f"gauntlet pvp package '{row['item']}': unknown tier '{row['tier']}'")
-        if row["item"].startswith("gear:") and row["item"][5:] not in gear:
+        if row["item"].startswith("gear:") and row["item"][5:].split("@")[0] not in gear:
             errors.append(f"gauntlet pvp package: unknown gear '{row['item']}'")
         pvp_package.append(OrderedDict(tier=row["tier"], item=row["item"], min=int(row["min"]), max=int(row["max"]),
                                        chance=float(row["chance"])))

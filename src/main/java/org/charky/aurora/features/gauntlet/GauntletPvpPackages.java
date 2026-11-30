@@ -28,8 +28,8 @@ import java.util.concurrent.ThreadLocalRandom;
 // not, a chest lands at one of its spots (/aurora gauntlet pvppackage). Its tier is rolled by
 // weight (pvp_package_tiers.csv), from a supply drop to the rare Sky Package (the zone's
 // only elytra) and the legendary one with a mace, then filled with that tier's loot
-// (pvp_package.csv): gear, food and supplies. All gear in it is made at one level,
-// pvp_package_gear_level (midgame), whoever finds it. While it lies, a beam and a turning ring of its tier's colour mark
+// (pvp_package.csv): gear, food and supplies. Gear is gear:<id>@<level> or
+// @<low>-<high> for a level picked between them, pvp_package_gear_level without one. While it lies, a beam and a turning ring of its tier's colour mark
 // it. They stack up, one to a spot, until every spot has one; each goes once emptied,
 // or after pvp_package_seconds.
 // What is in it is PvP loot like the rest, gone when whoever took it dies or leaves the zone
@@ -112,18 +112,31 @@ final class GauntletPvpPackages implements Listener {
         return null;
     }
 
-    // Care loot as it is named, or gear:<id> made as gauntlet gear
+    // Care loot as it is named, or gear:<id>[@level or @low-high] made as gauntlet gear
     private ItemStack item(String id, int amount) {
         if (!id.startsWith("gear:")) {
             ItemStack item = GauntletCarePackage.lootItem(id, amount);
             if (item != null && item.getType() == Material.ELYTRA) item.editMeta(meta -> meta.setUnbreakable(true));
             return item;
         }
-        GauntletData.Gear gear = data().gear().get(id.substring("gear:".length()));
+        String[] parts = id.substring("gear:".length()).split("@", 2);
+        GauntletData.Gear gear = data().gear().get(parts[0]);
         if (gear == null) return null;
         GauntletData.GearLevel level = null;
-        for (int l = (int) data().setting("pvp_package_gear_level", 25); l >= 0 && level == null; l--) level = data().level(l);
+        for (int l = gearLevel(parts.length == 2 ? parts[1] : ""); l >= 0 && level == null; l--) level = data().level(l);
         return level == null ? null : GauntletGear.build(manager.registry(), gear, level);
+    }
+
+    // "15" or "10-20" (a level between them), pvp_package_gear_level for anything else
+    private int gearLevel(String range) {
+        String[] ends = range.split("-", 2);
+        try {
+            int low = Integer.parseInt(ends[0].trim());
+            int high = ends.length == 2 ? Integer.parseInt(ends[1].trim()) : low;
+            return ThreadLocalRandom.current().nextInt(Math.min(low, high), Math.max(low, high) + 1);
+        } catch (NumberFormatException e) {
+            return (int) data().setting("pvp_package_gear_level", 25);
+        }
     }
 
     private void land(Location at, PackageTier tier) {

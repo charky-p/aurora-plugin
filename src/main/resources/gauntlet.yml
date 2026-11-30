@@ -51,7 +51,7 @@
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
 # pvp_package: what a PvP zone care package can hold [{tier, item, min, max, chance (percent)}]; item is
-#              care loot, or gear:<id> for gauntlet gear made at the zone's best level
+#              care loot, or gear:<id>@<level or low-high> for gauntlet gear at that level
 # pvp_package_tiers: how good a PvP zone care package is [{tier, name, weight (how often it lands),
 #                    colour (#RRGGBB, of the particles around its chest)}]
 # pvp_streaks: what a kill streak in the PvP zone hands out [{streak, reward: item:<ITEM>:<amount> or
@@ -3955,7 +3955,7 @@ settings:
   infusion_weapon: 1.0
   infusion_armor: 0.5
   grapple_cooldown: 30.0
-  pvp_package_gear_level: 25.0
+  pvp_package_gear_level: 15.0
   pvp_package_minutes: 1.0
   pvp_package_seconds: 600.0
   pvp_block_seconds: 90.0
@@ -4446,17 +4446,32 @@ pvp_package:
     max: 8
     chance: 100.0
   - tier: supply
-    item: gear:sword
+    item: gear:sword@3-12
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: supply
+    item: gear:helmet@3-12
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: supply
+    item: gear:boots@3-12
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: supply
+    item: gear:chestplate@3-12
     min: 1
     max: 1
     chance: 15.0
   - tier: supply
-    item: gear:helmet
+    item: gear:leggings@3-12
     min: 1
     max: 1
     chance: 15.0
   - tier: supply
-    item: gear:boots
+    item: gear:axe@3-12
     min: 1
     max: 1
     chance: 15.0
@@ -4506,30 +4521,45 @@ pvp_package:
     max: 8
     chance: 50.0
   - tier: rare
-    item: gear:chestplate
+    item: gear:chestplate@8-18
     min: 1
     max: 1
     chance: 25.0
   - tier: rare
-    item: gear:leggings
+    item: gear:leggings@8-18
     min: 1
     max: 1
     chance: 25.0
   - tier: rare
-    item: gear:bow
+    item: gear:bow@8-18
     min: 1
     max: 1
     chance: 25.0
   - tier: rare
-    item: gear:axe
+    item: gear:axe@8-18
     min: 1
     max: 1
     chance: 25.0
   - tier: rare
-    item: gear:shield
+    item: gear:shield@8-18
     min: 1
     max: 1
     chance: 20.0
+  - tier: rare
+    item: gear:sword@8-18
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: rare
+    item: gear:helmet@8-18
+    min: 1
+    max: 1
+    chance: 25.0
+  - tier: rare
+    item: gear:boots@8-18
+    min: 1
+    max: 1
+    chance: 25.0
   - tier: epic
     item: GOLDEN_APPLE
     min: 2
@@ -4566,30 +4596,45 @@ pvp_package:
     max: 16
     chance: 100.0
   - tier: epic
-    item: gear:chestplate
+    item: gear:chestplate@15-25
     min: 1
     max: 1
     chance: 40.0
   - tier: epic
-    item: gear:leggings
+    item: gear:leggings@15-25
     min: 1
     max: 1
     chance: 40.0
   - tier: epic
-    item: gear:crossbow
+    item: gear:crossbow@15-25
     min: 1
     max: 1
     chance: 40.0
   - tier: epic
-    item: gear:spear
+    item: gear:spear@15-25
     min: 1
     max: 1
     chance: 40.0
   - tier: epic
-    item: gear:trident
+    item: gear:trident@15-25
     min: 1
     max: 1
     chance: 25.0
+  - tier: epic
+    item: gear:helmet@15-25
+    min: 1
+    max: 1
+    chance: 40.0
+  - tier: epic
+    item: gear:boots@15-25
+    min: 1
+    max: 1
+    chance: 40.0
+  - tier: epic
+    item: gear:sword@15-25
+    min: 1
+    max: 1
+    chance: 30.0
   - tier: sky
     item: ELYTRA
     min: 1
@@ -4616,12 +4661,12 @@ pvp_package:
     max: 12
     chance: 100.0
   - tier: sky
-    item: gear:bow
+    item: gear:bow@15-25
     min: 1
     max: 1
     chance: 50.0
   - tier: legendary
-    item: gear:mace
+    item: gear:mace@25
     min: 1
     max: 1
     chance: 100.0
@@ -4651,7 +4696,7 @@ pvp_package:
     max: 16
     chance: 100.0
   - tier: legendary
-    item: gear:trident
+    item: gear:trident@20-30
     min: 1
     max: 1
     chance: 50.0

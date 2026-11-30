@@ -106,6 +106,14 @@ public class SpawnerManager {
         return spawned;
     }
 
+    // What a mob that jumped out of a mined block is tagged with, see MiningMobs
+    public static final String MINING = "mining";
+
+    // A mob from a mined block: no spawner counts it, its kill pays like any other
+    public LivingEntity spawnMiningMob(String mob, Location spawnLocation) {
+        return spawn(mob, spawnLocation, MINING);
+    }
+
     // A gauntlet mob, set up like a spawner's but no spawner counts it or pays for its kill
     public LivingEntity spawnGauntletMob(String mob, Location spawnLocation) {
         return spawn(mob, spawnLocation, GAUNTLET);

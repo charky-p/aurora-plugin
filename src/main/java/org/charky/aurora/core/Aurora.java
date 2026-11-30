@@ -62,6 +62,7 @@ import org.charky.aurora.features.movement.DoubleJumpListener;
 import org.charky.aurora.features.movement.GrappleListener;
 import org.charky.aurora.features.movement.MountManager;
 import org.charky.aurora.features.mine.MineHolograms;
+import org.charky.aurora.features.mine.MiningMobs;
 import org.charky.aurora.features.mine.MineManager;
 import org.charky.aurora.features.player.BackpackCommand;
 import org.charky.aurora.features.player.BackpackItemListener;
@@ -158,6 +159,7 @@ public class Aurora extends JavaPlugin {
     private SpawnStore spawnStore;
     private MineManager mineManager;
     private MineHolograms mineHolograms;
+    private MiningMobs miningMobs;
     private PlayerManager players;
     private ScoreboardManager scoreboard;
     private SpawnerManager spawnerManager;
@@ -335,6 +337,7 @@ public class Aurora extends JavaPlugin {
     private void createWorldSystems() {
         this.mineManager = new MineManager(this, new MineStore(db));
         this.spawnerManager = new SpawnerManager(this, new SpawnerStore(db, registry));
+        this.miningMobs = new MiningMobs(this, registry, spawnerManager);
         this.bossManager = new BossManager(this);
         this.traderManager = new TraderManager(this, new TraderStore(db));
         this.wandManager = new WandManager();
@@ -577,6 +580,10 @@ public class Aurora extends JavaPlugin {
             return;
         }
         command.setExecutor(executor);
+    }
+
+    public MiningMobs getMiningMobs() {
+        return miningMobs;
     }
 
     public SpawnerManager getSpawnerManager() {

@@ -15,6 +15,8 @@ import org.charky.aurora.core.Aurora;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.common.util.DataKeys;
 import org.charky.aurora.common.util.ItemStats;
+import org.charky.aurora.common.util.TextUtils;
+import org.charky.aurora.features.mine.MiningMobs;
 import org.charky.aurora.features.armory.ArmoryManager;
 import org.charky.aurora.features.player.BackpackManager;
 import org.charky.aurora.features.metrics.MetricsManager;
@@ -92,10 +94,15 @@ public class MobDeathListener implements Listener {
             killer.sendActionBar(Component.text("Requires Looting " + density, NamedTextColor.RED, TextDecoration.BOLD));
         }
         List<MenuItem> mobDrops = new ArrayList<>();
-        for (MenuItem drop : registry.getMobDrops(mobId, looting, luck)) {
-            if (registry.isResource(drop.getId())) mobDrops.add(drop);
-            else armoryManager.handleDrop(killer, drop.getId());
+        // One out of a mined block drops its loot a few times over
+        boolean mining = SpawnerManager.MINING.equals(spawnerName);
+        for (int roll = 0; roll < (mining ? MiningMobs.BONUS_ROLLS : 1); roll++) {
+            for (MenuItem drop : registry.getMobDrops(mobId, looting, luck)) {
+                if (registry.isResource(drop.getId())) mobDrops.add(drop);
+                else armoryManager.handleDrop(killer, drop.getId());
+            }
         }
+        if (mining && !mobDrops.isEmpty()) killer.sendMessage(TextUtils.parse("<action><b>BONUS LOOT!</b> <gray>x" + MiningMobs.BONUS_ROLLS + " drops"));
 
         backpackManager.get(killer.getUniqueId()).collect(killer, mobDrops);
         // What it gave, unless the Looting warning above is showing

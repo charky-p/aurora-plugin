@@ -51,12 +51,14 @@ public class MineListener implements Listener {
     private static final int CRIT_MULTIPLIER = 2;
 
     private final TutorialManager tutorial;
+    private final MiningMobs miningMobs;
     private final BuildManager build;
 
     public MineListener(Aurora plugin) {
         this.manager = plugin.getMineManager();
         this.players = plugin.getPlayerManager();
         this.tutorial = plugin.getTutorialManager();
+        this.miningMobs = plugin.getMiningMobs();
         this.scoreboard = plugin.getScoreboardManager();
         this.registry = plugin.getRegistry();
         this.backpackManager = plugin.getBackpackManager();
@@ -173,6 +175,7 @@ public class MineListener implements Listener {
         collections.add(player, blockDrops);
         block.setType(Material.AIR, false);
         manager.handleBlockBreak(block.getLocation());
+        miningMobs.rolled(player, dropId, block, ItemStats.level(pick, "luck"));
     }
 
     // Does this tool's own rules cover the block. Read from the registry's copy of

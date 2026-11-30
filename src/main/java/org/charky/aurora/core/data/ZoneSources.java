@@ -26,6 +26,13 @@ public class ZoneSources {
         return blockId == null ? List.of() : blocks.getOrDefault(blockId.toLowerCase(), List.of());
     }
 
+    // Every mob of a zone, empty for a zone with none
+    public List<String> mobsOfZone(String zone) {
+        if (zone == null) return List.of();
+        return mobs.entrySet().stream().filter(entry -> entry.getValue().contains(zone.toLowerCase()))
+                .map(Map.Entry::getKey).sorted().toList();
+    }
+
     // Empty for a mob no zone has, a gauntlet mob or a boss summoned with a key
     public List<String> zonesOfMob(String mobId) {
         return mobId == null ? List.of() : mobs.getOrDefault(mobId.toLowerCase(), List.of());

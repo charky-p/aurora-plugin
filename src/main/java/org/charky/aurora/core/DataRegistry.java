@@ -194,13 +194,16 @@ public class DataRegistry {
         return new ArrayList<>(upgradeZones.keySet());
     }
 
-    // The number of a zone's mine, MINE #3: its place among the zones with a mine, in
-    // zones.csv order (the same numbers traders.csv names the shops by). 0 for a zone
-    // with no mine
+    // The number of a zone's mine, ZONE #3: its place among the zones with a mine in the
+    // same prestige line (so Overworld isn't offset by Duneworld), in zones.csv order.
+    // 0 for a zone with no mine
     public int getMineNumber(String zoneId) {
+        if (zoneId == null) return 0;
+        int targetPrestige = regions.prestigeFor(zoneId);
         int number = 0;
         for (String id : upgradeZones.keySet()) {
             if (!zoneSources.hasMine(id)) continue;
+            if (regions.prestigeFor(id) != targetPrestige) continue;
             number++;
             if (id.equalsIgnoreCase(zoneId)) return number;
         }
@@ -426,7 +429,7 @@ public class DataRegistry {
         return block == null ? 0 : block.xp();
     }
 
-    public List<MenuItem> getBlockDrops(String id, int fortune) {
+    public List<MenuItem> getBlockDrops(String id, double fortune) {
         BlockData block = blocks.get(id);
         if (block == null) return new ArrayList<>();
 

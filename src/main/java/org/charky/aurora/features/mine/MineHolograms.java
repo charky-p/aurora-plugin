@@ -28,9 +28,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-// Over every mine, above the middle of its top: "MINE #3" in big gold letters, and the
+// Over every mine, above the middle of its top: "ZONE #3" in big gold letters, and the
 // mine's main block turning below. A mine has its zone's number (DataRegistry
-// .getMineNumber), the order players reach them, so #1 is the first mine of the game. Like the traders, the displays are never saved with the chunk: a
+// .getMineNumber), the order players reach them in that world, so #1 is the first mine. Like the traders, the displays are never saved with the chunk: a
 // check every few seconds puts back any that are missing, and moves any whose mine moved
 public class MineHolograms {
     private static final long CHECK_TICKS = 100L;
@@ -112,7 +112,7 @@ public class MineHolograms {
             text.setPersistent(false);
             text.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
             // Bright gold on a black shadow stands out against the sky
-            text.text(TextUtils.parse("<#FFD23F><b>MINE #" + number).shadowColor(ShadowColor.shadowColor(0, 0, 0, 255)));
+            text.text(TextUtils.parse("<#FFD23F><b>ZONE #" + number).shadowColor(ShadowColor.shadowColor(0, 0, 0, 255)));
             text.setTransformation(scaled(TITLE_SCALE));
         });
         spawned.add(title.getUniqueId());

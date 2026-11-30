@@ -477,7 +477,14 @@ public class GauntletManager {
 
     // Shards paid straight into the bank, not through a run
     public void giveShards(Player player, int amount) {
-        profile(player).shards += amount;
+        give(player, amount, 0);
+    }
+
+    // Shards and Cores outside a run (PvP kills, bounties, King of the Hill), banked at once
+    public void give(Player player, int shards, int cores) {
+        GauntletProfile profile = profile(player);
+        profile.shards += shards;
+        profile.cores += cores;
         save(player.getUniqueId());
         refreshBoard(player);
     }

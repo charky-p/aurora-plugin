@@ -22,9 +22,10 @@ fast_bonus,50,Clearing under par adds this percent of the floor's clear bonus
 daily_bonus,2,The first run of each day pays this many times the Shards
 boss_adds,2,Mobs a boss calls at two thirds and one third of its health (plus one per 10 floors)
 boss_enrage_speed,20,Percent faster a boss moves below one third of its health
-pvp_kill_shards,5,Shards for a kill in the PvP zone
-pvp_streak_shards,2,More Shards a kill for each kill of a streak (up to 5)
-pvp_shutdown_shards,3,Shards for each kill of a streak of 3 or more that you end
+pvp_kill_shards,30,Shards for a kill in the PvP zone
+pvp_streak_shards,5,More Shards a kill for each kill of a streak (up to 5)
+pvp_shutdown_shards,25,Shards for each kill of a streak of 3 or more that you end
+pvp_bounty_cores,1,Cores for ending a bounty streak (bounty_streak kills or more)
 challenges_per_day,3,"Daily challenges a day, the same for everyone"
 challenge_reward_per_floor,10,A challenge pays this percent more Shards for every floor of your best
 heat_max,5,The highest heat level
@@ -125,6 +126,7 @@ pvp_package_minutes,3,Minutes between care packages in the PvP zone, while someo
 pvp_package_seconds,120,Seconds a PvP zone care package waits to be emptied before it goes
 pvp_block_seconds,90,Seconds a block placed in the PvP zone stays before it goes by itself
 koth_goal,60,Seconds alone on the hill that win a King of the Hill round
-koth_shards,50,Shards a King of the Hill round pays its winner
+koth_shards,400,Shards a King of the Hill round pays its winner
+koth_cores,1,Cores a King of the Hill round pays its winner
 koth_break,60,Seconds between King of the Hill rounds
 koth_min_players,2,Players in the PvP zone a King of the Hill round needs to count

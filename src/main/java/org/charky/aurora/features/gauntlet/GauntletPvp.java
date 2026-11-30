@@ -305,9 +305,11 @@ public class GauntletPvp implements Listener {
         manager.addStat(killer.getUniqueId(), KILLS, 1);
         if (streak > manager.profile(killer).stat(BEST_STREAK)) manager.setStat(killer.getUniqueId(), BEST_STREAK, streak);
         int shutdown = ended == null ? 0 : shutdownPay(ended);
-        int pay = (int) Math.round(data.setting("pvp_kill_shards", 5)
-                + data.setting("pvp_streak_shards", 2) * Math.min(streak - 1, 5)) + shutdown;
-        manager.giveShards(killer, pay);
+        // Ending a bounty streak claims the bounty: its Shards and pvp_bounty_cores Cores
+        int cores = ended != null && ended >= bountyStreak() ? (int) data.setting("pvp_bounty_cores", 1) : 0;
+        int pay = (int) Math.round(data.setting("pvp_kill_shards", 30)
+                + data.setting("pvp_streak_shards", 5) * Math.min(streak - 1, 5)) + shutdown;
+        manager.give(killer, pay, cores);
         Metrics.event(killer, "gauntlet_pvp_kill", "gauntlet", Metrics.kv("victim", victim.getUniqueId(), "streak", streak, "shards", pay,
                 "weapon", GauntletGear.gearId(killer.getInventory().getItemInMainHand()), "health", Math.round(killer.getHealth())));
         // A kill heals the killer up, ready for the next fight
@@ -320,15 +322,17 @@ public class GauntletPvp implements Listener {
         manager.weekly().pvpWin(killer.getUniqueId());
         killer.playSound(killer.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.6f);
         TextUtils.send(killer, "<red>You killed " + victim.getName() + " <aqua>+" + pay + " Shards"
+                + (cores > 0 ? " <light_purple>+" + cores + " Core" + (cores == 1 ? "" : "s") : "")
                 + (streak > 1 ? " <gray>(streak <white>" + streak + "<gray>)" : ""));
 
         if (shutdown > 0) manager.announce("<gold>" + killer.getName() + " <gray>ended <gold>" + victim.getName()
                 + "<gray>'s <white>" + ended + "</white> kill streak" + (ended >= bountyStreak() ? " <gold>and claims the bounty" : "")
-                + " <aqua>+" + shutdown + " Shards");
+                + " <aqua>+" + shutdown + " Shards" + (cores > 0 ? " <light_purple>+" + cores + " Core" + (cores == 1 ? "" : "s") : ""));
         streakReward(killer, streak);
         if (streak == bountyStreak()) {
             manager.announce("<gold><b>BOUNTY</b> <red>" + killer.getName() + " <gray>is on a <white>" + streak
-                    + "</white> kill streak and glows in the PvP zone: ending it pays <aqua>" + shutdownPay(streak) + "+ Shards");
+                    + "</white> kill streak and glows in the PvP zone: ending it pays <aqua>" + shutdownPay(streak) + "+ Shards"
+                    + (data.setting("pvp_bounty_cores", 1) > 0 ? " <light_purple>+" + (int) data.setting("pvp_bounty_cores", 1) + " Core" : ""));
         } else if (ANNOUNCED.contains(streak)) {
             manager.announce("<red><b>" + killer.getName() + "</b> <gray>is on a <white>" + streak + "</white> kill streak!");
         }
@@ -373,7 +377,7 @@ public class GauntletPvp implements Listener {
 
     // What ending a streak this long pays, nothing below 3 kills
     private int shutdownPay(int streak) {
-        return streak >= 3 ? (int) Math.round(streak * manager.data().setting("pvp_shutdown_shards", 3)) : 0;
+        return streak >= 3 ? (int) Math.round(streak * manager.data().setting("pvp_shutdown_shards", 25)) : 0;
     }
 
     private int bountyStreak() {

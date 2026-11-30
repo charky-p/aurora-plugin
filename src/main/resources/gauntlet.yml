@@ -3856,9 +3856,10 @@ settings:
   daily_bonus: 2.0
   boss_adds: 2.0
   boss_enrage_speed: 20.0
-  pvp_kill_shards: 5.0
-  pvp_streak_shards: 2.0
-  pvp_shutdown_shards: 3.0
+  pvp_kill_shards: 30.0
+  pvp_streak_shards: 5.0
+  pvp_shutdown_shards: 25.0
+  pvp_bounty_cores: 1.0
   challenges_per_day: 3.0
   challenge_reward_per_floor: 10.0
   heat_max: 5.0
@@ -3959,7 +3960,8 @@ settings:
   pvp_package_seconds: 120.0
   pvp_block_seconds: 90.0
   koth_goal: 60.0
-  koth_shards: 50.0
+  koth_shards: 400.0
+  koth_cores: 1.0
   koth_break: 60.0
   koth_min_players: 2.0
 themes:

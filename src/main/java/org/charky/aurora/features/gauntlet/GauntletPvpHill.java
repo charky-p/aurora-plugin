@@ -16,7 +16,7 @@ import java.util.UUID;
 
 // King of the Hill in the PvP zone (/aurora gauntlet hill): while koth_min_players are in
 // the zone, a player standing on the hill alone gains a second a second; nobody gains
-// while it is contested. The first to koth_goal wins the round, koth_shards and a
+// while it is contested. The first to koth_goal wins the round, koth_shards, koth_cores and a
 // counted win (the hill board), then after koth_break seconds the next round starts with
 // every meter at 0. Everyone in the zone sees the round on their action bar
 final class GauntletPvpHill {
@@ -75,15 +75,17 @@ final class GauntletPvpHill {
     }
 
     private void win(Player king, List<Player> zone) {
-        int shards = (int) data().setting("koth_shards", 50);
-        manager.giveShards(king, shards);
+        int shards = (int) data().setting("koth_shards", 400);
+        int cores = (int) data().setting("koth_cores", 1);
+        manager.give(king, shards, cores);
         manager.addStat(king.getUniqueId(), WINS, 1);
-        Metrics.event(king, "gauntlet_koth_win", "gauntlet", Metrics.kv("players", zone.size(), "shards", shards));
+        Metrics.event(king, "gauntlet_koth_win", "gauntlet", Metrics.kv("players", zone.size(), "shards", shards, "cores", cores));
         meters.clear();
         breakUntil = System.currentTimeMillis() + (long) (data().setting("koth_break", 60) * 1000);
         king.playSound(king.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1f, 1.2f);
         for (Player player : zone) {
-            TextUtils.send(player, "<gold><b>KING OF THE HILL</b> <white>" + king.getName() + " <gray>won the round <aqua>+" + shards + " Shards");
+            TextUtils.send(player, "<gold><b>KING OF THE HILL</b> <white>" + king.getName() + " <gray>won the round <aqua>+" + shards + " Shards"
+                    + (cores > 0 ? " <light_purple>+" + cores + " Core" + (cores == 1 ? "" : "s") : ""));
         }
     }
 

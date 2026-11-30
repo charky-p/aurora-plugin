@@ -19,11 +19,10 @@ public class SpawnListener implements Listener {
     public void onRespawn(PlayerRespawnEvent event) {
         Player player = event.getPlayer();
 
+        // The world's own spawn, else the main one: never vanilla's default world
         Location spawnLocation = plugin.getSpawn(player.getWorld());
-
-        if (spawnLocation != null) {
-            event.setRespawnLocation(spawnLocation);
-        }
+        if (spawnLocation == null) spawnLocation = plugin.getMainSpawn();
+        if (spawnLocation != null) event.setRespawnLocation(spawnLocation);
     }
 
     @EventHandler

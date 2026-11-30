@@ -47,7 +47,6 @@ public class GauntletWorld implements Listener {
     private final BuildManager build;
     private final GauntletArena arena;
     // Died in the gauntlet's world, to come back in its lobby
-    private final Set<UUID> diedHere = new HashSet<>();
 
     public GauntletWorld(Aurora plugin, GauntletManager manager, Database db, GauntletStore store, BuildManager build) {
         this.plugin = plugin;
@@ -326,14 +325,15 @@ public class GauntletWorld implements Listener {
         event.getDrops().clear();
         event.setKeepLevel(true);
         event.setDroppedExp(0);
-        diedHere.add(player.getUniqueId());
     }
 
-    // Back in the lobby with their setup as they left it, whatever the fight used up
+    // Back in the lobby with their setup as they left it, whatever the fight used up. A
+    // player respawns in the world they died in, so this holds after a logout death in
+    // the PvP zone too, restart or not
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onRespawn(PlayerRespawnEvent event) {
         Player player = event.getPlayer();
-        if (!diedHere.remove(player.getUniqueId())) return;
+        if (!manager.isHere(player)) return;
         Location lobby = arena.lobby();
         if (lobby != null) event.setRespawnLocation(lobby);
         plugin.getServer().getScheduler().runTask(plugin, () -> {

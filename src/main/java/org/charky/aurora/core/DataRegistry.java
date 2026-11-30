@@ -417,9 +417,10 @@ public class DataRegistry {
         BlockData block = blocks.get(id);
         if (block == null) return new ArrayList<>();
 
-        double multiplier = Fortune.multiplier(fortune, block.density());
+        // Density gates Mining Speed now (MineListener), so Fortune counts from 0 here
+        double multiplier = Fortune.multiplier(fortune, 0);
         if (multiplier == 0) return new ArrayList<>();
-        double rareMultiplier = Fortune.rareMultiplier(fortune, block.density());
+        double rareMultiplier = Fortune.rareMultiplier(fortune, 0);
 
         List<MenuItem> drops = new ArrayList<>();
         for (LootPool pool : block.pools()) {

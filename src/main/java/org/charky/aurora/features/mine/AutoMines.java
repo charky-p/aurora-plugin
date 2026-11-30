@@ -1,10 +1,9 @@
 package org.charky.aurora.features.mine;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Effect;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -35,6 +34,9 @@ public class AutoMines implements Listener {
     // Ticks for one block, less a tick per level of Mining Speed, never under MIN_TICKS
     static final int BASE_TICKS = 30;
     static final int MIN_TICKS = 6;
+    // How often the arm swings while mining, as a player holding the button would
+    private static final int SWING_TICKS = 4;
+    private static final double VIEW_DISTANCE = 32;
 
     // What a player is working on: the block and how many ticks into it
     private record Progress(Location block, int ticks) {
@@ -96,13 +98,18 @@ public class AutoMines implements Listener {
             int ticks = (progress != null && progress.block().equals(at) ? progress.ticks() : 0) + (int) EVERY_TICKS;
             if (progress != null && !progress.block().equals(at)) stop(player, progress);
             int needed = ticksFor(ItemStats.level(tool, "efficiency"));
+            // Mined like any block: the arm swings and each swing knocks a crumb off
+            if (ticks % SWING_TICKS == 0) {
+                player.swingMainHand();
+                player.getWorld().playSound(at, target.getBlockSoundGroup().getHitSound(), 0.4f, 0.8f);
+            }
             if (ticks >= needed) {
                 mining.automine(player, tool, target, blockId);
-                player.playSound(at, target.getBlockSoundGroup().getBreakSound(), 0.6f, 1f);
-                target.getWorld().spawnParticle(Particle.BLOCK, at.clone().add(0.5, 0.5, 0.5), 12, 0.3, 0.3, 0.3, target.getBlockData());
+                // The real break, its sound and pieces, while the block stays
+                target.getWorld().playEffect(at, Effect.STEP_SOUND, target.getType());
                 ticks = 0;
             }
-            player.sendBlockDamage(at, Math.min(0.99f, (float) ticks / needed));
+            crack(player, at, Math.min(0.99f, (float) ticks / needed));
             working.put(player.getUniqueId(), new Progress(at, ticks));
         }
     }
@@ -117,7 +124,14 @@ public class AutoMines implements Listener {
 
     private void stop(Player player, Progress progress) {
         working.remove(player.getUniqueId());
-        player.sendBlockDamage(progress.block(), 0f);
+        crack(player, progress.block(), 0f);
+    }
+
+    // The crack, seen by everyone near as this player's, like a real dig
+    private static void crack(Player miner, Location at, float progress) {
+        for (Player viewer : at.getWorld().getPlayers()) {
+            if (viewer.getLocation().distanceSquared(at) <= VIEW_DISTANCE * VIEW_DISTANCE) viewer.sendBlockDamage(at, progress, miner);
+        }
     }
 
     // Nobody breaks one for real, not even an admin: remove it with the command first

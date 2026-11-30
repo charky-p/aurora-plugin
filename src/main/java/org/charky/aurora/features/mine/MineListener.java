@@ -17,6 +17,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.util.ItemStats;
+import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.features.player.Prestige;
 import org.charky.aurora.features.wisp.WispManager;
 import org.charky.aurora.common.util.MiningTool;
@@ -156,15 +157,14 @@ public class MineListener implements Listener {
                     NamedTextColor.RED, TextDecoration.BOLD));
             return;
         }
-        // Fortune, Luck and the rest come from the held tool
-        // Fortune, Luck and the rest come from the held tool, and Fortune from the wisp's pets too
-        int fortune = ItemStats.level(pick, "fortune") + (int) Math.floor(wisps.bonus(player.getUniqueId(), "fortune"));
-        if (fortune < density) {
+        // A block's density is the Mining Speed it needs: a slower tool mines nothing.
+        // Fortune only adds drops, from the held tool and the wisp's pets
+        if (ItemStats.level(pick, "efficiency") < density) {
             metrics.gatedBlock(player, dropId);
-            player.sendActionBar(Component.text("Requires Fortune " + density, NamedTextColor.RED, TextDecoration.BOLD));
+            player.sendActionBar(TextUtils.parse("<bad><b>Requires ⛏ Mining Speed " + density));
             return;
         }
-
+        int fortune = ItemStats.level(pick, "fortune") + (int) Math.floor(wisps.bonus(player.getUniqueId(), "fortune"));
         List<MenuItem> blockDrops = registry.getBlockDrops(dropId, fortune);
         // The Crit Rate perk, on top of Fortune and never a way past density
         if (!blockDrops.isEmpty() && perks.rollCrit(player)) {

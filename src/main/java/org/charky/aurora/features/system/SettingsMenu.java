@@ -19,7 +19,8 @@ import java.util.List;
 public class SettingsMenu extends PagedMenu {
     public enum Setting {
         TIPS("tips_off", "Tips", Material.BOOK, "A tip in chat every few minutes."),
-        PINGS("pings_off", "Chat pings", Material.BELL, "A sound and a line on your action bar|when someone writes @" + "your name.");
+        PINGS("pings_off", "Chat pings", Material.BELL, "A sound and a line on your action bar|when someone writes @" + "your name."),
+        GAMES("chat_games_off", "Chat games", Material.FIREWORK_ROCKET, "A game in chat every few minutes:|first right answer wins Coins.");
 
         private final String key;
         private final String name;
@@ -60,7 +61,7 @@ public class SettingsMenu extends PagedMenu {
             lore.add(on ? "<good><b>ON" : "<bad><b>OFF");
             lore.add("");
             lore.add(Style.action(on ? "to turn off" : "to turn on"));
-            entries.add(button(on ? Material.LIME_DYE : Material.GRAY_DYE, (on ? "<good>" : "<gray>") + "<b>" + setting.name, lore, on));
+            entries.add(button(on ? setting.icon : Material.GRAY_DYE, (on ? "<good>" : "<gray>") + "<b>" + setting.name, lore, on));
         }
         return entries;
     }

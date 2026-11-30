@@ -66,6 +66,7 @@ import org.charky.aurora.features.mine.MineManager;
 import org.charky.aurora.features.player.BackpackCommand;
 import org.charky.aurora.features.player.BackpackItemListener;
 import org.charky.aurora.features.player.BackpackManager;
+import org.charky.aurora.features.chat.ChatGames;
 import org.charky.aurora.features.player.ChatPings;
 import org.charky.aurora.features.player.ProfileMenu;
 import org.charky.aurora.features.system.SettingsMenu;
@@ -222,6 +223,9 @@ public class Aurora extends JavaPlugin {
 
         SustenanceTask.start(this);
         command("tips", Tips.start(this, perkManager));
+        ChatGames chatGames = new ChatGames(this, registry, players, perkManager);
+        getServer().getPluginManager().registerEvents(chatGames, this);
+        chatGames.start();
         LeftoverMobListener.sweepLoaded();
         traderManager.startRespawning();
         mineHolograms = new MineHolograms(this, mineManager, registry);

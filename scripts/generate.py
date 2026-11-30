@@ -596,6 +596,28 @@ SCHEMAS["tools"] = {
     ]),
 }
 
+CHAT_GAME_HEADER = """# ===========================================================
+# AURORA CHAT GAMES - generated from data/chat/chat_games.csv
+# ===========================================================
+# [id]:
+#   kind: word (unscrambled or typed first) or flag (name the country)
+#   answer: "netherlands/holland" (every answer that counts, / between them)
+#   stripes: "h|#AE1C28|#FFFFFF|#21468B" (a flag's stripes, h across or v down)
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["chat_games"] = {
+    "csv": "chat_games.csv",
+    "out": "chat_games.yml",
+    "header": CHAT_GAME_HEADER,
+    "fields": OrderedDict([
+        ("kind",    Str(required=True)),
+        ("answer",  Str(quote=True, required=True)),
+        ("stripes", Str(quote=True)),
+    ]),
+}
+
 SCHEMAS["stats"] = {
     "csv": "stats.csv",
     "out": "stats.yml",
@@ -789,6 +811,12 @@ def validate(built):
         for stat in (entry.get("stats") or {}):
             if stat not in stats:
                 errors.append(f"gear '{gid}': unknown stat '{stat}'")
+
+    for gid, entry in get("chat_games").items():
+        if entry.get("kind") not in ("word", "flag"):
+            errors.append(f"chat game '{gid}': kind must be word or flag")
+        if entry.get("kind") == "flag" and not re.fullmatch(r"[hv](\|#[0-9A-Fa-f]{6}){2,4}", str(entry.get("stripes") or "")):
+            errors.append(f"chat game '{gid}': stripes must be h or v then 2 to 4 #RRGGBB colours")
 
     for sid, entry in get("stats").items():
         if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(entry.get("colour"))):

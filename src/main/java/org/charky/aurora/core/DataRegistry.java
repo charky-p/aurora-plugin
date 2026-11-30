@@ -51,6 +51,8 @@ public class DataRegistry {
     private final MenuActions actions = new MenuActions();
 
     private final Map<String, ItemStack> items = new HashMap<>(); // resources + gear
+    // The words and flags of the chat games
+    private final List<ChatGameModel> chatGames = new ArrayList<>();
     // In stats.csv order, the order items list them in
     private final Map<String, StatData> stats = new LinkedHashMap<>();
     private final Map<String, BlockData> blocks = new HashMap<>();
@@ -146,6 +148,8 @@ public class DataRegistry {
         traders.putAll(new TraderLoader(plugin.getLogger()).load(yaml.load("traders.yml", TraderModel.class), guis, actions));
         loadWarps();
         fishingSpots.putAll(yaml.load("fishing.yml", FishingSpotModel.class));
+        chatGames.clear();
+        chatGames.addAll(yaml.load("chat_games.yml", ChatGameModel.class).values());
         loadProgression();
         gauntlet = GauntletData.load(plugin, mobs.keySet());
     }
@@ -227,6 +231,10 @@ public class DataRegistry {
 
     public List<String> getStatIds() {
         return new ArrayList<>(stats.keySet());
+    }
+
+    public List<ChatGameModel> getChatGames() {
+        return List.copyOf(chatGames);
     }
 
     // Every stat, in stats.csv order

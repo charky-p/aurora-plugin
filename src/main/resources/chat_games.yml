@@ -1,0 +1,251 @@
+# ===========================================================
+# AURORA CHAT GAMES - generated from data/chat/chat_games.csv
+# ===========================================================
+# [id]:
+#   kind: word (unscrambled or typed first) or flag (name the country)
+#   answer: "netherlands/holland" (every answer that counts, / between them)
+#   stripes: "h|#AE1C28|#FFFFFF|#21468B" (a flag's stripes, h across or v down)
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  word_pickaxe:
+    kind: word
+    answer: "pickaxe"
+
+  word_diamond:
+    kind: word
+    answer: "diamond"
+
+  word_emerald:
+    kind: word
+    answer: "emerald"
+
+  word_aurora:
+    kind: word
+    answer: "aurora"
+
+  word_essence:
+    kind: word
+    answer: "essence"
+
+  word_fortune:
+    kind: word
+    answer: "fortune"
+
+  word_backpack:
+    kind: word
+    answer: "backpack"
+
+  word_obsidian:
+    kind: word
+    answer: "obsidian"
+
+  word_netherite:
+    kind: word
+    answer: "netherite"
+
+  word_amethyst:
+    kind: word
+    answer: "amethyst"
+
+  word_redstone:
+    kind: word
+    answer: "redstone"
+
+  word_copper:
+    kind: word
+    answer: "copper"
+
+  word_quarry:
+    kind: word
+    answer: "quarry"
+
+  word_dunes:
+    kind: word
+    answer: "dunes"
+
+  word_pyramid:
+    kind: word
+    answer: "pyramid"
+
+  word_pharaoh:
+    kind: word
+    answer: "pharaoh"
+
+  word_golem:
+    kind: word
+    answer: "golem"
+
+  word_spider:
+    kind: word
+    answer: "spider"
+
+  word_skeleton:
+    kind: word
+    answer: "skeleton"
+
+  word_villager:
+    kind: word
+    answer: "villager"
+
+  word_compass:
+    kind: word
+    answer: "compass"
+
+  word_lantern:
+    kind: word
+    answer: "lantern"
+
+  word_crystal:
+    kind: word
+    answer: "crystal"
+
+  word_treasure:
+    kind: word
+    answer: "treasure"
+
+  word_dragon:
+    kind: word
+    answer: "dragon"
+
+  word_island:
+    kind: word
+    answer: "island"
+
+  word_gauntlet:
+    kind: word
+    answer: "gauntlet"
+
+  word_lightning:
+    kind: word
+    answer: "lightning"
+
+  word_mushroom:
+    kind: word
+    answer: "mushroom"
+
+  word_waterfall:
+    kind: word
+    answer: "waterfall"
+
+  flag_france:
+    kind: flag
+    answer: "france"
+    stripes: "v|#0055A4|#FFFFFF|#EF4135"
+
+  flag_italy:
+    kind: flag
+    answer: "italy"
+    stripes: "v|#009246|#FFFFFF|#CE2B37"
+
+  flag_ireland:
+    kind: flag
+    answer: "ireland"
+    stripes: "v|#169B62|#FFFFFF|#FF883E"
+
+  flag_belgium:
+    kind: flag
+    answer: "belgium"
+    stripes: "v|#2D2926|#FDDA24|#EF3340"
+
+  flag_romania:
+    kind: flag
+    answer: "romania"
+    stripes: "v|#002B7F|#FCD116|#CE1126"
+
+  flag_nigeria:
+    kind: flag
+    answer: "nigeria"
+    stripes: "v|#008751|#FFFFFF|#008751"
+
+  flag_mali:
+    kind: flag
+    answer: "mali"
+    stripes: "v|#14B53A|#FCD116|#CE1126"
+
+  flag_guinea:
+    kind: flag
+    answer: "guinea"
+    stripes: "v|#CE1126|#FCD116|#009460"
+
+  flag_peru:
+    kind: flag
+    answer: "peru"
+    stripes: "v|#D91023|#FFFFFF|#D91023"
+
+  flag_germany:
+    kind: flag
+    answer: "germany"
+    stripes: "h|#000000|#DD0000|#FFCE00"
+
+  flag_netherlands:
+    kind: flag
+    answer: "netherlands/holland"
+    stripes: "h|#AE1C28|#FFFFFF|#21468B"
+
+  flag_russia:
+    kind: flag
+    answer: "russia"
+    stripes: "h|#FFFFFF|#0039A6|#D52B1E"
+
+  flag_austria:
+    kind: flag
+    answer: "austria"
+    stripes: "h|#ED2939|#FFFFFF|#ED2939"
+
+  flag_hungary:
+    kind: flag
+    answer: "hungary"
+    stripes: "h|#CD2A3E|#FFFFFF|#436F4D"
+
+  flag_bulgaria:
+    kind: flag
+    answer: "bulgaria"
+    stripes: "h|#FFFFFF|#00966E|#D62612"
+
+  flag_estonia:
+    kind: flag
+    answer: "estonia"
+    stripes: "h|#0072CE|#000000|#FFFFFF"
+
+  flag_lithuania:
+    kind: flag
+    answer: "lithuania"
+    stripes: "h|#FDB913|#006A44|#C1272D"
+
+  flag_poland:
+    kind: flag
+    answer: "poland"
+    stripes: "h|#FFFFFF|#DC143C"
+
+  flag_ukraine:
+    kind: flag
+    answer: "ukraine"
+    stripes: "h|#0057B7|#FFD700"
+
+  flag_indonesia:
+    kind: flag
+    answer: "indonesia"
+    stripes: "h|#FF0000|#FFFFFF"
+
+  flag_gabon:
+    kind: flag
+    answer: "gabon"
+    stripes: "h|#009E60|#FCD116|#3A75C4"
+
+  flag_sierra_leone:
+    kind: flag
+    answer: "sierra leone"
+    stripes: "h|#1EB53A|#FFFFFF|#0072C6"
+
+  flag_yemen:
+    kind: flag
+    answer: "yemen"
+    stripes: "h|#CE1126|#FFFFFF|#000000"
+
+  flag_armenia:
+    kind: flag
+    answer: "armenia"
+    stripes: "h|#D90012|#0033A0|#F2A800"

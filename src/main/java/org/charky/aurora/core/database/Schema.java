@@ -53,6 +53,15 @@ public final class Schema {
                     "PRIMARY KEY (uuid, slot))",
 
             // Every pet a player owns, several of one kind allowed; slot -1 when the wisp is not carrying it
+            // Blocks that mine themselves while looked at, see AutoMines
+            "CREATE TABLE IF NOT EXISTS automine (" +
+                    "world TEXT NOT NULL, " +
+                    "x INTEGER NOT NULL, " +
+                    "y INTEGER NOT NULL, " +
+                    "z INTEGER NOT NULL, " +
+                    "block TEXT NOT NULL, " +
+                    "PRIMARY KEY (world, x, y, z))",
+
             "CREATE TABLE IF NOT EXISTS player_pets (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "uuid VARCHAR(36) NOT NULL, " +

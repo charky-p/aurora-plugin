@@ -138,6 +138,7 @@ A box like a mine. Walking in sends you to its destination, which can be in anot
 |---|---|
 | `/a mine wandcreate <name> [threshold] [delay]` | Create from the wand selection |
 | `/a mine create <name> <x1> <y1> <z1> <x2> <y2> <z2> [threshold] [delay]` | Create from two corners |
+| `/a mine automine add <block>` / `remove` | Make the block you look at an automine block of a `blocks.csv` block (it takes that block's look), or a plain block again. Players looking at one with a tool that mines it mine it over and over, paid like that block in a mine; it never breaks. Mining Speed makes it quicker |
 | `/a mine setblocks <mine> <block> <%> [<block> <%>]...` | Blocks from `blocks.csv` and their share, e.g. `oak_log 70 oak_wood 30` |
 | `/a mine setdelay <mine> <delay>` | Reset timer in ticks, 1200 is a minute |
 | `/a mine setthreshold <mine> <threshold>` | Also reset once this % is mined, above 100 for never |

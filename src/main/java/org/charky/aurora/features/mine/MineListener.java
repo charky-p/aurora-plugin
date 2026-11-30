@@ -136,7 +136,16 @@ public class MineListener implements Listener {
     }
 
     private void processBlock(Player player, ItemStack pick, Block block) {
-        String dropId = manager.getBlockIdAt(block.getLocation());
+        mine(player, pick, block, manager.getBlockIdAt(block.getLocation()), false);
+    }
+
+    // An automine block mined by looking at it (AutoMines): it pays like the same block
+    // in a mine, but stays where it is
+    public void automine(Player player, ItemStack pick, Block block, String dropId) {
+        mine(player, pick, block, dropId, true);
+    }
+
+    private void mine(Player player, ItemStack pick, Block block, String dropId, boolean automine) {
         if (!registry.hasBlock(dropId)) return;
 
         int density = registry.getDensity(dropId);
@@ -187,9 +196,19 @@ public class MineListener implements Listener {
         players.showGain(player, xp, coins, blockDrops);
         wisps.mined(player, dropId, base, ItemStats.level(pick, "luck"));
         collections.add(player, blockDrops);
+        if (automine) {
+            // A mob it wakes stands on top of it
+            miningMobs.rolled(player, dropId, block.getRelative(org.bukkit.block.BlockFace.UP), ItemStats.level(pick, "luck"));
+            return;
+        }
         block.setType(Material.AIR, false);
         manager.handleBlockBreak(block.getLocation());
         miningMobs.rolled(player, dropId, block, ItemStats.level(pick, "luck"));
+    }
+
+    // Whether a tool mines a block at all, for the automine blocks
+    public boolean mines(ItemStack tool, Material block) {
+        return rightTool(tool, block) || bareHanded(tool, block);
     }
 
     // Does this tool's own rules cover the block. Read from the registry's copy of

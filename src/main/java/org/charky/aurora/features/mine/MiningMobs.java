@@ -63,7 +63,7 @@ public class MiningMobs {
         if (mob == null) return;
 
         out.put(player.getUniqueId(), mob.getUniqueId());
-        at.getWorld().spawnParticle(Particle.BLOCK, at.clone().add(0, 0.5, 0), 40, 0.4, 0.4, 0.4, where.getBlockData());
+        at.getWorld().spawnParticle(Particle.BLOCK, at.clone().add(0, 0.5, 0), 40, 0.4, 0.4, 0.4, dust(where));
         at.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, at.clone().add(0, 0.5, 0), 8, 0.3, 0.3, 0.3, 0.02);
         at.getWorld().playSound(at, Sound.ENTITY_EVOKER_PREPARE_SUMMON, 0.8f, 1.4f);
         player.sendActionBar(TextUtils.parse("<bad><b>!</b> ").append(registry.getMob(mobId).displayName())
@@ -76,6 +76,14 @@ public class MiningMobs {
             }
             out.remove(player.getUniqueId(), mob.getUniqueId());
         }, LIFETIME_TICKS);
+    }
+
+    // What the burst looks like: the block it came from, the one under it once that is air
+    private static org.bukkit.block.data.BlockData dust(Block where) {
+        for (Block block : List.of(where, where.getRelative(org.bukkit.block.BlockFace.DOWN))) {
+            if (!block.getType().isAir()) return block.getBlockData();
+        }
+        return org.bukkit.Material.STONE.createBlockData();
     }
 
     static double chance(int luck) {

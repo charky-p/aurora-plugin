@@ -63,6 +63,8 @@ import org.charky.aurora.features.movement.GrappleListener;
 import org.charky.aurora.features.movement.MountManager;
 import org.charky.aurora.features.mine.MineHolograms;
 import org.charky.aurora.features.mine.MiningMobs;
+import org.charky.aurora.features.mine.AutoMines;
+import org.charky.aurora.core.database.AutoMineStore;
 import org.charky.aurora.features.wisp.WispFollower;
 import org.charky.aurora.features.wisp.WispManager;
 import org.charky.aurora.features.wisp.WispMenu;
@@ -166,6 +168,7 @@ public class Aurora extends JavaPlugin {
     private MineManager mineManager;
     private MineHolograms mineHolograms;
     private MiningMobs miningMobs;
+    private AutoMines autoMines;
     private PlayerManager players;
     private ScoreboardManager scoreboard;
     private SpawnerManager spawnerManager;
@@ -355,6 +358,7 @@ public class Aurora extends JavaPlugin {
         this.mineManager = new MineManager(this, new MineStore(db));
         this.spawnerManager = new SpawnerManager(this, new SpawnerStore(db, registry));
         this.miningMobs = new MiningMobs(this, registry, spawnerManager);
+        this.autoMines = new AutoMines(this, new AutoMineStore(db), registry);
         this.bossManager = new BossManager(this);
         this.traderManager = new TraderManager(this, new TraderStore(db));
         this.wandManager = new WandManager();
@@ -536,8 +540,11 @@ public class Aurora extends JavaPlugin {
     }
 
     private void registerListeners() {
+        MineListener mineListener = new MineListener(this);
+        autoMines.setMining(mineListener);
         List<Listener> listeners = List.of(
-                new MineListener(this),
+                mineListener,
+                autoMines,
                 new BlockUseListener(this),
                 new PlayerSessionListener(this, players, scoreboard, tabManager, levelManager),
                 levelManager,
@@ -608,6 +615,10 @@ public class Aurora extends JavaPlugin {
 
     public WispManager getWispManager() {
         return wispManager;
+    }
+
+    public AutoMines getAutoMines() {
+        return autoMines;
     }
 
     public MiningMobs getMiningMobs() {

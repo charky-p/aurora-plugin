@@ -217,7 +217,7 @@ public class MountManager implements Listener {
         String tool = ToolManager.toolId(item);
         // The old Essence horse and camel saddles ride the progression ones too
         if (tool == null && id != null && id.startsWith(ITEM_PREFIX)) tool = id.substring(ITEM_PREFIX.length());
-        boolean toolMount = TOOL_MOUNTS.containsKey(tool);
+        boolean toolMount = tool != null && TOOL_MOUNTS.containsKey(tool);
         if (!toolMount && (id == null || !id.startsWith(ITEM_PREFIX))) return;
         event.setCancelled(true);
 

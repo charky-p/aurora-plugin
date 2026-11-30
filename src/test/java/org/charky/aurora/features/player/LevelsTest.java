@@ -17,7 +17,7 @@ class LevelsTest {
     @Test
     void theFirstLevelNeedsOneXpAndNoLevelNeedsLessThanTheLast() {
         assertEquals(1, Levels.xpForNext(0));
-        for (int level = 0; level < 200; level++) {
+        for (int level = 0; level < 1000; level++) {
             assertTrue(Levels.xpForNext(level + 1) >= Levels.xpForNext(level));
         }
     }
@@ -35,15 +35,23 @@ class LevelsTest {
         assertTrue(toFifteen >= 150 && toFifteen <= 300);
     }
 
-    // After that every level needs a tenth more than the last. A full Origin and
-    // Gormak run is somewhere between 50,000 and 100,000 XP and ends past level 50,
-    // with level 100 many runs further
+    // Past the first levels the curve is close to a square, never exponential: each
+    // band of 50 levels (a region) needs more than the last, but level 1000 stays in
+    // reach, under 150 times what level 100 takes
     @Test
-    void lateLevelsGrowByATenth() {
-        assertEquals(Levels.LATE_GROWTH, (double) Levels.xpForNext(81) / Levels.xpForNext(80), 0.01);
+    void laterLevelsGrowLikeASquare() {
+        double ratio = (double) Levels.xpForNext(400) / Levels.xpForNext(200);
+        assertEquals(4.0, ratio, 0.1);
         long fifty = totalXp(50);
-        assertTrue(fifty >= 15_000 && fifty <= 40_000);
-        assertTrue(totalXp(100) > fifty * 50);
+        assertTrue(fifty >= 8_000 && fifty <= 15_000, "got " + fifty);
+        assertTrue(totalXp(100) - fifty > fifty);
+        assertTrue(totalXp(1000) < totalXp(100) * 1_500L);
+    }
+
+    @Test
+    void everyLevelPaysCoins() {
+        assertEquals(Levels.coinsFor(1) + Levels.coinsFor(2) + Levels.coinsFor(3), Levels.add(0, 0, totalXp(3)).coins());
+        assertEquals(0, Levels.coinsFor(0));
     }
 
     @Test

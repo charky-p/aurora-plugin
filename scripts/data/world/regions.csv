@@ -1,13 +1,13 @@
-id,name,world,stage,released,after,portal,tag,gate_trader,rise,gap
-origin_isles,Origin Isles,overworld,1,yes,,,,,,
-gormak,Gormak,duneworld,2,yes,,origin_isles,gormak,gate_trader,,
-verdant,Verdant Groves,overworld,2,yes,origin_isles,,,,,
-khorvath,Khorvath,duneworld,3,,gormak,,,,10,
-elderwood,Elderwood Roots,elderworld,3,,,verdant,elderwood,elderwood_gate_trader,,
-marsh,Sunken Marsh,overworld,3,yes,verdant,,,,,
-peaks,Emerald Peaks,overworld,4,yes,marsh,,,,,
-duat,The Duat,duneworld,5,,khorvath,,,,,20
-elderheart,Elderwood Heart,elderworld,5,,elderwood,,,,20,
-skyisles,Cloud Isles,skyworld,5,,,peaks,sky,sky_gate_trader,,
-kingdom,Sky Kingdom,skyworld,6,,skyisles,,,,,
-quarry,Ironbound Quarry,overworld,6,,peaks,,,,,20
+id,name,world,stage,released,after,portal,tag,gate_trader,rise,gap,level
+origin_isles,Origin Isles,overworld,1,yes,,,,,,,0
+gormak,Gormak,duneworld,2,yes,,origin_isles,gormak,gate_trader,,,250
+verdant,Verdant Groves,overworld,2,yes,origin_isles,,,,,,50
+khorvath,Khorvath,duneworld,3,,gormak,,,,10,,300
+elderwood,Elderwood Roots,elderworld,3,,,verdant,elderwood,elderwood_gate_trader,,,400
+marsh,Sunken Marsh,overworld,3,yes,verdant,,,,,,100
+peaks,Emerald Peaks,overworld,4,yes,marsh,,,,,,150
+duat,The Duat,duneworld,5,,khorvath,,,,,20,350
+elderheart,Elderwood Heart,elderworld,5,,elderwood,,,,20,,450
+skyisles,Cloud Isles,skyworld,5,,,peaks,sky,sky_gate_trader,,,500
+kingdom,Sky Kingdom,skyworld,6,,skyisles,,,,,,550
+quarry,Ironbound Quarry,overworld,6,,peaks,,,,,20,200

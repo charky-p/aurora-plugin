@@ -8,6 +8,7 @@
 #   realm: overworld (The realm the levels bought here belong to)
 #   region: origin_isles (The world it is part of, maxing all of a world's zones earns its rank)
 #   released: true (Its region is marked released in regions.csv: hidden from players when false)
+#   level: 50 (The player level its region needs, regions.csv)
 #   before: [cobble, coal] (The zones played before it, a tool's upgrades here wait on all of that tool's there)
 #   blocks: [cobblestone, stone] (The blocks of its mines, so the metrics know which zone a mined block is in)
 #   mobs: [chicken] (Its mobs, for the same)
@@ -28,6 +29,7 @@ items:
     realm: overworld
     region: origin_isles
     released: true
+    level: 0
     before: []
     blocks: [cobblestone, stone]
     mobs: []
@@ -110,6 +112,7 @@ items:
     realm: overworld
     region: origin_isles
     released: true
+    level: 0
     before: [cobble]
     blocks: [coal_ore, coal_block]
     mobs: []
@@ -192,6 +195,7 @@ items:
     realm: overworld
     region: origin_isles
     released: true
+    level: 0
     before: [cobble, coal]
     blocks: [copper_ore, copper_block]
     mobs: [chicken]
@@ -288,6 +292,7 @@ items:
     realm: overworld
     region: origin_isles
     released: true
+    level: 0
     before: [cobble, coal, copper]
     blocks: [iron_ore, iron_block]
     mobs: [sheep]
@@ -384,6 +389,7 @@ items:
     realm: overworld
     region: origin_isles
     released: true
+    level: 0
     before: [cobble, coal, copper, iron]
     blocks: [gold_ore, gold_block]
     mobs: [cow]
@@ -480,6 +486,7 @@ items:
     realm: gormak
     region: gormak
     released: true
+    level: 250
     before: [cobble, coal, copper, iron, gold]
     blocks: [carved_brick, cracked_brick]
     mobs: [hollowed_serf, scavenger_husk]
@@ -650,6 +657,7 @@ items:
     realm: gormak
     region: gormak
     released: true
+    level: 250
     before: [cobble, coal, copper, iron, gold, city]
     blocks: [sunbaked_sand, cut_sunbaked_sand]
     mobs: [dune_scout, sand_stalker]
@@ -856,6 +864,7 @@ items:
     realm: gormak
     region: gormak
     released: true
+    level: 250
     before: [cobble, coal, copper, iron, gold, city, dunes]
     blocks: [raw_gold_block, gilded_stone]
     mobs: [tomb_guard, vizier_mage]
@@ -1058,6 +1067,7 @@ items:
     realm: gormak
     region: gormak
     released: true
+    level: 250
     before: [cobble, coal, copper, iron, gold, city, dunes, temple]
     blocks: []
     mobs: [gormak_guardian]
@@ -1256,6 +1266,7 @@ items:
     realm: verdant
     region: verdant
     released: true
+    level: 50
     before: [cobble, coal, copper, iron, gold]
     blocks: [oak_log, oak_wood, stripped_oak_log, tin_ore, tin_rich]
     mobs: [grove_horse]
@@ -1402,6 +1413,7 @@ items:
     realm: verdant
     region: verdant
     released: true
+    level: 50
     before: [cobble, coal, copper, iron, gold, oak]
     blocks: [birch_log, birch_wood, stripped_birch_log, bronze_ore, bronze_rich]
     mobs: [hollow_fox]
@@ -1542,6 +1554,7 @@ items:
     realm: verdant
     region: verdant
     released: true
+    level: 50
     before: [cobble, coal, copper, iron, gold, oak, birch]
     blocks: [spruce_log, spruce_wood, stripped_spruce_log, lead_ore, lead_rich]
     mobs: [ridge_wolf]
@@ -1680,6 +1693,7 @@ items:
     realm: verdant
     region: verdant
     released: true
+    level: 50
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce]
     blocks: [dark_oak_log, darkoak_wood, stripped_dark_oak_log, silver_ore, silver_rich]
     mobs: [thicket_sniffer]
@@ -1834,6 +1848,7 @@ items:
     realm: khorvath
     region: khorvath
     released: false
+    level: 300
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb]
     blocks: [crimson_sand, cut_crimson_sand, canyon_sand, drift_sand]
     mobs: [scarab_zealot, hollowed_legionnaire]
@@ -2042,6 +2057,7 @@ items:
     realm: khorvath
     region: khorvath
     released: false
+    level: 300
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons]
     blocks: [relic_stone, sunfired_tile]
     mobs: [scarab_zealot, relic_warrior]
@@ -2228,6 +2244,7 @@ items:
     realm: khorvath
     region: khorvath
     released: false
+    level: 300
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins]
     blocks: [ossuary_bone, tomb_brick]
     mobs: [royal_myrmidon, pharaoh]
@@ -2414,6 +2431,7 @@ items:
     realm: khorvath
     region: khorvath
     released: false
+    level: 300
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs]
     blocks: []
     mobs: [anubite_executioner, sphinx]
@@ -2594,6 +2612,7 @@ items:
     realm: elderwood
     region: elderwood
     released: false
+    level: 400
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak]
     blocks: [jungle_log, stripped_jungle_log]
     mobs: [jungle_panda]
@@ -2724,6 +2743,7 @@ items:
     realm: elderwood
     region: elderwood
     released: false
+    level: 400
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle]
     blocks: [bamboo_block, bamboo_mosaic]
     mobs: [jungle_ocelot]
@@ -2854,6 +2874,7 @@ items:
     realm: elderwood
     region: elderwood
     released: false
+    level: 400
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo]
     blocks: [elderbark, amber]
     mobs: [wild_bee]
@@ -3032,6 +3053,7 @@ items:
     realm: elderwood
     region: elderwood
     released: false
+    level: 400
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber]
     blocks: []
     mobs: [tree_zombee, treant]
@@ -3192,6 +3214,7 @@ items:
     realm: marsh
     region: marsh
     released: true
+    level: 100
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak]
     blocks: [packed_mud, mud_brick, mud, muddy_roots]
     mobs: [bog_frog]
@@ -3358,6 +3381,7 @@ items:
     realm: marsh
     region: marsh
     released: true
+    level: 100
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats]
     blocks: [slime_block, mangrove_roots, mangrove_wood]
     mobs: [swamp_slime]
@@ -3542,6 +3566,7 @@ items:
     realm: marsh
     region: marsh
     released: true
+    level: 100
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow]
     blocks: [mossy_cobble, mossy_bricks, fen_soil, bog_moss]
     mobs: [bog_walker]
@@ -3790,6 +3815,7 @@ items:
     realm: marsh
     region: marsh
     released: true
+    level: 100
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens]
     blocks: [verdigris, verdigris_cut, mangrove_leaves, mushroom_stem]
     mobs: [bogged_archer]
@@ -4032,6 +4058,7 @@ items:
     realm: marsh
     region: marsh
     released: true
+    level: 100
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins]
     blocks: [ochre_froglight, verdant_froglight, pearlescent_froglight, red_mushroom, brown_mushroom]
     mobs: [glow_wisp]
@@ -4262,6 +4289,7 @@ items:
     realm: peaks
     region: peaks
     released: true
+    level: 150
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire]
     blocks: [mountain_dirt, coarse_mountain_dirt, pumpkin, jack_o_lantern]
     mobs: [mountain_pig]
@@ -4448,6 +4476,7 @@ items:
     realm: peaks
     region: peaks
     released: true
+    level: 150
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills]
     blocks: [melon, calcite, dripstone]
     mobs: [mountain_goat]
@@ -4618,6 +4647,7 @@ items:
     realm: peaks
     region: peaks
     released: true
+    level: 150
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags]
     blocks: [snow_block, packed_ice, blue_ice]
     mobs: [peak_stray]
@@ -4834,6 +4864,7 @@ items:
     realm: peaks
     region: peaks
     released: true
+    level: 150
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes]
     blocks: [redstone_ore, redstone_block]
     mobs: [frost_spider]
@@ -5018,6 +5049,7 @@ items:
     realm: peaks
     region: peaks
     released: true
+    level: 150
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto]
     blocks: [emerald_ore, deepslate_emerald_ore, lapis_ore, lapis_block]
     mobs: [cave_spider]
@@ -5204,6 +5236,7 @@ items:
     realm: peaks
     region: peaks
     released: true
+    level: 150
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths]
     blocks: []
     mobs: [cave_skeleton]
@@ -5392,6 +5425,7 @@ items:
     realm: duat
     region: duat
     released: false
+    level: 350
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs, sanctuary]
     blocks: [ashen_basalt, polished_ashen_basalt, river_ash]
     mobs: [anubis, sobek, osiris]
@@ -5602,6 +5636,7 @@ items:
     realm: duat
     region: duat
     released: false
+    level: 350
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs, sanctuary, ashen]
     blocks: [judgement_brick, scale_gold]
     mobs: [thoth, maat, horus]
@@ -5798,6 +5833,7 @@ items:
     realm: duat
     region: duat
     released: false
+    level: 350
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs, sanctuary, ashen, judgement]
     blocks: [forge_magma, forge_obsidian]
     mobs: [sekhmet, ptah, khnum]
@@ -5994,6 +6030,7 @@ items:
     realm: duat
     region: duat
     released: false
+    level: 350
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs, sanctuary, ashen, judgement, forge]
     blocks: [nightstone]
     mobs: [set, apep, nephthys]
@@ -6200,6 +6237,7 @@ items:
     realm: elderheart
     region: elderheart
     released: false
+    level: 450
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse]
     blocks: [heartwood_log, root_knot]
     mobs: [sapling_zombee]
@@ -6386,6 +6424,7 @@ items:
     realm: elderheart
     region: elderheart
     released: false
+    level: 450
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse, root_cellar]
     blocks: [vine_stem, vine_cap]
     mobs: [elder_zombee, canopy_spider]
@@ -6580,6 +6619,7 @@ items:
     realm: elderheart
     region: elderheart
     released: false
+    level: 450
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse, root_cellar, vine_halls]
     blocks: [wax_comb, beeswax]
     mobs: [hive_guard]
@@ -6778,6 +6818,7 @@ items:
     realm: elderheart
     region: elderheart
     released: false
+    level: 450
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse, root_cellar, vine_halls, hive_chambers]
     blocks: []
     mobs: [treehouse_sentry, canopy_treant]
@@ -6942,6 +6983,7 @@ items:
     realm: elderheart
     region: elderheart
     released: false
+    level: 450
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse, root_cellar, vine_halls, hive_chambers, upper_canopy]
     blocks: []
     mobs: [canopy_treant]
@@ -7106,6 +7148,7 @@ items:
     realm: skyisles
     region: skyisles
     released: false
+    level: 500
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave]
     blocks: [cloudstone, cloud_dust]
     mobs: [sky_sheep]
@@ -7244,6 +7287,7 @@ items:
     realm: skyisles
     region: skyisles
     released: false
+    level: 500
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank]
     blocks: [skyshard, sky_quartz]
     mobs: [sky_phantom]
@@ -7400,6 +7444,7 @@ items:
     realm: skyisles
     region: skyisles
     released: false
+    level: 500
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires]
     blocks: [storm_copper, storm_grate]
     mobs: [storm_wraith]
@@ -7558,6 +7603,7 @@ items:
     realm: skyisles
     region: skyisles
     released: false
+    level: 500
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front]
     blocks: []
     mobs: [sky_pirate, pirate_captain]
@@ -7724,6 +7770,7 @@ items:
     realm: kingdom
     region: kingdom
     released: false
+    level: 550
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front, sky_harbour]
     blocks: [royal_quartz, royal_pillar]
     mobs: [royal_guard]
@@ -7892,6 +7939,7 @@ items:
     realm: kingdom
     region: kingdom
     released: false
+    level: 550
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls]
     blocks: [cherry_log, sunpetal]
     mobs: [garden_bee, gardener]
@@ -8100,6 +8148,7 @@ items:
     realm: kingdom
     region: kingdom
     released: false
+    level: 550
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gilded_gardens]
     blocks: [celestine, aurium]
     mobs: [treasury_knight, crossbowman]
@@ -8278,6 +8327,7 @@ items:
     realm: kingdom
     region: kingdom
     released: false
+    level: 550
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gilded_gardens, royal_treasury]
     blocks: []
     mobs: [throne_guard]
@@ -8442,6 +8492,7 @@ items:
     realm: quarry
     region: quarry
     released: false
+    level: 200
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave]
     blocks: [gravel, tungsten_ore, tungsten_rich]
     mobs: [quarry_pillager]
@@ -8662,6 +8713,7 @@ items:
     realm: quarry
     region: quarry
     released: false
+    level: 200
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits]
     blocks: [pale_log, stripped_pale_log, platinum]
     mobs: [quarry_vindicator]
@@ -8880,6 +8932,7 @@ items:
     realm: quarry
     region: quarry
     released: false
+    level: 200
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods]
     blocks: [maple_log, stripped_maple_log, clay, titanium]
     mobs: [quarry_pillager, quarry_vindicator]
@@ -9144,6 +9197,7 @@ items:
     realm: quarry
     region: quarry
     released: false
+    level: 200
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove]
     blocks: [diamond_ore, deepslate_diamond_ore]
     mobs: [quarry_ravager]
@@ -9342,6 +9396,7 @@ items:
     realm: quarry
     region: quarry
     released: false
+    level: 200
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths]
     blocks: []
     mobs: [pillager_captain, quarry_warden]
@@ -9526,6 +9581,7 @@ items:
     realm: quarry
     region: quarry
     released: false
+    level: 200
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit]
     blocks: []
     mobs: [overworld_golem]

@@ -955,6 +955,7 @@ UPGRADE_HEADER = """\
 #   realm: overworld (The realm the levels bought here belong to)
 #   region: origin_isles (The world it is part of, maxing all of a world's zones earns its rank)
 #   released: true (Its region is marked released in regions.csv: hidden from players when false)
+#   level: 50 (The player level its region needs, regions.csv)
 #   before: [cobble, coal] (The zones played before it, a tool's upgrades here wait on all of that tool's there)
 #   blocks: [cobblestone, stone] (The blocks of its mines, so the metrics know which zone a mined block is in)
 #   mobs: [chicken] (Its mobs, for the same)
@@ -1136,6 +1137,8 @@ def upgrades_text():
     regions = read_rows(data_path("regions.csv")) or []
     # Regions marked released in regions.csv are shown to players, the rest are hidden
     released = {r["id"] for r in regions if (r.get("released") or "").strip().lower() in ("yes", "true", "1")}
+    # The level each region needs, a new region every 50 levels or so
+    region_levels = {r["id"]: int(r.get("level") or 0) for r in regions}
     zones = price_zones.price_all()
     before = earlier_zones([zone for zone, _ in zones], regions)
     # Each mine's block ids, so a zone can list the blocks it is mined for
@@ -1148,6 +1151,7 @@ def upgrades_text():
         lines.append(f"    realm: {zone['realm']}")
         lines.append(f"    region: {zone['region']}")
         lines.append(f"    released: {'true' if zone['region'] in released else 'false'}")
+        lines.append(f"    level: {region_levels.get(zone['region'], 0)}")
         lines.append(f"    before: [{', '.join(before[zone['id']])}]")
         lines.append(f"    blocks: [{', '.join(blocks)}]")
         lines.append(f"    mobs: [{', '.join(split_ids(zone.get('mob')))}]")

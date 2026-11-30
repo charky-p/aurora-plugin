@@ -38,6 +38,7 @@ public class LevelManager implements Listener {
         if (gain.levelsGained() == 0) return;
 
         data.addEssence(gain.essence());
+        data.addCoins(gain.coins());
         Metrics.essence(player, gain.essence(), "level_up");
         Metrics.event(player, "level_up", Metrics.kv("level", gain.level(), "gained", gain.levelsGained(), "essence", gain.essence()));
         scoreboard.updateBoard(player);
@@ -55,7 +56,7 @@ public class LevelManager implements Listener {
 
     private void announce(Player player, Levels.Gain gain) {
         TextUtils.send(player, "<gradient:#7F7FD5:#91EAE4><b>LEVEL UP!</b></gradient> <gray>You are now level <white>"
-                + gain.level() + " <dark_gray>(<gold>+" + gain.essence() + " Essence<dark_gray>)");
+                + gain.level() + " <dark_gray>(<#FFD84D>+" + String.format("%,d", gain.coins()) + " â›ƒ <#91EAE4>+" + gain.essence() + " ðŸ”¥<dark_gray>)");
 
         if (Levels.isMilestone(gain.level())) {
             player.showTitle(Title.title(

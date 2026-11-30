@@ -5,6 +5,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.data.StatData;
+import org.charky.aurora.features.player.PlayerData;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.player.BackpackData;
@@ -167,6 +168,10 @@ public class UpgradeShop {
 
         UpgradeZone.Step step = next(player, zone, toolId);
         if (step == null) return "That tool is maxed here";
+        // Each region opens at a level, see regions.csv
+        int needed = registry.getRegions().levelFor(zone.id());
+        PlayerData data = plugin.getPlayerManager().get(player);
+        if (data != null && data.getLevel() < needed) return "You need level " + needed + " to upgrade here";
         if (status(player, zone, toolId) == UpgradeZone.Status.BEHIND) return behindReason(player, zone, tool);
         boolean unlock = step.stat().equals(ToolLevels.UNLOCK);
         if (!unlock && !tools.owns(player.getUniqueId(), toolId)) return "You need to buy the " + tool.name() + " first";

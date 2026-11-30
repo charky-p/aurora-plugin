@@ -6,20 +6,33 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-// The region each zone belongs to, in zones.csv order, and which regions are marked
-// released in regions.csv. Players are only shown released regions
+// The region each zone belongs to, in zones.csv order, which regions are marked
+// released in regions.csv, and the player level each zone's region needs. Players are
+// only shown released regions
 public class Regions {
     private final Map<String, String> zoneRegions;
     private final Set<String> released;
+    private final Map<String, Integer> zoneLevels;
 
     // zoneRegions is zone id -> region, both lower case
     public Regions(Map<String, String> zoneRegions, Set<String> released) {
+        this(zoneRegions, released, Map.of());
+    }
+
+    // zoneLevels is zone id -> the level its region needs
+    public Regions(Map<String, String> zoneRegions, Set<String> released, Map<String, Integer> zoneLevels) {
         this.zoneRegions = Collections.unmodifiableMap(new LinkedHashMap<>(zoneRegions));
         this.released = Set.copyOf(released);
+        this.zoneLevels = Map.copyOf(zoneLevels);
     }
 
     public static Regions none() {
         return new Regions(Map.of(), Set.of());
+    }
+
+    // The player level a zone needs: its region's, 0 for an unknown zone
+    public int levelFor(String zoneId) {
+        return zoneId == null ? 0 : zoneLevels.getOrDefault(zoneId.toLowerCase(), 0);
     }
 
     // The region a zone is part of, as zones.csv names it, empty for an unknown zone

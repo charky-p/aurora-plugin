@@ -4,19 +4,18 @@ package org.charky.aurora.features.player;
 // tested directly.
 //
 // XP comes from mining and kills: every item a block drops gives the block's xp
-// in blocks.csv (1 for cobblestone, 2 for coal, and so on, the same for every block
-// of a zone), so Fortune and later mines level faster, and a kill gives the mob's
-// health. The first level needs XP_BASE, and each one
-// after needs EARLY_GROWTH times the last up to level EARLY_LEVELS, then
-// LATE_GROWTH times the last for good. The steep start is what makes the first
-// minutes feel right: levels 1 to 5 in about ten seconds of mining, 5 to 10 in
-// under a minute, 10 to 15 in about two. Level 50 is about 25,000 XP in all and
-// level 100 about 3 million
+// in blocks.csv, and a kill gives the mob's health. The curve is a soft quadratic,
+// never exponential, so level 1000 can be reached in time: the next level needs
+// 1 + SQUARE * L^3 / (L + EASE). Early on the L / (L + EASE) part keeps it gentle,
+// levels 1 to 5 in about ten seconds, 5 to 10 in under a minute, 10 to 15 in about
+// two; past that it is close to SQUARE * L^2. A new region opens every 50 levels
+// (regions.csv), each band of 50 needing more XP than the last (10k for 0-50, 80k
+// for 50-100, 230k for 100-150...), so a zone's XP per block has to rise with it
 public final class Levels {
-    static final double XP_BASE = 1.0;
-    static final double EARLY_GROWTH = 1.35;
-    static final int EARLY_LEVELS = 15;
-    static final double LATE_GROWTH = 1.1;
+    static final double SQUARE = 0.3;
+    static final double EASE = 5;
+    // Coins for reaching a level: this many times the level
+    static final int COINS_PER_LEVEL = 25;
     // Every level pays 1 Essence, plus 1 more for each ten levels reached, all times
     // ESSENCE_MULTIPLIER: levels 1 to 50 pay about 7,000 in all
     static final int LEVELS_PER_BONUS = 10;
@@ -32,16 +31,19 @@ public final class Levels {
     }
 
     // Where a player stands after gaining XP, and what the levels gained paid
-    public record Gain(int level, long xp, int levelsGained, int essence) {
+    public record Gain(int level, long xp, int levelsGained, int essence, long coins) {
     }
 
     // XP to go from this level to the next
     public static long xpForNext(int level) {
         if (level < 0) return 1L;
-        double required = XP_BASE * Math.pow(EARLY_GROWTH, Math.min(level, EARLY_LEVELS))
-                * Math.pow(LATE_GROWTH, Math.max(0, level - EARLY_LEVELS));
-        if (required >= Long.MAX_VALUE) return Long.MAX_VALUE;
+        double required = 1 + SQUARE * Math.pow(level, 3) / (level + EASE);
         return Math.max(1L, Math.round(required));
+    }
+
+    // Coins paid for reaching this level
+    public static long coinsFor(int level) {
+        return level <= 0 ? 0 : (long) COINS_PER_LEVEL * level;
     }
 
     // Essence paid for reaching this level
@@ -63,14 +65,16 @@ public final class Levels {
         long total = xp + Math.max(0, gained);
         int levels = 0;
         int essence = 0;
+        long coins = 0;
 
         while (total >= xpForNext(level)) {
             total -= xpForNext(level);
             level++;
             levels++;
             essence += essenceFor(level);
+            coins += coinsFor(level);
         }
-        return new Gain(level, total, levels, essence);
+        return new Gain(level, total, levels, essence, coins);
     }
 
     // 0 to 1, how far through the current level, for the XP bar

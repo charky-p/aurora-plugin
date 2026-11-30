@@ -10,6 +10,8 @@ public class UpgradeModel {
     public String region;
     // Marked released in regions.csv, players are not shown the rest
     public boolean released;
+    // The player level its region needs, regions.csv
+    public int level;
     // The zones played before this one, worked out from zones.csv and regions.csv
     public List<String> before = new ArrayList<>();
     // The blocks of its mines and its mobs, so the metrics know which zone something happened in

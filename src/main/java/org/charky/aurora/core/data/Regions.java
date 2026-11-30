@@ -30,6 +30,12 @@ public class Regions {
         return new Regions(Map.of(), Set.of());
     }
 
+    // The player level a region needs: its first zone's, 0 for one with no zones
+    public int levelOfRegion(String region) {
+        if (region == null) return 0;
+        return zonesOf(region.toLowerCase()).stream().mapToInt(this::levelFor).min().orElse(0);
+    }
+
     // The player level a zone needs: its region's, 0 for an unknown zone
     public int levelFor(String zoneId) {
         return zoneId == null ? 0 : zoneLevels.getOrDefault(zoneId.toLowerCase(), 0);

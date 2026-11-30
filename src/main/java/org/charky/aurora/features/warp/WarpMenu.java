@@ -10,7 +10,10 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
+import org.charky.aurora.common.style.Sounds;
+import org.charky.aurora.common.style.Style;
 import org.charky.aurora.common.util.TextUtils;
+import org.charky.aurora.features.player.PlayerData;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.features.keys.KeyItems;
 
@@ -18,7 +21,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 // One warp per region, opened from the menu. A region is locked until the player
-// has the key its portal asks for, so nobody skips a gate by warping
+// has the key its portal asks for and the level it needs (regions.csv), so nobody
+// skips a gate by warping
 public class WarpMenu extends PagedMenu {
     private final Aurora plugin;
     private final List<Warp> warps;
@@ -42,9 +46,11 @@ public class WarpMenu extends PagedMenu {
                 meta.displayName(name);
 
                 List<Component> lore = new ArrayList<>();
-                if (!open) lore.add(KeyItems.missing(registry, warp.tag()).decoration(TextDecoration.ITALIC, false));
+                int needed = levelNeeded(warp);
+                if (level(player) < needed) lore.add(TextUtils.parse("<!italic><bad>Needs level " + needed));
+                else if (!open) lore.add(KeyItems.missing(registry, warp.tag()).decoration(TextDecoration.ITALIC, false));
                 else if (destination(warp) == null) lore.add(TextUtils.parse("<!italic><red>Not open yet"));
-                else lore.add(TextUtils.parse("<!italic><yellow>Click to warp"));
+                else lore.add(TextUtils.parse("<!italic>" + Style.action("to warp")));
                 meta.lore(lore);
             });
             items.add(item);
@@ -64,7 +70,7 @@ public class WarpMenu extends PagedMenu {
 
         Warp warp = warps.get(index);
         if (!unlocked(player, warp)) {
-            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.6f, 1f);
+            Sounds.DENY.play(player);
             return;
         }
 
@@ -83,8 +89,17 @@ public class WarpMenu extends PagedMenu {
         });
     }
 
-    private static boolean unlocked(Player player, Warp warp) {
-        return warp.tag() == null || KeyItems.has(player, warp.tag());
+    private boolean unlocked(Player player, Warp warp) {
+        return level(player) >= levelNeeded(warp) && (warp.tag() == null || KeyItems.has(player, warp.tag()));
+    }
+
+    private int levelNeeded(Warp warp) {
+        return warp.region().isBlank() ? 0 : registry.getRegions().levelOfRegion(warp.region());
+    }
+
+    private int level(Player player) {
+        PlayerData data = plugin.getPlayerManager().get(player);
+        return data == null ? 0 : data.getLevel();
     }
 
     // The spawn set with /aurora setspawn in the warp's world, null without one

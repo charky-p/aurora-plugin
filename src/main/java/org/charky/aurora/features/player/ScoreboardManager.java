@@ -127,7 +127,7 @@ public class ScoreboardManager {
                 line("Level").append(TextUtils.parse("<white>" + Style.compact(data.getLevel()))),
                 line("Mined").append(TextUtils.parse("<white>" + Style.compact(data.getMined()))),
                 line("<#FFD84D>⛃</#FFD84D> Coins").append(TextUtils.parse("<#FFD84D>" + Style.compact(0))),
-                line("<aqua>✧</aqua> Essence").append(TextUtils.parse("<aqua>" + Style.compact(data.getEssence()))),
+                line("<#91EAE4>🔥</#91EAE4> Essence").append(TextUtils.parse("<gradient:#7F7FD5:#91EAE4>" + Style.compact(data.getEssence()))),
                 line("<#C792EA>⚑</#C792EA> Event").append(TextUtils.parse("<#C792EA><sc>" + EVENT))));
         lines.addAll(footer());
         return lines;
@@ -138,10 +138,10 @@ public class ScoreboardManager {
         return TextUtils.parse("<dark_gray>│ <gray><sc>" + label + ":</sc> ");
     }
 
-    // The last lines of every sidebar: a gap and the IP
+    // The last lines of every sidebar: a gap and the IP, bold in Aurora's colours to stand out
     private static List<Component> footer() {
         return List.of(
                 Component.empty(),
-                TextUtils.parse("<dark_gray><sc>" + IP));
+                TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b><sc>" + IP));
     }
 }

@@ -22,6 +22,7 @@ icon_collections,<gold><b>Collections,BOOKSHELF,false,<gray>Everything you have 
 icon_customise,<light_purple><b>Customise,NAME_TAG,false,<gray>Ranks
 icon_shop,<aqua><b>Essence Shop,EMERALD,true,<gray>Spend Essence on ranks.
 icon_food,<gold><b>Camp Cook,COOKED_BEEF,false,<gray>Cheap food. Better food wants better ore.
+icon_arrows,<white><b>Arrow Trader,ARROW,false,<gray>Arrows for the bow. Every shot uses one.
 icon_khorvath,<#B4462A><b>Khorvath,CHISELED_RED_SANDSTONE,true,"<gray>Up the cliff, with a grapple."
 icon_elderwood,<dark_green><b>Elderwood Roots,JUNGLE_SAPLING,true,<gray>The world tree and its treants.
 icon_sky,<aqua><b>Sky World,FEATHER,true,<gray>Islands above the clouds.

@@ -8,13 +8,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Trident;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.charky.aurora.common.util.Enchants;
@@ -22,10 +18,9 @@ import org.charky.aurora.features.tool.ToolManager;
 
 // The bow, bought at the Dunes and upgraded with Power like the sword with Sharpness.
 // A shot carries its Power and how far it was drawn on the arrow, and CombatListener
-// prices the hit from them, not from what the player holds when it lands. Arrows are
-// free for the Aurora bow: it keeps one arrow in the inventory to draw with and never
-// uses it up. Gauntlet bows and crossbows use up real arrows, which come in care
-// packages. Arrows fired cannot be picked up
+// prices the hit from them, not from what the player holds when it lands. Every shot
+// uses up an arrow: the Arrow Traders sell them (spawn and Dunesworld), and gauntlet
+// bows and crossbows get theirs from care packages. Arrows fired cannot be picked up
 public class BowListener implements Listener {
     public static final String BOW_ID = "bow";
     private static final NamespacedKey POWER_KEY = new NamespacedKey("aurora", "arrow_power");
@@ -38,13 +33,8 @@ public class BowListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onShoot(EntityShootBowEvent event) {
-        if (!(event.getEntity() instanceof Player player) || !isBow(event.getBow())) return;
+        if (!(event.getEntity() instanceof Player) || !isBow(event.getBow())) return;
 
-        // Gauntlet bows use up real arrows, from care packages
-        if (!isGauntlet(event.getBow())) {
-            event.setConsumeItem(false);
-            player.updateInventory();
-        }
         if (!(event.getProjectile() instanceof AbstractArrow arrow)) return;
 
         arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
@@ -52,25 +42,6 @@ public class BowListener implements Listener {
         pdc.set(POWER_KEY, PersistentDataType.INTEGER, Enchants.level(event.getBow(), "power"));
         pdc.set(FORCE_KEY, PersistentDataType.FLOAT, event.getForce());
         pdc.set(SHARE_KEY, PersistentDataType.INTEGER, shareOf(event.getBow()));
-    }
-
-    // Vanilla only draws a bow with an arrow to fire, so one is handed over whenever
-    // the bow comes out or is used without one
-    @EventHandler
-    public void onHold(PlayerItemHeldEvent event) {
-        ItemStack held = event.getPlayer().getInventory().getItem(event.getNewSlot());
-        if (isBow(held) && !isGauntlet(held)) keepArrow(event.getPlayer());
-    }
-
-    @EventHandler
-    public void onUse(PlayerInteractEvent event) {
-        if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
-        if (isBow(event.getItem()) && !isGauntlet(event.getItem())) keepArrow(event.getPlayer());
-    }
-
-    private static void keepArrow(Player player) {
-        PlayerInventory inventory = player.getInventory();
-        if (!inventory.contains(Material.ARROW)) inventory.addItem(new ItemStack(Material.ARROW));
     }
 
     // The Aurora bow, or a gauntlet bow or crossbow

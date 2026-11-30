@@ -176,6 +176,13 @@ items:
     lore:
       - "<gray>Cheap food. Better food wants better ore."
 
+  icon_arrows:
+    display: "<white><b>Arrow Trader"
+    material: ARROW
+    glow: false
+    lore:
+      - "<gray>Arrows for the bow. Every shot uses one."
+
   icon_khorvath:
     display: "<#B4462A><b>Khorvath"
     material: CHISELED_RED_SANDSTONE

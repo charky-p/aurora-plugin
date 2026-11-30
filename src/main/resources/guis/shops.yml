@@ -259,6 +259,40 @@ items:
           - id: raw_gold
             amount: 128
 
+  arrow_shop:
+    title: "<white><b>Arrow Trader"
+    icon: icon_arrows
+    rows: 3
+    layout:
+      - "BBBBIBBBB"
+      - "B   1   B"
+      - "BBBBBBBBX"
+    components:
+      '1':
+        type: TRADE
+        id: arrow
+        amount: 64
+        cost:
+          - id: iron
+            amount: 32
+
+  dunes_arrow_shop:
+    title: "<white><b>Arrow Trader"
+    icon: icon_arrows
+    rows: 3
+    layout:
+      - "BBBBIBBBB"
+      - "B   1   B"
+      - "BBBBBBBBX"
+    components:
+      '1':
+        type: TRADE
+        id: arrow
+        amount: 64
+        cost:
+          - id: sunbaked_sand
+            amount: 64
+
   elderwood_gate_shop:
     title: "<dark_green><b>Elderwood Gate"
     icon: icon_elderwood

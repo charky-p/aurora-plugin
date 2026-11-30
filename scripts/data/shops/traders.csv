@@ -17,6 +17,8 @@ spruce_trader,<#4F7A4A><b>Spruce Trader,VILLAGER,upgrades:spruce,fletcher,taiga
 darkoak_trader,<#6B4F35><b>Dark Oak Trader,VILLAGER,upgrades:darkoak,fletcher,taiga
 treehouse_trader,<#2E8B57><b>Grove Trader,VILLAGER,upgrades:treehouse,weaponsmith,jungle
 food_trader,<gold><b>Food Trader,VILLAGER,food_shop,butcher,plains
+arrow_trader,<white><b>Arrow Trader,VILLAGER,arrow_shop,fletcher,plains
+dunes_arrow_trader,<white><b>Arrow Trader,VILLAGER,dunes_arrow_shop,fletcher,desert
 ruins_trader,<#E07B39><b>Ruins Trader,VILLAGER,upgrades:ruins,armorer,desert
 catacombs_trader,<dark_purple><b>Catacombs Trader,VILLAGER,upgrades:catacombs,armorer,desert
 sanctuary_trader,<gold><b>Sanctuary Trader,VILLAGER,upgrades:sanctuary,cleric,desert

@@ -136,6 +136,20 @@ items:
     profession: butcher
     biome: plains
 
+  arrow_trader:
+    display: "<white><b>Arrow Trader"
+    entity: VILLAGER
+    gui: arrow_shop
+    profession: fletcher
+    biome: plains
+
+  dunes_arrow_trader:
+    display: "<white><b>Arrow Trader"
+    entity: VILLAGER
+    gui: dunes_arrow_shop
+    profession: fletcher
+    biome: desert
+
   ruins_trader:
     display: "<#E07B39><b>Ruins Trader"
     entity: VILLAGER

@@ -96,6 +96,16 @@ items:
     lore:
       - "<dark_gray>Food"
 
+  arrow:
+    display: "<white>Arrow"
+    material: ARROW
+    type: ''
+    world: "overworld"
+    region: "origin_isles"
+    lore:
+      - "<dark_gray>For the bow"
+      - "<dark_gray>Each shot uses one"
+
   grapple:
     display: "<#9C7A3C><b>Grapple"
     material: FISHING_ROD

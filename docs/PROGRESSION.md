@@ -37,7 +37,7 @@ A zone is one mine (or two), one or two mobs, one trader and a list of steps in 
 
 **Thorns and Sustenance.** Thorns returns a fixed 20 damage per average level. Sustenance heals over time.
 
-**Levels.** XP for a block is the items it dropped times the block's `xp`; a kill gives the mob's health. A level costs `1.35^level` XP up to level 15 and grows by 1.1 a level after that. Levels and collection tiers pay Essence: a level pays 30 Essence, 30 more for every ten levels reached, five times that on every tenth level and 15,000 on every hundredth (levels 1 to 50 pay about 7,000 in all, 1 to 100 about 38,000).
+**Levels.** XP for a block is the items it dropped times the block's `xp`; a kill gives the mob's health. The next level needs `1 + 0.3 L³ / (L + 5)` XP (`Levels.java`), a soft square: levels 1 to 5 in about ten seconds, 5 to 10 in under a minute, 10 to 15 in about two, then close to `0.3 L²`, so level 1000 stays in reach (about 10,600 XP to level 50, 92,000 to 100). Every level pays 25 Coins times the level and Essence as before: 30 Essence, 30 more for every ten levels reached, five times that on every tenth level and 15,000 on every hundredth. **Each region needs a level** (`level` in `regions.csv`, a new region every 50 levels: Origin Isles 0, Verdant 50, Marsh 100, Peaks 150, Quarry 200, then the Caverns to 350): its upgrades and its warp wait for it.
 
 **Realms and stacking.** Levels are kept per realm. The Overworld realm is Origin; every other region is a realm that is part of it, counting its own levels from 1. A tool has the sum of them all, so nothing bought is ever lost by changing region.
 
@@ -153,6 +153,19 @@ The zones add up to about 10.5 hours of real play.
 - **Mounts.** Right click a mount's saddle to ride it, shift to get off and it vanishes. Mounts can't be hurt. Only the owner steers; the camel's back seat is anyone's while its owner rides it (gone with the camel when the owner gets off). The horse kind, camel and happy ghast steer the vanilla way, the pig, chicken and strider walk where you look, the phantom flies there and the nautilus swims there (slow out of water). Which levels a mount has is in `features/movement/Mount.java`.
 - **Tutorial.** A new player starts by the Cobblestone Quarry and is walked through mining 10 cobblestone, the trader and a first upgrade. It pays 50 Essence and the Newcomer suffix, and can be skipped.
 - **Origin Isles questline.** After the tutorial a boss bar leads the player zone by zone: max out the zone, then follow a particle trail to the next zone's trader, and after the Gold Reef to the Dunesworld Gate. 25 Essence a maxed zone, 100 and the Islander suffix at the gate. Players past the tutorial before it existed join at their first zone not maxed.
+
+## 4a. Aurora 0.5
+
+- **Stats, not enchants.** Everything an item gives is a stat from `stats.csv` (name, symbol, colour, icon), shown as `☘ Fortune +5` in its colour, with no vanilla enchants or glint. The ids are the old enchant ids for now (`efficiency` shows as Mining Speed, `sharpness` and `power` as Damage). XP Boost, Coin Boost, Essence Boost, Health, Regen, Lifesteal and Speed are listed but only XP and Coin Boost do anything yet (from pets).
+- **Coins.** The everyday currency, saved with the player: every block and kill pays as many Coins as XP, every level 25 times the level. Spent on pets and wisp upgrades. The sidebar shows them.
+- **The mining line.** The action bar shows what a block or kill gave, `+12 XP | +12 ⛃ | 3 Coal`, adding up while mining fast.
+- **The Aurora Wisp.** A glowing crystal by every player's shoulder, its pets circling it. One pet per zone (`wisp_pets.csv`) gives Fortune, XP Boost and Coin Boost, more in later zones and a tenth more a level, up to level 25; carried pets level from the XP of what is mined. A pet drops from its zone's blocks (0.05%, more with Luck), is bought in the Pet Shop once its region's level is reached, and sells back for a quarter; several of a kind are allowed. The wisp starts with one slot; Coins buy up to five and faster pet XP (`wisp.csv`). `/a` -> Aurora Wisp.
+- **Mining mobs.** A mined block has a 1 in 300 chance (5% more a point of Luck) to wake one of its zone's mobs where it was; killing it drops its loot three times over. One at a time per player, gone after a minute.
+- **Aurora Storms.** Every 40 to 60 minutes, for 5 minutes: a dark sky full of aurora lights, double XP and Coins, three times the mining mobs, a boss bar counting down and the sidebar's Event line. Not in the Gauntlet.
+- **Prestige.** From level 350, `/a` -> Prestige starts the main line again: level, XP, Coins, tool upgrades and the backpack go; pets, the wisp, Essence, cosmetics and ranks stay. Each prestige gives +10% Coins and +5% XP for good and opens the next world (`prestige` in `regions.csv`: the Dunesworld at 1, Elderwood at 2, Sky World at 3). Shown as `✦n` by the level.
+- **Look.** Menus, items, holograms and the sidebar use small caps (`<sc>` in any text), Aurora's colour tags (`<accent>`, `<deep>`, `<action>`, `<good>`, `<bad>`) and one set of sounds (`Style`, `Sounds`). Shops are named "X Shop" with CLICK under the name; every mine has a MINE #n hologram over its zone's name with its block turning.
+- **Chat.** `@name` pings a player; a filter blocks spam and repeats and lowers shouting; a chat game every 5 minutes (a sum, a scrambled or typed word, a flag in coloured blocks, `chat_games.csv`) pays 250 Coins and sometimes 25 Essence.
+- **`/a`.** Profile (level, prestige, currencies, every stat with where it comes from), Settings (tips, ping sounds, chat games), Aurora Wisp and Prestige, beside the old buttons.
 
 ## 4b. The Gauntlet
 

@@ -133,14 +133,10 @@ public class ForgeMenu extends PagedMenu {
                 lines.add(change("Hit", hit(now.melee(), piece.damage()), next == null ? null : hit(next.melee(), piece.damage())));
                 lines.add(change("Throw", hit(now.ranged(), piece.damage()), next == null ? null : hit(next.ranged(), piece.damage())));
             }
-            case "armor" -> {
-                lines.add(change("Defence", now.defence(), next == null ? null : next.defence()));
-                lines.add(change("Protection", now.protection(), next == null ? null : next.protection()));
-            }
-            case "shield" -> {
-                lines.add(change("Deflection", now.deflection(), next == null ? null : next.deflection()));
-                lines.add(change("Defence", now.defence(), next == null ? null : next.defence()));
-            }
+            case "armor" -> lines.add(change("Protection", now.protection() + now.defence(),
+                    next == null ? null : next.protection() + next.defence()));
+            case "shield" -> lines.add(change("Protection", Math.max(now.deflection(), now.defence()),
+                    next == null ? null : Math.max(next.deflection(), next.defence())));
             default -> {
             }
         }

@@ -23,13 +23,18 @@ public final class Essence {
     }
 
     public static boolean roll(Player player, int luck, PlayerManager players) {
+        return roll(player, luck, 0, players);
+    }
+
+    public static boolean roll(Player player, int luck, double essenceBoost, PlayerManager players) {
         if (Math.random() >= CHANCE) return false;
 
-        int found = amount(ThreadLocalRandom.current().nextInt(MIN_AMOUNT, MAX_AMOUNT + 1), luck);
+        int raw = amount(ThreadLocalRandom.current().nextInt(MIN_AMOUNT, MAX_AMOUNT + 1), luck);
+        int found = Math.max(1, (int) Math.round(raw * (1.0 + Math.max(0.0, essenceBoost) / 100.0)));
         players.addEssence(player, found);
         Metrics.essence(player, found, "found");
         Metrics.event(player, "essence_found", Metrics.kv("amount", found, "luck", luck));
-        TextUtils.send(player, "<gradient:light_purple:dark_purple><b>RARE!</b></gradient> <gray>You found <gold>" + found + " Essence<gray>!");
+        TextUtils.send(player, "<gradient:#7F7FD5:#91EAE4><b>RARE!</b></gradient> <gray>You found <dark_aqua>" + found + " Essence<gray>!");
         return true;
     }
 }

@@ -48,8 +48,8 @@ public final class ShieldBlock {
     // through the shield
     public static boolean take(Player player, MobData mob, double unblocked) {
         ItemStack shield = player.getActiveItem();
-        int deflection = ItemStats.level(shield, "deflection");
-        double gap = CombatFormulas.deflectionGap(mob.attack(), deflection);
+        int protection = ItemStats.level(shield, "protection");
+        double gap = CombatFormulas.deflectionGap(mob.attack(), protection);
 
         if (CombatFormulas.breaksShield(gap)) {
             player.clearActiveItem();

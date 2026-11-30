@@ -32,19 +32,18 @@ public final class MobDamage {
         return ItemStats.average(player.getInventory().getArmorContents(), "protection");
     }
 
-    // Defence adds up: every armour piece worn, and the best shield carried anywhere,
-    // held or not
+    // Total Protection over worn armour and the best shield carried anywhere
     static int defence(Player player) {
-        int total = shieldDefence(player);
-        for (ItemStack piece : player.getInventory().getArmorContents()) total += ItemStats.level(piece, "defence");
+        int total = shieldProtection(player);
+        for (ItemStack piece : player.getInventory().getArmorContents()) total += ItemStats.level(piece, "protection");
         return total;
     }
 
-    private static int shieldDefence(Player player) {
-        int best = ItemStats.level(player.getInventory().getItemInOffHand(), "defence");
+    private static int shieldProtection(Player player) {
+        int best = ItemStats.level(player.getInventory().getItemInOffHand(), "protection");
         for (ItemStack item : player.getInventory().getStorageContents()) {
             if (item != null && item.getType() == Material.SHIELD) {
-                best = Math.max(best, ItemStats.level(item, "defence"));
+                best = Math.max(best, ItemStats.level(item, "protection"));
             }
         }
         return best;

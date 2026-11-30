@@ -56,11 +56,10 @@ public final class Style {
             .build();
 
     // The game's own pictures drawn in text (no resource pack): the sunflower for Coins,
-    // a purple prismarine shard for Essence. Textures every client has
+    // dark-aqua prismarine crystals for Essence. Textures every client has
     public static final Component COINS = sprite("minecraft:block/sunflower_front");
-    // Essence: a prismarine shard tinted purple, if the client colours pictures in text
-    public static final Component ESSENCE = sprite("minecraft:items", "minecraft:item/prismarine_shard")
-            .color(TextColor.color(0xB388EB));
+    public static final Component ESSENCE = sprite("minecraft:items", "minecraft:item/prismarine_crystals")
+            .color(TextColor.color(0x00AAAA));
 
     private Style() {
     }

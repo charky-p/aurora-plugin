@@ -106,14 +106,8 @@ public final class GauntletGear {
                 stats.put("sharpness", level.melee());
                 stats.put("power", level.ranged());
             }
-            case "armor" -> {
-                stats.put("defence", level.defence());
-                stats.put("protection", level.protection());
-            }
-            case "shield" -> {
-                stats.put("deflection", level.deflection());
-                stats.put("defence", level.defence());
-            }
+            case "armor" -> stats.put("protection", level.protection() + level.defence());
+            case "shield" -> stats.put("protection", Math.max(level.deflection(), level.defence()));
             default -> {
             }
         }

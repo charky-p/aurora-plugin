@@ -77,10 +77,14 @@ def level(state, tool, stat):
 
 
 def dig_seconds(state, block_id, tool):
-    """Vanilla dig time with the tool that mines the block, from its levels."""
-    _, speed = sim.TOOL[state.get((tool, "material"), "WOODEN")]
+    """Dig time with the tool that mines the block, matching MineListener density gating & slowdown."""
+    density = sim.BLOCKS[block_id]["density"]
     eff = level(state, tool, "efficiency")
-    speed += eff * eff + 1 if eff else 0
+    if eff < density:
+        return math.inf
+    _, speed = sim.TOOL[state.get((tool, "material"), "WOODEN")]
+    effective_eff = max(0, eff - density)
+    speed += effective_eff * effective_eff + 1 if effective_eff else 0
     hardness, _ = sim.BLOCK[sim.PLACED.get(block_id, sim.BLOCKS[block_id]["material"])]
     per_tick = speed / hardness / 30
     if per_tick >= 1:
@@ -102,10 +106,13 @@ def mine_income(state, mine):
     fortune = level(state, tool, "fortune")
     per_block = seconds = 0.0
     for block_id, share in sim.MINES[mine].items():
+        dig = dig_seconds(state, block_id, tool)
+        if dig == math.inf:
+            return 0.0
         block = sim.BLOCKS[block_id]
         per_block += share * prices.block_income(1, sum(c * avg for _, c, avg in block["drops"]),
-                                                 fortune, block["density"])
-        seconds += share * dig_seconds(state, block_id, tool)
+                                                 fortune, 0)
+        seconds += share * dig
     return per_block * blocks_per_swing(state, tool) / (seconds / sim.MINING_EFFICIENCY)
 
 
@@ -121,7 +128,7 @@ def kill_seconds(state, mob_id):
     total = fight + sim.KILL_OVERHEAD_S
     if mob["atk"] > 0:
         protection = sum(level(state, slot, "protection") for slot in sim.SLOTS) / len(sim.SLOTS)
-        defence = sum(level(state, slot, "defence") for slot in sim.SLOTS) + level(state, "shield", "defence")
+        defence = sum(level(state, slot, "protection") for slot in sim.SLOTS) + level(state, "shield", "protection")
         scale = sim.MOB_DAMAGE_SCALE * mob["dmg"] * (sim.RANGED_SCALE if mob["entity"] in sim.RANGED else 1.0)
         taken = sim.hearts((mob["atk"] - defence) / sim.LEVELS_PER_TIER) * sim.protection_multiplier(protection) * scale
         lost = taken * sim.mob_rate(mob_id) * fight

@@ -23,7 +23,7 @@ import java.util.function.Consumer;
 public final class Prestige {
     public static final int LEVEL = 350;
     // Coins a block or kill pays for each XP it gives, before boosts
-    public static final double COINS_PER_XP = 0.05;
+    public static final double COINS_PER_XP = 0.08;
     static final double COINS_PER_PRESTIGE = 0.10;
     static final double XP_PER_PRESTIGE = 0.05;
 

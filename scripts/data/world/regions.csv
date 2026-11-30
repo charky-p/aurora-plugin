@@ -1,13 +1,13 @@
 id,name,world,stage,released,after,portal,tag,gate_trader,rise,gap,level,prestige
 origin_isles,Origin Isles,overworld,1,yes,,,,,,,0,0
 gormak,Gormak,duneworld,2,yes,,origin_isles,gormak,gate_trader,,,350,1
-verdant,Verdant Groves,overworld,2,yes,origin_isles,,,,,,50,0
+verdant,Verdant Groves,overworld,2,yes,origin_isles,,,,,,40,0
 khorvath,Khorvath,duneworld,3,,gormak,,,,10,,400,1
 elderwood,Elderwood Roots,elderworld,3,,,verdant,elderwood,elderwood_gate_trader,,,500,2
-marsh,Sunken Marsh,overworld,3,yes,verdant,,,,,,100,0
-peaks,Emerald Peaks,overworld,4,yes,marsh,,,,,,150,0
+marsh,Sunken Marsh,overworld,3,yes,verdant,,,,,,60,0
+peaks,Emerald Peaks,overworld,4,yes,marsh,,,,,,100,0
 duat,The Duat,duneworld,5,,khorvath,,,,,20,450,1
 elderheart,Elderwood Heart,elderworld,5,,elderwood,,,,20,,550,2
 skyisles,Cloud Isles,skyworld,5,,,peaks,sky,sky_gate_trader,,,600,3
 kingdom,Sky Kingdom,skyworld,6,,skyisles,,,,,,650,3
-quarry,Ironbound Quarry,overworld,6,,peaks,,,,,20,200,0
+quarry,Ironbound Quarry,overworld,6,,peaks,,,,,20,130,0

@@ -190,11 +190,6 @@ public class MineListener implements Listener {
         int prestige = players.get(player) == null ? 0 : players.get(player).getPrestige();
         long xp = Math.round(base * (wisps.bonus(player.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
         double coins = base * Prestige.COINS_PER_XP * (wisps.bonus(player.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige));
-        // Luck: each point a 1% chance that the block pays its Coins many times over
-        if (Lucky.roll(ItemStats.level(pick, "luck"))) {
-            coins *= Lucky.MULTIPLIER;
-            Lucky.show(player);
-        }
         levels.addXp(player, xp);
         players.addCoins(player, coins);
         players.showGain(player, xp, coins, blockDrops);

@@ -44,3 +44,9 @@ gravel_pet,Gravel Pet,GRAVEL,gravel_pits,2.2,0,0,0,35280,8820,0.05
 pale_log_pet,Pale Log Pet,PALE_OAK_LOG,pale_woods,0,24,0,0,36980,9245,0.05
 maple_pet,Maple Pet,MANGROVE_LOG,maple_grove,0,25,0,0,38720,9680,0.05
 diamond_pet,Diamond Pet,DIAMOND_ORE,diamond_depths,2.5,0,0,0,40500,10125,0.05
+wolf_pet,Wolf Pet,BONE,custom,0,0,5,0,100,25,0
+cat_pet,Cat Pet,COD,custom,0,5,0,0,100,25,0
+fox_pet,Fox Pet,SWEET_BERRIES,custom,0.35,0,0,0,250,60,0
+parrot_pet,Parrot Pet,FEATHER,custom,0,0,10,0,600,150,0
+axolotl_pet,Axolotl Pet,TROPICAL_FISH_BUCKET,custom,0,0,0,10,1000,250,0
+allay_pet,Allay Pet,AMETHYST_SHARD,custom,0.6,0,0,15,2500,625,0

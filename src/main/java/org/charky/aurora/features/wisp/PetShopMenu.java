@@ -16,29 +16,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-// The pets on sale for Coins: one of each kind whose zone is released and whose
-// region the player has the level for. Back leads to the wisp
+// Custom companion pets on sale for Coins (wolf, cat, etc.). Zone pets are
+// drop-only from mining their zone. Back leads to the wisp
 public class PetShopMenu extends PagedMenu {
     private final WispManager wisps;
     private final PlayerManager players;
     private final WispMenu wisp;
 
     public PetShopMenu(DataRegistry registry, WispManager wisps, PlayerManager players, WispMenu wisp) {
-        super(registry, "<good><b>Pet Shop");
+        super(registry, "<good><b>Custom Pets");
         this.wisps = wisps;
         this.players = players;
         this.wisp = wisp;
     }
 
     private List<Map.Entry<String, PetModel>> forSale(Player player) {
-        PlayerData data = players.get(player);
-        int level = data == null ? 0 : data.getLevel();
         List<Map.Entry<String, PetModel>> sale = new ArrayList<>();
         for (Map.Entry<String, PetModel> entry : registry.getPets().entrySet()) {
-            String zone = entry.getValue().zone;
-            if (!registry.getRegions().isZoneReleased(zone)) continue;
-            if (!registry.getRegions().reached(zone, level, data == null ? 0 : data.getPrestige())) continue;
-            sale.add(entry);
+            PetModel pet = entry.getValue();
+            if ("custom".equalsIgnoreCase(pet.zone) && pet.price > 0) sale.add(entry);
         }
         return sale;
     }
@@ -51,7 +47,6 @@ public class PetShopMenu extends PagedMenu {
             List<String> lore = new ArrayList<>(WispMenu.statLines(registry, pet, 1));
             lore.add("");
             lore.add("<gray>Price <#FFD84D>" + Style.coins(pet.price) + " ⛃");
-            lore.add("<dark_gray>Also found mining its zone");
             lore.add("");
             lore.add(Style.action("to buy"));
             entries.add(button(material(pet.item, Material.STONE), "<white><b>" + pet.name, lore));
@@ -63,7 +58,7 @@ public class PetShopMenu extends PagedMenu {
     protected List<Component> info(Player player, List<ItemStack> entries) {
         PlayerData data = players.get(player);
         return lore(List.of("<gray>Your Coins <#FFD84D>" + Style.coins(data == null ? 0 : data.getCoins()) + " ⛃",
-                "<dark_gray>More pets open with each region"));
+                "<dark_gray>Zone pets are found by mining"));
     }
 
     @Override

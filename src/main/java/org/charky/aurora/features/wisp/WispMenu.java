@@ -97,8 +97,8 @@ public class WispMenu extends PagedMenu {
     @Override
     protected void decorate(Player player, Inventory inventory) {
         UUID uuid = player.getUniqueId();
-        inventory.setItem(SHOP_SLOT, button(Material.EMERALD, "<good><b>Pet Shop", List.of(
-                "<gray>Buy pets of every zone", "<gray>you have the level for.", "", Style.action("to open"))));
+        inventory.setItem(SHOP_SLOT, button(Material.EMERALD, "<good><b>Custom Pets", List.of(
+                "<gray>Adopt companion pets like", "<gray>Wolf, Cat, Fox and more.", "", Style.action("to open"))));
         inventory.setItem(SLOTS_SLOT, upgradeButton(uuid, WispManager.SLOTS, Material.BEACON, "<accent><b>More Slots",
                 "Slots", ""));
         inventory.setItem(SPEED_SLOT, upgradeButton(uuid, WispManager.SPEED, Material.CLOCK, "<accent><b>Faster Pets",

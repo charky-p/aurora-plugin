@@ -869,7 +869,7 @@ def validate(built):
 
     zone_ids = {row["id"] for row in read_rows(data_path("zones.csv")) or []}
     for pid, entry in get("wisp_pets").items():
-        if entry.get("zone") not in zone_ids:
+        if entry.get("zone") != "custom" and entry.get("zone") not in zone_ids:
             errors.append(f"pet '{pid}': unknown zone '{entry.get('zone')}'")
     for wid, entry in get("wisp").items():
         if entry.get("kind") not in ("slots", "speed"):

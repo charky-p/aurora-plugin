@@ -8,6 +8,7 @@
 #   symbol: "⛏"
 #   colour: "#FFD84D"
 #   decimals: 0 (how many decimals the value shows with)
+#   icon: GOLDEN_PICKAXE (the item it is shown as in the profile)
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ===========================================================
@@ -18,141 +19,165 @@ items:
     symbol: "⛏"
     colour: "#FFD84D"
     decimals: 0
+    icon: GOLDEN_PICKAXE
 
   fortune:
     name: "Fortune"
     symbol: "☘"
     colour: "#5DEB76"
     decimals: 0
+    icon: EMERALD
 
   blast:
     name: "Blast"
     symbol: "✹"
     colour: "#FF9F43"
     decimals: 0
+    icon: TNT
 
   luck:
     name: "Luck"
     symbol: "✦"
     colour: "#91EAE4"
     decimals: 0
+    icon: RABBIT_FOOT
 
   xp_boost:
     name: "XP Boost"
     symbol: "✯"
     colour: "#B8F26B"
     decimals: 0
+    icon: EXPERIENCE_BOTTLE
 
   coin_boost:
     name: "Coin Boost"
     symbol: "⛃"
     colour: "#FFD84D"
     decimals: 0
+    icon: GOLD_INGOT
 
   essence_boost:
     name: "Essence Boost"
     symbol: "\U0001F525"
     colour: "#91EAE4"
     decimals: 0
+    icon: BLAZE_POWDER
 
   sharpness:
     name: "Damage"
     symbol: "⚔"
     colour: "#FF5C5C"
     decimals: 0
+    icon: IRON_SWORD
 
   power:
     name: "Damage"
     symbol: "⚔"
     colour: "#FF5C5C"
     decimals: 0
+    icon: BOW
 
   looting:
     name: "Loot"
     symbol: "❖"
     colour: "#C792EA"
     decimals: 0
+    icon: CHEST
 
   bloodlust:
     name: "Bloodlust"
     symbol: "☠"
     colour: "#B22222"
     decimals: 0
+    icon: REDSTONE
 
   health:
     name: "Health"
     symbol: "❤"
     colour: "#FF5C8A"
     decimals: 0
+    icon: GOLDEN_APPLE
 
   protection:
     name: "Protection"
     symbol: "⛨"
     colour: "#5DA9FF"
     decimals: 0
+    icon: IRON_CHESTPLATE
 
   defence:
     name: "Defence"
     symbol: "❈"
     colour: "#5DA9FF"
     decimals: 0
+    icon: SHIELD
 
   deflection:
     name: "Deflection"
     symbol: "⛉"
     colour: "#5DA9FF"
     decimals: 0
+    icon: IRON_BARS
 
   regen:
     name: "Regen"
     symbol: "✚"
     colour: "#FF5C8A"
     decimals: 0
+    icon: GLISTERING_MELON_SLICE
 
   sustenance:
     name: "Sustenance"
     symbol: "✿"
     colour: "#5DEB76"
     decimals: 0
+    icon: COOKED_BEEF
 
   lifesteal:
     name: "Lifesteal"
     symbol: "❣"
     colour: "#B22222"
     decimals: 0
+    icon: FERMENTED_SPIDER_EYE
 
   thorns:
     name: "Thorns"
     symbol: "✴"
     colour: "#2E8B57"
     decimals: 0
+    icon: CACTUS
 
   speed:
     name: "Speed"
     symbol: "➶"
     colour: "#FFFFFF"
     decimals: 0
+    icon: SUGAR
 
   thrust:
     name: "Thrust"
     symbol: "➹"
     colour: "#91EAE4"
     decimals: 0
+    icon: FISHING_ROD
 
   recharge:
     name: "Recharge"
     symbol: "⟳"
     colour: "#91EAE4"
     decimals: 0
+    icon: CLOCK
 
   mount_speed:
     name: "Gallop"
     symbol: "♞"
     colour: "#91EAE4"
     decimals: 0
+    icon: SADDLE
 
   mount_jump:
     name: "Leap"
     symbol: "⤊"
     colour: "#91EAE4"
     decimals: 0
+    icon: RABBIT_HIDE

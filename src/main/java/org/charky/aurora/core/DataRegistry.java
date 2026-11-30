@@ -229,6 +229,11 @@ public class DataRegistry {
         return new ArrayList<>(stats.keySet());
     }
 
+    // Every stat, in stats.csv order
+    public List<StatData> getStats() {
+        return new ArrayList<>(stats.values());
+    }
+
     // The item a tool is drawn as: the material its level stands for, and every
     // stat written on it the way gear from the files has them, so mining
     // and combat read it like any other item. The realm may be null
@@ -320,7 +325,7 @@ public class DataRegistry {
 
     private void loadStats() {
         yaml.load("stats.yml", StatModel.class).forEach((id, model) -> stats.put(id.toLowerCase(),
-                new StatData(id.toLowerCase(), model.name, model.symbol, model.colour, model.decimals)));
+                new StatData(id.toLowerCase(), model.name, model.symbol, model.colour, model.decimals, model.icon)));
     }
 
     private void loadGear(String file) {

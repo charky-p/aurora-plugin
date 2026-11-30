@@ -29,3 +29,5 @@ icon_sky,<aqua><b>Sky World,FEATHER,true,<gray>Islands above the clouds.,to open
 icon_core,<white><b>Overworld Core,HEAVY_CORE,true,"<gray>Every resource, and the Golem's shards.",
 icon_leaderboard,<yellow><b>Leaderboard,GOLDEN_HELMET,false,"<gray>The top players by level, blocks, kills and more.",to open
 icon_gauntlet,<red><b>The Gauntlet,NETHERITE_SWORD,true,"<gray>Climb the tower floor by floor.|<gray>A game of its own, with its own gear.|<gray>Milestones pay Essence and cosmetics.",to open
+icon_profile,<accent><b>Profile,PLAYER_HEAD,false,<gray>Your level and every stat you have|<gray>and where each one comes from.,to open
+icon_settings,<gray><b>Settings,COMPARATOR,false,<gray>Tips and chat pings on or off.,to open

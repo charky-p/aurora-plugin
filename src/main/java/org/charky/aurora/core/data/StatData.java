@@ -5,7 +5,7 @@ import java.math.RoundingMode;
 
 // A stat from stats.csv: what items, pets and boosts give instead of enchants.
 // An item shows it as "☘ Fortune +5" in the stat's colour
-public record StatData(String id, String name, String symbol, String colour, int decimals) {
+public record StatData(String id, String name, String symbol, String colour, int decimals, String icon) {
     // "☘ Fortune", in its colour
     public String label() {
         return "<" + colour + ">" + symbol + " " + name;

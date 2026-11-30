@@ -1,25 +1,25 @@
-id,name,symbol,colour,decimals
-efficiency,Mining Speed,⛏,#FFD84D,0
-fortune,Fortune,☘,#5DEB76,0
-blast,Blast,✹,#FF9F43,0
-luck,Luck,✦,#91EAE4,0
-xp_boost,XP Boost,✯,#B8F26B,0
-coin_boost,Coin Boost,⛃,#FFD84D,0
-essence_boost,Essence Boost,🔥,#91EAE4,0
-sharpness,Damage,⚔,#FF5C5C,0
-power,Damage,⚔,#FF5C5C,0
-looting,Loot,❖,#C792EA,0
-bloodlust,Bloodlust,☠,#B22222,0
-health,Health,❤,#FF5C8A,0
-protection,Protection,⛨,#5DA9FF,0
-defence,Defence,❈,#5DA9FF,0
-deflection,Deflection,⛉,#5DA9FF,0
-regen,Regen,✚,#FF5C8A,0
-sustenance,Sustenance,✿,#5DEB76,0
-lifesteal,Lifesteal,❣,#B22222,0
-thorns,Thorns,✴,#2E8B57,0
-speed,Speed,➶,#FFFFFF,0
-thrust,Thrust,➹,#91EAE4,0
-recharge,Recharge,⟳,#91EAE4,0
-mount_speed,Gallop,♞,#91EAE4,0
-mount_jump,Leap,⤊,#91EAE4,0
+id,name,symbol,colour,decimals,icon
+efficiency,Mining Speed,⛏,#FFD84D,0,GOLDEN_PICKAXE
+fortune,Fortune,☘,#5DEB76,0,EMERALD
+blast,Blast,✹,#FF9F43,0,TNT
+luck,Luck,✦,#91EAE4,0,RABBIT_FOOT
+xp_boost,XP Boost,✯,#B8F26B,0,EXPERIENCE_BOTTLE
+coin_boost,Coin Boost,⛃,#FFD84D,0,GOLD_INGOT
+essence_boost,Essence Boost,🔥,#91EAE4,0,BLAZE_POWDER
+sharpness,Damage,⚔,#FF5C5C,0,IRON_SWORD
+power,Damage,⚔,#FF5C5C,0,BOW
+looting,Loot,❖,#C792EA,0,CHEST
+bloodlust,Bloodlust,☠,#B22222,0,REDSTONE
+health,Health,❤,#FF5C8A,0,GOLDEN_APPLE
+protection,Protection,⛨,#5DA9FF,0,IRON_CHESTPLATE
+defence,Defence,❈,#5DA9FF,0,SHIELD
+deflection,Deflection,⛉,#5DA9FF,0,IRON_BARS
+regen,Regen,✚,#FF5C8A,0,GLISTERING_MELON_SLICE
+sustenance,Sustenance,✿,#5DEB76,0,COOKED_BEEF
+lifesteal,Lifesteal,❣,#B22222,0,FERMENTED_SPIDER_EYE
+thorns,Thorns,✴,#2E8B57,0,CACTUS
+speed,Speed,➶,#FFFFFF,0,SUGAR
+thrust,Thrust,➹,#91EAE4,0,FISHING_ROD
+recharge,Recharge,⟳,#91EAE4,0,CLOCK
+mount_speed,Gallop,♞,#91EAE4,0,SADDLE
+mount_jump,Leap,⤊,#91EAE4,0,RABBIT_HIDE

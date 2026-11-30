@@ -5,4 +5,5 @@ public class StatModel {
     public String symbol;
     public String colour;
     public int decimals;
+    public String icon;
 }

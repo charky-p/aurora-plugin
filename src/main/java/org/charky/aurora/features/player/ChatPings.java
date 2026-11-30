@@ -12,6 +12,8 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 import org.charky.aurora.common.util.TextUtils;
+import org.charky.aurora.features.perk.PerkManager;
+import org.charky.aurora.features.system.SettingsMenu;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -25,9 +27,11 @@ public class ChatPings implements Listener {
     private static final Pattern MENTION = Pattern.compile("@(\\w{3,16})");
 
     private final Plugin plugin;
+    private final PerkManager perks;
 
-    public ChatPings(Plugin plugin) {
+    public ChatPings(Plugin plugin, PerkManager perks) {
         this.plugin = plugin;
+        this.perks = perks;
     }
 
     // LOW like the item showcase, so the rank renderer still wraps the changed message
@@ -62,7 +66,8 @@ public class ChatPings implements Listener {
         // Sounds and the action bar from the main thread
         Bukkit.getScheduler().runTask(plugin, () -> {
             for (Player target : pinged) {
-                if (!target.isOnline()) continue;
+                // Highlighted either way, the sound only for those who keep pings on
+                if (!target.isOnline() || !SettingsMenu.Setting.PINGS.isOn(perks, target)) continue;
                 target.playSound(target, Sound.BLOCK_NOTE_BLOCK_PLING, 1f, 1.6f);
                 target.sendActionBar(TextUtils.parse("<accent><b>" + sender.getName() + "</b> <gray>mentioned you in chat"));
             }

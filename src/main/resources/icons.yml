@@ -250,3 +250,20 @@ items:
       - "<gray>A game of its own, with its own gear."
       - "<gray>Milestones pay Essence and cosmetics."
     action: "to open"
+
+  icon_profile:
+    display: "<accent><b>Profile"
+    material: PLAYER_HEAD
+    glow: false
+    lore:
+      - "<gray>Your level and every stat you have"
+      - "<gray>and where each one comes from."
+    action: "to open"
+
+  icon_settings:
+    display: "<gray><b>Settings"
+    material: COMPARATOR
+    glow: false
+    lore:
+      - "<gray>Tips and chat pings on or off."
+    action: "to open"

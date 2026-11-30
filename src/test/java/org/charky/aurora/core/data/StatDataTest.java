@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class StatDataTest {
-    private static final StatData FORTUNE = new StatData("fortune", "Fortune", "☘", "#5DEB76", 0);
+    private static final StatData FORTUNE = new StatData("fortune", "Fortune", "☘", "#5DEB76", 0, "EMERALD");
 
     @Test
     void wholeValuesShowWithoutDecimalsAndOthersWithTheirs() {
@@ -17,7 +17,7 @@ class StatDataTest {
 
     @Test
     void aStatWithDecimalsAlwaysShowsThem() {
-        StatData speed = new StatData("speed", "Speed", "➶", "#FFFFFF", 1);
+        StatData speed = new StatData("speed", "Speed", "➶", "#FFFFFF", 1, "SUGAR");
         assertEquals("3.0", speed.format(3));
         assertEquals("3.25", speed.format(3.25));
     }

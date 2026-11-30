@@ -392,6 +392,7 @@ STAT_HEADER = """# ===========================================================
 #   symbol: "⛏"
 #   colour: "#FFD84D"
 #   decimals: 0 (how many decimals the value shows with)
+#   icon: GOLDEN_PICKAXE (the item it is shown as in the profile)
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ==========================================================="""
@@ -604,6 +605,7 @@ SCHEMAS["stats"] = {
         ("symbol",   Str(quote=True, required=True)),
         ("colour",   Str(quote=True, required=True)),
         ("decimals", Int(default=0, always=True)),
+        ("icon",     Str(required=True)),
     ]),
 }
 
@@ -744,7 +746,7 @@ _Dumper.add_representer(Quoted, _quoted_representer)
 GUI_SPECIAL = set("BIX ")
 UPGRADES_ACTION = "upgrades:"
 FISHING_ACTION = "fishing:"
-ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels"}       # MenuActions.java
+ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings"}       # MenuActions.java
 EQUIP_SLOTS = {"head", "chest", "legs", "feet", "hand", "off_hand"}
 
 def _drop_ids(entry):

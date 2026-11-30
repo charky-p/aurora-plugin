@@ -171,12 +171,20 @@ items:
     rows: 6
     layout:
       - "BBBBBBBBB"
-      - "B       B"
+      - "B   p   B"
       - "B 1 4 6 B"
       - "B 7 s w B"
       - "B 9 g l B"
-      - "BBBBBBBBX"
+      - "BBBBoBBBX"
     components:
+      p:
+        type: ACTION
+        id: profile
+        icon: icon_profile
+      o:
+        type: ACTION
+        id: settings
+        icon: icon_settings
       '1':
         type: ACTION
         id: howto

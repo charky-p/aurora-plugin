@@ -2,6 +2,7 @@ package org.charky.aurora.features.player;
 
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.ShadowColor;
 import net.kyori.adventure.text.object.ObjectContents;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -66,7 +67,7 @@ public class ScoreboardManager {
 
     public void setupBoard(Player player) {
         Scoreboard board = Bukkit.getScoreboardManager().getNewScoreboard();
-        Objective obj = board.registerNewObjective("aurora", Criteria.DUMMY, TextUtils.getServer());
+        Objective obj = board.registerNewObjective("aurora", Criteria.DUMMY, outlined(TextUtils.getServer()));
         obj.setDisplaySlot(DisplaySlot.SIDEBAR);
         // No red score numbers down the right, only the lines
         obj.numberFormat(NumberFormat.blank());
@@ -106,7 +107,7 @@ public class ScoreboardManager {
 
             if (!team.hasEntry(entryId)) team.addEntry(entryId);
 
-            team.prefix(lines.get(i));
+            team.prefix(outlined(lines.get(i)));
             obj.getScore(entryId).setScore(lines.size() - i);
         }
     }
@@ -149,6 +150,14 @@ public class ScoreboardManager {
         String now = event.get();
         if (now != null) return TextUtils.parse("<white>Event: <gradient:#7F7FD5:#91EAE4><b>⚡ " + now);
         return TextUtils.parse("<white>Event: <#C792EA>" + EVENT);
+    }
+
+    // A solid black shadow under every letter, the nearest to an outline without a
+    // resource pack (shadow colours came in 1.21.4). Lines that set their own keep it
+    private static final ShadowColor OUTLINE = ShadowColor.shadowColor(0, 0, 0, 255);
+
+    private static Component outlined(Component line) {
+        return line.shadowColor() == null ? line.shadowColor(OUTLINE) : line;
     }
 
     // The last lines of every sidebar: a gap and the IP

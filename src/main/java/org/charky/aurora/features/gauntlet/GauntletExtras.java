@@ -28,8 +28,9 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
     public record PackageLoot(String tier, String item, int min, int max, double chance) {
     }
 
-    // How good a PvP zone care package is, and how often one of it lands against the others
-    public record PackageTier(String id, String name, double weight) {
+    // How good a PvP zone care package is, how often one of it lands against the others,
+    // and the colour (#RRGGBB) of the particles around its chest
+    public record PackageTier(String id, String name, double weight, String colour) {
     }
 
     // A kind of duel (duel_modes.csv): weapons is all, bow or sword (only that weapon and
@@ -139,7 +140,8 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
         if (root.get("pvp_package_tiers") instanceof List<?> list) {
             for (Object item : list) {
                 if (item instanceof Map<?, ?> row) {
-                    pvpPackageTiers.add(new PackageTier(str(row.get("tier")), str(row.get("name")), num(row.get("weight"))));
+                    pvpPackageTiers.add(new PackageTier(str(row.get("tier")), str(row.get("name")), num(row.get("weight")),
+                            str(row.get("colour"))));
                 }
             }
         }

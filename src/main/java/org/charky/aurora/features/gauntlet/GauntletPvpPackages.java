@@ -1,6 +1,7 @@
 package org.charky.aurora.features.gauntlet;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -25,12 +26,14 @@ import java.util.concurrent.ThreadLocalRandom;
 // weight (pvp_package_tiers.csv), from a supply drop to the rare Sky Package (the zone's
 // only elytra) and the legendary one with a mace, then filled with that tier's loot
 // (pvp_package.csv). Gear in it is made pvp_package_gear_bonus levels above the best of
-// anyone in the zone. One at a time; it goes once emptied, or after pvp_package_seconds.
+// anyone in the zone. While it lies, a beam and a turning ring of its tier's colour mark
+// it. One at a time; it goes once emptied, or after pvp_package_seconds.
 // What is in it is PvP loot like the rest, gone when whoever took it dies or leaves the zone
 final class GauntletPvpPackages implements Listener {
     private final GauntletManager manager;
     private final GauntletPvp pvp;
     private Location chest;
+    private PackageTier tier;
     private long landed;
     private long next;
 
@@ -38,6 +41,28 @@ final class GauntletPvpPackages implements Listener {
         this.manager = manager;
         this.pvp = pvp;
         Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 100L, 20L);
+        Bukkit.getScheduler().runTaskTimer(plugin, this::sparkle, 100L, 4L);
+    }
+
+    // The chest's tier colour: a beam up from it to be seen from afar, and a ring turning around it
+    private void sparkle() {
+        if (chest == null || tier == null || !chest.isChunkLoaded()) return;
+        Particle.DustOptions dust = new Particle.DustOptions(colour(tier), 1.4f);
+        Location centre = chest.clone().add(0.5, 0.5, 0.5);
+        for (double y = 1; y <= 8; y += 0.5) chest.getWorld().spawnParticle(Particle.DUST, centre.clone().add(0, y, 0), 1, 0, 0, 0, 0, dust);
+        double turn = (System.currentTimeMillis() % 2000) / 2000.0 * Math.PI * 2;
+        for (int i = 0; i < 6; i++) {
+            double angle = turn + i * Math.PI / 3;
+            chest.getWorld().spawnParticle(Particle.DUST, centre.clone().add(Math.cos(angle) * 0.9, 0.2, Math.sin(angle) * 0.9), 1, 0, 0, 0, 0, dust);
+        }
+    }
+
+    private static Color colour(PackageTier tier) {
+        try {
+            return Color.fromRGB(Integer.parseInt(tier.colour().substring(1), 16));
+        } catch (RuntimeException e) {
+            return Color.WHITE;
+        }
     }
 
     private GauntletData data() {
@@ -99,6 +124,7 @@ final class GauntletPvpPackages implements Listener {
     }
 
     private void land(Location at, PackageTier tier) {
+        this.tier = tier;
         Block block = at.getBlock();
         if (block.getType() != Material.AIR) return;
         block.setType(Material.CHEST);

@@ -1250,7 +1250,8 @@ GAUNTLET_HEADER = """# =========================================================
 # relics: one a boss {name, boss, icon, description, stat, amount}
 # pvp_package: what a PvP zone care package can hold [{tier, item, min, max, chance (percent)}]; item is
 #              care loot, or gear:<id> for gauntlet gear made at the zone's best level
-# pvp_package_tiers: how good a PvP zone care package is [{tier, name, weight (how often it lands)}]
+# pvp_package_tiers: how good a PvP zone care package is [{tier, name, weight (how often it lands),
+#                    colour (#RRGGBB, of the particles around its chest)}]
 # pvp_streaks: what a kill streak in the PvP zone hands out [{streak, reward: item:<ITEM>:<amount> or
 #              effect:<EFFECT>:<level>:<seconds>, description}]
 # duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
@@ -1563,8 +1564,11 @@ def gauntlet_text(mobs, cosmetics):
                                         kind=row["kind"], amount=float(row["amount"] or 0), cores=int(row["cores"]))
 
     # The PvP zone's care packages: a tier rolled by weight, then that tier's loot
-    pvp_package_tiers = [OrderedDict(tier=row["tier"], name=row["name"], weight=float(row["weight"]))
+    pvp_package_tiers = [OrderedDict(tier=row["tier"], name=row["name"], weight=float(row["weight"]), colour=row["colour"])
                          for row in _gauntlet_rows("pvp_package_tiers.csv") or []]
+    for tier in pvp_package_tiers:
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", tier["colour"]):
+            errors.append(f"gauntlet pvp package tier '{tier['tier']}': colour '{tier['colour']}' is not #RRGGBB")
     tier_ids = {tier["tier"] for tier in pvp_package_tiers}
     pvp_package = []
     for row in _gauntlet_rows("pvp_package.csv") or []:

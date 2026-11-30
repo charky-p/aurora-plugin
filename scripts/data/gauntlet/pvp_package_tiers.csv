@@ -1,6 +1,6 @@
-tier,name,weight
-supply,<gray><b>Supply Drop,50
-rare,<aqua><b>Rare Package,30
-epic,<light_purple><b>Epic Package,14
-sky,<#BFE9FF><b>Sky Package,4
-legendary,<gold><b>LEGENDARY PACKAGE,2
+tier,name,weight,colour
+supply,<gray><b>Supply Drop,50,#C8C8C8
+rare,<aqua><b>Rare Package,30,#55FFFF
+epic,<light_purple><b>Epic Package,14,#FF55FF
+sky,<#BFE9FF><b>Sky Package,4,#BFE9FF
+legendary,<gold><b>LEGENDARY PACKAGE,2,#FFAA00

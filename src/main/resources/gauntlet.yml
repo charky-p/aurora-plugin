@@ -52,7 +52,8 @@
 # relics: one a boss {name, boss, icon, description, stat, amount}
 # pvp_package: what a PvP zone care package can hold [{tier, item, min, max, chance (percent)}]; item is
 #              care loot, or gear:<id> for gauntlet gear made at the zone's best level
-# pvp_package_tiers: how good a PvP zone care package is [{tier, name, weight (how often it lands)}]
+# pvp_package_tiers: how good a PvP zone care package is [{tier, name, weight (how often it lands),
+#                    colour (#RRGGBB, of the particles around its chest)}]
 # pvp_streaks: what a kill streak in the PvP zone hands out [{streak, reward: item:<ITEM>:<amount> or
 #              effect:<EFFECT>:<level>:<seconds>, description}]
 # duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
@@ -4467,6 +4468,11 @@ pvp_package:
     min: 2
     max: 4
     chance: 50.0
+  - tier: rare
+    item: ENDER_PEARL
+    min: 1
+    max: 1
+    chance: 50.0
   - tier: epic
     item: GOLDEN_APPLE
     min: 2
@@ -4492,6 +4498,11 @@ pvp_package:
     min: 6
     max: 10
     chance: 100.0
+  - tier: epic
+    item: ENDER_PEARL
+    min: 1
+    max: 2
+    chance: 100.0
   - tier: sky
     item: ELYTRA
     min: 1
@@ -4506,6 +4517,11 @@ pvp_package:
     item: WIND_CHARGE
     min: 4
     max: 8
+    chance: 100.0
+  - tier: sky
+    item: ENDER_PEARL
+    min: 2
+    max: 3
     chance: 100.0
   - tier: legendary
     item: gear:mace
@@ -4523,6 +4539,11 @@ pvp_package:
     max: 1
     chance: 100.0
   - tier: legendary
+    item: ENDER_PEARL
+    min: 2
+    max: 4
+    chance: 100.0
+  - tier: legendary
     item: POTION@STRONG_STRENGTH
     min: 1
     max: 1
@@ -4531,18 +4552,23 @@ pvp_package_tiers:
   - tier: supply
     name: <gray><b>Supply Drop
     weight: 50.0
+    colour: '#C8C8C8'
   - tier: rare
     name: <aqua><b>Rare Package
     weight: 30.0
+    colour: '#55FFFF'
   - tier: epic
     name: <light_purple><b>Epic Package
     weight: 14.0
+    colour: '#FF55FF'
   - tier: sky
     name: <#BFE9FF><b>Sky Package
     weight: 4.0
+    colour: '#BFE9FF'
   - tier: legendary
     name: <gold><b>LEGENDARY PACKAGE
     weight: 2.0
+    colour: '#FFAA00'
 pvp_streaks:
   - streak: 3
     reward: effect:SPEED:1:20

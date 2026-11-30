@@ -4,6 +4,9 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.charky.aurora.core.data.ItemFactory;
 import org.charky.aurora.features.perk.PerkManager;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -13,6 +16,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockDamageAbortEvent;
+import org.bukkit.event.block.BlockDamageEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
 import org.bukkit.inventory.ItemStack;
@@ -201,8 +206,41 @@ public class MineListener implements Listener {
             return;
         }
         block.setType(Material.AIR, false);
+        setBreakSpeed(player, 1.0);
         manager.handleBlockBreak(block.getLocation());
         miningMobs.rolled(player, dropId, block, 0);
+    }
+
+    // Density reduces the pick's effective Efficiency, slowing down high-density blocks
+    @EventHandler
+    public void onBlockDamage(BlockDamageEvent event) {
+        Player player = event.getPlayer();
+        String dropId = manager.getBlockIdAt(event.getBlock().getLocation());
+        if (dropId == null || !registry.hasBlock(dropId)) {
+            setBreakSpeed(player, 1.0);
+            return;
+        }
+        int density = registry.getDensity(dropId);
+        ItemStack tool = event.getItemInHand();
+        int efficiency = ItemStats.level(tool, "efficiency");
+        if (density <= 0 || efficiency < density) {
+            setBreakSpeed(player, 1.0);
+            return;
+        }
+        float tier = ItemFactory.tierSpeed(tool.getType());
+        double full = tier + ItemFactory.efficiencyBonus(efficiency);
+        double reduced = tier + ItemFactory.efficiencyBonus(Math.max(0, efficiency - density));
+        setBreakSpeed(player, Math.clamp(reduced / full, 0.05, 1.0));
+    }
+
+    @EventHandler
+    public void onBlockDamageAbort(BlockDamageAbortEvent event) {
+        setBreakSpeed(event.getPlayer(), 1.0);
+    }
+
+    private static void setBreakSpeed(Player player, double scale) {
+        AttributeInstance attr = player.getAttribute(Attribute.BLOCK_BREAK_SPEED);
+        if (attr != null && attr.getBaseValue() != scale) attr.setBaseValue(scale);
     }
 
     // Whether a tool mines a block at all, for the automine blocks

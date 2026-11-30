@@ -82,7 +82,7 @@ public class ProfileMenu extends PagedMenu {
                 "<gray>Prestige <white>" + data.getPrestige(),
                 "",
                 "<#FFD84D>⛃ <gray>Coins <#FFD84D>" + Style.coins(data.getCoins()),
-                "<#00AAAA>✦ <gray>Essence <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()),
+                "<#00AAAA>✦ <gray>Essence <#00AAAA>" + String.format("%,d", data.getEssence()),
                 "",
                 "<gray>Blocks mined <white>" + String.format("%,d", data.getMined()),
                 "<gray>Kills <white>" + String.format("%,d", data.getKills()),

@@ -145,7 +145,7 @@ public class ChatGames implements Listener {
     // "+250 [sunflower] +5 [amethyst]", with the game's own pictures
     private static net.kyori.adventure.text.Component prize() {
         return TextUtils.parse("<#FFD84D>+" + Style.coins(COINS) + " ").append(Style.COINS)
-                .append(TextUtils.parse(" <gradient:#7F7FD5:#91EAE4>+" + ESSENCE + " ")).append(Style.ESSENCE);
+                .append(TextUtils.parse(" <#00AAAA>+" + ESSENCE + " ")).append(Style.ESSENCE);
     }
 
     // Everyone online who has the games on

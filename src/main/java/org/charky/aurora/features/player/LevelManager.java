@@ -59,7 +59,7 @@ public class LevelManager implements Listener {
         player.sendMessage(TextUtils.prefixed("<gradient:#7F7FD5:#91EAE4><b>LEVEL UP!</b></gradient> <gray>You are now level <#FFD84D>"
                 + gain.level() + " <dark_gray>(<#FFD84D>+" + Style.coins(gain.coins()) + " ")
                 .append(Style.COINS)
-                .append(TextUtils.parse(" <gradient:#7F7FD5:#91EAE4>+" + gain.essence() + " "))
+                .append(TextUtils.parse(" <#00AAAA>+" + gain.essence() + " "))
                 .append(Style.ESSENCE)
                 .append(TextUtils.parse("<dark_gray>)")));
 

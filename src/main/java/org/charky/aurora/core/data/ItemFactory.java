@@ -160,7 +160,7 @@ public class ItemFactory {
     }
 
     // What vanilla Efficiency adds to a tool's speed: the level squared plus one
-    static float efficiencyBonus(int level) {
+    public static float efficiencyBonus(int level) {
         return level > 0 ? level * level + 1 : 0;
     }
 

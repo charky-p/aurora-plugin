@@ -9,9 +9,10 @@ import java.util.Map;
 // charms (merchant.csv, abilities.csv, ability_ranks.csv, pets.csv, relics.csv, charms.csv)
 public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> abilities, List<AbilityRank> abilityRanks,
                              Map<String, Pet> pets, Map<String, Relic> relics, Map<String, Charm> charms,
-                             Map<String, DuelMode> duelModes, List<PackageLoot> pvpPackage, List<StreakReward> pvpStreaks) {
+                             Map<String, DuelMode> duelModes, List<PackageLoot> pvpPackage, List<PackageTier> pvpPackageTiers,
+                             List<StreakReward> pvpStreaks) {
     public static final GauntletExtras EMPTY = new GauntletExtras(Map.of(), Map.of(), List.of(), Map.of(), Map.of(), Map.of(), Map.of(),
-            List.of(), List.of());
+            List.of(), List.of(), List.of());
 
     // What a kill streak of this length in the PvP zone hands out: item:<ITEM>:<amount>
     // or effect:<EFFECT>:<level>:<seconds>
@@ -22,8 +23,13 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
         }
     }
 
-    // One thing a PvP zone care package can hold: chance percent of min to max of it
-    public record PackageLoot(String item, int min, int max, double chance) {
+    // One thing a PvP zone care package of a tier can hold: chance percent of min to max
+    // of it. The item is care loot, or gear:<id> for gauntlet gear
+    public record PackageLoot(String tier, String item, int min, int max, double chance) {
+    }
+
+    // How good a PvP zone care package is, and how often one of it lands against the others
+    public record PackageTier(String id, String name, double weight) {
     }
 
     // A kind of duel (duel_modes.csv): weapons is all, bow or sword (only that weapon and
@@ -124,8 +130,16 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
         if (root.get("pvp_package") instanceof List<?> list) {
             for (Object item : list) {
                 if (item instanceof Map<?, ?> row) {
-                    pvpPackage.add(new PackageLoot(str(row.get("item")), (int) num(row.get("min")), (int) num(row.get("max")),
-                            num(row.get("chance"))));
+                    pvpPackage.add(new PackageLoot(str(row.get("tier")), str(row.get("item")), (int) num(row.get("min")),
+                            (int) num(row.get("max")), num(row.get("chance"))));
+                }
+            }
+        }
+        List<PackageTier> pvpPackageTiers = new ArrayList<>();
+        if (root.get("pvp_package_tiers") instanceof List<?> list) {
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> row) {
+                    pvpPackageTiers.add(new PackageTier(str(row.get("tier")), str(row.get("name")), num(row.get("weight"))));
                 }
             }
         }
@@ -138,7 +152,7 @@ public record GauntletExtras(Map<String, Ware> merchant, Map<String, Ability> ab
             }
         }
         return new GauntletExtras(merchant, abilities, List.copyOf(ranks), pets, relics, charms, duelModes, List.copyOf(pvpPackage),
-                List.copyOf(pvpStreaks));
+                List.copyOf(pvpPackageTiers), List.copyOf(pvpStreaks));
     }
 
     @SuppressWarnings("unchecked")

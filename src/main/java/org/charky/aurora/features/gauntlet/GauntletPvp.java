@@ -82,7 +82,6 @@ public class GauntletPvp implements Listener {
     public GauntletPvp(Aurora plugin, GauntletManager manager) {
         this.plugin = plugin;
         this.manager = manager;
-        plugin.getServer().getPluginManager().registerEvents(new GauntletPvpElytra(plugin, manager, this), plugin);
         this.packages = new GauntletPvpPackages(plugin, manager, this);
         plugin.getServer().getPluginManager().registerEvents(packages, plugin);
         new GauntletPvpHill(plugin, manager, this);
@@ -254,7 +253,7 @@ public class GauntletPvp implements Listener {
         Location at = victim.getLocation();
         int lies = (int) Math.round(manager.data().setting("pvp_loot_seconds", 60) * 20);
         for (ItemStack item : victim.getInventory().getContents()) {
-            if (item == null || item.getType().isAir() || GauntletSetup.isTool(item) || GauntletPvpElytra.isElytra(item)) continue;
+            if (item == null || item.getType().isAir() || GauntletSetup.isTool(item)) continue;
             ItemStack loot = item.clone();
             loot.editMeta(meta -> meta.getPersistentDataContainer().set(LOOT_KEY, PersistentDataType.BYTE, (byte) 1));
             at.getWorld().dropItemNaturally(at, loot, drop -> drop.setTicksLived(Math.max(1, ITEM_LIFETIME_TICKS - lies)));

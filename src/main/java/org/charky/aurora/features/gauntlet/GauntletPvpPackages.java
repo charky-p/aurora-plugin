@@ -15,15 +15,18 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.features.gauntlet.GauntletExtras.PackageLoot;
+import org.charky.aurora.features.gauntlet.GauntletExtras.PackageTier;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-// Care packages in the PvP zone (pvp_package.csv): every pvp_package_minutes, while
-// someone is in the zone, a chest lands at one of its spots (/aurora gauntlet pvppackage)
-// with movement and ammunition only: wind charges, rockets, arrows. One at a time; it
-// goes once emptied, or after pvp_package_seconds. What is in it is PvP loot like the
-// rest, gone when whoever took it dies or leaves the zone
+// Care packages in the PvP zone: every pvp_package_minutes, while someone is in the zone,
+// a chest lands at one of its spots (/aurora gauntlet pvppackage). Its tier is rolled by
+// weight (pvp_package_tiers.csv), from a supply drop to the rare Sky Package (the zone's
+// only elytra) and the legendary one with a mace, then filled with that tier's loot
+// (pvp_package.csv). Gear in it is made pvp_package_gear_bonus levels above the best of
+// anyone in the zone. One at a time; it goes once emptied, or after pvp_package_seconds.
+// What is in it is PvP loot like the rest, gone when whoever took it dies or leaves the zone
 final class GauntletPvpPackages implements Listener {
     private final GauntletManager manager;
     private final GauntletPvp pvp;
@@ -56,29 +59,68 @@ final class GauntletPvpPackages implements Listener {
         if (next == 0) next = now + every;
         if (now < next) return;
         next = now + every;
-        land(spots.get(ThreadLocalRandom.current().nextInt(spots.size())));
+        PackageTier tier = rollTier();
+        if (tier != null) land(spots.get(ThreadLocalRandom.current().nextInt(spots.size())), tier);
     }
 
-    private void land(Location at) {
+    // A tier by its weight, null with none in the data
+    private PackageTier rollTier() {
+        List<PackageTier> tiers = data().extras().pvpPackageTiers();
+        double roll = ThreadLocalRandom.current().nextDouble(tiers.stream().mapToDouble(PackageTier::weight).sum());
+        for (PackageTier tier : tiers) {
+            roll -= tier.weight();
+            if (roll < 0) return tier;
+        }
+        return null;
+    }
+
+    // Care loot as it is named, or gear:<id> made as gauntlet gear
+    private ItemStack item(String id, int amount) {
+        if (!id.startsWith("gear:")) {
+            ItemStack item = GauntletCarePackage.lootItem(id, amount);
+            if (item != null && item.getType() == Material.ELYTRA) item.editMeta(meta -> meta.setUnbreakable(true));
+            return item;
+        }
+        GauntletData.Gear gear = data().gear().get(id.substring("gear:".length()));
+        if (gear == null) return null;
+        GauntletData.GearLevel level = null;
+        for (int l = gearLevel(); l >= 0 && level == null; l--) level = data().level(l);
+        return level == null ? null : GauntletGear.build(manager.registry(), gear, level);
+    }
+
+    // The best level of anyone's gear in the zone, and pvp_package_gear_bonus more
+    private int gearLevel() {
+        int best = 0;
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (!pvp.inZone(player)) continue;
+            for (int level : manager.profile(player).gear.values()) best = Math.max(best, level);
+        }
+        return best + (int) data().setting("pvp_package_gear_bonus", 2);
+    }
+
+    private void land(Location at, PackageTier tier) {
         Block block = at.getBlock();
         if (block.getType() != Material.AIR) return;
         block.setType(Material.CHEST);
         if (!(block.getState() instanceof Chest box)) return;
         ThreadLocalRandom random = ThreadLocalRandom.current();
         for (PackageLoot loot : data().extras().pvpPackage()) {
-            if (random.nextDouble(100) >= loot.chance()) continue;
-            ItemStack item = GauntletCarePackage.lootItem(loot.item(), random.nextInt(loot.min(), Math.max(loot.min(), loot.max()) + 1));
+            if (!loot.tier().equals(tier.id()) || random.nextDouble(100) >= loot.chance()) continue;
+            ItemStack item = item(loot.item(), random.nextInt(loot.min(), Math.max(loot.min(), loot.max()) + 1));
             if (item == null) continue;
-            // Marked like the elytra's rockets, so they stack with them
             GauntletGear.markRunItem(item);
             box.getBlockInventory().addItem(item);
         }
         chest = block.getLocation();
         landed = System.currentTimeMillis();
-        block.getWorld().spawnParticle(Particle.FIREWORK, chest.clone().add(0.5, 1, 0.5), 40, 0.4, 0.6, 0.4, 0.05);
-        block.getWorld().playSound(chest, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1f);
+        // The last two tiers, the Sky and legendary packages, land louder
+        List<PackageTier> tiers = data().extras().pvpPackageTiers();
+        boolean big = tiers.indexOf(tier) >= tiers.size() - 2;
+        block.getWorld().spawnParticle(big ? Particle.TOTEM_OF_UNDYING : Particle.FIREWORK, chest.clone().add(0.5, 1, 0.5),
+                big ? 120 : 40, 0.4, 0.6, 0.4, big ? 0.3 : 0.05);
+        block.getWorld().playSound(chest, big ? Sound.UI_TOAST_CHALLENGE_COMPLETE : Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1f);
         for (Player player : block.getWorld().getPlayers()) {
-            if (pvp.inZone(player)) TextUtils.send(player, "<gold><b>CARE PACKAGE</b> <gray>landed in the PvP zone: wind charges, rockets, arrows");
+            if (pvp.inZone(player)) TextUtils.send(player, tier.name() + " <reset><gray>landed in the PvP zone" + (big ? ", <yellow>go get it!" : ""));
         }
     }
 

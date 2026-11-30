@@ -19,7 +19,7 @@ import java.util.function.BiFunction;
  * the wand, the spawns inside the arena, the care package spot and the PvP zone
  */
 public class GauntletSub implements AuroraSubCommand {
-    private static final List<String> ACTIONS = List.of("lobby", "arena", "spawn", "mobspawn", "clearmobspawns", "elytraspawn", "pvppackage", "clearpvppackages", "hill",
+    private static final List<String> ACTIONS = List.of("lobby", "arena", "spawn", "mobspawn", "clearmobspawns", "pvppackage", "clearpvppackages", "hill",
             "package", "pvp", "startportal", "duelarena", "duelspawn", "board", "status", "reset");
 
     private final Aurora plugin;
@@ -92,14 +92,6 @@ public class GauntletSub implements AuroraSubCommand {
                 TextUtils.success(sender, "Every PvP care package spot is gone");
             }
             case "hill" -> fromWand(player, "hill", arena::setHill, "King of the Hill's hill is set: alone on it, a player fills their meter");
-            case "elytraspawn" -> {
-                if (!arena.inPvp(here)) {
-                    TextUtils.error(sender, "Stand inside the PvP zone, set it first with /aurora gauntlet pvp");
-                    return;
-                }
-                arena.set(GauntletPvpElytra.PLACE, here);
-                TextUtils.success(sender, "The Arena Elytra lies here, and comes back here whenever it is lost");
-            }
             default -> {
             }
         }
@@ -119,9 +111,6 @@ public class GauntletSub implements AuroraSubCommand {
                 : "<green>Care packages and treasure vaults have their spot");
         TextUtils.send(sender, arena.place("pvp_a") == null ? "<yellow>No PvP zone (/a gauntlet pvp)"
                 : "<green>PvP zone set");
-        TextUtils.send(sender, arena.place(GauntletPvpElytra.PLACE) == null
-                ? "<yellow>No Arena Elytra spot, the PvP zone has no elytra (/a gauntlet elytraspawn)"
-                : "<green>The Arena Elytra has its spot");
         TextUtils.send(sender, arena.hasHill() ? "<green>King of the Hill has its hill"
                 : "<yellow>No hill, no King of the Hill (/a gauntlet hill)");
         int packages = arena.pvpPackages().size();

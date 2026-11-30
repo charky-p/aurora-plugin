@@ -229,7 +229,6 @@ A tower mode in a world of its own (`scripts/data/gauntlet/`, see [PROGRESSION.m
 | `/a gauntlet pvp` | The wand selection is the PvP zone |
 | `/a gauntlet pvppackage` | Add a spot inside the PvP zone where its care packages can land; `/a gauntlet clearpvppackages` removes every spot |
 | `/a gauntlet hill` | The wand selection, inside the PvP zone, is King of the Hill's hill |
-| `/a gauntlet elytraspawn` | Where the PvP zone's one elytra lies, and comes back to when it is lost; inside the PvP zone |
 | `/a gauntlet startportal` | The wand selection, in the lobby, starts a run when walked into |
 | `/a gauntlet duelarena` | Save the wand selection as the duel arena template |
 | `/a gauntlet duelspawn <1\|2>` | Where each duelist starts, inside the duel arena |

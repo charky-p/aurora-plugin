@@ -1248,7 +1248,9 @@ GAUNTLET_HEADER = """# =========================================================
 # pets: {name, entity, description, stat, base (at level 1), per_level, shards (0: not sold),
 #        boss (the boss that can drop it), chance (percent a kill)}
 # relics: one a boss {name, boss, icon, description, stat, amount}
-# pvp_package: what a PvP zone care package can hold [{item, min, max, chance (percent)}]
+# pvp_package: what a PvP zone care package can hold [{tier, item, min, max, chance (percent)}]; item is
+#              care loot, or gear:<id> for gauntlet gear made at the zone's best level
+# pvp_package_tiers: how good a PvP zone care package is [{tier, name, weight (how often it lands)}]
 # pvp_streaks: what a kill streak in the PvP zone hands out [{streak, reward: item:<ITEM>:<amount> or
 #              effect:<EFFECT>:<level>:<seconds>, description}]
 # duel_modes: the kinds of duel {name, icon, description, weapons: all | bow | sword (only that weapon,
@@ -1560,9 +1562,18 @@ def gauntlet_text(mobs, cosmetics):
         charms[row["id"]] = OrderedDict(name=row["name"], icon=row["icon"], description=Quoted(row["description"]),
                                         kind=row["kind"], amount=float(row["amount"] or 0), cores=int(row["cores"]))
 
-    # The PvP zone's care packages: movement and ammunition only
-    pvp_package = [OrderedDict(item=row["item"], min=int(row["min"]), max=int(row["max"]), chance=float(row["chance"]))
-                   for row in _gauntlet_rows("pvp_package.csv") or []]
+    # The PvP zone's care packages: a tier rolled by weight, then that tier's loot
+    pvp_package_tiers = [OrderedDict(tier=row["tier"], name=row["name"], weight=float(row["weight"]))
+                         for row in _gauntlet_rows("pvp_package_tiers.csv") or []]
+    tier_ids = {tier["tier"] for tier in pvp_package_tiers}
+    pvp_package = []
+    for row in _gauntlet_rows("pvp_package.csv") or []:
+        if row["tier"] not in tier_ids:
+            errors.append(f"gauntlet pvp package '{row['item']}': unknown tier '{row['tier']}'")
+        if row["item"].startswith("gear:") and row["item"][5:] not in gear:
+            errors.append(f"gauntlet pvp package: unknown gear '{row['item']}'")
+        pvp_package.append(OrderedDict(tier=row["tier"], item=row["item"], min=int(row["min"]), max=int(row["max"]),
+                                       chance=float(row["chance"])))
 
     # What kill streaks in the PvP zone hand out
     pvp_streaks = []
@@ -1586,7 +1597,8 @@ def gauntlet_text(mobs, cosmetics):
                        talents=talents, mutators=mutators, challenges=challenges, bosses=bosses, perks=perks,
                        affixes=affixes, achievements=achievements, shop=shop, settings=settings, themes=themes,
                        merchant=merchant, abilities=abilities, ability_ranks=ability_ranks, pets=pets, relics=relics,
-                       charms=charms, duel_modes=duel_modes, pvp_package=pvp_package, pvp_streaks=pvp_streaks)
+                       charms=charms, duel_modes=duel_modes, pvp_package=pvp_package,
+                       pvp_package_tiers=pvp_package_tiers, pvp_streaks=pvp_streaks)
     body = yaml.dump(data, Dumper=_Dumper, sort_keys=False, default_flow_style=False, allow_unicode=True,
                      width=10 ** 6, indent=2)
     return GAUNTLET_HEADER + "\n" + body, len(floors), errors

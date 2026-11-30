@@ -39,6 +39,11 @@ public final class TextUtils {
         sender.sendMessage(parse(PREFIX + message));
     }
 
+    // A message with the prefix, for one that goes on with a component
+    public static Component prefixed(String message) {
+        return parse(PREFIX + message);
+    }
+
     // Display without prefix
     public static void display(CommandSender sender, String message) {
         sender.sendMessage(parse(message));

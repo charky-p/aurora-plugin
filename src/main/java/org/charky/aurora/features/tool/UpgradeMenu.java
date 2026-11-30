@@ -2,11 +2,11 @@ package org.charky.aurora.features.tool;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.loot.MenuItem;
 import org.charky.aurora.common.menu.PagedMenu;
+import org.charky.aurora.common.style.Style;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.player.BackpackData;
@@ -33,7 +33,7 @@ public class UpgradeMenu extends PagedMenu {
     private final List<TraderItem> trades = new ArrayList<>();
 
     public UpgradeMenu(UpgradeShop shop, DataRegistry registry, UpgradeZone zone) {
-        super(registry, zone.name() + " Upgrades");
+        super(registry, "<gold><b>" + zone.name());
         this.shop = shop;
         this.tools = shop.tools();
         this.zone = zone;
@@ -65,32 +65,39 @@ public class UpgradeMenu extends PagedMenu {
             item.editMeta(meta -> {
                 List<Component> lore = meta.hasLore() ? new ArrayList<>(meta.lore()) : new ArrayList<>();
                 lore.add(Component.empty());
-                lore.add(TextUtils.parse("<!italic><gray>Upgrades here: <white>" + shop.bought(player, zone, type.id())
-                        + "/" + zone.chain(type.id()).size()));
+                lore.add(TextUtils.parse("<!italic><gray>Upgrades here <white>" + shop.bought(player, zone, type.id())
+                        + "<gray>/<white>" + zone.chain(type.id()).size()));
+                String gated = shop.gate(player, zone);
 
                 if (owned && !tools.carries(player, type)) {
-                    lore.add(TextUtils.parse("<!italic><yellow>Click to take it"));
+                    lore.add(TextUtils.parse("<!italic>" + Style.action("to take it")));
+                } else if (gated != null && status != Status.MAXED) {
+                    lore.add(TextUtils.parse("<!italic><bad>" + gated));
                 } else if (!owned && next != null && !next.stat().equals(ToolLevels.UNLOCK)) {
                     // Sold for the first time in another zone, never handed out here
-                    lore.add(TextUtils.parse("<!italic><red>You need to buy the " + type.name() + " first"));
+                    lore.add(TextUtils.parse("<!italic><bad>You need to buy the " + type.name() + " first"));
                 } else if (status == Status.MAXED) {
                     Component name = meta.displayName();
-                    meta.displayName(TextUtils.parse("<!italic><green><b>✔ MAXED</b> <dark_gray>| ")
+                    meta.displayName(TextUtils.parse("<!italic><good><b>✔ <sc>Maxed</sc></b> <dark_gray>| ")
                             .append(name == null ? Component.empty() : name));
-                    lore.add(TextUtils.parse("<!italic><green>Nothing left to buy for it here."));
+                    lore.add(TextUtils.parse("<!italic><good>Nothing left to buy for it here."));
                     lore.add(TextUtils.parse("<!italic><gray>The next zone sells more."));
                 } else if (status == Status.BEHIND) {
-                    lore.add(TextUtils.parse("<!italic><red>" + shop.behindReason(player, zone, type)));
+                    lore.add(TextUtils.parse("<!italic><bad>" + shop.behindReason(player, zone, type)));
                 } else {
-                    lore.add(TextUtils.parse("<!italic><gold>Next: <white>").append(shop.describe(player, zone, type, next)));
+                    lore.add(TextUtils.parse("<!italic><gold><sc>Next</sc>"));
+                    lore.add(TextUtils.parse("<!italic>  ").append(shop.change(player, zone, type, next)));
+                    lore.add(Component.empty());
+                    lore.add(TextUtils.parse("<!italic><gold><sc>Cost</sc>"));
                     boolean affordable = true;
                     for (MenuItem cost : next.costs()) {
                         long have = backpack == null ? 0 : backpack.getAmount(player, cost.getId());
                         if (have < cost.getAmount()) affordable = false;
                         lore.add(CostLine.of(cost, have));
                     }
-                    String click = next.stat().equals(ToolLevels.UNLOCK) ? "Click to buy it" : "Click to upgrade";
-                    lore.add(TextUtils.parse(affordable ? "<!italic><yellow>" + click : "<!italic><red>Not enough yet"));
+                    lore.add(Component.empty());
+                    String click = next.stat().equals(ToolLevels.UNLOCK) ? "to buy it" : "to upgrade";
+                    lore.add(TextUtils.parse(affordable ? "<!italic>" + Style.action(click) : "<!italic><bad>Not enough yet"));
                 }
                 meta.lore(lore);
             });
@@ -107,7 +114,7 @@ public class UpgradeMenu extends PagedMenu {
         long maxed = types.stream().filter(type -> shop.status(player, zone, type.id()) == Status.MAXED).count();
         return List.of(
                 TextUtils.parse("<!italic><gray>Your tools get better, they are never replaced."),
-                TextUtils.parse("<!italic><gray>Maxed here: <white>" + maxed + "/" + types.size()));
+                TextUtils.parse("<!italic><gray>Maxed here <white>" + maxed + "<gray>/<white>" + types.size()));
     }
 
     @Override
@@ -128,10 +135,7 @@ public class UpgradeMenu extends PagedMenu {
         }
 
         String problem = shop.buy(player, zone, type.id());
-        if (problem != null) {
-            TextUtils.error(player, problem);
-            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.5f, 1f);
-        }
+        if (problem != null) TextUtils.error(player, problem);
         render(player);
     }
 }

@@ -5,6 +5,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.data.StatData;
+import org.charky.aurora.common.style.Sounds;
 import org.charky.aurora.features.player.PlayerData;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.core.DataRegistry;
@@ -160,6 +161,36 @@ public class UpgradeShop {
         return TextUtils.parse(stat == null ? step.stat() + " " + after : stat.line(after));
     }
 
+    // What buying the step changes, before and after: "☘ Fortune 5 → 8", or
+    // "Stone → Iron Pickaxe" for a material, "New: Shovel" for a first purchase
+    public Component change(Player player, UpgradeZone zone, ToolType tool, UpgradeZone.Step step) {
+        if (step.stat().equals(ToolLevels.UNLOCK)) {
+            return TextUtils.parse("<good>New: <white>").append(describe(player, zone, tool, step));
+        }
+        Realm realm = tools.realmOf(player);
+        int total = realm == null ? 0 : tools.effective(player.getUniqueId(), realm, tool.id()).getOrDefault(step.stat(), 0);
+        if (step.stat().equals(ToolLevels.MATERIAL)) {
+            String now = ToolLevels.material(tool.materials(), total);
+            String name = now.equalsIgnoreCase(ToolLevels.NO_MATERIAL) ? "" : now.charAt(0) + now.substring(1).toLowerCase();
+            return TextUtils.parse("<gray>" + name + " <dark_gray>→ <white>").append(describe(player, zone, tool, step));
+        }
+        int after = total - own(player, zone, tool.id(), step.stat()) + step.level();
+        StatData stat = registry.getStat(step.stat());
+        if (stat == null) return TextUtils.parse("<white>" + step.stat() + " " + total + " → " + after);
+        return TextUtils.parse(stat.label() + " <gray>" + stat.format(total) + " <dark_gray>→ <" + stat.colour() + "><b>" + stat.format(after));
+    }
+
+    // Why the player may not upgrade in a zone yet, its region's level or prestige; null when they may
+    public String gate(Player player, UpgradeZone zone) {
+        PlayerData data = plugin.getPlayerManager().get(player);
+        if (data == null) return null;
+        int needed = registry.getRegions().levelFor(zone.id());
+        if (data.getLevel() < needed) return "You need level " + needed + " to upgrade here";
+        int prestige = registry.getRegions().prestigeFor(zone.id());
+        if (data.getPrestige() < prestige) return "You need prestige " + prestige + " to upgrade here";
+        return null;
+    }
+
     // Null if the next step of the tool's chain was bought, otherwise why not
     public String buy(Player player, UpgradeZone zone, String toolId) {
         ToolType tool = registry.getToolType(toolId);
@@ -168,12 +199,9 @@ public class UpgradeShop {
 
         UpgradeZone.Step step = next(player, zone, toolId);
         if (step == null) return "That tool is maxed here";
-        // Each region opens at a level, see regions.csv
-        int needed = registry.getRegions().levelFor(zone.id());
-        PlayerData data = plugin.getPlayerManager().get(player);
-        if (data != null && data.getLevel() < needed) return "You need level " + needed + " to upgrade here";
-        int prestige = registry.getRegions().prestigeFor(zone.id());
-        if (data != null && data.getPrestige() < prestige) return "You need prestige " + prestige + " to upgrade here";
+        // Each region opens at a level and prestige, see regions.csv
+        String gated = gate(player, zone);
+        if (gated != null) return gated;
         if (status(player, zone, toolId) == UpgradeZone.Status.BEHIND) return behindReason(player, zone, tool);
         boolean unlock = step.stat().equals(ToolLevels.UNLOCK);
         if (!unlock && !tools.owns(player.getUniqueId(), toolId)) return "You need to buy the " + tool.name() + " first";
@@ -188,8 +216,9 @@ public class UpgradeShop {
             TextUtils.error(player, "Your inventory is full, click the trader again to take it.");
         }
 
-        player.sendMessage(TextUtils.parse("<gold><b>UPGRADED</b> <gray>" + tool.name() + ": <white>").append(bought));
+        player.sendMessage(TextUtils.prefixed("<good><b>UPGRADED</b> <gray>" + tool.name() + " <dark_gray>» ").append(bought));
         player.playSound(player.getLocation(), Sound.BLOCK_ANVIL_USE, 0.5f, 1.4f);
+        Sounds.BUY.play(player);
         boolean zoneMaxed = maxed(player, zone.id());
         if (zoneMaxed) onMaxed.accept(player, zone.id(), registry.getRegions().of(zone.id()));
         onBought.accept(player, zone.id());

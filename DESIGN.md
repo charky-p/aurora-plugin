@@ -10,6 +10,8 @@ Ideas not built yet. What is built is described in [docs/PROGRESSION.md](docs/PR
 - Mirage Finder: an item that tells you which Gormak zone the Mirage is in
 - Event worlds (Christmas, Halloween) with a Fortune of their own that only applies there and adds to the base Fortune (Winter Fortune, Spooky Fortune), capped by a threshold: at 50, event Fortune raises it no further
 - World themes: space, farm, void, twilight, candy, wasteland, sakura, volcano, mushroom, winter (ice caves, yetis)
+- Runes (after 0.5): tools and armour get rune slots; a rune is an item placed in a slot that adds stats (a Fortune rune `☘ +0.5`). Found from mining, mobs or Campaign, more slots unlocked later. Fills the role enchantment slots have on other servers, without enchants
+- Pet auction house, and selling pets to other players (after 0.5)
 
 ## Later regions
 

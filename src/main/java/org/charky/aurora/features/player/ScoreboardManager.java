@@ -1,6 +1,8 @@
 package org.charky.aurora.features.player;
 
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.object.ObjectContents;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
@@ -121,14 +123,19 @@ public class ScoreboardManager {
         // Profile still loading
         if (data == null) return List.of();
 
-        // Small and in one style: a heading, each stat behind a bar, then the IP
+        // Short and clear: who you are with your level, your money with the game's own
+        // item pictures (sprites, no resource pack), then the rest, then the IP
+        String level = "<#FF8AC2>[" + (data.getPrestige() > 0 ? "<accent>✦" + data.getPrestige() + " " : "")
+                + "<#FF8AC2>★" + data.getLevel() + "]";
         List<Component> lines = new ArrayList<>(List.of(
-                TextUtils.parse("<dark_gray>┌ <gradient:#7F7FD5:#91EAE4><b><sc>Statistics"),
-                line("Rank").append(Ranks.get(data.getRank()).component()),
-                line("Level").append(TextUtils.parse("<white>" + Style.compact(data.getLevel()) + Prestige.badge(data.getPrestige()))),
-                line("Mined").append(TextUtils.parse("<white>" + Style.compact(data.getMined()))),
-                line("<#FFD84D>⛃</#FFD84D> Coins").append(TextUtils.parse("<#FFD84D>" + Style.compact(data.getCoins()))),
-                line("<#91EAE4>🔥</#91EAE4> Essence").append(TextUtils.parse("<gradient:#7F7FD5:#91EAE4>" + Style.compact(data.getEssence()))),
+                Component.empty(),
+                TextUtils.parse("<accent>" + player.getName() + " " + level),
+                Component.empty(),
+                SUNFLOWER.append(TextUtils.parse(" <white>Coins: <#FFD84D>" + String.format("%,d", data.getCoins()))),
+                ESSENCE.append(TextUtils.parse(" <white>Essence: <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()))),
+                Component.empty(),
+                TextUtils.parse("<white>Rank: ").append(Ranks.get(data.getRank()).component()),
+                TextUtils.parse("<white>Mined: <aqua>" + String.format("%,d", data.getMined())),
                 eventLine()));
         lines.addAll(footer());
         return lines;
@@ -141,19 +148,23 @@ public class ScoreboardManager {
     // What is on: a live event in Aurora's colours, otherwise the server's stage
     private Component eventLine() {
         String now = event.get();
-        if (now != null) return line("<accent>⚡</accent> Event").append(TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b><sc>" + now));
-        return line("<#C792EA>⚑</#C792EA> Event").append(TextUtils.parse("<#C792EA><sc>" + EVENT));
+        if (now != null) return TextUtils.parse("<white>Event: <gradient:#7F7FD5:#91EAE4><b>⚡ " + now);
+        return TextUtils.parse("<white>Event: <#C792EA>" + EVENT);
     }
 
-    // "│ Level: ", the label in small caps, the value appended after it
-    private static Component line(String label) {
-        return TextUtils.parse("<dark_gray>│ <gray><sc>" + label + ":</sc> ");
-    }
-
-    // The last lines of every sidebar: a gap and the IP, bold in Aurora's colours to stand out
+    // The last lines of every sidebar: a gap and the IP
     private static List<Component> footer() {
         return List.of(
                 Component.empty(),
-                TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b><sc>" + IP));
+                TextUtils.parse("<#7FC8F8>" + IP));
     }
+
+    // A texture of the game's own, drawn in the text: the sunflower for Coins, an
+    // amethyst cluster for Essence. Block textures, which every client has
+    private static Component sprite(String texture) {
+        return Component.object(ObjectContents.sprite(Key.key("minecraft:blocks"), Key.key(texture)));
+    }
+
+    private static final Component SUNFLOWER = sprite("minecraft:block/sunflower_front");
+    private static final Component ESSENCE = sprite("minecraft:block/amethyst_cluster");
 }

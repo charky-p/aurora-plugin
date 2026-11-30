@@ -2,8 +2,10 @@ package org.charky.aurora.features.spawner;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.type.Snow;
 import org.bukkit.scheduler.BukkitTask;
 import org.charky.aurora.core.Aurora;
 
@@ -191,7 +193,7 @@ public class MobSpawner {
                 Location floor = new Location(world, x, this.y + offset, z);
 
                 if (isSafeSpot(floor, 2)) {
-                    return floor.add(0, 1, 0);
+                    return standOn(floor.add(0, 1, 0));
                 }
             }
         }
@@ -200,18 +202,26 @@ public class MobSpawner {
     }
 
     // A solid floor with the spawn column and its four neighbours free to the given
-    // height. Passable rather than air, so grass and flowers don't block spawns
+    // height. Passable rather than air, so grass and flowers don't block spawns, and a
+    // snow layer on the floor counts as part of it
     public boolean isSafeSpot(Location floor, int height) {
         if (!floor.getBlock().getType().isSolid()) return false;
 
         for (int[] column : SPAWN_COLUMNS) {
             for (int y = 1; y <= height; y++) {
                 Block block = floor.clone().add(column[0], y, column[1]).getBlock();
+                if (y == 1 && block.getType() == Material.SNOW) continue;
                 if (!block.isPassable() || block.isLiquid()) return false;
             }
         }
 
         return true;
+    }
+
+    // On top of a snow layer lying where the mob would stand, not inside it
+    private static Location standOn(Location at) {
+        if (at.getBlock().getBlockData() instanceof Snow snow) at.add(0, snow.getLayers() / 8.0, 0);
+        return at;
     }
 
     public void stop() {

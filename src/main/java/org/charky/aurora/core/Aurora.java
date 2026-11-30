@@ -66,6 +66,7 @@ import org.charky.aurora.features.mine.MineManager;
 import org.charky.aurora.features.player.BackpackCommand;
 import org.charky.aurora.features.player.BackpackItemListener;
 import org.charky.aurora.features.player.BackpackManager;
+import org.charky.aurora.features.player.ChatPings;
 import org.charky.aurora.features.player.ChatShowcase;
 import org.charky.aurora.features.player.LeaderboardMenu;
 import org.charky.aurora.features.player.LevelManager;
@@ -546,6 +547,7 @@ public class Aurora extends JavaPlugin {
                 mountManager,
                 new BackpackItemListener(this),
                 new ChatShowcase(),
+                new ChatPings(this),
                 new ServerMessages(registry, cosmeticManager, toolManager::giveStarters),
                 new CombatListener(this),
                 bossManager,

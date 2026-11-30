@@ -17,6 +17,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.util.ItemStats;
+import org.charky.aurora.features.player.Prestige;
 import org.charky.aurora.features.wisp.WispManager;
 import org.charky.aurora.common.util.MiningTool;
 import org.charky.aurora.core.Aurora;
@@ -178,8 +179,9 @@ public class MineListener implements Listener {
         // An Aurora Storm multiplies both
         long base = Math.round(gathered * registry.getBlockXp(dropId) * plugin.getStorms().multiplier());
         // The wisp's pets boost both by their percent
-        long xp = Math.round(base * (1 + wisps.bonus(player.getUniqueId(), "xp_boost") / 100));
-        long coins = Math.round(base * (1 + wisps.bonus(player.getUniqueId(), "coin_boost") / 100));
+        int prestige = players.get(player) == null ? 0 : players.get(player).getPrestige();
+        long xp = Math.round(base * (wisps.bonus(player.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
+        long coins = Math.round(base * (wisps.bonus(player.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige)));
         levels.addXp(player, xp);
         players.addCoins(player, coins);
         players.showGain(player, xp, coins, blockDrops);

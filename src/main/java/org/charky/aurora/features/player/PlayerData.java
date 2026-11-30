@@ -13,6 +13,8 @@ public class PlayerData {
     private int essence;
     // The everyday currency, from every block and kill
     private long coins;
+    // How many times the player has prestiged, see Prestige
+    private int prestige;
     // Seconds online, what the playtime ranks are earned with
     private long playtime;
     private boolean dirty = false;
@@ -58,6 +60,20 @@ public class PlayerData {
 
     public synchronized int getEssence() {
         return this.essence;
+    }
+
+    public synchronized int getPrestige() {
+        return this.prestige;
+    }
+
+    // As loaded, without marking the profile changed
+    public synchronized void loadPrestige(int prestige) {
+        this.prestige = prestige;
+    }
+
+    public synchronized void setPrestige(int prestige) {
+        this.prestige = prestige;
+        this.dirty = true;
     }
 
     public synchronized long getCoins() {

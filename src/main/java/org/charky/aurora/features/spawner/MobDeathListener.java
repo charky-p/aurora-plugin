@@ -17,6 +17,7 @@ import org.charky.aurora.common.util.DataKeys;
 import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.features.mine.MiningMobs;
+import org.charky.aurora.features.player.Prestige;
 import org.charky.aurora.features.wisp.WispManager;
 import org.charky.aurora.features.armory.ArmoryManager;
 import org.charky.aurora.features.player.BackpackManager;
@@ -84,8 +85,9 @@ public class MobDeathListener implements Listener {
         // A kill is worth the mob's health in XP, far more than a block, and as many Coins
         long base = Math.round(Math.max(MIN_KILL_XP, Math.round(registry.getMob(mobId).health())) * plugin.getStorms().multiplier());
         WispManager wisps = plugin.getWispManager();
-        long xp = Math.round(base * (1 + wisps.bonus(killer.getUniqueId(), "xp_boost") / 100));
-        long coins = Math.round(base * (1 + wisps.bonus(killer.getUniqueId(), "coin_boost") / 100));
+        int prestige = players.get(killer) == null ? 0 : players.get(killer).getPrestige();
+        long xp = Math.round(base * (wisps.bonus(killer.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
+        long coins = Math.round(base * (wisps.bonus(killer.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige)));
         levels.addXp(killer, xp);
         players.addCoins(killer, coins);
         // Same roll as mining, with the sword's Luck

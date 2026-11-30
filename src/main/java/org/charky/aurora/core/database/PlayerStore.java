@@ -14,8 +14,8 @@ import java.util.logging.Level;
 // The playerData table behind the scoreboard
 public class PlayerStore {
     private static final String UPSERT_PLAYER = """
-            INSERT INTO playerData (uuid, rank, level, kills, mined, essence, xp, playtime, coins)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO playerData (uuid, rank, level, kills, mined, essence, xp, playtime, coins, prestige)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(uuid) DO UPDATE SET
                 rank = excluded.rank,
                 level = excluded.level,
@@ -24,7 +24,8 @@ public class PlayerStore {
                 essence = excluded.essence,
                 xp = excluded.xp,
                 playtime = excluded.playtime,
-                coins = excluded.coins;
+                coins = excluded.coins,
+                prestige = excluded.prestige;
             """;
 
     // Every main loadout (slot 1), under its player's own id: the one in play, or the one
@@ -106,7 +107,7 @@ public class PlayerStore {
     public PlayerData load(UUID uuid) {
         List<PlayerData> found = new ArrayList<>();
         db.query("SELECT * FROM playerData WHERE uuid = ?", pst -> pst.setString(1, uuid.toString()),
-                rs -> found.add(new PlayerData(
+                rs -> found.add(withPrestige(rs.getInt("prestige"), new PlayerData(
                         rs.getString("rank"),
                         rs.getInt("level"),
                         rs.getLong("xp"),
@@ -114,9 +115,14 @@ public class PlayerStore {
                         rs.getInt("mined"),
                         rs.getInt("essence"),
                         rs.getLong("coins"),
-                        rs.getLong("playtime"))));
+                        rs.getLong("playtime")))));
 
         return found.isEmpty() ? new PlayerData("MEMBER", 0, 0, 0, 0) : found.getFirst();
+    }
+
+    private static PlayerData withPrestige(int prestige, PlayerData data) {
+        data.loadPrestige(prestige);
+        return data;
     }
 
     private static void bind(PreparedStatement pst, UUID uuid, PlayerData data) throws SQLException {
@@ -129,5 +135,6 @@ public class PlayerStore {
         pst.setLong(7, data.getXp());
         pst.setLong(8, data.getPlaytime());
         pst.setLong(9, data.getCoins());
+        pst.setInt(10, data.getPrestige());
     }
 }

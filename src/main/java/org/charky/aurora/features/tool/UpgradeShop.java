@@ -172,6 +172,8 @@ public class UpgradeShop {
         int needed = registry.getRegions().levelFor(zone.id());
         PlayerData data = plugin.getPlayerManager().get(player);
         if (data != null && data.getLevel() < needed) return "You need level " + needed + " to upgrade here";
+        int prestige = registry.getRegions().prestigeFor(zone.id());
+        if (data != null && data.getPrestige() < prestige) return "You need prestige " + prestige + " to upgrade here";
         if (status(player, zone, toolId) == UpgradeZone.Status.BEHIND) return behindReason(player, zone, tool);
         boolean unlock = step.stat().equals(ToolLevels.UNLOCK);
         if (!unlock && !tools.owns(player.getUniqueId(), toolId)) return "You need to buy the " + tool.name() + " first";

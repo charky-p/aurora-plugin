@@ -47,7 +47,9 @@ public class WarpMenu extends PagedMenu {
 
                 List<Component> lore = new ArrayList<>();
                 int needed = levelNeeded(warp);
-                if (level(player) < needed) lore.add(TextUtils.parse("<!italic><bad>Needs level " + needed));
+                int prestige = registry.getRegions().prestigeOfRegion(warp.region());
+                if (prestige(player) < prestige) lore.add(TextUtils.parse("<!italic><bad>Needs prestige " + prestige));
+                else if (level(player) < needed) lore.add(TextUtils.parse("<!italic><bad>Needs level " + needed));
                 else if (!open) lore.add(KeyItems.missing(registry, warp.tag()).decoration(TextDecoration.ITALIC, false));
                 else if (destination(warp) == null) lore.add(TextUtils.parse("<!italic><red>Not open yet"));
                 else lore.add(TextUtils.parse("<!italic>" + Style.action("to warp")));
@@ -90,11 +92,17 @@ public class WarpMenu extends PagedMenu {
     }
 
     private boolean unlocked(Player player, Warp warp) {
-        return level(player) >= levelNeeded(warp) && (warp.tag() == null || KeyItems.has(player, warp.tag()));
+        return level(player) >= levelNeeded(warp) && prestige(player) >= registry.getRegions().prestigeOfRegion(warp.region())
+                && (warp.tag() == null || KeyItems.has(player, warp.tag()));
     }
 
     private int levelNeeded(Warp warp) {
         return warp.region().isBlank() ? 0 : registry.getRegions().levelOfRegion(warp.region());
+    }
+
+    private int prestige(Player player) {
+        PlayerData data = plugin.getPlayerManager().get(player);
+        return data == null ? 0 : data.getPrestige();
     }
 
     private int level(Player player) {

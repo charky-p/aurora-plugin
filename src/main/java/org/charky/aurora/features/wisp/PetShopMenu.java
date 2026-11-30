@@ -37,7 +37,7 @@ public class PetShopMenu extends PagedMenu {
         for (Map.Entry<String, PetModel> entry : registry.getPets().entrySet()) {
             String zone = entry.getValue().zone;
             if (!registry.getRegions().isZoneReleased(zone)) continue;
-            if (registry.getRegions().levelFor(zone) > level) continue;
+            if (!registry.getRegions().reached(zone, level, data == null ? 0 : data.getPrestige())) continue;
             sale.add(entry);
         }
         return sale;

@@ -125,7 +125,7 @@ public class ScoreboardManager {
         List<Component> lines = new ArrayList<>(List.of(
                 TextUtils.parse("<dark_gray>┌ <gradient:#7F7FD5:#91EAE4><b><sc>Statistics"),
                 line("Rank").append(Ranks.get(data.getRank()).component()),
-                line("Level").append(TextUtils.parse("<white>" + Style.compact(data.getLevel()))),
+                line("Level").append(TextUtils.parse("<white>" + Style.compact(data.getLevel()) + Prestige.badge(data.getPrestige()))),
                 line("Mined").append(TextUtils.parse("<white>" + Style.compact(data.getMined()))),
                 line("<#FFD84D>⛃</#FFD84D> Coins").append(TextUtils.parse("<#FFD84D>" + Style.compact(data.getCoins()))),
                 line("<#91EAE4>🔥</#91EAE4> Essence").append(TextUtils.parse("<gradient:#7F7FD5:#91EAE4>" + Style.compact(data.getEssence()))),

@@ -175,7 +175,7 @@ items:
       - "B 1 4 6 B"
       - "B 7 s w B"
       - "B 9 g l B"
-      - "BBBBoBBBX"
+      - "BBBroBBBX"
     components:
       p:
         type: ACTION
@@ -189,6 +189,10 @@ items:
         type: ACTION
         id: wisp
         icon: icon_wisp
+      r:
+        type: ACTION
+        id: prestige
+        icon: icon_prestige
       '1':
         type: ACTION
         id: howto

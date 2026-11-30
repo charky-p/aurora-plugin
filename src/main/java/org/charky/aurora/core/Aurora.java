@@ -74,6 +74,7 @@ import org.charky.aurora.features.player.BackpackManager;
 import org.charky.aurora.features.chat.ChatGames;
 import org.charky.aurora.features.event.AuroraStorms;
 import org.charky.aurora.features.player.ChatPings;
+import org.charky.aurora.features.player.Prestige;
 import org.charky.aurora.features.player.ProfileMenu;
 import org.charky.aurora.features.system.SettingsMenu;
 import org.charky.aurora.features.player.ChatShowcase;
@@ -447,6 +448,8 @@ public class Aurora extends JavaPlugin {
         registry.registerAction("profile", player -> new ProfileMenu(registry, players, (who, stat) -> wispManager.bonus(who.getUniqueId(), stat)).open(player));
         registry.registerAction("settings", player -> new SettingsMenu(registry, perkManager).open(player));
         registry.registerAction("wisp", player -> new WispMenu(registry, wispManager, players).open(player));
+        registry.registerAction("prestige", player -> new Prestige.Menu(registry, players, toolManager,
+                who -> backpackManager.clear(who.getUniqueId())).open(player));
         registry.registerAction("collections", collectionManager::open);
         // Gear lives in Collections, this is its tab
         registry.registerAction("armory", collectionManager::openGear);

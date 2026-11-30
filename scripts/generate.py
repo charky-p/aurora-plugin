@@ -822,7 +822,7 @@ _Dumper.add_representer(Quoted, _quoted_representer)
 GUI_SPECIAL = set("BIX ")
 UPGRADES_ACTION = "upgrades:"
 FISHING_ACTION = "fishing:"
-ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings", "wisp"}       # MenuActions.java
+ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings", "wisp", "prestige"}       # MenuActions.java
 EQUIP_SLOTS = {"head", "chest", "legs", "feet", "hand", "off_hand"}
 
 def _drop_ids(entry):
@@ -1018,6 +1018,7 @@ UPGRADE_HEADER = """\
 #   region: origin_isles (The world it is part of, maxing all of a world's zones earns its rank)
 #   released: true (Its region is marked released in regions.csv: hidden from players when false)
 #   level: 50 (The player level its region needs, regions.csv)
+#   prestige: 1 (The prestige its region needs, regions.csv; each prestige opens a world)
 #   before: [cobble, coal] (The zones played before it, a tool's upgrades here wait on all of that tool's there)
 #   blocks: [cobblestone, stone] (The blocks of its mines, so the metrics know which zone a mined block is in)
 #   mobs: [chicken] (Its mobs, for the same)
@@ -1201,6 +1202,7 @@ def upgrades_text():
     released = {r["id"] for r in regions if (r.get("released") or "").strip().lower() in ("yes", "true", "1")}
     # The level each region needs, a new region every 50 levels or so
     region_levels = {r["id"]: int(r.get("level") or 0) for r in regions}
+    region_prestige = {r["id"]: int(r.get("prestige") or 0) for r in regions}
     zones = price_zones.price_all()
     before = earlier_zones([zone for zone, _ in zones], regions)
     # Each mine's block ids, so a zone can list the blocks it is mined for
@@ -1214,6 +1216,7 @@ def upgrades_text():
         lines.append(f"    region: {zone['region']}")
         lines.append(f"    released: {'true' if zone['region'] in released else 'false'}")
         lines.append(f"    level: {region_levels.get(zone['region'], 0)}")
+        lines.append(f"    prestige: {region_prestige.get(zone['region'], 0)}")
         lines.append(f"    before: [{', '.join(before[zone['id']])}]")
         lines.append(f"    blocks: [{', '.join(blocks)}]")
         lines.append(f"    mobs: [{', '.join(split_ids(zone.get('mob')))}]")

@@ -12,6 +12,8 @@ public class UpgradeModel {
     public boolean released;
     // The player level its region needs, regions.csv
     public int level;
+    // The prestige its region needs, regions.csv
+    public int prestige;
     // The zones played before this one, worked out from zones.csv and regions.csv
     public List<String> before = new ArrayList<>();
     // The blocks of its mines and its mobs, so the metrics know which zone something happened in

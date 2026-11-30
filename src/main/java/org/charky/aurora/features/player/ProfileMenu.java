@@ -79,6 +79,7 @@ public class ProfileMenu extends PagedMenu {
         return List.of(
                 "<gray>Rank <white>" + rank,
                 "<gray>Level <white>" + data.getLevel() + " <dark_gray>(" + Style.compact(data.getXp()) + "/" + Style.compact(next) + " XP)",
+                "<gray>Prestige <white>" + data.getPrestige(),
                 "",
                 "<#FFD84D>⛃ <gray>Coins <#FFD84D>" + String.format("%,d", data.getCoins()),
                 "<#91EAE4>🔥 <gray>Essence <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()),

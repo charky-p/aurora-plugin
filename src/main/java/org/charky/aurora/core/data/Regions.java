@@ -13,17 +13,36 @@ public class Regions {
     private final Map<String, String> zoneRegions;
     private final Set<String> released;
     private final Map<String, Integer> zoneLevels;
+    private final Map<String, Integer> zonePrestige;
 
     // zoneRegions is zone id -> region, both lower case
     public Regions(Map<String, String> zoneRegions, Set<String> released) {
-        this(zoneRegions, released, Map.of());
+        this(zoneRegions, released, Map.of(), Map.of());
     }
 
     // zoneLevels is zone id -> the level its region needs
-    public Regions(Map<String, String> zoneRegions, Set<String> released, Map<String, Integer> zoneLevels) {
+    // zonePrestige is zone id -> the prestige its region needs
+    public Regions(Map<String, String> zoneRegions, Set<String> released, Map<String, Integer> zoneLevels,
+                   Map<String, Integer> zonePrestige) {
         this.zoneRegions = Collections.unmodifiableMap(new LinkedHashMap<>(zoneRegions));
         this.released = Set.copyOf(released);
         this.zoneLevels = Map.copyOf(zoneLevels);
+        this.zonePrestige = Map.copyOf(zonePrestige);
+    }
+
+    // The prestige a zone needs: its region's, 0 for an unknown zone
+    public int prestigeFor(String zoneId) {
+        return zoneId == null ? 0 : zonePrestige.getOrDefault(zoneId.toLowerCase(), 0);
+    }
+
+    public int prestigeOfRegion(String region) {
+        if (region == null) return 0;
+        return zonesOf(region.toLowerCase()).stream().mapToInt(this::prestigeFor).min().orElse(0);
+    }
+
+    // Whether a player at this level and prestige may play a zone
+    public boolean reached(String zoneId, int level, int prestige) {
+        return level >= levelFor(zoneId) && prestige >= prestigeFor(zoneId);
     }
 
     public static Regions none() {

@@ -56,6 +56,7 @@ public class ProgressionLoader {
         Map<String, String> zoneRegions = new LinkedHashMap<>();
         Set<String> released = new HashSet<>();
         Map<String, Integer> zoneLevels = new LinkedHashMap<>();
+        Map<String, Integer> zonePrestige = new LinkedHashMap<>();
         ZoneSources.Builder sources = new ZoneSources.Builder();
         upgradeData.forEach((id, model) -> {
             String zoneId = id.toLowerCase();
@@ -75,9 +76,10 @@ public class ProgressionLoader {
             zoneRegions.put(zoneId, region);
             if (model.released) released.add(region);
             zoneLevels.put(zoneId, model.level);
+            zonePrestige.put(zoneId, model.prestige);
             sources.add(zoneId, model.blocks, model.mobs);
         });
-        return new Progression(new Realms(realms), tools, zones, new Regions(zoneRegions, released, zoneLevels), sources.build());
+        return new Progression(new Realms(realms), tools, zones, new Regions(zoneRegions, released, zoneLevels, zonePrestige), sources.build());
     }
 
     private List<MenuItem> costs(String zone, UpgradeModel.StepModel step, Map<String, ItemStack> items) {

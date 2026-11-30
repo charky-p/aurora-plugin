@@ -277,3 +277,13 @@ items:
       - "<gray>Pets give Fortune and boost"
       - "<gray>your XP and Coins."
     action: "to open"
+
+  icon_prestige:
+    display: "<gradient:#7F7FD5:#91EAE4><b>Prestige"
+    material: NETHER_STAR
+    glow: true
+    lore:
+      - "<gray>At level 350 start again"
+      - "<gray>for more Coins and XP for good"
+      - "<gray>and the next world."
+    action: "to open"

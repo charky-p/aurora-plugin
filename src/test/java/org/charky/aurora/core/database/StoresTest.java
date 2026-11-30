@@ -89,7 +89,9 @@ class StoresTest {
     void playerSaveRoundTrips() {
         PlayerStore store = new PlayerStore(db);
         UUID uuid = UUID.randomUUID();
-        store.save(uuid, new PlayerData("AURORA", 12, 345, 30, 400, 7, 10_700, 7_260));
+        PlayerData saved = new PlayerData("AURORA", 12, 345, 30, 400, 7, 10_700, 7_260);
+        saved.setPrestige(2);
+        store.save(uuid, saved);
 
         PlayerData loaded = store.load(uuid);
         assertEquals("AURORA", loaded.getRank());
@@ -99,6 +101,7 @@ class StoresTest {
         assertEquals(400, loaded.getMined());
         assertEquals(7, loaded.getEssence());
         assertEquals(10_700, loaded.getCoins());
+        assertEquals(2, loaded.getPrestige());
         assertEquals(7_260, loaded.getPlaytime());
     }
 

@@ -18,35 +18,35 @@ items:
     biome: plains
 
   cobble_trader:
-    display: "<gray><b>Cobble Trader"
+    display: "<gray><b>Cobble Shop"
     entity: VILLAGER
     gui: upgrades:cobble
     profession: toolsmith
     biome: plains
 
   coal_trader:
-    display: "<dark_gray><b>Coal Trader"
+    display: "<dark_gray><b>Coal Shop"
     entity: VILLAGER
     gui: upgrades:coal
     profession: toolsmith
     biome: plains
 
   copper_trader:
-    display: "<#D94110><b>Copper Trader"
+    display: "<#D94110><b>Copper Shop"
     entity: VILLAGER
     gui: upgrades:copper
     profession: toolsmith
     biome: plains
 
   iron_trader:
-    display: "<white><b>Iron Trader"
+    display: "<white><b>Iron Shop"
     entity: VILLAGER
     gui: upgrades:iron
     profession: toolsmith
     biome: plains
 
   gold_trader:
-    display: "<gold><b>Gold Trader"
+    display: "<gold><b>Gold Shop"
     entity: VILLAGER
     gui: upgrades:gold
     profession: toolsmith
@@ -60,364 +60,364 @@ items:
     biome: plains
 
   city_trader:
-    display: "<gray><b>City Trader"
+    display: "<gray><b>City Shop"
     entity: VILLAGER
     gui: upgrades:city
     profession: armorer
     biome: desert
 
   dunes_trader:
-    display: "<yellow><b>Dunes Trader"
+    display: "<yellow><b>Dunes Shop"
     entity: VILLAGER
     gui: upgrades:dunes
     profession: armorer
     biome: desert
 
   canyons_trader:
-    display: "<#B4462A><b>Canyon Trader"
+    display: "<#B4462A><b>Canyon Shop"
     entity: VILLAGER
     gui: upgrades:canyons
     profession: armorer
     biome: desert
 
   temple_trader:
-    display: "<gold><b>Temple Trader"
+    display: "<gold><b>Temple Shop"
     entity: VILLAGER
     gui: upgrades:temple
     profession: armorer
     biome: desert
 
   tomb_trader:
-    display: "<dark_purple><b>Tomb Trader"
+    display: "<dark_purple><b>Tomb Shop"
     entity: VILLAGER
     gui: upgrades:tomb
     profession: weaponsmith
     biome: desert
 
   oak_trader:
-    display: "<#7BA05B><b>Oak Trader"
+    display: "<#7BA05B><b>Oak Shop"
     entity: VILLAGER
     gui: upgrades:oak
     profession: fletcher
     biome: taiga
 
   birch_trader:
-    display: "<#D9D3B0><b>Birch Trader"
+    display: "<#D9D3B0><b>Birch Shop"
     entity: VILLAGER
     gui: upgrades:birch
     profession: fletcher
     biome: taiga
 
   spruce_trader:
-    display: "<#4F7A4A><b>Spruce Trader"
+    display: "<#4F7A4A><b>Spruce Shop"
     entity: VILLAGER
     gui: upgrades:spruce
     profession: fletcher
     biome: taiga
 
   darkoak_trader:
-    display: "<#6B4F35><b>Dark Oak Trader"
+    display: "<#6B4F35><b>Dark Oak Shop"
     entity: VILLAGER
     gui: upgrades:darkoak
     profession: fletcher
     biome: taiga
 
   treehouse_trader:
-    display: "<#2E8B57><b>Grove Trader"
+    display: "<#2E8B57><b>Grove Shop"
     entity: VILLAGER
     gui: upgrades:treehouse
     profession: weaponsmith
     biome: jungle
 
   food_trader:
-    display: "<gold><b>Food Trader"
+    display: "<gold><b>Food Shop"
     entity: VILLAGER
     gui: food_shop
     profession: butcher
     biome: plains
 
   arrow_trader:
-    display: "<white><b>Arrow Trader"
+    display: "<white><b>Arrow Shop"
     entity: VILLAGER
     gui: arrow_shop
     profession: fletcher
     biome: plains
 
   dunes_arrow_trader:
-    display: "<white><b>Arrow Trader"
+    display: "<white><b>Arrow Shop"
     entity: VILLAGER
     gui: dunes_arrow_shop
     profession: fletcher
     biome: desert
 
   ruins_trader:
-    display: "<#E07B39><b>Ruins Trader"
+    display: "<#E07B39><b>Ruins Shop"
     entity: VILLAGER
     gui: upgrades:ruins
     profession: armorer
     biome: desert
 
   catacombs_trader:
-    display: "<dark_purple><b>Catacombs Trader"
+    display: "<dark_purple><b>Catacombs Shop"
     entity: VILLAGER
     gui: upgrades:catacombs
     profession: armorer
     biome: desert
 
   sanctuary_trader:
-    display: "<gold><b>Sanctuary Trader"
+    display: "<gold><b>Sanctuary Shop"
     entity: VILLAGER
     gui: upgrades:sanctuary
     profession: cleric
     biome: desert
 
   jungle_trader:
-    display: "<#9C7A3C><b>Jungle Trader"
+    display: "<#9C7A3C><b>Jungle Shop"
     entity: VILLAGER
     gui: upgrades:jungle
     profession: fletcher
     biome: jungle
 
   bamboo_trader:
-    display: "<#7BA05B><b>Bamboo Trader"
+    display: "<#7BA05B><b>Bamboo Shop"
     entity: VILLAGER
     gui: upgrades:bamboo
     profession: fletcher
     biome: jungle
 
   amber_trader:
-    display: "<gold><b>Amber Trader"
+    display: "<gold><b>Amber Shop"
     entity: VILLAGER
     gui: upgrades:amber
     profession: fletcher
     biome: jungle
 
   mudflats_trader:
-    display: "<#8B6B4A><b>Mudflats Trader"
+    display: "<#8B6B4A><b>Mudflats Shop"
     entity: VILLAGER
     gui: upgrades:mudflats
     profession: toolsmith
     biome: swamp
 
   slime_trader:
-    display: "<#7BC96F><b>Slime Hollow Trader"
+    display: "<#7BC96F><b>Slime Hollow Shop"
     entity: VILLAGER
     gui: upgrades:slime_hollow
     profession: toolsmith
     biome: swamp
 
   fens_trader:
-    display: "<#6B7F5A><b>Fens Trader"
+    display: "<#6B7F5A><b>Fens Shop"
     entity: VILLAGER
     gui: upgrades:fens
     profession: toolsmith
     biome: swamp
 
   sunken_trader:
-    display: "<#4FB39A><b>Sunken Ruins Trader"
+    display: "<#4FB39A><b>Sunken Ruins Shop"
     entity: VILLAGER
     gui: upgrades:sunken_ruins
     profession: toolsmith
     biome: swamp
 
   glowmire_trader:
-    display: "<#F5D76E><b>Glowmire Trader"
+    display: "<#F5D76E><b>Glowmire Shop"
     entity: VILLAGER
     gui: upgrades:glowmire
     profession: cleric
     biome: swamp
 
   foothills_trader:
-    display: "<#8B6B4A><b>Foothills Trader"
+    display: "<#8B6B4A><b>Foothills Shop"
     entity: VILLAGER
     gui: upgrades:foothills
     profession: farmer
     biome: snow
 
   crags_trader:
-    display: "<white><b>Crags Trader"
+    display: "<white><b>Crags Shop"
     entity: VILLAGER
     gui: upgrades:stony_crags
     profession: mason
     biome: snow
 
   slopes_trader:
-    display: "<aqua><b>Slopes Trader"
+    display: "<aqua><b>Slopes Shop"
     entity: VILLAGER
     gui: upgrades:frozen_slopes
     profession: toolsmith
     biome: snow
 
   grotto_trader:
-    display: "<red><b>Grotto Trader"
+    display: "<red><b>Grotto Shop"
     entity: VILLAGER
     gui: upgrades:redstone_grotto
     profession: toolsmith
     biome: snow
 
   depths_trader:
-    display: "<green><b>Depths Trader"
+    display: "<green><b>Depths Shop"
     entity: VILLAGER
     gui: upgrades:emerald_depths
     profession: armorer
     biome: snow
 
   arachne_trader:
-    display: "<dark_red><b>Cave Trader"
+    display: "<dark_red><b>Cave Shop"
     entity: VILLAGER
     gui: upgrades:arachne_cave
     profession: weaponsmith
     biome: snow
 
   ashen_trader:
-    display: "<gray><b>Ashen Trader"
+    display: "<gray><b>Ashen Shop"
     entity: VILLAGER
     gui: upgrades:ashen
     profession: armorer
     biome: desert
 
   judgement_trader:
-    display: "<gold><b>Judgement Trader"
+    display: "<gold><b>Judgement Shop"
     entity: VILLAGER
     gui: upgrades:judgement
     profession: librarian
     biome: desert
 
   forge_trader:
-    display: "<red><b>Forge Trader"
+    display: "<red><b>Forge Shop"
     entity: VILLAGER
     gui: upgrades:forge
     profession: armorer
     biome: desert
 
   throne_trader:
-    display: "<dark_gray><b>Night Trader"
+    display: "<dark_gray><b>Night Shop"
     entity: VILLAGER
     gui: upgrades:throne
     profession: cleric
     biome: desert
 
   cellar_trader:
-    display: "<#6B4F35><b>Root Trader"
+    display: "<#6B4F35><b>Root Shop"
     entity: VILLAGER
     gui: upgrades:root_cellar
     profession: armorer
     biome: jungle
 
   vine_trader:
-    display: "<#3A7D2C><b>Vine Trader"
+    display: "<#3A7D2C><b>Vine Shop"
     entity: VILLAGER
     gui: upgrades:vine_halls
     profession: armorer
     biome: jungle
 
   hive_trader:
-    display: "<gold><b>Hive Trader"
+    display: "<gold><b>Hive Shop"
     entity: VILLAGER
     gui: upgrades:hive_chambers
     profession: armorer
     biome: jungle
 
   canopy_trader:
-    display: "<dark_green><b>Canopy Trader"
+    display: "<dark_green><b>Canopy Shop"
     entity: VILLAGER
     gui: upgrades:upper_canopy
     profession: weaponsmith
     biome: jungle
 
   crown_trader:
-    display: "<dark_green><b>Crown Trader"
+    display: "<dark_green><b>Crown Shop"
     entity: VILLAGER
     gui: upgrades:the_crown
     profession: cleric
     biome: jungle
 
   cloudbank_trader:
-    display: "<white><b>Cloud Trader"
+    display: "<white><b>Cloud Shop"
     entity: VILLAGER
     gui: upgrades:cloudbank
     profession: toolsmith
     biome: plains
 
   spires_trader:
-    display: "<aqua><b>Spire Trader"
+    display: "<aqua><b>Spire Shop"
     entity: VILLAGER
     gui: upgrades:skyshard_spires
     profession: toolsmith
     biome: plains
 
   storm_trader:
-    display: "<aqua><b>Storm Trader"
+    display: "<aqua><b>Storm Shop"
     entity: VILLAGER
     gui: upgrades:storm_front
     profession: toolsmith
     biome: plains
 
   harbour_trader:
-    display: "<gold><b>Harbour Trader"
+    display: "<gold><b>Harbour Shop"
     entity: VILLAGER
     gui: upgrades:sky_harbour
     profession: weaponsmith
     biome: plains
 
   walls_trader:
-    display: "<white><b>Wall Trader"
+    display: "<white><b>Wall Shop"
     entity: VILLAGER
     gui: upgrades:outer_walls
     profession: armorer
     biome: plains
 
   gardens_trader:
-    display: "<yellow><b>Garden Trader"
+    display: "<yellow><b>Garden Shop"
     entity: VILLAGER
     gui: upgrades:gilded_gardens
     profession: armorer
     biome: plains
 
   treasury_trader:
-    display: "<gold><b>Treasury Trader"
+    display: "<gold><b>Treasury Shop"
     entity: VILLAGER
     gui: upgrades:royal_treasury
     profession: librarian
     biome: plains
 
   throne_room_trader:
-    display: "<gold><b>Throne Trader"
+    display: "<gold><b>Throne Shop"
     entity: VILLAGER
     gui: upgrades:throne_room
     profession: cleric
     biome: plains
 
   gravel_trader:
-    display: "<gray><b>Gravel Trader"
+    display: "<gray><b>Gravel Shop"
     entity: VILLAGER
     gui: upgrades:gravel_pits
     profession: mason
     biome: savanna
 
   pale_trader:
-    display: "<white><b>Pale Trader"
+    display: "<white><b>Pale Shop"
     entity: VILLAGER
     gui: upgrades:pale_woods
     profession: fletcher
     biome: savanna
 
   maple_trader:
-    display: "<red><b>Maple Trader"
+    display: "<red><b>Maple Shop"
     entity: VILLAGER
     gui: upgrades:maple_grove
     profession: fletcher
     biome: savanna
 
   diamond_trader:
-    display: "<aqua><b>Diamond Trader"
+    display: "<aqua><b>Diamond Shop"
     entity: VILLAGER
     gui: upgrades:diamond_depths
     profession: toolsmith
     biome: savanna
 
   pit_trader:
-    display: "<gray><b>Pit Trader"
+    display: "<gray><b>Pit Shop"
     entity: VILLAGER
     gui: upgrades:quarry_pit
     profession: weaponsmith
@@ -438,21 +438,21 @@ items:
     biome: snow
 
   core_trader:
-    display: "<white><b>Core Trader"
+    display: "<white><b>Core Shop"
     entity: VILLAGER
     gui: core
     profession: mason
     biome: savanna
 
   golem_trader:
-    display: "<white><b>Golem Trader"
+    display: "<white><b>Golem Shop"
     entity: VILLAGER
     gui: upgrades:golems_rest
     profession: weaponsmith
     biome: savanna
 
   essence_trader:
-    display: "<gold><b>Essence Trader"
+    display: "<gold><b>Essence Shop"
     entity: VILLAGER
     gui: exchange
     profession: cleric

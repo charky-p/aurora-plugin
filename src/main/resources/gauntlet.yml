@@ -3956,8 +3956,8 @@ settings:
   infusion_armor: 0.5
   grapple_cooldown: 30.0
   pvp_package_gear_bonus: 2.0
-  pvp_package_minutes: 3.0
-  pvp_package_seconds: 120.0
+  pvp_package_minutes: 1.0
+  pvp_package_seconds: 600.0
   pvp_block_seconds: 90.0
   koth_goal: 60.0
   koth_shards: 400.0

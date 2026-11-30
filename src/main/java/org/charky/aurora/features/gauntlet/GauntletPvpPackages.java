@@ -18,7 +18,10 @@ import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.features.gauntlet.GauntletExtras.PackageLoot;
 import org.charky.aurora.features.gauntlet.GauntletExtras.PackageTier;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 // Care packages in the PvP zone: every pvp_package_minutes, while someone is in the zone,
@@ -27,14 +30,17 @@ import java.util.concurrent.ThreadLocalRandom;
 // only elytra) and the legendary one with a mace, then filled with that tier's loot
 // (pvp_package.csv). Gear in it is made pvp_package_gear_bonus levels above the best of
 // anyone in the zone. While it lies, a beam and a turning ring of its tier's colour mark
-// it. One at a time; it goes once emptied, or after pvp_package_seconds.
+// it. They stack up, one to a spot, until every spot has one; each goes once emptied,
+// or after pvp_package_seconds.
 // What is in it is PvP loot like the rest, gone when whoever took it dies or leaves the zone
 final class GauntletPvpPackages implements Listener {
     private final GauntletManager manager;
     private final GauntletPvp pvp;
-    private Location chest;
-    private PackageTier tier;
-    private long landed;
+    // A package lying at its spot: its tier and when it landed
+    private record Lying(PackageTier tier, long landed) {
+    }
+
+    private final Map<Location, Lying> chests = new HashMap<>();
     private long next;
 
     GauntletPvpPackages(Plugin plugin, GauntletManager manager, GauntletPvp pvp) {
@@ -44,9 +50,14 @@ final class GauntletPvpPackages implements Listener {
         Bukkit.getScheduler().runTaskTimer(plugin, this::sparkle, 100L, 4L);
     }
 
-    // The chest's tier colour: a beam up from it to be seen from afar, and a ring turning around it
+    // Each chest's tier colour: a beam up from it to be seen from afar, and a ring turning around it
     private void sparkle() {
-        if (chest == null || tier == null || !chest.isChunkLoaded()) return;
+        chests.forEach((chest, lying) -> {
+            if (chest.isChunkLoaded()) sparkle(chest, lying.tier());
+        });
+    }
+
+    private static void sparkle(Location chest, PackageTier tier) {
         Particle.DustOptions dust = new Particle.DustOptions(colour(tier), 1.4f);
         Location centre = chest.clone().add(0.5, 0.5, 0.5);
         for (double y = 1; y <= 8; y += 0.5) chest.getWorld().spawnParticle(Particle.DUST, centre.clone().add(0, y, 0), 1, 0, 0, 0, 0, dust);
@@ -71,8 +82,10 @@ final class GauntletPvpPackages implements Listener {
 
     private void tick() {
         long now = System.currentTimeMillis();
-        if (chest != null && now - landed > data().setting("pvp_package_seconds", 120) * 1000) remove();
-        if (chest != null) return;
+        double lasts = data().setting("pvp_package_seconds", 600) * 1000;
+        for (Map.Entry<Location, Lying> entry : List.copyOf(chests.entrySet())) {
+            if (now - entry.getValue().landed() > lasts) remove(entry.getKey());
+        }
         List<Location> spots = manager.arena().pvpPackages();
         if (spots.isEmpty() || spots.getFirst().getWorld() == null) return;
         boolean anyone = spots.getFirst().getWorld().getPlayers().stream().anyMatch(pvp::inZone);
@@ -80,12 +93,17 @@ final class GauntletPvpPackages implements Listener {
             next = 0;
             return;
         }
-        long every = (long) (data().setting("pvp_package_minutes", 3) * 60_000);
+        long every = (long) (data().setting("pvp_package_minutes", 1) * 60_000);
         if (next == 0) next = now + every;
         if (now < next) return;
         next = now + every;
+        // A spot with nothing on it, every spot full and none lands
+        List<Location> free = new ArrayList<>();
+        for (Location spot : spots) {
+            if (!chests.containsKey(spot.getBlock().getLocation()) && spot.getBlock().getType() == Material.AIR) free.add(spot);
+        }
         PackageTier tier = rollTier();
-        if (tier != null) land(spots.get(ThreadLocalRandom.current().nextInt(spots.size())), tier);
+        if (tier != null && !free.isEmpty()) land(free.get(ThreadLocalRandom.current().nextInt(free.size())), tier);
     }
 
     // A tier by its weight, null with none in the data
@@ -124,9 +142,7 @@ final class GauntletPvpPackages implements Listener {
     }
 
     private void land(Location at, PackageTier tier) {
-        this.tier = tier;
         Block block = at.getBlock();
-        if (block.getType() != Material.AIR) return;
         block.setType(Material.CHEST);
         if (!(block.getState() instanceof Chest box)) return;
         ThreadLocalRandom random = ThreadLocalRandom.current();
@@ -137,8 +153,8 @@ final class GauntletPvpPackages implements Listener {
             GauntletGear.markRunItem(item);
             box.getBlockInventory().addItem(item);
         }
-        chest = block.getLocation();
-        landed = System.currentTimeMillis();
+        Location chest = block.getLocation();
+        chests.put(chest, new Lying(tier, System.currentTimeMillis()));
         // The last two tiers, the Sky and legendary packages, land louder
         List<PackageTier> tiers = data().extras().pvpPackageTiers();
         boolean big = tiers.indexOf(tier) >= tiers.size() - 2;
@@ -150,24 +166,23 @@ final class GauntletPvpPackages implements Listener {
         }
     }
 
-    // The server stops: a package still lying there goes, so none is left in the world
+    // The server stops: every package still lying there goes, so none is left in the world
     void shutdown() {
-        remove();
+        List.copyOf(chests.keySet()).forEach(this::remove);
     }
 
-    private void remove() {
-        if (chest == null) return;
+    private void remove(Location chest) {
+        if (chests.remove(chest) == null) return;
         Block block = chest.getBlock();
         if (block.getState() instanceof Chest box) box.getBlockInventory().clear();
         if (block.getType() == Material.CHEST) block.setType(Material.AIR);
         block.getWorld().spawnParticle(Particle.POOF, chest.clone().add(0.5, 0.5, 0.5), 15, 0.3, 0.3, 0.3, 0.02);
-        chest = null;
     }
 
     // Closed empty: it goes
     @EventHandler
     public void onClose(InventoryCloseEvent event) {
-        if (chest == null || !(event.getInventory().getHolder(false) instanceof Chest box)) return;
-        if (box.getBlock().getLocation().equals(chest) && event.getInventory().isEmpty()) remove();
+        if (!(event.getInventory().getHolder(false) instanceof Chest box) || !event.getInventory().isEmpty()) return;
+        remove(box.getBlock().getLocation());
     }
 }

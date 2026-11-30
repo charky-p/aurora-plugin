@@ -161,6 +161,8 @@ final class GauntletPvpPackages implements Listener {
         block.getWorld().spawnParticle(big ? Particle.TOTEM_OF_UNDYING : Particle.FIREWORK, chest.clone().add(0.5, 1, 0.5),
                 big ? 120 : 40, 0.4, 0.6, 0.4, big ? 0.3 : 0.05);
         block.getWorld().playSound(chest, big ? Sound.UI_TOAST_CHALLENGE_COMPLETE : Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1f);
+        // Only Rare and up are told in chat, a supply drop just lands
+        if (tiers.indexOf(tier) == 0) return;
         for (Player player : block.getWorld().getPlayers()) {
             if (pvp.inZone(player)) TextUtils.send(player, tier.name() + " <reset><gray>landed in the PvP zone" + (big ? ", <yellow>go get it!" : ""));
         }

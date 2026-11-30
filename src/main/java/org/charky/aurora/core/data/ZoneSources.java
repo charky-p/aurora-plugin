@@ -26,6 +26,12 @@ public class ZoneSources {
         return blockId == null ? List.of() : blocks.getOrDefault(blockId.toLowerCase(), List.of());
     }
 
+    // Whether any block is mined in a zone, so the zone has a mine
+    public boolean hasMine(String zone) {
+        if (zone == null) return false;
+        return blocks.values().stream().anyMatch(zones -> zones.contains(zone.toLowerCase()));
+    }
+
     // Every mob of a zone, empty for a zone with none
     public List<String> mobsOfZone(String zone) {
         if (zone == null) return List.of();

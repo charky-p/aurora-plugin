@@ -1,62 +1,62 @@
 id,display,entity,gui,profession,biome
 starter_trader,<gray><b>Starter Tools,VILLAGER,starter_shop,toolsmith,plains
-cobble_trader,<gray><b>Cobble Shop,VILLAGER,upgrades:cobble,toolsmith,plains
-coal_trader,<dark_gray><b>Coal Shop,VILLAGER,upgrades:coal,toolsmith,plains
-copper_trader,<#D94110><b>Copper Shop,VILLAGER,upgrades:copper,toolsmith,plains
-iron_trader,<white><b>Iron Shop,VILLAGER,upgrades:iron,toolsmith,plains
-gold_trader,<gold><b>Gold Shop,VILLAGER,upgrades:gold,toolsmith,plains
+cobble_trader,<gray><b>Mine #1 Shop,VILLAGER,upgrades:cobble,toolsmith,plains
+coal_trader,<dark_gray><b>Mine #2 Shop,VILLAGER,upgrades:coal,toolsmith,plains
+copper_trader,<#D94110><b>Mine #3 Shop,VILLAGER,upgrades:copper,toolsmith,plains
+iron_trader,<white><b>Mine #4 Shop,VILLAGER,upgrades:iron,toolsmith,plains
+gold_trader,<gold><b>Mine #5 Shop,VILLAGER,upgrades:gold,toolsmith,plains
 gate_trader,<gold><b>Dunesworld Gate,VILLAGER,gate_shop,cartographer,plains
-city_trader,<gray><b>City Shop,VILLAGER,upgrades:city,armorer,desert
-dunes_trader,<yellow><b>Dunes Shop,VILLAGER,upgrades:dunes,armorer,desert
-canyons_trader,<#B4462A><b>Canyon Shop,VILLAGER,upgrades:canyons,armorer,desert
-temple_trader,<gold><b>Temple Shop,VILLAGER,upgrades:temple,armorer,desert
+city_trader,<gray><b>Mine #6 Shop,VILLAGER,upgrades:city,armorer,desert
+dunes_trader,<yellow><b>Mine #7 Shop,VILLAGER,upgrades:dunes,armorer,desert
+canyons_trader,<#B4462A><b>Mine #13 Shop,VILLAGER,upgrades:canyons,armorer,desert
+temple_trader,<gold><b>Mine #8 Shop,VILLAGER,upgrades:temple,armorer,desert
 tomb_trader,<dark_purple><b>Tomb Shop,VILLAGER,upgrades:tomb,weaponsmith,desert
-oak_trader,<#7BA05B><b>Oak Shop,VILLAGER,upgrades:oak,fletcher,taiga
-birch_trader,<#D9D3B0><b>Birch Shop,VILLAGER,upgrades:birch,fletcher,taiga
-spruce_trader,<#4F7A4A><b>Spruce Shop,VILLAGER,upgrades:spruce,fletcher,taiga
-darkoak_trader,<#6B4F35><b>Dark Oak Shop,VILLAGER,upgrades:darkoak,fletcher,taiga
+oak_trader,<#7BA05B><b>Mine #9 Shop,VILLAGER,upgrades:oak,fletcher,taiga
+birch_trader,<#D9D3B0><b>Mine #10 Shop,VILLAGER,upgrades:birch,fletcher,taiga
+spruce_trader,<#4F7A4A><b>Mine #11 Shop,VILLAGER,upgrades:spruce,fletcher,taiga
+darkoak_trader,<#6B4F35><b>Mine #12 Shop,VILLAGER,upgrades:darkoak,fletcher,taiga
 treehouse_trader,<#2E8B57><b>Grove Shop,VILLAGER,upgrades:treehouse,weaponsmith,jungle
 food_trader,<gold><b>Food Shop,VILLAGER,food_shop,butcher,plains
 arrow_trader,<white><b>Arrow Shop,VILLAGER,arrow_shop,fletcher,plains
 dunes_arrow_trader,<white><b>Arrow Shop,VILLAGER,dunes_arrow_shop,fletcher,desert
-ruins_trader,<#E07B39><b>Ruins Shop,VILLAGER,upgrades:ruins,armorer,desert
-catacombs_trader,<dark_purple><b>Catacombs Shop,VILLAGER,upgrades:catacombs,armorer,desert
+ruins_trader,<#E07B39><b>Mine #14 Shop,VILLAGER,upgrades:ruins,armorer,desert
+catacombs_trader,<dark_purple><b>Mine #15 Shop,VILLAGER,upgrades:catacombs,armorer,desert
 sanctuary_trader,<gold><b>Sanctuary Shop,VILLAGER,upgrades:sanctuary,cleric,desert
-jungle_trader,<#9C7A3C><b>Jungle Shop,VILLAGER,upgrades:jungle,fletcher,jungle
-bamboo_trader,<#7BA05B><b>Bamboo Shop,VILLAGER,upgrades:bamboo,fletcher,jungle
-amber_trader,<gold><b>Amber Shop,VILLAGER,upgrades:amber,fletcher,jungle
-mudflats_trader,<#8B6B4A><b>Mudflats Shop,VILLAGER,upgrades:mudflats,toolsmith,swamp
-slime_trader,<#7BC96F><b>Slime Hollow Shop,VILLAGER,upgrades:slime_hollow,toolsmith,swamp
-fens_trader,<#6B7F5A><b>Fens Shop,VILLAGER,upgrades:fens,toolsmith,swamp
-sunken_trader,<#4FB39A><b>Sunken Ruins Shop,VILLAGER,upgrades:sunken_ruins,toolsmith,swamp
-glowmire_trader,<#F5D76E><b>Glowmire Shop,VILLAGER,upgrades:glowmire,cleric,swamp
-foothills_trader,<#8B6B4A><b>Foothills Shop,VILLAGER,upgrades:foothills,farmer,snow
-crags_trader,<white><b>Crags Shop,VILLAGER,upgrades:stony_crags,mason,snow
-slopes_trader,<aqua><b>Slopes Shop,VILLAGER,upgrades:frozen_slopes,toolsmith,snow
-grotto_trader,<red><b>Grotto Shop,VILLAGER,upgrades:redstone_grotto,toolsmith,snow
-depths_trader,<green><b>Depths Shop,VILLAGER,upgrades:emerald_depths,armorer,snow
+jungle_trader,<#9C7A3C><b>Mine #16 Shop,VILLAGER,upgrades:jungle,fletcher,jungle
+bamboo_trader,<#7BA05B><b>Mine #17 Shop,VILLAGER,upgrades:bamboo,fletcher,jungle
+amber_trader,<gold><b>Mine #18 Shop,VILLAGER,upgrades:amber,fletcher,jungle
+mudflats_trader,<#8B6B4A><b>Mine #19 Shop,VILLAGER,upgrades:mudflats,toolsmith,swamp
+slime_trader,<#7BC96F><b>Mine #20 Shop,VILLAGER,upgrades:slime_hollow,toolsmith,swamp
+fens_trader,<#6B7F5A><b>Mine #21 Shop,VILLAGER,upgrades:fens,toolsmith,swamp
+sunken_trader,<#4FB39A><b>Mine #22 Shop,VILLAGER,upgrades:sunken_ruins,toolsmith,swamp
+glowmire_trader,<#F5D76E><b>Mine #23 Shop,VILLAGER,upgrades:glowmire,cleric,swamp
+foothills_trader,<#8B6B4A><b>Mine #24 Shop,VILLAGER,upgrades:foothills,farmer,snow
+crags_trader,<white><b>Mine #25 Shop,VILLAGER,upgrades:stony_crags,mason,snow
+slopes_trader,<aqua><b>Mine #26 Shop,VILLAGER,upgrades:frozen_slopes,toolsmith,snow
+grotto_trader,<red><b>Mine #27 Shop,VILLAGER,upgrades:redstone_grotto,toolsmith,snow
+depths_trader,<green><b>Mine #28 Shop,VILLAGER,upgrades:emerald_depths,armorer,snow
 arachne_trader,<dark_red><b>Cave Shop,VILLAGER,upgrades:arachne_cave,weaponsmith,snow
-ashen_trader,<gray><b>Ashen Shop,VILLAGER,upgrades:ashen,armorer,desert
-judgement_trader,<gold><b>Judgement Shop,VILLAGER,upgrades:judgement,librarian,desert
-forge_trader,<red><b>Forge Shop,VILLAGER,upgrades:forge,armorer,desert
-throne_trader,<dark_gray><b>Night Shop,VILLAGER,upgrades:throne,cleric,desert
-cellar_trader,<#6B4F35><b>Root Shop,VILLAGER,upgrades:root_cellar,armorer,jungle
-vine_trader,<#3A7D2C><b>Vine Shop,VILLAGER,upgrades:vine_halls,armorer,jungle
-hive_trader,<gold><b>Hive Shop,VILLAGER,upgrades:hive_chambers,armorer,jungle
+ashen_trader,<gray><b>Mine #29 Shop,VILLAGER,upgrades:ashen,armorer,desert
+judgement_trader,<gold><b>Mine #30 Shop,VILLAGER,upgrades:judgement,librarian,desert
+forge_trader,<red><b>Mine #31 Shop,VILLAGER,upgrades:forge,armorer,desert
+throne_trader,<dark_gray><b>Mine #32 Shop,VILLAGER,upgrades:throne,cleric,desert
+cellar_trader,<#6B4F35><b>Mine #33 Shop,VILLAGER,upgrades:root_cellar,armorer,jungle
+vine_trader,<#3A7D2C><b>Mine #34 Shop,VILLAGER,upgrades:vine_halls,armorer,jungle
+hive_trader,<gold><b>Mine #35 Shop,VILLAGER,upgrades:hive_chambers,armorer,jungle
 canopy_trader,<dark_green><b>Canopy Shop,VILLAGER,upgrades:upper_canopy,weaponsmith,jungle
 crown_trader,<dark_green><b>Crown Shop,VILLAGER,upgrades:the_crown,cleric,jungle
-cloudbank_trader,<white><b>Cloud Shop,VILLAGER,upgrades:cloudbank,toolsmith,plains
-spires_trader,<aqua><b>Spire Shop,VILLAGER,upgrades:skyshard_spires,toolsmith,plains
-storm_trader,<aqua><b>Storm Shop,VILLAGER,upgrades:storm_front,toolsmith,plains
+cloudbank_trader,<white><b>Mine #36 Shop,VILLAGER,upgrades:cloudbank,toolsmith,plains
+spires_trader,<aqua><b>Mine #37 Shop,VILLAGER,upgrades:skyshard_spires,toolsmith,plains
+storm_trader,<aqua><b>Mine #38 Shop,VILLAGER,upgrades:storm_front,toolsmith,plains
 harbour_trader,<gold><b>Harbour Shop,VILLAGER,upgrades:sky_harbour,weaponsmith,plains
-walls_trader,<white><b>Wall Shop,VILLAGER,upgrades:outer_walls,armorer,plains
-gardens_trader,<yellow><b>Garden Shop,VILLAGER,upgrades:gilded_gardens,armorer,plains
-treasury_trader,<gold><b>Treasury Shop,VILLAGER,upgrades:royal_treasury,librarian,plains
+walls_trader,<white><b>Mine #39 Shop,VILLAGER,upgrades:outer_walls,armorer,plains
+gardens_trader,<yellow><b>Mine #40 Shop,VILLAGER,upgrades:gilded_gardens,armorer,plains
+treasury_trader,<gold><b>Mine #41 Shop,VILLAGER,upgrades:royal_treasury,librarian,plains
 throne_room_trader,<gold><b>Throne Shop,VILLAGER,upgrades:throne_room,cleric,plains
-gravel_trader,<gray><b>Gravel Shop,VILLAGER,upgrades:gravel_pits,mason,savanna
-pale_trader,<white><b>Pale Shop,VILLAGER,upgrades:pale_woods,fletcher,savanna
-maple_trader,<red><b>Maple Shop,VILLAGER,upgrades:maple_grove,fletcher,savanna
-diamond_trader,<aqua><b>Diamond Shop,VILLAGER,upgrades:diamond_depths,toolsmith,savanna
+gravel_trader,<gray><b>Mine #42 Shop,VILLAGER,upgrades:gravel_pits,mason,savanna
+pale_trader,<white><b>Mine #43 Shop,VILLAGER,upgrades:pale_woods,fletcher,savanna
+maple_trader,<red><b>Mine #44 Shop,VILLAGER,upgrades:maple_grove,fletcher,savanna
+diamond_trader,<aqua><b>Mine #45 Shop,VILLAGER,upgrades:diamond_depths,toolsmith,savanna
 pit_trader,<gray><b>Pit Shop,VILLAGER,upgrades:quarry_pit,weaponsmith,savanna
 elderwood_gate_trader,<dark_green><b>Elderwood Gate,VILLAGER,elderwood_gate_shop,cartographer,taiga
 sky_gate_trader,<aqua><b>Sky Gate,VILLAGER,sky_gate_shop,cartographer,snow

@@ -194,6 +194,19 @@ public class DataRegistry {
         return new ArrayList<>(upgradeZones.keySet());
     }
 
+    // The number of a zone's mine, MINE #3: its place among the zones with a mine, in
+    // zones.csv order (the same numbers traders.csv names the shops by). 0 for a zone
+    // with no mine
+    public int getMineNumber(String zoneId) {
+        int number = 0;
+        for (String id : upgradeZones.keySet()) {
+            if (!zoneSources.hasMine(id)) continue;
+            number++;
+            if (id.equalsIgnoreCase(zoneId)) return number;
+        }
+        return 0;
+    }
+
     // The tools a new player starts with: the ones the first zone upgrades
     public List<ToolType> getStarterTools() {
         List<ToolType> starters = new ArrayList<>();

@@ -1,5 +1,6 @@
 package org.charky.aurora.features.mine;
 
+import net.kyori.adventure.text.format.ShadowColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -27,10 +28,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-// Over every mine, above the middle of its top: "MINE #3" in big letters with its
-// zone's name under it, and the mine's main block turning below them. Mines are
-// numbered in the order players reach their zones (zones.csv), so #1 is the first
-// mine of the game. Like the traders, the displays are never saved with the chunk: a
+// Over every mine, above the middle of its top: "MINE #3" in big gold letters, and the
+// mine's main block turning below. A mine has its zone's number (DataRegistry
+// .getMineNumber), the order players reach them, so #1 is the first mine of the game. Like the traders, the displays are never saved with the chunk: a
 // check every few seconds puts back any that are missing, and moves any whose mine moved
 public class MineHolograms {
     private static final long CHECK_TICKS = 100L;
@@ -98,13 +98,12 @@ public class MineHolograms {
             Shown current = shown.get(name);
             if (current != null && current.at().equals(at) && alive(current)) continue;
             remove(name);
-            shown.put(name, new Shown(at, spawn(at, i + 1, mine)));
+            shown.put(name, new Shown(at, spawn(at, registry.getMineNumber(zoneOf(mine).id()), mine)));
         }
     }
 
     private List<UUID> spawn(Location at, int number, Mine mine) {
         World world = at.getWorld();
-        UpgradeZone zone = zoneOf(mine);
         List<UUID> spawned = new ArrayList<>();
 
         TextDisplay title = world.spawn(at.clone().add(0, TEXT_RISE, 0), TextDisplay.class, text -> {
@@ -112,8 +111,8 @@ public class MineHolograms {
             text.setShadowed(true);
             text.setPersistent(false);
             text.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
-            text.text(TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b><sc>Mine #" + number)
-                    .appendNewline().append(TextUtils.parse("<white><sc>" + zone.name())));
+            // Bright gold on a black shadow stands out against the sky
+            text.text(TextUtils.parse("<#FFD23F><b>MINE #" + number).shadowColor(ShadowColor.shadowColor(0, 0, 0, 255)));
             text.setTransformation(scaled(TITLE_SCALE));
         });
         spawned.add(title.getUniqueId());

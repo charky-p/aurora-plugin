@@ -33,7 +33,7 @@ public class UpgradeMenu extends PagedMenu {
     private final List<TraderItem> trades = new ArrayList<>();
 
     public UpgradeMenu(UpgradeShop shop, DataRegistry registry, UpgradeZone zone) {
-        super(registry, "<gold><b>" + zone.name());
+        super(registry, "<gold><b>" + shopName(registry, zone));
         this.shop = shop;
         this.tools = shop.tools();
         this.zone = zone;
@@ -47,6 +47,12 @@ public class UpgradeMenu extends PagedMenu {
                 if (node instanceof TraderItem item) trades.add(item);
             }
         }
+    }
+
+    // "Mine #3 Shop", or the zone's name for a zone with no mine (a boss's)
+    static String shopName(DataRegistry registry, UpgradeZone zone) {
+        int number = registry.getMineNumber(zone.id());
+        return number > 0 ? "Mine #" + number + " Shop" : zone.name();
     }
 
     // The menu of things a zone's upgrades also sell

@@ -73,7 +73,7 @@ public final class EssenceExchange extends PagedMenu {
                 lore.add(TextUtils.parse("<!italic><gray>In your backpack: <white>" + String.format("%,d", amount)));
                 lore.add(TextUtils.parse("<!italic><gray>Worth: <gold>" + String.format("%,d", worth) + " Essence"));
                 lore.add(Component.empty());
-                lore.add(TextUtils.parse("<!italic><yellow>Click to sell all of it"));
+                lore.add(TextUtils.parse("<!italic><action><b>CLICK</b> <gray>to sell all of it"));
                 meta.lore(lore);
             });
             ids.add(id);

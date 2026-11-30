@@ -78,7 +78,7 @@ public class RankMenu extends PagedMenu {
                 lore.add(TextUtils.parse("<!italic><dark_gray>" + source(rank)));
                 lore.add(Component.empty());
                 if (rank == worn) lore.add(TextUtils.parse("<!italic><green>You are wearing this"));
-                else if (owned) lore.add(TextUtils.parse("<!italic><yellow>Click to wear"));
+                else if (owned) lore.add(TextUtils.parse("<!italic><action><b>CLICK</b> <gray>to wear"));
                 else lore.add(TextUtils.parse("<!italic><red>" + locked(player, rank)));
                 meta.lore(lore);
 
@@ -126,7 +126,7 @@ public class RankMenu extends PagedMenu {
             boolean wearing = each.kinds.contains(worn.kind());
             items.add(button(each.icon, each.title, List.of("<gray>" + each.note, "",
                     "<gray>Unlocked: <white>" + owned + "/" + in.size(),
-                    wearing ? "<green>You wear one of these" : "", "<yellow>Click to open")));
+                    wearing ? "<green>You wear one of these" : "", "<action><b>CLICK</b> <gray>to open")));
         }
         return items;
     }

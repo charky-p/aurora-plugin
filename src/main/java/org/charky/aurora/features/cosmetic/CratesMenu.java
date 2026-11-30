@@ -38,7 +38,7 @@ public class CratesMenu extends PagedMenu {
                     "<gray>Price: " + wallet.name() + " " + crate.price(),
                     "<gray>Owned: <white>" + crates.owned(player, crate) + "/" + crate.prizes().size(),
                     "",
-                    "<yellow>Click to look inside")));
+                    "<action><b>CLICK</b> <gray>to look inside")));
         }
         return items;
     }

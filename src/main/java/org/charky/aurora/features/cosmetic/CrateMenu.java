@@ -57,7 +57,7 @@ public class CrateMenu extends PagedMenu {
             }
             lore.add("");
             lore.add("<gray>Price: " + wallet.name() + " " + crate.price());
-            lore.add("<yellow>Click to open");
+            lore.add("<action><b>CLICK</b> <gray>to open");
             items.add(button(crate.icon(), crate.name(), lore));
         }
         List<CosmeticCrate.Prize> prizes = new ArrayList<>(crate.prizes());

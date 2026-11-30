@@ -59,7 +59,7 @@ public class FishMerchantMenu extends PagedMenu {
         rod.editMeta(meta -> {
             List<Component> lore = meta.hasLore() ? new ArrayList<>(meta.lore()) : new ArrayList<>();
             lore.add(Component.empty());
-            lore.add(TextUtils.parse(fishing.carriesRod(player) ? "<!italic><green>You carry it" : "<!italic><yellow>Click to take it"));
+            lore.add(TextUtils.parse(fishing.carriesRod(player) ? "<!italic><green>You carry it" : "<!italic><action><b>CLICK</b> <gray>to take it"));
             meta.lore(lore);
         });
         items.add(rod);
@@ -79,7 +79,7 @@ public class FishMerchantMenu extends PagedMenu {
                         TextUtils.parse("<!italic><gray>In your backpack: <white>" + String.format("%,d", amount)),
                         TextUtils.parse("<!italic><gray>Worth: <gold>" + String.format("%,d", worth) + " Essence"),
                         Component.empty(),
-                        TextUtils.parse("<!italic><yellow>Click to sell all of it")));
+                        TextUtils.parse("<!italic><action><b>CLICK</b> <gray>to sell all of it")));
             });
             ids.add(entry.getKey());
             items.add(item);

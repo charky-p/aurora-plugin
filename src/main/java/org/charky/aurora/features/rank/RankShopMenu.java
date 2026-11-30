@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.menu.PagedMenu;
+import org.charky.aurora.common.style.Style;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.features.perk.Perk;
@@ -62,16 +63,16 @@ public class RankShopMenu extends PagedMenu {
                 lore.add(TextUtils.parse("<!italic><green>Owned <gray>- Speed <white>" + plugin.getMountManager().speedLevel(player, perk)
                         + "/" + MountManager.maxLevel(perk, "speed") + (MountManager.maxLevel(perk, "jump") > 0
                         ? " <gray>Jump <white>" + plugin.getMountManager().jumpLevel(player, perk) + "/" + MountManager.maxLevel(perk, "jump") : "")));
-                lore.add(TextUtils.parse("<!italic><yellow>Click for upgrades and its saddle"));
+                lore.add(TextUtils.parse("<!italic><action><b>CLICK</b> <gray>for upgrades and its saddle"));
             } else if (maxed) {
                 lore.add(TextUtils.parse("<!italic><green>Owned"));
                 lore.add(TextUtils.parse("<!italic><yellow>" + useHint(player, perk)));
             } else {
                 lore.add(TextUtils.parse("<!italic><gray>Price: <gold>" + String.format("%,d", price) + " Essence"));
-                String buy = level > 0 ? "Left click to upgrade" : "Click to buy";
-                lore.add(TextUtils.parse(essence >= price ? "<!italic><yellow>" + buy
+                String buy = level > 0 ? Style.action("to upgrade") : Style.action("to buy");
+                lore.add(TextUtils.parse(essence >= price ? "<!italic>" + buy
                         : "<!italic><red>" + String.format("%,d", price - essence) + " more Essence needed"));
-                if (level > 0 && perk.mount() != null) lore.add(TextUtils.parse("<!italic><yellow>Right click for its saddle again"));
+                if (level > 0 && perk.mount() != null) lore.add(TextUtils.parse("<!italic>" + Style.action("RIGHT CLICK", "for its saddle again")));
             }
             meta.lore(lore);
 
@@ -100,7 +101,7 @@ public class RankShopMenu extends PagedMenu {
             lore.add(Component.empty());
             lore.add(TextUtils.parse("<!italic><gray>Price: <gold>" + String.format("%,d", rank.requirement()) + " Essence"));
             if (owned) lore.add(TextUtils.parse("<!italic><green>Owned - wear it with /ranks"));
-            else if (affordable) lore.add(TextUtils.parse("<!italic><yellow>Click to buy"));
+            else if (affordable) lore.add(TextUtils.parse("<!italic><action><b>CLICK</b> <gray>to buy"));
             else lore.add(TextUtils.parse("<!italic><red>" + String.format("%,d", rank.requirement() - essence) + " more Essence needed"));
             meta.lore(lore);
 

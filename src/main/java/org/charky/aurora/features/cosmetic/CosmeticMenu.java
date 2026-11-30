@@ -88,11 +88,11 @@ public class CosmeticMenu extends PagedMenu {
                 if (wornIn != null) {
                     lore.add(TextUtils.parse("<!italic><green>You are wearing this"
                             + (twoSuffixes ? (wornIn == Slot.SUFFIX_1 ? " first" : " second") : "")));
-                    lore.add(TextUtils.parse("<!italic><gray>Click to take it off"));
+                    lore.add(TextUtils.parse("<!italic><action><b>CLICK</b> <gray>to take it off"));
                 } else if (owned) {
                     lore.add(TextUtils.parse(twoSuffixes
                             ? "<!italic><yellow>Left click: first suffix, right click: second"
-                            : "<!italic><yellow>Click to wear"));
+                            : "<!italic><action><b>CLICK</b> <gray>to wear"));
                 } else {
                     lore.add(TextUtils.parse("<!italic>" + locked(player, cosmetic, essence)));
                 }
@@ -139,7 +139,7 @@ public class CosmeticMenu extends PagedMenu {
                 long left = cosmetic.requirement() - ranks.playtimeOf(player);
                 yield "<red>Play " + (left >= 3600 ? left / 3600 + " more hours" : Math.max(1, left / 60) + " more minutes");
             }
-            case ESSENCE -> essence >= cosmetic.requirement() ? "<yellow>Click to buy"
+            case ESSENCE -> essence >= cosmetic.requirement() ? "<action><b>CLICK</b> <gray>to buy"
                     : "<red>" + String.format("%,d", cosmetic.requirement() - essence) + " more Essence needed";
             case ZONE -> "<red>Buy every upgrade there";
             case WORLD -> Cosmetics.regions(cosmetic).stream().allMatch(region -> registry.getRegions().zonesOf(region).isEmpty())

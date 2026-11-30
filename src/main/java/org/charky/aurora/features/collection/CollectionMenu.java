@@ -100,7 +100,7 @@ public class CollectionMenu extends PagedMenu {
                 gearIds.add("tool:" + id);
                 items.add(!tools.has(player, tool) ? unknown(TextUtils.parse("<!italic><gray>Not yours yet"))
                         : noted(tools.build(player, tool), tools.carries(player, tool)
-                        ? "<gray>You have this one" : "<yellow>Click to take it"));
+                        ? "<gray>You have this one" : "<action><b>CLICK</b> <gray>to take it"));
             }
         }
 
@@ -112,7 +112,7 @@ public class CollectionMenu extends PagedMenu {
                 continue;
             }
             items.add(noted(registry.getAllItems().get(drop.getKey()).clone(),
-                    armory.carries(player, drop.getKey()) ? "<gray>You have this one" : "<yellow>Click to take one"));
+                    armory.carries(player, drop.getKey()) ? "<gray>You have this one" : "<action><b>CLICK</b> <gray>to take one"));
         }
 
         // Keys the player has had come last, the Keyring perk lets them be taken again
@@ -125,7 +125,7 @@ public class CollectionMenu extends PagedMenu {
                 continue;
             }
             items.add(noted(registry.getAllItems().get(id).clone(), !keyring ? "<gray>Found. Used up when it opens the way"
-                    : armory.carries(player, id) ? "<gray>You have this one" : "<yellow>Click to take one"));
+                    : armory.carries(player, id) ? "<gray>You have this one" : "<action><b>CLICK</b> <gray>to take one"));
         }
         return items;
     }
@@ -171,7 +171,7 @@ public class CollectionMenu extends PagedMenu {
     private static ItemStack tab(Material material, String name, boolean open) {
         ItemStack item = button(material, (open ? "<green><b>" : "<yellow>") + name);
         item.editMeta(meta -> {
-            meta.lore(List.of(TextUtils.parse(open ? "<!italic><gray>You are here" : "<!italic><gray>Click to open")));
+            meta.lore(List.of(TextUtils.parse(open ? "<!italic><gray>You are here" : "<!italic><action><b>CLICK</b> <gray>to open")));
             meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
             if (open) meta.setEnchantmentGlintOverride(true);
         });

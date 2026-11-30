@@ -50,7 +50,7 @@ public class RodShopMenu extends PagedMenu {
             RodStepModel next = fishing.next(uuid, spot);
             FishingSpotModel before = fishing.unfinishedBefore(uuid, spot);
             if (!fishing.carriesRod(player)) {
-                lore.add(TextUtils.parse("<!italic><yellow>Click to take it"));
+                lore.add(TextUtils.parse("<!italic><action><b>CLICK</b> <gray>to take it"));
             } else if (next == null) {
                 lore.add(TextUtils.parse("<!italic><green><b>✔ MAXED</b> <gray>here, the next spot sells more."));
             } else if (before != null) {
@@ -64,7 +64,7 @@ public class RodShopMenu extends PagedMenu {
                     if (have < cost.getAmount()) affordable = false;
                     lore.add(CostLine.of(cost, have));
                 }
-                lore.add(TextUtils.parse(affordable ? "<!italic><yellow>Click to upgrade" : "<!italic><red>Not enough fish yet"));
+                lore.add(TextUtils.parse(affordable ? "<!italic><action><b>CLICK</b> <gray>to upgrade" : "<!italic><red>Not enough fish yet"));
             }
             meta.lore(lore);
         });

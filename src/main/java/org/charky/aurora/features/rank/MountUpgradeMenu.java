@@ -34,7 +34,7 @@ public class MountUpgradeMenu extends PagedMenu {
     @Override
     protected List<ItemStack> entries(Player player) {
         List<ItemStack> items = new ArrayList<>();
-        items.add(button(perk.icon(), perk.display(), List.of("<gray>" + perk.effect(), "", "<yellow>Click for its saddle")));
+        items.add(button(perk.icon(), perk.display(), List.of("<gray>" + perk.effect(), "", "<action><b>CLICK</b> <gray>for its saddle")));
         items.add(level(player, SPEED, Material.SUGAR, "<aqua><b>Speed", mounts().speedLevel(player, perk)));
         if (MountManager.maxLevel(perk, JUMP) > 0) {
             items.add(level(player, JUMP, Material.RABBIT_FOOT, "<green><b>Jump", mounts().jumpLevel(player, perk)));
@@ -51,7 +51,7 @@ public class MountUpgradeMenu extends PagedMenu {
         } else {
             int price = MountManager.price(perk, stat, now + 1);
             lore.add("<gray>Next: <gold>" + String.format("%,d", price) + " Essence");
-            lore.add(essence >= price ? "<yellow>Click to upgrade" : "<red>" + String.format("%,d", price - essence) + " more Essence needed");
+            lore.add(essence >= price ? "<action><b>CLICK</b> <gray>to upgrade" : "<red>" + String.format("%,d", price - essence) + " more Essence needed");
         }
         return button(icon, title, lore);
     }

@@ -114,7 +114,7 @@ public final class OverworldCore {
                         }
                         if (next) {
                             lore.add(Component.empty());
-                            lore.add(TextUtils.parse("<!italic><yellow>Click to infuse"));
+                            lore.add(TextUtils.parse("<!italic><action><b>CLICK</b> <gray>to infuse"));
                         }
                     }
                     meta.lore(lore);

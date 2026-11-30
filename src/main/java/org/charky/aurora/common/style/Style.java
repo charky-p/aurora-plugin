@@ -65,6 +65,22 @@ public final class Style {
         return out.toString();
     }
 
+    // A number short enough for a sidebar: 950, 10.7K, 2.35M, 1.2B
+    public static String compact(long number) {
+        if (number < 1_000) return String.valueOf(number);
+        String[] units = {"K", "M", "B", "T"};
+        double value = number;
+        int unit = -1;
+        while (value >= 1_000 && unit < units.length - 1) {
+            value /= 1_000;
+            unit++;
+        }
+        String shown = value >= 100 ? String.format("%.0f", value) : value >= 10 ? String.format("%.1f", value) : String.format("%.2f", value);
+        // 10.0K reads as 10K
+        if (shown.contains(".")) shown = shown.replaceAll("0+$", "").replaceAll("\\.$", "");
+        return shown + units[unit];
+    }
+
     // What clicking does, the last line of a button: "CLICK to open"
     public static String action(String what) {
         return action("CLICK", what);

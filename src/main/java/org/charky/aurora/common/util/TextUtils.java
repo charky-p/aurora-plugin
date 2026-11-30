@@ -15,7 +15,7 @@ import java.util.Collection;
 import java.util.List;
 
 public final class TextUtils {
-    private static final String SERVER = "<gradient:#7F7FD5:#91EAE4><bold>AURORAMINES</bold></gradient>";
+    private static final String SERVER = "<gradient:#7F7FD5:#91EAE4><b>ᴀᴜʀᴏʀᴀᴍɪɴᴇꜱ</b></gradient>";
     // Every message from the game: the name, then gray text with white values
     private static final String PREFIX = Style.BRAND + " <dark_gray>» <gray>";
     // MiniMessage with Aurora's own tags (<sc>, <accent>, <action>…), see Style

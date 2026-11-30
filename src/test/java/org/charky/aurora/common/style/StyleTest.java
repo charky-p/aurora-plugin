@@ -20,6 +20,15 @@ class StyleTest {
     }
 
     @Test
+    void numbersShortenForTheSidebar() {
+        assertEquals("950", Style.compact(950));
+        assertEquals("10.7K", Style.compact(10_700));
+        assertEquals("10K", Style.compact(10_000));
+        assertEquals("2.35M", Style.compact(2_350_000));
+        assertEquals("120B", Style.compact(120_000_000_000L));
+    }
+
+    @Test
     void theScTagWorksThroughOtherTags() {
         Component text = TextUtils.parse("<sc><gold><b>Gold</b> Reef</gold></sc> stays");
         assertEquals("ɢᴏʟᴅ ʀᴇᴇꜰ stays", plain(text));

@@ -157,11 +157,11 @@ public class MineListener implements Listener {
                     NamedTextColor.RED, TextDecoration.BOLD));
             return;
         }
-        // A block's density is the Mining Speed it needs: a slower tool mines nothing.
+        // A block's density is the Efficiency it needs: a slower tool mines nothing.
         // Fortune only adds drops, from the held tool and the wisp's pets
         if (ItemStats.level(pick, "efficiency") < density) {
             metrics.gatedBlock(player, dropId);
-            player.sendActionBar(TextUtils.parse("<bad><b>Requires ⛏ Mining Speed " + density));
+            player.sendActionBar(TextUtils.parse("<bad><b>Requires ⛏ Efficiency " + density));
             return;
         }
         int fortune = ItemStats.level(pick, "fortune") + (int) Math.floor(wisps.bonus(player.getUniqueId(), "fortune"));
@@ -174,7 +174,8 @@ public class MineListener implements Listener {
         backpackManager.get(player.getUniqueId()).collect(player, blockDrops);
         tutorial.mined(player, blockDrops);
 
-        Essence.roll(player, ItemStats.level(pick, "luck"), players);
+        // Luck is about Coins now (below), Essence's rare roll is the same for everyone
+        Essence.roll(player, 0, players);
 
         // Only break if it is a block with a drop. Counted towards the reset only
         // once broken, or swinging at a block you can't mine would reset the mine
@@ -191,19 +192,24 @@ public class MineListener implements Listener {
         int prestige = players.get(player) == null ? 0 : players.get(player).getPrestige();
         long xp = Math.round(base * (wisps.bonus(player.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
         double coins = base * Prestige.COINS_PER_XP * (wisps.bonus(player.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige));
+        // Luck: each point a 1% chance that the block pays its Coins many times over
+        if (Lucky.roll(ItemStats.level(pick, "luck"))) {
+            coins *= Lucky.MULTIPLIER;
+            Lucky.show(player);
+        }
         levels.addXp(player, xp);
         players.addCoins(player, coins);
         players.showGain(player, xp, coins, blockDrops);
-        wisps.mined(player, dropId, base, ItemStats.level(pick, "luck"));
+        wisps.mined(player, dropId, base, 0);
         collections.add(player, blockDrops);
         if (automine) {
             // A mob it wakes stands on top of it
-            miningMobs.rolled(player, dropId, block.getRelative(org.bukkit.block.BlockFace.UP), ItemStats.level(pick, "luck"));
+            miningMobs.rolled(player, dropId, block.getRelative(org.bukkit.block.BlockFace.UP), 0);
             return;
         }
         block.setType(Material.AIR, false);
         manager.handleBlockBreak(block.getLocation());
-        miningMobs.rolled(player, dropId, block, ItemStats.level(pick, "luck"));
+        miningMobs.rolled(player, dropId, block, 0);
     }
 
     // Whether a tool mines a block at all, for the automine blocks

@@ -15,7 +15,7 @@
 
 items:
   efficiency:
-    name: "Mining Speed"
+    name: "Efficiency"
     symbol: "⛏"
     colour: "#FFD84D"
     decimals: 0
@@ -37,10 +37,10 @@ items:
 
   luck:
     name: "Luck"
-    symbol: "✦"
-    colour: "#91EAE4"
+    symbol: "⛃"
+    colour: "#FFD84D"
     decimals: 0
-    icon: RABBIT_FOOT
+    icon: GOLD_NUGGET
 
   xp_boost:
     name: "XP Boost"

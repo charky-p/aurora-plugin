@@ -15,7 +15,7 @@ A zone is one mine (or two), one or two mobs, one trader and a list of steps in 
 
 ## 2. The rules
 
-**Mining Speed, density and Fortune.** A block's density (`blocks.csv`) is the Mining Speed (`efficiency`) it needs: a tool below it mines nothing and says "Requires ⛏ Mining Speed N". Fortune only adds drops, counted from 0: `round(base x (1 + 0.75 F + 0.25 F^2))`, so 1, 2, 3.5, 5.5, 8, 11 for Fortune 0 to 5, plus the wisp's pets' Fortune. (Until the balance rework the drop counts are far higher than 0.4's, which subtracted density.)
+**Efficiency, density and Fortune.** A block's density (`blocks.csv`) is the Efficiency (`efficiency`) it needs: a tool below it mines nothing and says "Requires ⛏ Efficiency N". Fortune only adds drops, counted from 0: `round(base x (1 + 0.75 F + 0.25 F^2))`, so 1, 2, 3.5, 5.5, 8, 11 for Fortune 0 to 5, plus the wisp's pets' Fortune. (Until the balance rework the drop counts are far higher than 0.4's, which subtracted density.)
 
 **Looting and mob density.** Looting is Fortune for mobs. Every mob has a density: with `L = looting - density`, it drops none of its resources while `L < 0`, then the same curve as Fortune. Drops under 100% grow with the cube root of that multiplier. Gear and keys always drop at their own chance. Killing a mob with too little Looting says "Requires Looting N".
 
@@ -156,10 +156,11 @@ The zones add up to about 10.5 hours of real play.
 
 ## 4a. Aurora 0.5
 
-- **Stats, not enchants.** Everything an item gives is a stat from `stats.csv` (name, symbol, colour, icon), shown as `☘ Fortune +5` in its colour, with no vanilla enchants or glint. The ids are the old enchant ids for now (`efficiency` shows as Mining Speed, `sharpness` and `power` as Damage). XP Boost, Coin Boost, Essence Boost, Health, Regen, Lifesteal and Speed are listed but only XP and Coin Boost do anything yet (from pets).
+- **Stats, not enchants.** Everything an item gives is a stat from `stats.csv` (name, symbol, colour, icon), shown as `☘ Fortune +5` in its colour, with no vanilla enchants or glint. The ids are the old enchant ids for now (`sharpness` and `power` as Damage). XP Boost, Coin Boost, Essence Boost, Health, Regen, Lifesteal and Speed are listed but only XP and Coin Boost do anything yet (from pets).
 - **Coins.** The everyday currency, saved with the player: every block and kill pays as many Coins as XP, every level 25 times the level. Spent on pets and wisp upgrades. The sidebar shows them.
 - **The mining line.** The action bar shows what a block or kill gave, `+12 XP | +12 ⛃ | 3 Coal`, adding up while mining fast.
 - **The Aurora Wisp.** A glowing crystal by every player's shoulder, its pets circling it. One pet per zone (`wisp_pets.csv`) gives Fortune, XP Boost and Coin Boost, more in later zones and a tenth more a level, up to level 25; carried pets level from the XP of what is mined. A pet drops from its zone's blocks (0.05%, more with Luck), is bought in the Pet Shop once its region's level is reached, and sells back for a quarter; several of a kind are allowed. The wisp starts with one slot; Coins buy up to five and faster pet XP (`wisp.csv`). `/a` -> Aurora Wisp.
+- **Luck is about Coins.** Each point of Luck on a tool is a 1% chance that a mined block pays its Coins ten times over (LUCKY!). It no longer touches Essence, mining mobs or pet drops.
 - **Mining mobs.** A mined block has a 1 in 300 chance (5% more a point of Luck) to wake one of its zone's mobs where it was; killing it drops its loot three times over. One at a time per player, gone after a minute.
 - **Aurora Storms.** Every 40 to 60 minutes, for 5 minutes: a dark sky full of aurora lights, double XP and Coins, three times the mining mobs, a boss bar counting down and the sidebar's Event line. Not in the Gauntlet.
 - **Prestige.** From level 350, `/a` -> Prestige starts the main line again: level, XP, Coins, tool upgrades and the backpack go; pets, the wisp, Essence, cosmetics and ranks stay. Each prestige gives +10% Coins and +5% XP for good and opens the next world (`prestige` in `regions.csv`: the Dunesworld at 1, Elderwood at 2, Sky World at 3). Shown as `✦n` by the level.

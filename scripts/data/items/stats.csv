@@ -1,8 +1,8 @@
 id,name,symbol,colour,decimals,icon
-efficiency,Mining Speed,⛏,#FFD84D,0,GOLDEN_PICKAXE
+efficiency,Efficiency,⛏,#FFD84D,0,GOLDEN_PICKAXE
 fortune,Fortune,☘,#5DEB76,0,EMERALD
 blast,Blast,✹,#FF9F43,0,TNT
-luck,Luck,✦,#91EAE4,0,RABBIT_FOOT
+luck,Luck,⛃,#FFD84D,0,GOLD_NUGGET
 xp_boost,XP Boost,✯,#B8F26B,0,EXPERIENCE_BOTTLE
 coin_boost,Coin Boost,⛃,#FFD84D,0,GOLD_INGOT
 essence_boost,Essence Boost,🔥,#91EAE4,0,BLAZE_POWDER

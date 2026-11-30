@@ -26,12 +26,12 @@ import java.util.UUID;
 // Automine blocks: blocks placed around a mine (/a mine automine add <block>) that mine
 // themselves while a player looks at one, close enough to reach, with a tool that mines
 // it. A crack grows over it and each time it is through, it pays like the same block in
-// a mine (drops, XP, Coins, pets, mining mobs) and stays where it is. Mining Speed
+// a mine (drops, XP, Coins, pets, mining mobs) and stays where it is. Efficiency
 // (efficiency) makes it quicker
 public class AutoMines implements Listener {
     private static final long EVERY_TICKS = 2L;
     private static final double REACH = 5.0;
-    // Ticks for one block, less a tick per level of Mining Speed, never under MIN_TICKS
+    // Ticks for one block, less a tick per level of Efficiency, never under MIN_TICKS
     static final int BASE_TICKS = 30;
     static final int MIN_TICKS = 6;
     // How often the arm swings while mining, as a player holding the button would

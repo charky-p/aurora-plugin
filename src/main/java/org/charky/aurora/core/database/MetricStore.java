@@ -25,6 +25,9 @@ import java.util.logging.Logger;
 // metric_server: one row a minute: TPS, tick time, players, chunks, entities, memory
 // metric_mines: one row a mine refill: why, how much was mined, how long since the last
 //   refill and the last block broken, and how many players were near
+// metric_versions: one row a version of the plugin, from when it first ran. Every other
+//   row's time or minute falls after the version it was played on, so 0.4's rows are
+//   the ones before 0.5's start (minute is time / 60,000)
 public class MetricStore {
     private static final List<String> TABLES = List.of(
             "CREATE TABLE IF NOT EXISTS metric_minutes (" +
@@ -175,6 +178,10 @@ public class MetricStore {
                     "since_break REAL, " +
                     "players INTEGER)",
 
+            "CREATE TABLE IF NOT EXISTS metric_versions (" +
+                    "version TEXT PRIMARY KEY, " +
+                    "started INTEGER NOT NULL)",
+
             "CREATE INDEX IF NOT EXISTS metric_events_kind ON metric_events (kind, time)",
             "CREATE INDEX IF NOT EXISTS metric_mines_mine ON metric_mines (mine, time)",
             "CREATE INDEX IF NOT EXISTS metric_events_player ON metric_events (uuid, time)",
@@ -273,6 +280,14 @@ public class MetricStore {
             });
             if (!found[0]) db.update("ALTER TABLE " + column[0] + " ADD COLUMN " + column[1] + " " + column[2], pst -> {});
         }
+    }
+
+    // Notes the version the server runs, once: the first time it starts
+    public void markVersion(String version, long now) {
+        db.update("INSERT OR IGNORE INTO metric_versions (version, started) VALUES (?, ?)", pst -> {
+            pst.setString(1, version);
+            pst.setLong(2, now);
+        });
     }
 
     // Lets the queued writes finish, then closes the file

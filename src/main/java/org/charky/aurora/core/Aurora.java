@@ -283,6 +283,7 @@ public class Aurora extends JavaPlugin {
         this.metricStore = new MetricStore(getDataFolder(), getLogger());
         try {
             metricStore.open();
+            metricStore.markVersion(getPluginMeta().getVersion(), System.currentTimeMillis());
         } catch (SQLException e) {
             getLogger().log(Level.SEVERE, "Could not open metrics.db, play metrics are not recorded", e);
         }

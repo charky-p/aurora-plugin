@@ -430,7 +430,7 @@ public class DataRegistry {
         BlockData block = blocks.get(id);
         if (block == null) return new ArrayList<>();
 
-        // Density gates Mining Speed now (MineListener), so Fortune counts from 0 here
+        // Density gates Efficiency now (MineListener), so Fortune counts from 0 here
         double multiplier = Fortune.multiplier(fortune, 0);
         if (multiplier == 0) return new ArrayList<>();
         double rareMultiplier = Fortune.rareMultiplier(fortune, 0);

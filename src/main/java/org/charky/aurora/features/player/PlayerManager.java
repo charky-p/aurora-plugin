@@ -173,13 +173,13 @@ public class PlayerManager {
         if (data != null) data.addEssence(essence);
     }
 
-    public void addCoins(Player player, long coins) {
+    public void addCoins(Player player, double coins) {
         PlayerData data = get(player);
         if (data != null) data.addCoins(coins);
     }
 
     // "+12 XP | +12 ⛃ | 3 Coal" on the action bar, see GainLine
-    public void showGain(Player player, long xp, long coins, List<MenuItem> drops) {
+    public void showGain(Player player, long xp, double coins, List<MenuItem> drops) {
         gains.show(player, xp, coins, drops);
     }
 

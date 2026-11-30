@@ -190,7 +190,7 @@ public class MineListener implements Listener {
         // The wisp's pets boost both by their percent
         int prestige = players.get(player) == null ? 0 : players.get(player).getPrestige();
         long xp = Math.round(base * (wisps.bonus(player.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
-        long coins = Math.round(base * (wisps.bonus(player.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige)));
+        double coins = base * Prestige.COINS_PER_XP * (wisps.bonus(player.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige));
         levels.addXp(player, xp);
         players.addCoins(player, coins);
         players.showGain(player, xp, coins, blockDrops);

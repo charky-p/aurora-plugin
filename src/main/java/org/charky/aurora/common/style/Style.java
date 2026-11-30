@@ -131,6 +131,11 @@ public final class Style {
         return shown + units[unit];
     }
 
+    // Coins as they are shown: two decimals under 1,000 (0.01, 12.50), whole above
+    public static String coins(double coins) {
+        return Math.abs(coins) < 1_000 ? String.format("%,.2f", coins) : String.format("%,.0f", Math.floor(coins));
+    }
+
     // What clicking does, the last line of a button: "CLICK to open"
     public static String action(String what) {
         return action("CLICK", what);

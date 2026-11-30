@@ -644,8 +644,8 @@ SCHEMAS["wisp_pets"] = {
         ("fortune",     Float(default=0.0, always=True)),
         ("xp_boost",    Float(default=0.0, always=True)),
         ("coin_boost",  Float(default=0.0, always=True)),
-        ("price",       Int(default=0, always=True)),
-        ("sell",        Int(default=0, always=True)),
+        ("price",       Float(default=0.0, always=True)),
+        ("sell",        Float(default=0.0, always=True)),
         ("drop_chance", Float(default=0.0, always=True)),
     ]),
 }
@@ -668,7 +668,7 @@ SCHEMAS["wisp"] = {
     "fields": OrderedDict([
         ("kind",  Str(required=True)),
         ("value", Int(required=True)),
-        ("cost",  Int(default=0, always=True)),
+        ("cost",  Float(default=0.0, always=True)),
     ]),
 }
 

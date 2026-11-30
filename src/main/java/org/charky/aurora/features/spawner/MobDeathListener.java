@@ -87,7 +87,7 @@ public class MobDeathListener implements Listener {
         WispManager wisps = plugin.getWispManager();
         int prestige = players.get(killer) == null ? 0 : players.get(killer).getPrestige();
         long xp = Math.round(base * (wisps.bonus(killer.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
-        long coins = Math.round(base * (wisps.bonus(killer.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige)));
+        double coins = base * Prestige.COINS_PER_XP * (wisps.bonus(killer.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige));
         levels.addXp(killer, xp);
         players.addCoins(killer, coins);
         // Same roll as mining, with the sword's Luck

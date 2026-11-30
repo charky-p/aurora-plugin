@@ -114,7 +114,7 @@ public class PlayerStore {
                         rs.getInt("kills"),
                         rs.getInt("mined"),
                         rs.getInt("essence"),
-                        rs.getLong("coins"),
+                        rs.getDouble("coins"),
                         rs.getLong("playtime")))));
 
         return found.isEmpty() ? new PlayerData("MEMBER", 0, 0, 0, 0) : found.getFirst();
@@ -134,7 +134,7 @@ public class PlayerStore {
         pst.setInt(6, data.getEssence());
         pst.setLong(7, data.getXp());
         pst.setLong(8, data.getPlaytime());
-        pst.setLong(9, data.getCoins());
+        pst.setDouble(9, data.getCoins());
         pst.setInt(10, data.getPrestige());
     }
 }

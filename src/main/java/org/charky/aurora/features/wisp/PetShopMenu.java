@@ -50,7 +50,7 @@ public class PetShopMenu extends PagedMenu {
             PetModel pet = entry.getValue();
             List<String> lore = new ArrayList<>(WispMenu.statLines(registry, pet, 1));
             lore.add("");
-            lore.add("<gray>Price <#FFD84D>" + String.format("%,d", pet.price) + " ⛃");
+            lore.add("<gray>Price <#FFD84D>" + Style.coins(pet.price) + " ⛃");
             lore.add("<dark_gray>Also found mining its zone");
             lore.add("");
             lore.add(Style.action("to buy"));
@@ -62,7 +62,7 @@ public class PetShopMenu extends PagedMenu {
     @Override
     protected List<Component> info(Player player, List<ItemStack> entries) {
         PlayerData data = players.get(player);
-        return lore(List.of("<gray>Your Coins <#FFD84D>" + String.format("%,d", data == null ? 0 : data.getCoins()) + " ⛃",
+        return lore(List.of("<gray>Your Coins <#FFD84D>" + Style.coins(data == null ? 0 : data.getCoins()) + " ⛃",
                 "<dark_gray>More pets open with each region"));
     }
 

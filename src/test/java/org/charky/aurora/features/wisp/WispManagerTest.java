@@ -28,9 +28,9 @@ class WispManagerTest {
     @Test
     void higherLevelPetsSellForMore() {
         PetModel pet = coalPet();
-        pet.sell = 2_000;
-        assertEquals(2_000, WispManager.sellPrice(pet, 1));
-        assertEquals(2_000 * 5.95, WispManager.sellPrice(pet, 100), 1);
+        pet.sell = 20;
+        assertEquals(20, WispManager.sellPrice(pet, 1), 1e-9);
+        assertEquals(20 * 5.95, WispManager.sellPrice(pet, 100), 1e-9);
     }
 
     @Test

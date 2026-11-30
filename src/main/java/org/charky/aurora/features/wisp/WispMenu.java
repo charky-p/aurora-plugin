@@ -63,7 +63,7 @@ public class WispMenu extends PagedMenu {
             lore.add(pet.carried() ? "<good>On your wisp" : "<dark_gray>Not carried");
             lore.add("");
             lore.add(Style.action(pet.carried() ? "to take off" : "to put on your wisp"));
-            lore.add(Style.action("RIGHT CLICK", "to sell for <#FFD84D>" + String.format("%,d", WispManager.sellPrice(model, pet.level())) + " ⛃"));
+            lore.add(Style.action("RIGHT CLICK", "to sell for <#FFD84D>" + Style.coins(WispManager.sellPrice(model, pet.level())) + " ⛃"));
             entries.add(button(material(model.item, Material.STONE), "<white><b>" + model.name + " <gray>Lv " + pet.level(), lore, pet.carried()));
         }
         return entries;
@@ -114,7 +114,7 @@ public class WispMenu extends PagedMenu {
         } else {
             lore.add("<gray>Next <white>" + next.value + unit);
             lore.add("");
-            lore.add("<gray>Cost <#FFD84D>" + String.format("%,d", next.cost) + " ⛃");
+            lore.add("<gray>Cost <#FFD84D>" + Style.coins(next.cost) + " ⛃");
             lore.add("");
             lore.add(Style.action("to upgrade"));
         }

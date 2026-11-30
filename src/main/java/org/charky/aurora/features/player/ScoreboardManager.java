@@ -129,7 +129,7 @@ public class ScoreboardManager {
                 Component.empty(),
                 TextUtils.parse("<accent>" + player.getName() + " " + level),
                 Component.empty(),
-                Style.COINS.append(TextUtils.parse(" <white>Coins: <#FFD84D>" + String.format("%,d", data.getCoins()))),
+                Style.COINS.append(TextUtils.parse(" <white>Coins: <#FFD84D>" + Style.coins(data.getCoins()))),
                 Style.ESSENCE.append(TextUtils.parse(" <white>Essence: <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()))),
                 Component.empty(),
                 eventLine()));

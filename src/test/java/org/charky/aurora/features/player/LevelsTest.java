@@ -50,7 +50,7 @@ class LevelsTest {
 
     @Test
     void everyLevelPaysCoins() {
-        assertEquals(Levels.coinsFor(1) + Levels.coinsFor(2) + Levels.coinsFor(3), Levels.add(0, 0, totalXp(3)).coins());
+        assertEquals(Levels.coinsFor(1) + Levels.coinsFor(2) + Levels.coinsFor(3), Levels.add(0, 0, totalXp(3)).coins(), 1e-9);
         assertEquals(0, Levels.coinsFor(0));
     }
 
@@ -87,33 +87,25 @@ class LevelsTest {
         assertEquals(Levels.essenceFor(1) + Levels.essenceFor(2) + Levels.essenceFor(3), gain.essence());
     }
 
-    // Higher levels never pay less, a milestone pays its multiplier times what the level
-    // after it does, every hundredth the flat monument, far more than the milestone before
+    // Essence is rare: 1 a level, 10 on every tenth, the most, 50, on every hundredth
     @Test
-    void higherLevelsPayMoreAndMilestonesManyTimesOver() {
-        int previous = 0;
-        for (int level = 1; level <= 250; level++) {
+    void levelsPayLittleEssenceAndNeverMoreThanFifty() {
+        for (int level = 1; level <= 1000; level++) {
             int essence = Levels.essenceFor(level);
-            if (level % Levels.MONUMENT_EVERY == 0) {
-                assertEquals(Levels.MONUMENT_ESSENCE, essence, "level " + level);
-                assertTrue(essence > Levels.essenceFor(level - Levels.MILESTONE_EVERY), "level " + level);
-            } else if (Levels.isMilestone(level)) {
-                assertEquals(Levels.MILESTONE_MULTIPLIER * Levels.essenceFor(level + 1), essence, "level " + level);
-            } else {
-                assertTrue(essence >= previous, "level " + level);
-                previous = essence;
-            }
+            assertTrue(essence >= 1 && essence <= 50, "level " + level);
         }
+        assertEquals(Levels.MONUMENT_ESSENCE, Levels.essenceFor(100));
+        assertEquals(Levels.MILESTONE_ESSENCE, Levels.essenceFor(30));
+        assertEquals(1, Levels.essenceFor(31));
         assertFalse(Levels.isMilestone(Levels.MILESTONE_EVERY + 1));
     }
 
-    // Levels alone buy a few perks or mounts by the end of Gormak
+    // About half of the 200 Essence a player has at the end of Origin Isles
     @Test
-    void levelsToFiftyPayAboutSevenThousandEssence() {
+    void levelsToFiftyPayAboutAHundredEssence() {
         int essence = 0;
         for (int level = 1; level <= 50; level++) essence += Levels.essenceFor(level);
-
-        assertTrue(essence >= 6_500 && essence <= 7_500, "got " + essence);
+        assertEquals(95, essence);
     }
 
     @Test

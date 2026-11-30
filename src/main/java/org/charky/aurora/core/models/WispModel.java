@@ -4,5 +4,5 @@ package org.charky.aurora.core.models;
 public class WispModel {
     public String kind;
     public int value;
-    public int cost;
+    public double cost;
 }

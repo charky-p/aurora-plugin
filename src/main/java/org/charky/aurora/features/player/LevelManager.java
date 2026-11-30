@@ -57,7 +57,7 @@ public class LevelManager implements Listener {
 
     private void announce(Player player, Levels.Gain gain) {
         player.sendMessage(TextUtils.prefixed("<gradient:#7F7FD5:#91EAE4><b>LEVEL UP!</b></gradient> <gray>You are now level <white>"
-                + gain.level() + " <dark_gray>(<#FFD84D>+" + String.format("%,d", gain.coins()) + " ")
+                + gain.level() + " <dark_gray>(<#FFD84D>+" + Style.coins(gain.coins()) + " ")
                 .append(Style.COINS)
                 .append(TextUtils.parse(" <gradient:#7F7FD5:#91EAE4>+" + gain.essence() + " "))
                 .append(Style.ESSENCE)

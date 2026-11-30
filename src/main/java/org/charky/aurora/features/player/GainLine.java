@@ -18,12 +18,12 @@ import java.util.UUID;
 final class GainLine {
     static final long WINDOW_MS = 1_500;
 
-    private record Tally(long xp, long coins, String item, Component name, Material material, long amount, long at) {
+    private record Tally(long xp, double coins, String item, Component name, Material material, long amount, long at) {
     }
 
     private final Map<UUID, Tally> tallies = new HashMap<>();
 
-    void show(Player player, long xp, long coins, List<MenuItem> drops) {
+    void show(Player player, long xp, double coins, List<MenuItem> drops) {
         long now = System.currentTimeMillis();
         Tally last = tallies.get(player.getUniqueId());
         if (last != null && now - last.at() > WINDOW_MS) last = null;
@@ -53,7 +53,7 @@ final class GainLine {
             first = false;
         }
         if (tally.coins() > 0) {
-            line = line.append(TextUtils.parse((first ? "" : " <dark_gray>| ") + "<#FFD84D>+" + String.format("%,d", tally.coins()) + " ⛃"));
+            line = line.append(TextUtils.parse((first ? "" : " <dark_gray>| ") + "<#FFD84D>+" + Style.coins(tally.coins()) + " ⛃"));
             first = false;
         }
         if (tally.name() != null && tally.amount() > 0) {

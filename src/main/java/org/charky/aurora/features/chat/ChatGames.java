@@ -26,7 +26,7 @@ import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
 // Every few minutes a game in chat, under Aurora's name, and the first right answer wins
-// 250 Coins and 5 Essence: solve the
+// 2.50 Coins and 5 Essence: solve the
 // sum, unscramble the word, type the word first, or name the country of the flag
 // (drawn in coloured blocks). Words and flags come from chat_games.csv. Answers are
 // checked as they are typed and the winning one is not shown, so nobody can copy it.
@@ -35,7 +35,7 @@ public class ChatGames implements Listener {
     static final long EVERY_TICKS = 5 * 60 * 20L;
     static final long ANSWER_TICKS = 60 * 20L;
     // The prize: Coins and a little Essence
-    static final long COINS = 250;
+    static final double COINS = 2.5;
     static final int ESSENCE = 5;
 
     private static final String PREFIX = Style.BRAND + " <dark_gray>» <gray>";
@@ -144,7 +144,7 @@ public class ChatGames implements Listener {
 
     // "+250 [sunflower] +5 [amethyst]", with the game's own pictures
     private static net.kyori.adventure.text.Component prize() {
-        return TextUtils.parse("<#FFD84D>+" + COINS + " ").append(Style.COINS)
+        return TextUtils.parse("<#FFD84D>+" + Style.coins(COINS) + " ").append(Style.COINS)
                 .append(TextUtils.parse(" <gradient:#7F7FD5:#91EAE4>+" + ESSENCE + " ")).append(Style.ESSENCE);
     }
 

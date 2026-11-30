@@ -7,7 +7,8 @@ package org.charky.aurora.features.collection;
 // work than a block, and grows with every mine. Pure numbers, tested directly
 public final class CollectionTiers {
     static final int[] MULTIPLIERS = {1, 4, 15, 50, 200};
-    static final int[] REWARDS = {5, 25, 100, 400, 1_500};
+    // Essence for each tier, never more than 50: Essence is rare
+    static final int[] REWARDS = {1, 3, 10, 25, 50};
     private static final String[] NUMERALS = {"I", "II", "III", "IV", "V"};
 
     private CollectionTiers() {

@@ -60,8 +60,8 @@ public class WispManager {
     }
 
     // What a pet sells for at a level: its base price, more with every level
-    public static long sellPrice(PetModel pet, int level) {
-        return Math.round(pet.sell * (1 + SELL_PER_LEVEL * (Math.max(1, level) - 1)));
+    public static double sellPrice(PetModel pet, int level) {
+        return pet.sell * (1 + SELL_PER_LEVEL * (Math.max(1, level) - 1));
     }
 
     // What a pet of this kind gives of a stat at a level: its base, a hundredth more a level
@@ -229,7 +229,17 @@ public class WispManager {
         return pet;
     }
 
-    private boolean spend(Player player, long coins) {
+    // Every pet and wisp upgrade the player has goes, for a full reset
+    public void reset(Player player) {
+        UUID uuid = player.getUniqueId();
+        for (OwnedPet pet : pets.getOrDefault(uuid, List.of())) store.remove(pet.id());
+        pets.remove(uuid);
+        wisps.remove(uuid);
+        store.saveWisp(uuid, 1, 1);
+        changed(uuid);
+    }
+
+    private boolean spend(Player player, double coins) {
         PlayerData data = players.get(player);
         return data != null && data.spendCoins(coins);
     }

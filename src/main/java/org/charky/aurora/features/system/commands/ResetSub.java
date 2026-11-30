@@ -13,7 +13,8 @@ import java.util.List;
 /**
  * Aurora admin command to send a player back to the start, for testing a run from
  * nothing. "tools" resets only the tool levels. "all" erases everything else too: the
- * backpack and inventory, level, XP, kills, blocks mined, Essence, perks, collections,
+ * backpack and inventory, level, XP, kills, blocks mined, Essence, Coins, prestige, pets
+ * and the wisp's upgrades, perks, collections,
  * gear unlocked from mobs, portal access, cosmetics, playtime and every rank. Then it hands out
  * the starter kit and starts the tutorial, as on a first join
  */
@@ -51,7 +52,10 @@ public class ResetSub implements AuroraSubCommand {
                 data.setKills(0);
                 data.setMined(0);
                 data.setEssence(0);
+                data.setCoins(0);
+                data.setPrestige(0);
             }
+            plugin.getWispManager().reset(target);
             plugin.getPerkManager().reset(target);
             plugin.getCollectionManager().reset(target.getUniqueId());
             plugin.getArmoryManager().reset(target.getUniqueId());

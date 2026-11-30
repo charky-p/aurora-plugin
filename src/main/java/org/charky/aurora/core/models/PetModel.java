@@ -8,7 +8,7 @@ public class PetModel {
     public double fortune;
     public double xp_boost;
     public double coin_boost;
-    public int price;
-    public int sell;
+    public double price;
+    public double sell;
     public double drop_chance;
 }

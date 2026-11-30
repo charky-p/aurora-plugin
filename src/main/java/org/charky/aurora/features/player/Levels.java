@@ -14,24 +14,21 @@ package org.charky.aurora.features.player;
 public final class Levels {
     static final double SQUARE = 0.3;
     static final double EASE = 5;
-    // Coins for reaching a level: this many times the level
-    static final int COINS_PER_LEVEL = 25;
-    // Every level pays 1 Essence, plus 1 more for each ten levels reached, all times
-    // ESSENCE_MULTIPLIER: levels 1 to 50 pay about 7,000 in all
-    static final int LEVELS_PER_BONUS = 10;
-    static final int ESSENCE_MULTIPLIER = 30;
-    // A level that ends in 0 pays this many times over
+    // Coins for reaching a level: this many times the level (level 50 pays 0.50)
+    static final double COINS_PER_LEVEL = 0.01;
+    // Essence is rare: 1 a level, MILESTONE_ESSENCE on every tenth, MONUMENT_ESSENCE (the
+    // most a level ever pays) on every hundredth. Levels 1 to 50 pay 95, about half of
+    // the 200 or so a player has at the end of Origin Isles, collections the rest
     static final int MILESTONE_EVERY = 10;
-    static final int MILESTONE_MULTIPLIER = 5;
-    // And every hundredth pays this flat, the monumental ones
+    static final int MILESTONE_ESSENCE = 10;
     static final int MONUMENT_EVERY = 100;
-    static final int MONUMENT_ESSENCE = 15_000;
+    static final int MONUMENT_ESSENCE = 50;
 
     private Levels() {
     }
 
     // Where a player stands after gaining XP, and what the levels gained paid
-    public record Gain(int level, long xp, int levelsGained, int essence, long coins) {
+    public record Gain(int level, long xp, int levelsGained, int essence, double coins) {
     }
 
     // XP to go from this level to the next
@@ -42,17 +39,15 @@ public final class Levels {
     }
 
     // Coins paid for reaching this level
-    public static long coinsFor(int level) {
-        return level <= 0 ? 0 : (long) COINS_PER_LEVEL * level;
+    public static double coinsFor(int level) {
+        return level <= 0 ? 0 : COINS_PER_LEVEL * level;
     }
 
     // Essence paid for reaching this level
     public static int essenceFor(int level) {
         if (level <= 0) return 0;
         if (level % MONUMENT_EVERY == 0) return MONUMENT_ESSENCE;
-
-        int base = (1 + level / LEVELS_PER_BONUS) * ESSENCE_MULTIPLIER;
-        return level % MILESTONE_EVERY == 0 ? base * MILESTONE_MULTIPLIER : base;
+        return level % MILESTONE_EVERY == 0 ? MILESTONE_ESSENCE : 1;
     }
 
     public static boolean isMilestone(int level) {
@@ -65,7 +60,7 @@ public final class Levels {
         long total = xp + Math.max(0, gained);
         int levels = 0;
         int essence = 0;
-        long coins = 0;
+        double coins = 0;
 
         while (total >= xpForNext(level)) {
             total -= xpForNext(level);

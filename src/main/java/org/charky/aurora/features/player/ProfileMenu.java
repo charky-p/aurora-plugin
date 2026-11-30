@@ -78,11 +78,11 @@ public class ProfileMenu extends PagedMenu {
         String rank = PlainTextComponentSerializer.plainText().serialize(Ranks.get(data.getRank()).component());
         return List.of(
                 "<gray>Rank <white>" + rank,
-                "<gray>Level <white>" + data.getLevel() + " <dark_gray>(" + Style.compact(data.getXp()) + "/" + Style.compact(next) + " XP)",
+                "<gray>Level <#FFD84D>" + data.getLevel() + " <dark_gray>(" + Style.compact(data.getXp()) + "/" + Style.compact(next) + " XP)",
                 "<gray>Prestige <white>" + data.getPrestige(),
                 "",
                 "<#FFD84D>⛃ <gray>Coins <#FFD84D>" + Style.coins(data.getCoins()),
-                "<#91EAE4>🔥 <gray>Essence <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()),
+                "<#00AAAA>✦ <gray>Essence <gradient:#7F7FD5:#91EAE4>" + String.format("%,d", data.getEssence()),
                 "",
                 "<gray>Blocks mined <white>" + String.format("%,d", data.getMined()),
                 "<gray>Kills <white>" + String.format("%,d", data.getKills()),

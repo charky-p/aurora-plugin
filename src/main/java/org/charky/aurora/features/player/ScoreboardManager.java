@@ -123,8 +123,8 @@ public class ScoreboardManager {
 
         // Short and clear: who you are with your level, your money with the game's own
         // item pictures (sprites, no resource pack), then the rest, then the IP
-        String level = "<#FF8AC2>[" + (data.getPrestige() > 0 ? "<accent>✦" + data.getPrestige() + " " : "")
-                + "<#FF8AC2>★" + data.getLevel() + "]";
+        String level = "<#FFD84D>[" + (data.getPrestige() > 0 ? "<accent>✦" + data.getPrestige() + " " : "")
+                + "<#FFD84D>★" + data.getLevel() + "]";
         List<Component> lines = new ArrayList<>(List.of(
                 Component.empty(),
                 TextUtils.parse("<accent>" + player.getName() + " " + level),

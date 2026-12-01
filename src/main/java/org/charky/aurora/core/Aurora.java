@@ -310,6 +310,8 @@ public class Aurora extends JavaPlugin {
         this.scoreboard = new ScoreboardManager(players);
         getServer().getScheduler().runTaskTimer(this, scoreboard::showHealth, 20L, 10L);
         this.tabManager = new TabManager(players);
+        // Pings change, so the tab list is redrawn every 5 seconds
+        getServer().getScheduler().runTaskTimer(this, tabManager::updateAll, 100L, 100L);
         this.levelManager = new LevelManager(this, players, scoreboard);
         this.rankManager = new RankManager(this, db, new RankStore(db), players, scoreboard, tabManager);
         // A staff rank is its permissions, redrawn whenever ranks change

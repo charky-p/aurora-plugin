@@ -42,8 +42,15 @@ public class TabManager {
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.sendPlayerListHeaderAndFooter(header, footer);
 
-            player.playerListName(ranks.apply(player).append(Component.space()).append(names.apply(player)));
+            player.playerListName(ranks.apply(player).append(Component.space()).append(names.apply(player))
+                    .append(TextUtils.parse(" " + ping(player.getPing()))));
         }
+    }
+
+    // "42ms" after the name: green under 100, yellow under 200, red above
+    static String ping(int ms) {
+        String colour = ms < 100 ? "<green>" : ms < 200 ? "<yellow>" : "<red>";
+        return colour + ms + "ᴍꜱ";
     }
 
     private String toSmallCaps(String input) {

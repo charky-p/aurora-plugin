@@ -342,11 +342,8 @@ def zone_states(zones=None, steps_by_zone=None):
             # dense for levels a player on this line does not have
             if other == region or other not in leads:
                 continue
-            other_stage = min(stage(by_id[i]) for i in ids)
-            if other_stage < here:
-                entry = add(entry, own(other, len(ids)))
-            elif other_stage == here:
-                entry = add(entry, own(other, int(progress * PARALLEL_SHARE * len(ids))))
+            # A region the player came through is finished, whatever its stage number
+            entry = add(entry, own(other, len(ids)))
         states[zone["id"]] = (entry, add(entry, own(region, index)))
     return states
 

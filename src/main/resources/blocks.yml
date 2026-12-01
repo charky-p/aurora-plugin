@@ -101,15 +101,15 @@ items:
 
   carved_brick:
     material: STONE_BRICKS
-    density: 12
-    xp: 6
+    density: 59
+    xp: 134
     independent:
       - id: carved_brick
 
   cracked_brick:
     material: CRACKED_STONE_BRICKS
-    density: 12
-    xp: 6
+    density: 59
+    xp: 134
     independent:
       - id: carved_brick
         min: 2
@@ -117,15 +117,15 @@ items:
 
   sunbaked_sand:
     material: SANDSTONE
-    density: 15
-    xp: 7
+    density: 61
+    xp: 134
     independent:
       - id: sunbaked_sand
 
   cut_sunbaked_sand:
     material: CUT_SANDSTONE
-    density: 15
-    xp: 7
+    density: 61
+    xp: 134
     independent:
       - id: sunbaked_sand
         min: 2
@@ -133,15 +133,15 @@ items:
 
   crimson_sand:
     material: RED_SANDSTONE
-    density: 21
-    xp: 8
+    density: 68
+    xp: 194
     independent:
       - id: crimson_sand
 
   cut_crimson_sand:
     material: CUT_RED_SANDSTONE
-    density: 21
-    xp: 8
+    density: 68
+    xp: 194
     independent:
       - id: crimson_sand
         min: 2
@@ -149,13 +149,15 @@ items:
 
   canyon_sand:
     material: RED_SAND
-    xp: 8
+    density: 17
+    xp: 194
     independent:
       - id: canyon_sand
 
   drift_sand:
     material: SAND
-    xp: 8
+    density: 17
+    xp: 194
     independent:
       - id: canyon_sand
         min: 2
@@ -163,15 +165,15 @@ items:
 
   raw_gold_block:
     material: RAW_GOLD_BLOCK
-    density: 17
-    xp: 9
+    density: 64
+    xp: 134
     independent:
       - id: raw_gold
 
   gilded_stone:
     material: GOLD_BLOCK
-    density: 17
-    xp: 9
+    density: 64
+    xp: 134
     independent:
       - id: raw_gold
         min: 2
@@ -340,15 +342,15 @@ items:
 
   relic_stone:
     material: CHISELED_RED_SANDSTONE
-    density: 24
-    xp: 12
+    density: 70
+    xp: 194
     independent:
       - id: relic_stone
 
   sunfired_tile:
     material: ORANGE_TERRACOTTA
-    density: 24
-    xp: 12
+    density: 70
+    xp: 194
     independent:
       - id: relic_stone
         min: 2
@@ -356,15 +358,15 @@ items:
 
   ossuary_bone:
     material: BONE_BLOCK
-    density: 26
-    xp: 10
+    density: 73
+    xp: 194
     independent:
       - id: ossuary_bone
 
   tomb_brick:
     material: SMOOTH_SANDSTONE
-    density: 26
-    xp: 10
+    density: 73
+    xp: 194
     independent:
       - id: ossuary_bone
         min: 2
@@ -372,15 +374,15 @@ items:
 
   jungle_log:
     material: JUNGLE_LOG
-    density: 10
-    xp: 12
+    density: 27
+    xp: 194
     independent:
       - id: jungle_log
 
   stripped_jungle_log:
     material: STRIPPED_JUNGLE_LOG
-    density: 10
-    xp: 12
+    density: 27
+    xp: 194
     independent:
       - id: jungle_log
         min: 2
@@ -388,15 +390,15 @@ items:
 
   bamboo_block:
     material: BAMBOO_BLOCK
-    density: 12
-    xp: 10
+    density: 30
+    xp: 194
     independent:
       - id: bamboo
 
   bamboo_mosaic:
     material: BAMBOO_MOSAIC
-    density: 12
-    xp: 10
+    density: 30
+    xp: 194
     independent:
       - id: bamboo
         min: 2
@@ -404,16 +406,16 @@ items:
 
   elderbark:
     material: JUNGLE_WOOD
-    density: 15
-    xp: 11
+    density: 32
+    xp: 194
     independent:
       - id: elderbark
         max: 2
 
   amber:
     material: BEE_NEST
-    density: 15
-    xp: 11
+    density: 32
+    xp: 194
     independent:
       - id: amber
         max: 2
@@ -703,15 +705,15 @@ items:
 
   ashen_basalt:
     material: BASALT
-    density: 30
-    xp: 20
+    density: 77
+    xp: 194
     independent:
       - id: basalt
 
   polished_ashen_basalt:
     material: POLISHED_BASALT
-    density: 30
-    xp: 20
+    density: 77
+    xp: 194
     independent:
       - id: basalt
         min: 2
@@ -719,23 +721,23 @@ items:
 
   river_ash:
     material: SOUL_SOIL
-    density: 2
-    xp: 20
+    density: 20
+    xp: 194
     independent:
       - id: ash
         max: 2
 
   judgement_brick:
     material: POLISHED_BLACKSTONE_BRICKS
-    density: 33
-    xp: 21
+    density: 79
+    xp: 194
     independent:
       - id: scale_gold
 
   scale_gold:
     material: WAXED_EXPOSED_COPPER
-    density: 33
-    xp: 21
+    density: 79
+    xp: 194
     independent:
       - id: scale_gold
         min: 2
@@ -743,15 +745,15 @@ items:
 
   forge_magma:
     material: MAGMA_BLOCK
-    density: 35
-    xp: 19
+    density: 82
+    xp: 194
     independent:
       - id: solar_slag
 
   forge_obsidian:
     material: CRYING_OBSIDIAN
-    density: 35
-    xp: 19
+    density: 82
+    xp: 194
     independent:
       - id: solar_slag
         min: 2
@@ -759,23 +761,23 @@ items:
 
   nightstone:
     material: BLACK_CONCRETE
-    density: 38
-    xp: 20
+    density: 84
+    xp: 194
     independent:
       - id: nightstone
         max: 2
 
   heartwood_log:
     material: STRIPPED_JUNGLE_WOOD
-    density: 17
-    xp: 21
+    density: 35
+    xp: 228
     independent:
       - id: heartwood_log
 
   root_knot:
     material: MANGROVE_ROOTS
-    density: 17
-    xp: 21
+    density: 35
+    xp: 228
     independent:
       - id: heartwood_log
         min: 2
@@ -783,15 +785,15 @@ items:
 
   vine_stem:
     material: MUSHROOM_STEM
-    density: 20
-    xp: 19
+    density: 37
+    xp: 228
     independent:
       - id: elder_vine
 
   vine_cap:
     material: BROWN_MUSHROOM_BLOCK
-    density: 20
-    xp: 19
+    density: 37
+    xp: 228
     independent:
       - id: elder_vine
         min: 2
@@ -799,47 +801,47 @@ items:
 
   wax_comb:
     material: BEEHIVE
-    density: 22
-    xp: 20
+    density: 40
+    xp: 228
     independent:
       - id: wax_comb
         max: 2
 
   beeswax:
     material: RESIN_BRICKS
-    density: 31
-    xp: 20
+    density: 96
+    xp: 228
     independent:
       - id: beeswax
         max: 2
 
   cloudstone:
     material: WHITE_CONCRETE
-    density: 46
-    xp: 20
+    density: 101
+    xp: 228
     independent:
       - id: cloudstone
         max: 2
 
   cloud_dust:
     material: WHITE_CONCRETE_POWDER
-    density: 12
-    xp: 20
+    density: 22
+    xp: 228
     independent:
       - id: cloud_dust
         max: 2
 
   skyshard:
     material: LIGHT_BLUE_GLAZED_TERRACOTTA
-    density: 48
-    xp: 21
+    density: 104
+    xp: 228
     independent:
       - id: skyshard
 
   sky_quartz:
     material: QUARTZ_BLOCK
-    density: 48
-    xp: 21
+    density: 104
+    xp: 228
     independent:
       - id: skyshard
         min: 2
@@ -847,15 +849,15 @@ items:
 
   storm_copper:
     material: WEATHERED_CUT_COPPER
-    density: 51
-    xp: 19
+    density: 106
+    xp: 228
     independent:
       - id: storm_copper
 
   storm_grate:
     material: WEATHERED_COPPER_GRATE
-    density: 51
-    xp: 19
+    density: 106
+    xp: 228
     independent:
       - id: storm_copper
         min: 2
@@ -863,15 +865,15 @@ items:
 
   royal_quartz:
     material: QUARTZ_BRICKS
-    density: 55
-    xp: 26
+    density: 110
+    xp: 228
     independent:
       - id: royal_quartz
 
   royal_pillar:
     material: QUARTZ_PILLAR
-    density: 55
-    xp: 26
+    density: 110
+    xp: 228
     independent:
       - id: royal_quartz
         min: 2
@@ -879,32 +881,32 @@ items:
 
   cherry_log:
     material: CHERRY_LOG
-    density: 22
-    xp: 24
+    density: 42
+    xp: 228
     independent:
       - id: cherry_log
         max: 2
 
   sunpetal:
     material: YELLOW_CONCRETE
-    density: 57
-    xp: 24
+    density: 113
+    xp: 228
     independent:
       - id: sunpetal
         max: 2
 
   celestine:
     material: LIGHT_BLUE_CONCRETE
-    density: 60
-    xp: 25
+    density: 115
+    xp: 228
     independent:
       - id: celestine
         max: 2
 
   aurium:
     material: YELLOW_GLAZED_TERRACOTTA
-    density: 60
-    xp: 25
+    density: 115
+    xp: 228
     independent:
       - id: aurium
         max: 2

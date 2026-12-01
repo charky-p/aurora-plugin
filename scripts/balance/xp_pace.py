@@ -28,11 +28,13 @@ import price_zones as pz    # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".." / "src"))
 
 # The level a player should be at after this many minutes on the main line
-# (Origin -> Verdant -> Marsh -> Peaks -> Quarry), straight between the points
-LEVEL_AT = [(0, 0), (18, 40), (42, 60), (103, 100), (174, 130), (320, 175)]
+# (the Overworld, then the Duneworld, Elderwood and Sky World), straight between the points
+LEVEL_AT = [(0, 0), (18, 40), (42, 60), (103, 100), (174, 130), (320, 175), (348, 185), (396, 200), (469, 215),
+            (518, 230), (591, 245), (664, 260), (773, 275)]
 # A kill gives this many blocks' worth of the zone's block XP
 MIN_KILL_XP = 10
-MAIN_LINE = ["origin_isles", "verdant", "marsh", "peaks", "quarry"]
+MAIN_LINE = ["origin_isles", "verdant", "marsh", "peaks", "quarry", "gormak", "khorvath", "duat", "elderwood",
+             "elderheart", "skyisles", "kingdom"]
 
 # Levels.java
 SQUARE, EASE = 0.3, 5
@@ -93,9 +95,10 @@ def main(write):
     # Each region of the main line: its minutes, the XP its level band needs, the XP its
     # kills already pay and its blocks. One block XP a region, never below the one before
     regions, minutes = {}, 0.0
-    for zone in zones:
-        if zone["region"] not in MAIN_LINE:
-            continue
+    # Along the line, region by region, each region's zones in zones.csv order
+    line = sorted((z for z in zones if z["region"] in MAIN_LINE),
+                  key=lambda z: (MAIN_LINE.index(z["region"]), int(z["order"])))
+    for zone in line:
         target = pz.target_seconds(zone, zones) / 60
         start, minutes = minutes, minutes + target
         blocks, kills = zone_work(zone, priced_all[zone["id"]], zones)

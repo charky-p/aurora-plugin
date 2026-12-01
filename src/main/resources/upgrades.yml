@@ -527,7 +527,7 @@ items:
     released: true
     level: 175
     prestige: 7
-    before: [cobble, coal, copper, iron, gold]
+    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [carved_brick, cracked_brick]
     mobs: [hollowed_serf, scavenger_husk]
     split: []
@@ -539,95 +539,95 @@ items:
         level: "1"
         cost:
           - id: ancient_scrap
-            amount: 20
+            amount: 150
       - tool: sword
         stat: level
         level: "1"
         cost:
           - id: ancient_scrap
-            amount: 24
+            amount: 160
       - tool: armor
         stat: level
         level: "1"
         cost:
           - id: carved_brick
-            amount: 120
+            amount: 1600
       - tool: sword
         stat: level
         level: "2"
         cost:
           - id: ancient_scrap
-            amount: 40
-      - tool: pick
-        stat: level
-        level: "1"
-        cost:
-          - id: carved_brick
-            amount: 160
-      - tool: pick
-        stat: level
-        level: "2"
-        cost:
-          - id: carved_brick
-            amount: 200
-      - tool: pick
-        stat: level
-        level: "3"
-        cost:
-          - id: carved_brick
             amount: 250
       - tool: pick
         stat: level
+        level: "1"
+        cost:
+          - id: carved_brick
+            amount: 2000
+      - tool: pick
+        stat: level
+        level: "2"
+        cost:
+          - id: carved_brick
+            amount: 2500
+      - tool: pick
+        stat: level
+        level: "3"
+        cost:
+          - id: carved_brick
+            amount: 3000
+      - tool: pick
+        stat: level
         level: "4"
         cost:
           - id: carved_brick
-            amount: 320
+            amount: 3200
       - tool: pick
         stat: level
         level: "5"
         cost:
           - id: carved_brick
-            amount: 400
+            amount: 4000
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: ancient_scrap
-            amount: 120
+            amount: 800
       - tool: sword
         stat: level
         level: "3"
         cost:
           - id: tattered_cloth
-            amount: 48
+            amount: 480
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: tattered_cloth
-            amount: 64
+            amount: 500
       - tool: sword
         stat: level
         level: "4"
         cost:
           - id: tattered_cloth
-            amount: 80
+            amount: 600
       - tool: sword
         stat: level
         level: "5"
         cost:
           - id: carved_brick
-            amount: 480
+            amount: 4800
           - id: ancient_scrap
-            amount: 150
+            amount: 1000
           - id: tattered_cloth
-            amount: 100
+            amount: 640
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: ancient_scrap
-            amount: 160
+            amount: 1200
 
   dunes:
     name: "The Dunes"
@@ -636,7 +636,7 @@ items:
     released: true
     level: 175
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city]
+    before: [cobble, coal, copper, iron, gold, city, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [sunbaked_sand, cut_sunbaked_sand]
     mobs: [dune_scout, sand_stalker]
     split: []
@@ -648,7 +648,7 @@ items:
         level: "6"
         cost:
           - id: ancient_flesh
-            amount: 12
+            amount: 100
       - tool: bow
         stat: unlock
         level: "1"
@@ -660,113 +660,113 @@ items:
         level: "2"
         cost:
           - id: sunbaked_sand
-            amount: 100
+            amount: 1200
       - tool: bow
         stat: power
         level: "1"
         cost:
           - id: ancient_flesh
-            amount: 24
+            amount: 160
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: ancient_flesh
-            amount: 32
+            amount: 200
       - tool: sword
         stat: level
         level: "7"
         cost:
           - id: ancient_flesh
-            amount: 40
+            amount: 250
       - tool: bow
         stat: power
         level: "2"
         cost:
           - id: ancient_flesh
-            amount: 48
+            amount: 300
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: ancient_flesh
-            amount: 64
+            amount: 320
       - tool: sword
         stat: level
         level: "8"
         cost:
           - id: ancient_bone
-            amount: 12
+            amount: 100
       - tool: bow
         stat: power
         level: "3"
         cost:
           - id: ancient_flesh
-            amount: 80
+            amount: 400
       - tool: pick
         stat: level
         level: "6"
         cost:
           - id: sunbaked_sand
-            amount: 160
+            amount: 2000
       - tool: pick
         stat: level
         level: "7"
         cost:
           - id: sunbaked_sand
-            amount: 200
+            amount: 2500
       - tool: pick
         stat: level
         level: "8"
         cost:
           - id: sunbaked_sand
-            amount: 250
+            amount: 3200
       - tool: pick
         stat: level
         level: "9"
         cost:
           - id: sunbaked_sand
-            amount: 300
+            amount: 4000
       - tool: pick
         stat: level
         level: "10"
         cost:
           - id: sunbaked_sand
-            amount: 320
+            amount: 4800
       - tool: bow
         stat: power
         level: "4"
         cost:
           - id: ancient_bone
-            amount: 32
+            amount: 250
       - tool: bow
         stat: power
         level: "5"
         cost:
           - id: ancient_bone
-            amount: 40
+            amount: 300
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: ancient_bone
-            amount: 48
+            amount: 320
       - tool: sword
         stat: level
         level: "9"
         cost:
           - id: ancient_bone
-            amount: 64
+            amount: 400
       - tool: sword
         stat: level
         level: "10"
         cost:
           - id: sunbaked_sand
-            amount: 400
+            amount: 5000
           - id: ancient_flesh
-            amount: 100
+            amount: 480
           - id: ancient_bone
-            amount: 80
+            amount: 480
       - tool: camel
         stat: unlock
         level: "1"
@@ -781,7 +781,7 @@ items:
     released: true
     level: 175
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes]
+    before: [cobble, coal, copper, iron, gold, city, dunes, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [raw_gold_block, gilded_stone]
     mobs: [tomb_guard, vizier_mage]
     split: []
@@ -793,127 +793,127 @@ items:
         level: "11"
         cost:
           - id: ancient_nugget
-            amount: 16
+            amount: 160
       - tool: armor
         stat: level
         level: "3"
         cost:
           - id: raw_gold
-            amount: 200
+            amount: 2000
       - tool: bow
         stat: power
         level: "6"
         cost:
           - id: ancient_nugget
-            amount: 32
+            amount: 250
       - tool: shield
         stat: protection
         level: "7"
         cost:
           - id: ancient_nugget
-            amount: 40
+            amount: 300
       - tool: sword
         stat: level
         level: "12"
         cost:
           - id: ancient_nugget
-            amount: 48
+            amount: 320
       - tool: bow
         stat: power
         level: "7"
         cost:
           - id: ancient_nugget
-            amount: 64
+            amount: 400
       - tool: shield
         stat: protection
         level: "8"
         cost:
           - id: ancient_nugget
-            amount: 80
+            amount: 480
       - tool: sword
         stat: level
         level: "13"
         cost:
           - id: vizier_scroll
-            amount: 8
+            amount: 64
       - tool: bow
         stat: power
         level: "8"
         cost:
           - id: ancient_nugget
-            amount: 100
+            amount: 500
       - tool: pick
         stat: level
         level: "11"
         cost:
           - id: raw_gold
-            amount: 320
+            amount: 3200
       - tool: pick
         stat: level
         level: "12"
         cost:
           - id: raw_gold
-            amount: 400
+            amount: 4000
       - tool: pick
         stat: level
         level: "13"
         cost:
           - id: raw_gold
-            amount: 500
+            amount: 5000
       - tool: pick
         stat: level
         level: "14"
         cost:
           - id: raw_gold
-            amount: 600
+            amount: 6000
       - tool: pick
         stat: level
         level: "15"
         cost:
           - id: raw_gold
-            amount: 640
+            amount: 6400
       - tool: bow
         stat: power
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 24
+            amount: 200
       - tool: bow
         stat: power
         level: "10"
         cost:
           - id: vizier_scroll
-            amount: 32
+            amount: 250
       - tool: shield
         stat: protection
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 40
+            amount: 300
       - tool: sword
         stat: level
         level: "14"
         cost:
           - id: vizier_scroll
-            amount: 48
+            amount: 320
       - tool: sword
         stat: level
         level: "15"
         cost:
           - id: raw_gold
-            amount: 750
+            amount: 7500
           - id: ancient_nugget
-            amount: 120
+            amount: 800
           - id: vizier_scroll
-            amount: 64
+            amount: 400
       - tool: camel
         stat: mount_speed
         level: "1"
         cost:
           - id: raw_gold
-            amount: 800
+            amount: 8000
           - id: vizier_scroll
-            amount: 80
+            amount: 480
 
   tomb:
     name: "Royal Tomb"
@@ -922,7 +922,7 @@ items:
     released: true
     level: 175
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: []
     mobs: [gormak_guardian]
     split: []
@@ -934,137 +934,137 @@ items:
         level: "4"
         cost:
           - id: tomb_dust
-            amount: 2
+            amount: 32
       - tool: armor
         stat: level
         level: "5"
         cost:
           - id: tomb_dust
-            amount: 3
+            amount: 40
       - tool: bow
         stat: power
         level: "11"
         cost:
           - id: tomb_dust
-            amount: 4
+            amount: 48
       - tool: sword
         stat: level
         level: "16"
         cost:
           - id: tomb_dust
-            amount: 8
+            amount: 64
       - tool: sword
         stat: level
         level: "17"
         cost:
           - id: guardian_sigil
-            amount: 40
+            amount: 400
       - tool: bow
         stat: power
         level: "12"
         cost:
           - id: tomb_dust
-            amount: 12
+            amount: 80
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 48
+            amount: 480
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 48
+            amount: 480
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 48
+            amount: 480
       - tool: bow
         stat: power
         level: "13"
         cost:
           - id: tomb_dust
-            amount: 16
+            amount: 200
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 48
+            amount: 480
       - tool: sword
         stat: level
         level: "18"
         cost:
           - id: guardian_sigil
-            amount: 64
+            amount: 500
       - tool: helmet
         stat: thorns
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 80
+            amount: 600
       - tool: bow
         stat: power
         level: "14"
         cost:
           - id: tomb_dust
-            amount: 20
+            amount: 250
       - tool: chestplate
         stat: thorns
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 80
+            amount: 600
       - tool: leggings
         stat: thorns
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 80
+            amount: 600
       - tool: boots
         stat: thorns
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 80
+            amount: 600
       - tool: bow
         stat: power
         level: "15"
         cost:
           - id: tomb_dust
-            amount: 24
+            amount: 320
       - tool: sword
         stat: level
         level: "19"
         cost:
           - id: tomb_dust
-            amount: 32
+            amount: 400
           - id: guardian_sigil
-            amount: 300
+            amount: 2000
           - id: ancient_nugget
-            amount: 40
+            amount: 200
       - tool: sword
         stat: level
         level: "20"
         cost:
           - id: tomb_dust
-            amount: 40
+            amount: 480
       - tool: pick
         stat: level
         level: "16"
         cost:
           - id: tomb_dust
-            amount: 48
+            amount: 500
       - tool: pick
         stat: level
         level: "17"
         cost:
           - id: tomb_dust
-            amount: 64
+            amount: 600
           - id: ancient_heart
             amount: 1
       - tool: pick
@@ -1072,7 +1072,7 @@ items:
         level: "18"
         cost:
           - id: tomb_dust
-            amount: 80
+            amount: 640
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1080,7 +1080,7 @@ items:
         level: "10"
         cost:
           - id: tomb_dust
-            amount: 100
+            amount: 750
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1088,7 +1088,7 @@ items:
         level: "11"
         cost:
           - id: tomb_dust
-            amount: 120
+            amount: 800
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1096,7 +1096,7 @@ items:
         level: "12"
         cost:
           - id: tomb_dust
-            amount: 150
+            amount: 1000
           - id: ancient_heart
             amount: 1
       - tool: camel
@@ -1104,7 +1104,7 @@ items:
         level: "2"
         cost:
           - id: tomb_dust
-            amount: 160
+            amount: 1200
 
   oak:
     name: "Oak Grove"
@@ -1733,9 +1733,9 @@ items:
     realm: khorvath
     region: khorvath
     released: false
-    level: 190
+    level: 185
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [crimson_sand, cut_crimson_sand, canyon_sand, drift_sand]
     mobs: [scarab_zealot, hollowed_legionnaire]
     split: [shovel]
@@ -1747,19 +1747,19 @@ items:
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 80
+            amount: 640
       - tool: armor
         stat: level
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 100
+            amount: 800
       - tool: armor
         stat: level
         level: "2"
         cost:
           - id: canyon_sand
-            amount: 16
+            amount: 80
       - tool: shovel
         stat: unlock
         level: "1"
@@ -1771,130 +1771,130 @@ items:
         level: "STONE"
         cost:
           - id: canyon_sand
-            amount: 20
+            amount: 100
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: deserter_coin
-            amount: 1
+            amount: 2
       - tool: sword
         stat: level
-        level: "2"
-        cost:
-          - id: deserter_coin
-            amount: 2
-      - tool: shield
-        stat: protection
         level: "2"
         cost:
           - id: deserter_coin
             amount: 3
+      - tool: shield
+        stat: protection
+        level: "2"
+        cost:
+          - id: deserter_coin
+            amount: 4
       - tool: shovel
         stat: level
         level: "1"
         cost:
           - id: canyon_sand
-            amount: 24
+            amount: 120
       - tool: shovel
         stat: level
         level: "2"
         cost:
           - id: canyon_sand
-            amount: 32
+            amount: 160
       - tool: shovel
         stat: level
         level: "3"
         cost:
           - id: canyon_sand
-            amount: 40
+            amount: 200
       - tool: shovel
         stat: level
         level: "4"
         cost:
           - id: canyon_sand
-            amount: 48
+            amount: 250
       - tool: shovel
         stat: level
         level: "5"
         cost:
           - id: canyon_sand
-            amount: 64
-      - tool: pick
-        stat: level
-        level: "1"
-        cost:
-          - id: crimson_sand
-            amount: 160
-      - tool: pick
-        stat: level
-        level: "2"
-        cost:
-          - id: crimson_sand
-            amount: 200
-      - tool: pick
-        stat: level
-        level: "3"
-        cost:
-          - id: crimson_sand
-            amount: 250
-      - tool: pick
-        stat: level
-        level: "4"
-        cost:
-          - id: crimson_sand
             amount: 300
       - tool: pick
         stat: level
+        level: "1"
+        cost:
+          - id: crimson_sand
+            amount: 1500
+      - tool: pick
+        stat: level
+        level: "2"
+        cost:
+          - id: crimson_sand
+            amount: 1600
+      - tool: pick
+        stat: level
+        level: "3"
+        cost:
+          - id: crimson_sand
+            amount: 2000
+      - tool: pick
+        stat: level
+        level: "4"
+        cost:
+          - id: crimson_sand
+            amount: 2500
+      - tool: pick
+        stat: level
         level: "5"
         cost:
           - id: crimson_sand
-            amount: 320
+            amount: 3000
       - tool: sword
         stat: level
         level: "3"
         cost:
           - id: legion_plate
-            amount: 100
+            amount: 500
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: legion_plate
-            amount: 120
+            amount: 600
       - tool: sword
         stat: level
         level: "4"
         cost:
           - id: legion_plate
-            amount: 150
+            amount: 640
       - tool: sword
         stat: level
         level: "5"
         cost:
           - id: crimson_sand
-            amount: 400
+            amount: 3200
           - id: deserter_coin
-            amount: 8
+            amount: 12
           - id: legion_plate
-            amount: 160
+            amount: 750
       - tool: camel
         stat: mount_speed
         level: "1"
         cost:
           - id: crimson_sand
-            amount: 480
+            amount: 4000
           - id: deserter_coin
-            amount: 12
+            amount: 16
 
   ruins:
     name: "Ancient Ruins"
     realm: khorvath
     region: khorvath
     released: false
-    level: 190
+    level: 185
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [relic_stone, sunfired_tile]
     mobs: [scarab_zealot, relic_warrior]
     split: []
@@ -1906,138 +1906,138 @@ items:
         level: "3"
         cost:
           - id: relic_stone
-            amount: 120
+            amount: 1500
       - tool: sword
         stat: level
         level: "6"
         cost:
           - id: scarab_shell
-            amount: 64
+            amount: 300
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: scarab_shell
-            amount: 80
+            amount: 320
       - tool: sword
         stat: level
         level: "7"
         cost:
           - id: relic_shard
-            amount: 32
+            amount: 200
       - tool: sword
         stat: level
         level: "8"
         cost:
           - id: relic_shard
-            amount: 40
+            amount: 250
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: scarab_shell
-            amount: 100
+            amount: 400
           - id: relic_shard
-            amount: 48
+            amount: 300
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: scarab_shell
-            amount: 100
+            amount: 400
           - id: relic_shard
-            amount: 48
+            amount: 300
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: scarab_shell
-            amount: 100
+            amount: 400
           - id: relic_shard
-            amount: 48
+            amount: 300
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: scarab_shell
-            amount: 100
+            amount: 400
           - id: relic_shard
-            amount: 48
+            amount: 300
       - tool: pick
         stat: level
         level: "6"
         cost:
           - id: relic_stone
-            amount: 250
+            amount: 3000
       - tool: pick
         stat: level
         level: "7"
         cost:
           - id: relic_stone
-            amount: 320
+            amount: 3200
       - tool: pick
         stat: level
         level: "8"
         cost:
           - id: relic_stone
-            amount: 400
+            amount: 4000
       - tool: pick
         stat: level
         level: "9"
         cost:
           - id: relic_stone
-            amount: 480
+            amount: 4800
       - tool: pick
         stat: level
         level: "10"
         cost:
           - id: relic_stone
+            amount: 5000
+      - tool: sword
+        stat: level
+        level: "9"
+        cost:
+          - id: relic_stone
+            amount: 6000
+          - id: scarab_shell
             amount: 500
-      - tool: sword
-        stat: level
-        level: "9"
-        cost:
-          - id: relic_stone
-            amount: 600
-          - id: scarab_shell
-            amount: 120
           - id: relic_shard
-            amount: 80
+            amount: 400
       - tool: sword
         stat: level
         level: "10"
         cost:
           - id: scarab_shell
-            amount: 160
+            amount: 640
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: scarab_shell
-            amount: 200
+            amount: 750
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: scarab_shell
-            amount: 250
+            amount: 800
       - tool: camel
         stat: mount_speed
         level: "2"
         cost:
           - id: relic_stone
-            amount: 640
+            amount: 6400
           - id: scarab_shell
-            amount: 300
+            amount: 1000
 
   catacombs:
     name: "Catacombs"
     realm: khorvath
     region: khorvath
     released: false
-    level: 190
+    level: 185
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [ossuary_bone, tomb_brick]
     mobs: [royal_myrmidon, pharaoh]
     split: []
@@ -2049,138 +2049,138 @@ items:
         level: "4"
         cost:
           - id: ossuary_bone
-            amount: 160
+            amount: 1200
       - tool: sword
         stat: level
         level: "11"
         cost:
           - id: eternal_soul
-            amount: 40
+            amount: 200
       - tool: shield
         stat: protection
         level: "7"
         cost:
           - id: eternal_soul
-            amount: 48
+            amount: 250
       - tool: sword
         stat: level
         level: "12"
         cost:
           - id: royal_seal
-            amount: 40
+            amount: 200
       - tool: sword
         stat: level
         level: "13"
         cost:
           - id: royal_seal
-            amount: 48
+            amount: 250
       - tool: helmet
         stat: sustenance
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 64
+            amount: 300
           - id: royal_seal
-            amount: 64
+            amount: 300
       - tool: chestplate
         stat: sustenance
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 64
+            amount: 300
           - id: royal_seal
-            amount: 64
+            amount: 300
       - tool: leggings
         stat: sustenance
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 64
+            amount: 300
           - id: royal_seal
-            amount: 64
+            amount: 300
       - tool: boots
         stat: sustenance
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 64
+            amount: 300
           - id: royal_seal
-            amount: 64
+            amount: 300
       - tool: pick
         stat: level
         level: "11"
         cost:
           - id: ossuary_bone
-            amount: 320
+            amount: 2500
       - tool: pick
         stat: level
         level: "12"
         cost:
           - id: ossuary_bone
-            amount: 400
+            amount: 3000
       - tool: pick
         stat: level
         level: "13"
         cost:
           - id: ossuary_bone
-            amount: 480
+            amount: 3200
       - tool: pick
         stat: level
         level: "14"
         cost:
           - id: ossuary_bone
-            amount: 500
+            amount: 4000
       - tool: pick
         stat: level
         level: "15"
         cost:
           - id: ossuary_bone
-            amount: 640
+            amount: 5000
       - tool: sword
         stat: level
         level: "14"
         cost:
           - id: ossuary_bone
-            amount: 750
+            amount: 6000
           - id: eternal_soul
-            amount: 80
+            amount: 400
           - id: royal_seal
-            amount: 80
+            amount: 400
       - tool: sword
         stat: level
         level: "15"
         cost:
           - id: eternal_soul
-            amount: 100
+            amount: 480
       - tool: shield
         stat: protection
         level: "8"
         cost:
           - id: eternal_soul
-            amount: 120
+            amount: 500
       - tool: shield
         stat: protection
         level: "9"
         cost:
           - id: eternal_soul
-            amount: 150
+            amount: 600
       - tool: camel
         stat: mount_speed
         level: "3"
         cost:
           - id: ossuary_bone
-            amount: 800
+            amount: 6400
           - id: eternal_soul
-            amount: 160
+            amount: 640
 
   sanctuary:
     name: "Sanctuary of the Sun"
     realm: khorvath
     region: khorvath
     released: false
-    level: 190
+    level: 185
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: []
     mobs: [anubite_executioner, sphinx]
     split: []
@@ -2192,89 +2192,89 @@ items:
         level: "5"
         cost:
           - id: anubite_mark
-            amount: 2
+            amount: 200
       - tool: armor
         stat: level
         level: "6"
         cost:
           - id: sphinx_claw
-            amount: 3
+            amount: 200
       - tool: sword
         stat: level
         level: "16"
         cost:
           - id: anubite_mark
-            amount: 3
+            amount: 250
       - tool: shield
         stat: protection
         level: "10"
         cost:
           - id: anubite_mark
-            amount: 4
+            amount: 300
       - tool: sword
         stat: level
         level: "17"
         cost:
           - id: sphinx_claw
-            amount: 4
+            amount: 250
       - tool: sword
         stat: level
         level: "18"
         cost:
           - id: sphinx_claw
-            amount: 8
+            amount: 320
       - tool: helmet
         stat: thorns
         level: "1"
         cost:
           - id: anubite_mark
-            amount: 8
+            amount: 320
           - id: sphinx_claw
-            amount: 12
+            amount: 400
       - tool: chestplate
         stat: thorns
         level: "1"
         cost:
           - id: anubite_mark
-            amount: 8
+            amount: 320
           - id: sphinx_claw
-            amount: 12
+            amount: 400
       - tool: leggings
         stat: thorns
         level: "1"
         cost:
           - id: anubite_mark
-            amount: 8
+            amount: 320
           - id: sphinx_claw
-            amount: 12
+            amount: 400
       - tool: boots
         stat: thorns
         level: "1"
         cost:
           - id: anubite_mark
-            amount: 8
+            amount: 320
           - id: sphinx_claw
-            amount: 12
+            amount: 400
       - tool: sword
         stat: level
         level: "19"
         cost:
           - id: anubite_mark
-            amount: 12
+            amount: 400
           - id: sphinx_claw
-            amount: 16
+            amount: 480
       - tool: sword
         stat: level
         level: "20"
         cost:
           - id: anubite_mark
-            amount: 16
+            amount: 500
       - tool: pick
         stat: level
         level: "16"
         cost:
           - id: anubite_mark
-            amount: 24
+            amount: 600
           - id: solar_core
             amount: 1
       - tool: pick
@@ -2282,7 +2282,7 @@ items:
         level: "17"
         cost:
           - id: anubite_mark
-            amount: 32
+            amount: 640
           - id: solar_core
             amount: 1
       - tool: pick
@@ -2290,7 +2290,7 @@ items:
         level: "18"
         cost:
           - id: anubite_mark
-            amount: 40
+            amount: 750
           - id: solar_core
             amount: 1
       - tool: shield
@@ -2298,7 +2298,7 @@ items:
         level: "11"
         cost:
           - id: anubite_mark
-            amount: 48
+            amount: 800
           - id: solar_core
             amount: 1
       - tool: shield
@@ -2306,7 +2306,7 @@ items:
         level: "12"
         cost:
           - id: anubite_mark
-            amount: 64
+            amount: 1000
           - id: solar_core
             amount: 1
       - tool: camel
@@ -2314,16 +2314,16 @@ items:
         level: "4"
         cost:
           - id: anubite_mark
-            amount: 80
+            amount: 1200
 
   jungle:
     name: "Jungle Floor"
     realm: elderwood
     region: elderwood
     released: false
-    level: 175
+    level: 215
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [jungle_log, stripped_jungle_log]
     mobs: [jungle_panda]
     split: []
@@ -2335,106 +2335,106 @@ items:
         level: "1"
         cost:
           - id: jungle_log
-            amount: 80
-      - tool: axe
-        stat: level
-        level: "2"
-        cost:
-          - id: jungle_log
-            amount: 100
-      - tool: axe
-        stat: level
-        level: "3"
-        cost:
-          - id: jungle_log
-            amount: 150
-      - tool: axe
-        stat: level
-        level: "4"
-        cost:
-          - id: jungle_log
-            amount: 160
-      - tool: axe
-        stat: level
-        level: "5"
-        cost:
-          - id: jungle_log
-            amount: 200
-          - id: panda_fur
-            amount: 8
-      - tool: armor
-        stat: level
-        level: "1"
-        cost:
-          - id: jungle_log
             amount: 250
-      - tool: sword
-        stat: level
-        level: "1"
-        cost:
-          - id: jungle_log
-            amount: 300
-          - id: panda_fur
-            amount: 12
-      - tool: pick
-        stat: level
-        level: "1"
-        cost:
-          - id: panda_fur
-            amount: 24
-      - tool: pick
-        stat: level
-        level: "2"
-        cost:
-          - id: panda_fur
-            amount: 32
-      - tool: pick
-        stat: level
-        level: "3"
-        cost:
-          - id: panda_fur
-            amount: 40
-      - tool: sword
+      - tool: axe
         stat: level
         level: "2"
         cost:
           - id: jungle_log
             amount: 320
-          - id: panda_fur
-            amount: 48
-      - tool: sword
+      - tool: axe
         stat: level
         level: "3"
         cost:
           - id: jungle_log
             amount: 400
+      - tool: axe
+        stat: level
+        level: "4"
+        cost:
+          - id: jungle_log
+            amount: 500
+      - tool: axe
+        stat: level
+        level: "5"
+        cost:
+          - id: jungle_log
+            amount: 600
           - id: panda_fur
             amount: 64
+      - tool: armor
+        stat: level
+        level: "1"
+        cost:
+          - id: jungle_log
+            amount: 750
+      - tool: sword
+        stat: level
+        level: "1"
+        cost:
+          - id: jungle_log
+            amount: 800
+          - id: panda_fur
+            amount: 80
+      - tool: pick
+        stat: level
+        level: "1"
+        cost:
+          - id: panda_fur
+            amount: 200
+      - tool: pick
+        stat: level
+        level: "2"
+        cost:
+          - id: panda_fur
+            amount: 250
+      - tool: pick
+        stat: level
+        level: "3"
+        cost:
+          - id: panda_fur
+            amount: 300
+      - tool: sword
+        stat: level
+        level: "2"
+        cost:
+          - id: jungle_log
+            amount: 1000
+          - id: panda_fur
+            amount: 320
+      - tool: sword
+        stat: level
+        level: "3"
+        cost:
+          - id: jungle_log
+            amount: 1200
+          - id: panda_fur
+            amount: 400
       - tool: sword
         stat: level
         level: "4"
         cost:
           - id: jungle_log
-            amount: 480
+            amount: 1500
           - id: panda_fur
-            amount: 80
+            amount: 480
       - tool: sword
         stat: level
         level: "5"
         cost:
           - id: jungle_log
-            amount: 500
+            amount: 1600
           - id: panda_fur
-            amount: 100
+            amount: 500
 
   bamboo:
     name: "Bamboo Thicket"
     realm: elderwood
     region: elderwood
     released: false
-    level: 175
+    level: 215
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [bamboo_block, bamboo_mosaic]
     mobs: [jungle_ocelot]
     split: []
@@ -2446,106 +2446,106 @@ items:
         level: "6"
         cost:
           - id: bamboo
-            amount: 100
+            amount: 300
       - tool: axe
         stat: level
         level: "7"
-        cost:
-          - id: bamboo
-            amount: 150
-      - tool: axe
-        stat: level
-        level: "8"
-        cost:
-          - id: bamboo
-            amount: 160
-      - tool: axe
-        stat: level
-        level: "9"
-        cost:
-          - id: bamboo
-            amount: 200
-      - tool: axe
-        stat: level
-        level: "10"
-        cost:
-          - id: bamboo
-            amount: 250
-          - id: ocelot_whisker
-            amount: 8
-      - tool: armor
-        stat: level
-        level: "2"
         cost:
           - id: bamboo
             amount: 320
-      - tool: sword
-        stat: level
-        level: "6"
-        cost:
-          - id: bamboo
-            amount: 400
-          - id: ocelot_whisker
-            amount: 12
-      - tool: pick
-        stat: level
-        level: "4"
-        cost:
-          - id: ocelot_whisker
-            amount: 24
-      - tool: pick
-        stat: level
-        level: "5"
-        cost:
-          - id: ocelot_whisker
-            amount: 32
-      - tool: pick
-        stat: level
-        level: "6"
-        cost:
-          - id: ocelot_whisker
-            amount: 40
-      - tool: sword
-        stat: level
-        level: "7"
-        cost:
-          - id: bamboo
-            amount: 480
-          - id: ocelot_whisker
-            amount: 48
-      - tool: sword
+      - tool: axe
         stat: level
         level: "8"
         cost:
           - id: bamboo
             amount: 500
-          - id: ocelot_whisker
-            amount: 64
-      - tool: sword
+      - tool: axe
         stat: level
         level: "9"
         cost:
           - id: bamboo
             amount: 600
-          - id: ocelot_whisker
-            amount: 80
-      - tool: sword
+      - tool: axe
         stat: level
         level: "10"
         cost:
           - id: bamboo
             amount: 640
           - id: ocelot_whisker
-            amount: 100
+            amount: 64
+      - tool: armor
+        stat: level
+        level: "2"
+        cost:
+          - id: bamboo
+            amount: 640
+      - tool: sword
+        stat: level
+        level: "6"
+        cost:
+          - id: bamboo
+            amount: 750
+          - id: ocelot_whisker
+            amount: 80
+      - tool: pick
+        stat: level
+        level: "4"
+        cost:
+          - id: ocelot_whisker
+            amount: 200
+      - tool: pick
+        stat: level
+        level: "5"
+        cost:
+          - id: ocelot_whisker
+            amount: 250
+      - tool: pick
+        stat: level
+        level: "6"
+        cost:
+          - id: ocelot_whisker
+            amount: 300
+      - tool: sword
+        stat: level
+        level: "7"
+        cost:
+          - id: bamboo
+            amount: 800
+          - id: ocelot_whisker
+            amount: 320
+      - tool: sword
+        stat: level
+        level: "8"
+        cost:
+          - id: bamboo
+            amount: 1000
+          - id: ocelot_whisker
+            amount: 400
+      - tool: sword
+        stat: level
+        level: "9"
+        cost:
+          - id: bamboo
+            amount: 1200
+          - id: ocelot_whisker
+            amount: 480
+      - tool: sword
+        stat: level
+        level: "10"
+        cost:
+          - id: bamboo
+            amount: 1500
+          - id: ocelot_whisker
+            amount: 500
 
   amber:
     name: "Amber Hollow"
     realm: elderwood
     region: elderwood
     released: false
-    level: 175
+    level: 215
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [elderbark, amber]
     mobs: [wild_bee]
     split: []
@@ -2557,106 +2557,106 @@ items:
         level: "11"
         cost:
           - id: elderbark
-            amount: 48
+            amount: 160
       - tool: axe
         stat: level
         level: "12"
         cost:
           - id: elderbark
-            amount: 80
+            amount: 200
       - tool: axe
         stat: level
         level: "13"
         cost:
           - id: amber
-            amount: 150
+            amount: 400
       - tool: axe
         stat: level
         level: "14"
         cost:
           - id: amber
-            amount: 200
+            amount: 500
       - tool: axe
         stat: level
         level: "15"
         cost:
           - id: elderbark
-            amount: 100
+            amount: 250
           - id: royal_jelly
-            amount: 16
+            amount: 250
       - tool: armor
         stat: level
         level: "3"
         cost:
           - id: elderbark
-            amount: 160
+            amount: 500
       - tool: sword
         stat: level
         level: "11"
         cost:
           - id: elderbark
-            amount: 200
+            amount: 600
           - id: royal_jelly
-            amount: 20
+            amount: 300
       - tool: pick
         stat: level
         level: "7"
         cost:
           - id: royal_jelly
-            amount: 24
+            amount: 320
       - tool: pick
         stat: level
         level: "8"
         cost:
           - id: royal_jelly
-            amount: 32
+            amount: 400
       - tool: pick
         stat: level
         level: "9"
         cost:
           - id: royal_jelly
-            amount: 40
+            amount: 480
       - tool: sword
         stat: level
         level: "12"
         cost:
           - id: elderbark
-            amount: 250
+            amount: 640
           - id: royal_jelly
-            amount: 48
+            amount: 500
       - tool: sword
         stat: level
         level: "13"
         cost:
           - id: elderbark
-            amount: 300
+            amount: 750
           - id: royal_jelly
-            amount: 64
+            amount: 600
       - tool: sword
         stat: level
         level: "14"
         cost:
           - id: elderbark
-            amount: 320
+            amount: 800
           - id: royal_jelly
-            amount: 80
+            amount: 640
       - tool: sword
         stat: level
         level: "15"
         cost:
           - id: elderbark
-            amount: 400
+            amount: 1000
           - id: royal_jelly
-            amount: 100
+            amount: 750
 
   treehouse:
     name: "Treant Grove"
     realm: elderwood
     region: elderwood
     released: false
-    level: 175
+    level: 215
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: []
     mobs: [tree_zombee, treant]
     split: []
@@ -2668,85 +2668,85 @@ items:
         level: "4"
         cost:
           - id: tree_sap
-            amount: 32
+            amount: 400
       - tool: armor
         stat: level
         level: "5"
         cost:
           - id: tree_sap
-            amount: 40
+            amount: 500
       - tool: pick
         stat: level
         level: "10"
         cost:
           - id: tree_sap
-            amount: 48
+            amount: 600
           - id: ancient_seed
-            amount: 40
+            amount: 200
       - tool: pick
         stat: level
         level: "11"
         cost:
           - id: tree_sap
-            amount: 64
+            amount: 640
           - id: ancient_seed
-            amount: 48
+            amount: 250
       - tool: pick
         stat: level
         level: "12"
         cost:
           - id: tree_sap
-            amount: 80
+            amount: 750
           - id: ancient_seed
-            amount: 64
+            amount: 300
       - tool: sword
         stat: level
         level: "16"
         cost:
           - id: tree_sap
-            amount: 100
+            amount: 800
       - tool: sword
         stat: level
         level: "17"
         cost:
           - id: tree_sap
-            amount: 120
+            amount: 1000
       - tool: sword
         stat: level
         level: "18"
         cost:
           - id: tree_sap
-            amount: 150
+            amount: 1200
       - tool: sword
         stat: level
         level: "19"
         cost:
           - id: tree_sap
-            amount: 160
+            amount: 1500
       - tool: sword
         stat: level
         level: "20"
         cost:
           - id: tree_sap
-            amount: 200
+            amount: 1600
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: tree_sap
-            amount: 250
+            amount: 2000
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: tree_sap
-            amount: 300
+            amount: 2500
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: tree_sap
-            amount: 320
+            amount: 3000
 
   mudflats:
     name: "Mudflats"
@@ -4602,9 +4602,9 @@ items:
     realm: duat
     region: duat
     released: false
-    level: 210
+    level: 200
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs, sanctuary]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [ashen_basalt, polished_ashen_basalt, river_ash]
     mobs: [anubis, sobek, osiris]
     split: [shovel]
@@ -4616,144 +4616,144 @@ items:
         level: "1"
         cost:
           - id: basalt
-            amount: 200
+            amount: 1600
       - tool: armor
         stat: level
         level: "1"
         cost:
           - id: basalt
-            amount: 250
+            amount: 2000
       - tool: armor
         stat: level
         level: "2"
         cost:
           - id: ash
-            amount: 48
+            amount: 160
       - tool: sword
         stat: level
         level: "2"
         cost:
           - id: anubis_sigil
-            amount: 1
+            amount: 400
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: sobek_sigil
-            amount: 1
+            amount: 400
       - tool: sword
         stat: level
         level: "3"
         cost:
           - id: osiris_sigil
-            amount: 1
+            amount: 400
       - tool: sword
         stat: level
         level: "4"
         cost:
           - id: osiris_sigil
-            amount: 1
-      - tool: pick
-        stat: level
-        level: "1"
-        cost:
-          - id: basalt
-            amount: 400
-      - tool: pick
-        stat: level
-        level: "2"
-        cost:
-          - id: basalt
             amount: 480
       - tool: pick
         stat: level
+        level: "1"
+        cost:
+          - id: basalt
+            amount: 3000
+      - tool: pick
+        stat: level
+        level: "2"
+        cost:
+          - id: basalt
+            amount: 3200
+      - tool: pick
+        stat: level
         level: "3"
         cost:
           - id: basalt
-            amount: 500
+            amount: 4000
       - tool: pick
         stat: level
         level: "4"
         cost:
           - id: basalt
-            amount: 640
+            amount: 5000
       - tool: pick
         stat: level
         level: "5"
         cost:
           - id: basalt
-            amount: 750
+            amount: 6000
       - tool: sword
         stat: level
         level: "5"
         cost:
           - id: ash
-            amount: 64
+            amount: 200
           - id: anubis_sigil
-            amount: 1
+            amount: 800
           - id: sobek_sigil
-            amount: 1
+            amount: 480
           - id: osiris_sigil
-            amount: 1
+            amount: 800
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: sobek_sigil
-            amount: 1
+            amount: 600
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: sobek_sigil
-            amount: 3
+            amount: 640
       - tool: shovel
         stat: level
         level: "1"
         cost:
           - id: basalt
-            amount: 800
+            amount: 7500
       - tool: shovel
         stat: level
         level: "2"
         cost:
           - id: basalt
-            amount: 1000
+            amount: 8000
       - tool: shovel
         stat: level
         level: "3"
         cost:
           - id: basalt
-            amount: 1200
+            amount: 10000
       - tool: shovel
         stat: level
         level: "4"
         cost:
           - id: basalt
-            amount: 1500
+            amount: 12000
       - tool: shovel
         stat: level
         level: "5"
         cost:
           - id: basalt
-            amount: 1600
+            amount: 15000
       - tool: camel
         stat: mount_speed
         level: "1"
         cost:
           - id: basalt
-            amount: 2000
+            amount: 16000
           - id: sobek_sigil
-            amount: 3
+            amount: 750
 
   judgement:
     name: "Hall of Judgement"
     realm: duat
     region: duat
     released: false
-    level: 210
+    level: 200
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs, sanctuary, ashen]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [judgement_brick, scale_gold]
     mobs: [thoth, maat, horus]
     split: []
@@ -4765,148 +4765,148 @@ items:
         level: "3"
         cost:
           - id: scale_gold
-            amount: 250
+            amount: 2500
       - tool: sword
         stat: level
         level: "6"
         cost:
           - id: thoth_sigil
-            amount: 1
+            amount: 250
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: maat_sigil
-            amount: 1
+            amount: 250
       - tool: sword
         stat: level
         level: "7"
         cost:
           - id: horus_sigil
-            amount: 1
+            amount: 250
       - tool: sword
         stat: level
         level: "8"
         cost:
           - id: horus_sigil
-            amount: 1
+            amount: 300
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: thoth_sigil
-            amount: 1
+            amount: 300
           - id: maat_sigil
-            amount: 1
+            amount: 300
           - id: horus_sigil
-            amount: 1
+            amount: 320
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: thoth_sigil
-            amount: 1
+            amount: 300
           - id: maat_sigil
-            amount: 1
+            amount: 300
           - id: horus_sigil
-            amount: 1
+            amount: 320
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: thoth_sigil
-            amount: 1
+            amount: 300
           - id: maat_sigil
-            amount: 1
+            amount: 300
           - id: horus_sigil
-            amount: 1
+            amount: 320
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: thoth_sigil
-            amount: 1
+            amount: 300
           - id: maat_sigil
-            amount: 1
+            amount: 300
           - id: horus_sigil
-            amount: 1
+            amount: 320
       - tool: pick
         stat: level
         level: "6"
         cost:
           - id: scale_gold
-            amount: 500
+            amount: 4800
       - tool: pick
         stat: level
         level: "7"
         cost:
           - id: scale_gold
-            amount: 640
+            amount: 5000
       - tool: pick
         stat: level
         level: "8"
         cost:
           - id: scale_gold
-            amount: 800
+            amount: 6400
       - tool: pick
         stat: level
         level: "9"
         cost:
           - id: scale_gold
-            amount: 1000
+            amount: 8000
       - tool: pick
         stat: level
         level: "10"
         cost:
           - id: scale_gold
-            amount: 1200
+            amount: 10000
       - tool: sword
         stat: level
         level: "9"
         cost:
           - id: scale_gold
-            amount: 1500
+            amount: 12000
           - id: thoth_sigil
-            amount: 1
+            amount: 400
           - id: maat_sigil
-            amount: 1
+            amount: 320
           - id: horus_sigil
-            amount: 1
+            amount: 400
       - tool: sword
         stat: level
         level: "10"
         cost:
           - id: thoth_sigil
-            amount: 1
+            amount: 640
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: maat_sigil
-            amount: 1
+            amount: 600
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: maat_sigil
-            amount: 1
+            amount: 640
       - tool: camel
         stat: mount_speed
         level: "2"
         cost:
           - id: scale_gold
-            amount: 1600
+            amount: 15000
           - id: maat_sigil
-            amount: 1
+            amount: 750
 
   forge:
     name: "Solar Forge"
     realm: duat
     region: duat
     released: false
-    level: 210
+    level: 200
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs, sanctuary, ashen, judgement]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [forge_magma, forge_obsidian]
     mobs: [sekhmet, ptah, khnum]
     split: []
@@ -4918,148 +4918,148 @@ items:
         level: "4"
         cost:
           - id: solar_slag
-            amount: 250
+            amount: 2000
       - tool: sword
         stat: level
         level: "11"
         cost:
           - id: sekhmet_sigil
-            amount: 1
+            amount: 200
       - tool: shield
         stat: protection
         level: "7"
         cost:
           - id: ptah_sigil
-            amount: 1
+            amount: 200
       - tool: sword
         stat: level
         level: "12"
         cost:
           - id: khnum_sigil
-            amount: 1
+            amount: 200
       - tool: sword
         stat: level
         level: "13"
         cost:
           - id: khnum_sigil
-            amount: 1
+            amount: 250
       - tool: helmet
         stat: thorns
         level: "1"
         cost:
           - id: sekhmet_sigil
-            amount: 1
+            amount: 250
           - id: ptah_sigil
-            amount: 1
+            amount: 250
           - id: khnum_sigil
-            amount: 1
+            amount: 300
       - tool: chestplate
         stat: thorns
         level: "1"
         cost:
           - id: sekhmet_sigil
-            amount: 1
+            amount: 250
           - id: ptah_sigil
-            amount: 1
+            amount: 250
           - id: khnum_sigil
-            amount: 1
+            amount: 300
       - tool: leggings
         stat: thorns
         level: "1"
         cost:
           - id: sekhmet_sigil
-            amount: 1
+            amount: 250
           - id: ptah_sigil
-            amount: 1
+            amount: 250
           - id: khnum_sigil
-            amount: 1
+            amount: 300
       - tool: boots
         stat: thorns
         level: "1"
         cost:
           - id: sekhmet_sigil
-            amount: 1
+            amount: 250
           - id: ptah_sigil
-            amount: 1
+            amount: 250
           - id: khnum_sigil
-            amount: 1
+            amount: 300
       - tool: pick
         stat: level
         level: "11"
         cost:
           - id: solar_slag
-            amount: 500
+            amount: 4000
       - tool: pick
         stat: level
         level: "12"
         cost:
           - id: solar_slag
-            amount: 640
+            amount: 5000
       - tool: pick
         stat: level
         level: "13"
         cost:
           - id: solar_slag
-            amount: 800
+            amount: 6000
       - tool: pick
         stat: level
         level: "14"
         cost:
           - id: solar_slag
-            amount: 1000
+            amount: 6400
       - tool: pick
         stat: level
         level: "15"
         cost:
           - id: solar_slag
-            amount: 1200
+            amount: 8000
       - tool: sword
         stat: level
         level: "14"
         cost:
           - id: solar_slag
-            amount: 1500
+            amount: 10000
           - id: sekhmet_sigil
-            amount: 1
+            amount: 320
           - id: ptah_sigil
-            amount: 1
+            amount: 320
           - id: khnum_sigil
-            amount: 1
+            amount: 320
       - tool: sword
         stat: level
         level: "15"
         cost:
           - id: sekhmet_sigil
-            amount: 1
+            amount: 600
       - tool: shield
         stat: protection
         level: "8"
         cost:
           - id: ptah_sigil
-            amount: 1
+            amount: 500
       - tool: shield
         stat: protection
         level: "9"
         cost:
           - id: ptah_sigil
-            amount: 1
+            amount: 600
       - tool: camel
         stat: mount_speed
         level: "3"
         cost:
           - id: solar_slag
-            amount: 1600
+            amount: 12000
           - id: ptah_sigil
-            amount: 1
+            amount: 640
 
   throne:
     name: "Throne of Night"
     realm: duat
     region: duat
     released: false
-    level: 210
+    level: 200
     prestige: 7
-    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, canyons, ruins, catacombs, sanctuary, ashen, judgement, forge]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [nightstone]
     mobs: [set, apep, nephthys]
     split: []
@@ -5071,101 +5071,101 @@ items:
         level: "5"
         cost:
           - id: nightstone
-            amount: 300
+            amount: 2000
       - tool: sword
         stat: level
         level: "16"
         cost:
           - id: set_sigil
-            amount: 1
+            amount: 250
       - tool: shield
         stat: protection
         level: "10"
         cost:
           - id: apep_sigil
-            amount: 1
+            amount: 250
       - tool: sword
         stat: level
         level: "17"
         cost:
           - id: nephthys_sigil
-            amount: 1
+            amount: 200
       - tool: sword
         stat: level
         level: "18"
         cost:
           - id: nephthys_sigil
-            amount: 1
+            amount: 250
       - tool: helmet
         stat: thorns
         level: "2"
         cost:
           - id: set_sigil
-            amount: 1
+            amount: 300
           - id: apep_sigil
-            amount: 1
+            amount: 300
           - id: nephthys_sigil
-            amount: 1
+            amount: 300
       - tool: chestplate
         stat: thorns
         level: "2"
         cost:
           - id: set_sigil
-            amount: 1
+            amount: 300
           - id: apep_sigil
-            amount: 1
+            amount: 300
           - id: nephthys_sigil
-            amount: 1
+            amount: 300
       - tool: leggings
         stat: thorns
         level: "2"
         cost:
           - id: set_sigil
-            amount: 1
+            amount: 300
           - id: apep_sigil
-            amount: 1
+            amount: 300
           - id: nephthys_sigil
-            amount: 1
+            amount: 300
       - tool: boots
         stat: thorns
         level: "2"
         cost:
           - id: set_sigil
-            amount: 1
+            amount: 300
           - id: apep_sigil
-            amount: 1
+            amount: 300
           - id: nephthys_sigil
-            amount: 1
+            amount: 300
       - tool: pick
         stat: level
         level: "16"
         cost:
           - id: nightstone
-            amount: 600
+            amount: 4800
       - tool: pick
         stat: level
         level: "17"
         cost:
           - id: nightstone
-            amount: 640
+            amount: 5000
       - tool: pick
         stat: level
         level: "18"
         cost:
           - id: nightstone
-            amount: 800
+            amount: 6400
       - tool: pick
         stat: level
         level: "19"
         cost:
           - id: nightstone
-            amount: 1000
+            amount: 8000
       - tool: pick
         stat: level
         level: "20"
         cost:
           - id: nightstone
-            amount: 1200
+            amount: 10000
           - id: sol_heart
             amount: 1
       - tool: sword
@@ -5173,13 +5173,13 @@ items:
         level: "19"
         cost:
           - id: nightstone
-            amount: 1500
+            amount: 12000
           - id: set_sigil
-            amount: 1
+            amount: 320
           - id: apep_sigil
-            amount: 1
+            amount: 320
           - id: nephthys_sigil
-            amount: 1
+            amount: 320
           - id: sol_heart
             amount: 1
       - tool: sword
@@ -5187,7 +5187,7 @@ items:
         level: "20"
         cost:
           - id: set_sigil
-            amount: 1
+            amount: 600
           - id: sol_heart
             amount: 1
       - tool: shield
@@ -5195,7 +5195,7 @@ items:
         level: "11"
         cost:
           - id: apep_sigil
-            amount: 1
+            amount: 500
           - id: sol_heart
             amount: 1
       - tool: shield
@@ -5203,7 +5203,7 @@ items:
         level: "12"
         cost:
           - id: apep_sigil
-            amount: 1
+            amount: 600
           - id: sol_heart
             amount: 1
       - tool: camel
@@ -5211,18 +5211,18 @@ items:
         level: "4"
         cost:
           - id: nightstone
-            amount: 1600
+            amount: 15000
           - id: apep_sigil
-            amount: 1
+            amount: 640
 
   root_cellar:
     name: "Root Cellar"
     realm: elderheart
     region: elderheart
     released: false
-    level: 190
+    level: 230
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [heartwood_log, root_knot]
     mobs: [sapling_zombee]
     split: []
@@ -5234,138 +5234,138 @@ items:
         level: "1"
         cost:
           - id: heartwood_log
-            amount: 80
+            amount: 200
       - tool: axe
         stat: level
         level: "2"
         cost:
           - id: heartwood_log
-            amount: 120
+            amount: 250
       - tool: axe
         stat: level
         level: "3"
         cost:
           - id: heartwood_log
-            amount: 150
+            amount: 320
       - tool: axe
         stat: level
         level: "4"
         cost:
           - id: heartwood_log
-            amount: 160
+            amount: 400
       - tool: axe
         stat: level
         level: "5"
         cost:
           - id: heartwood_log
-            amount: 200
+            amount: 500
       - tool: armor
         stat: level
         level: "1"
         cost:
           - id: heartwood_log
-            amount: 250
+            amount: 600
       - tool: sword
         stat: level
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 3
+            amount: 300
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 4
+            amount: 320
       - tool: sword
         stat: level
         level: "2"
         cost:
           - id: sapling_twig
-            amount: 8
+            amount: 400
       - tool: sword
         stat: level
         level: "3"
         cost:
           - id: sapling_twig
-            amount: 12
+            amount: 480
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 16
+            amount: 500
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 16
+            amount: 500
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 16
+            amount: 500
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 16
+            amount: 500
       - tool: sword
         stat: level
         level: "4"
         cost:
           - id: heartwood_log
-            amount: 300
+            amount: 640
           - id: sapling_twig
-            amount: 20
+            amount: 600
       - tool: sword
         stat: level
         level: "5"
         cost:
           - id: sapling_twig
-            amount: 24
+            amount: 640
       - tool: pick
         stat: level
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 32
+            amount: 750
       - tool: pick
         stat: level
         level: "2"
         cost:
           - id: sapling_twig
-            amount: 40
+            amount: 800
       - tool: pick
         stat: level
         level: "3"
         cost:
           - id: sapling_twig
-            amount: 48
+            amount: 1000
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: sapling_twig
-            amount: 64
+            amount: 1200
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: sapling_twig
-            amount: 80
+            amount: 1500
 
   vine_halls:
     name: "Vine Halls"
     realm: elderheart
     region: elderheart
     released: false
-    level: 190
+    level: 230
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse, root_cellar]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [vine_stem, vine_cap]
     mobs: [elder_zombee, canopy_spider]
     split: []
@@ -5377,146 +5377,146 @@ items:
         level: "2"
         cost:
           - id: elder_vine
-            amount: 64
+            amount: 200
       - tool: sword
         stat: level
         level: "6"
         cost:
           - id: canopy_silk
-            amount: 4
+            amount: 200
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: canopy_silk
-            amount: 8
+            amount: 250
       - tool: sword
         stat: level
         level: "7"
         cost:
           - id: elder_vine
-            amount: 100
+            amount: 250
       - tool: sword
         stat: level
         level: "8"
         cost:
           - id: elder_vine
-            amount: 120
+            amount: 320
       - tool: helmet
         stat: sustenance
         level: "2"
         cost:
           - id: canopy_silk
-            amount: 12
+            amount: 300
           - id: elder_vine
-            amount: 150
+            amount: 400
       - tool: chestplate
         stat: sustenance
         level: "2"
         cost:
           - id: canopy_silk
-            amount: 12
+            amount: 300
           - id: elder_vine
-            amount: 150
+            amount: 400
       - tool: leggings
         stat: sustenance
         level: "2"
         cost:
           - id: canopy_silk
-            amount: 12
+            amount: 300
           - id: elder_vine
-            amount: 150
+            amount: 400
       - tool: boots
         stat: sustenance
         level: "2"
         cost:
           - id: canopy_silk
-            amount: 12
+            amount: 300
           - id: elder_vine
-            amount: 150
+            amount: 400
       - tool: axe
         stat: level
         level: "6"
         cost:
           - id: elder_vine
-            amount: 160
+            amount: 480
       - tool: axe
         stat: level
         level: "7"
         cost:
           - id: elder_vine
-            amount: 200
+            amount: 500
       - tool: axe
         stat: level
         level: "8"
         cost:
           - id: elder_vine
-            amount: 250
+            amount: 600
       - tool: axe
         stat: level
         level: "9"
         cost:
           - id: elder_vine
-            amount: 300
+            amount: 640
       - tool: axe
         stat: level
         level: "10"
         cost:
           - id: elder_vine
-            amount: 320
+            amount: 750
       - tool: sword
         stat: level
         level: "9"
         cost:
           - id: elder_vine
-            amount: 400
+            amount: 800
           - id: canopy_silk
-            amount: 20
+            amount: 640
       - tool: sword
         stat: level
         level: "10"
         cost:
           - id: canopy_silk
-            amount: 24
+            amount: 750
       - tool: pick
         stat: level
         level: "4"
         cost:
           - id: canopy_silk
-            amount: 32
+            amount: 800
       - tool: pick
         stat: level
         level: "5"
         cost:
           - id: canopy_silk
-            amount: 40
+            amount: 1000
       - tool: pick
         stat: level
         level: "6"
         cost:
           - id: canopy_silk
-            amount: 48
+            amount: 1200
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: canopy_silk
-            amount: 64
+            amount: 1500
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: canopy_silk
-            amount: 80
+            amount: 1600
 
   hive_chambers:
     name: "Hive Chambers"
     realm: elderheart
     region: elderheart
     released: false
-    level: 190
+    level: 230
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse, root_cellar, vine_halls]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [wax_comb, beeswax]
     mobs: [hive_guard]
     split: [axe]
@@ -5528,156 +5528,156 @@ items:
         level: "3"
         cost:
           - id: wax_comb
-            amount: 80
+            amount: 200
       - tool: armor
         stat: level
         level: "4"
         cost:
           - id: beeswax
-            amount: 300
+            amount: 1600
       - tool: sword
         stat: level
         level: "11"
         cost:
           - id: hive_stinger
-            amount: 1
+            amount: 250
       - tool: shield
         stat: protection
         level: "7"
         cost:
           - id: hive_stinger
-            amount: 3
+            amount: 300
       - tool: sword
         stat: level
         level: "12"
         cost:
           - id: hive_stinger
-            amount: 4
+            amount: 320
       - tool: sword
         stat: level
         level: "13"
         cost:
           - id: hive_stinger
-            amount: 8
+            amount: 400
       - tool: helmet
         stat: sustenance
         level: "3"
         cost:
           - id: hive_stinger
-            amount: 12
+            amount: 480
       - tool: chestplate
         stat: sustenance
         level: "3"
         cost:
           - id: hive_stinger
-            amount: 12
+            amount: 480
       - tool: leggings
         stat: sustenance
         level: "3"
         cost:
           - id: hive_stinger
-            amount: 12
+            amount: 480
       - tool: boots
         stat: sustenance
         level: "3"
         cost:
           - id: hive_stinger
-            amount: 12
+            amount: 480
       - tool: pick
         stat: level
         level: "7"
         cost:
           - id: beeswax
-            amount: 500
+            amount: 3000
       - tool: pick
         stat: level
         level: "8"
         cost:
           - id: beeswax
-            amount: 600
+            amount: 3200
       - tool: pick
         stat: level
         level: "9"
         cost:
           - id: beeswax
-            amount: 750
+            amount: 4000
       - tool: pick
         stat: level
         level: "10"
         cost:
           - id: beeswax
-            amount: 800
+            amount: 5000
       - tool: pick
         stat: level
         level: "11"
         cost:
           - id: beeswax
-            amount: 1000
+            amount: 6000
       - tool: sword
         stat: level
         level: "14"
         cost:
           - id: beeswax
-            amount: 1200
+            amount: 6400
           - id: hive_stinger
-            amount: 16
+            amount: 500
       - tool: axe
         stat: level
         level: "11"
         cost:
           - id: wax_comb
-            amount: 200
+            amount: 500
       - tool: axe
         stat: level
         level: "12"
         cost:
           - id: wax_comb
-            amount: 250
+            amount: 600
       - tool: axe
         stat: level
         level: "13"
         cost:
           - id: wax_comb
-            amount: 320
+            amount: 640
       - tool: axe
         stat: level
         level: "14"
         cost:
           - id: wax_comb
-            amount: 400
+            amount: 750
       - tool: axe
         stat: level
         level: "15"
         cost:
           - id: wax_comb
-            amount: 480
+            amount: 800
       - tool: sword
         stat: level
         level: "15"
         cost:
           - id: hive_stinger
-            amount: 24
+            amount: 1000
       - tool: shield
         stat: protection
         level: "8"
         cost:
           - id: hive_stinger
-            amount: 32
+            amount: 1200
       - tool: shield
         stat: protection
         level: "9"
         cost:
           - id: hive_stinger
-            amount: 40
+            amount: 1500
 
   upper_canopy:
     name: "Upper Canopy"
     realm: elderheart
     region: elderheart
     released: false
-    level: 190
+    level: 230
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse, root_cellar, vine_halls, hive_chambers]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: []
     mobs: [treehouse_sentry, canopy_treant]
     split: []
@@ -5689,122 +5689,122 @@ items:
         level: "5"
         cost:
           - id: sentry_arrowhead
-            amount: 1
+            amount: 300
       - tool: armor
         stat: level
         level: "6"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 250
       - tool: sword
         stat: level
         level: "16"
         cost:
           - id: sentry_arrowhead
-            amount: 1
+            amount: 320
       - tool: shield
         stat: protection
         level: "10"
         cost:
           - id: sentry_arrowhead
-            amount: 1
+            amount: 400
       - tool: sword
         stat: level
         level: "17"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 400
       - tool: sword
         stat: level
         level: "18"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 480
       - tool: helmet
         stat: sustenance
         level: "4"
         cost:
           - id: sentry_arrowhead
-            amount: 1
+            amount: 480
           - id: canopy_bark
-            amount: 1
+            amount: 500
       - tool: chestplate
         stat: sustenance
         level: "4"
         cost:
           - id: sentry_arrowhead
-            amount: 1
+            amount: 480
           - id: canopy_bark
-            amount: 1
+            amount: 500
       - tool: leggings
         stat: sustenance
         level: "4"
         cost:
           - id: sentry_arrowhead
-            amount: 1
+            amount: 480
           - id: canopy_bark
-            amount: 1
+            amount: 500
       - tool: boots
         stat: sustenance
         level: "4"
         cost:
           - id: sentry_arrowhead
-            amount: 1
+            amount: 480
           - id: canopy_bark
-            amount: 1
+            amount: 500
       - tool: sword
         stat: level
         level: "19"
         cost:
           - id: sentry_arrowhead
-            amount: 6
+            amount: 500
           - id: canopy_bark
-            amount: 1
+            amount: 600
       - tool: sword
         stat: level
         level: "20"
         cost:
           - id: sentry_arrowhead
-            amount: 7
+            amount: 750
       - tool: pick
         stat: level
         level: "12"
         cost:
           - id: sentry_arrowhead
-            amount: 15
+            amount: 800
       - tool: pick
         stat: level
         level: "13"
         cost:
           - id: sentry_arrowhead
-            amount: 16
+            amount: 1000
       - tool: pick
         stat: level
         level: "14"
         cost:
           - id: sentry_arrowhead
-            amount: 16
+            amount: 1200
       - tool: shield
         stat: protection
         level: "11"
         cost:
           - id: sentry_arrowhead
-            amount: 17
+            amount: 1500
       - tool: shield
         stat: protection
         level: "12"
         cost:
           - id: sentry_arrowhead
-            amount: 18
+            amount: 1600
 
   the_crown:
     name: "The Crown"
     realm: elderheart
     region: elderheart
     released: false
-    level: 190
+    level: 230
     prestige: 8
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, jungle, bamboo, amber, treehouse, root_cellar, vine_halls, hive_chambers, upper_canopy]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: []
     mobs: [canopy_treant]
     split: []
@@ -5816,79 +5816,79 @@ items:
         level: "7"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 250
       - tool: armor
         stat: level
         level: "8"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 300
       - tool: sword
         stat: level
         level: "21"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 320
       - tool: shield
         stat: protection
         level: "13"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 400
       - tool: sword
         stat: level
         level: "22"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 480
       - tool: sword
         stat: level
         level: "23"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 500
       - tool: helmet
         stat: thorns
         level: "1"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 600
       - tool: chestplate
         stat: thorns
         level: "1"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 600
       - tool: leggings
         stat: thorns
         level: "1"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 600
       - tool: boots
         stat: thorns
         level: "1"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 600
       - tool: sword
         stat: level
         level: "24"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 640
       - tool: sword
         stat: level
         level: "25"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 750
       - tool: pick
         stat: level
         level: "15"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 800
           - id: elder_heart
             amount: 1
       - tool: pick
@@ -5896,7 +5896,7 @@ items:
         level: "16"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 1000
           - id: elder_heart
             amount: 1
       - tool: pick
@@ -5904,7 +5904,7 @@ items:
         level: "17"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 1200
           - id: elder_heart
             amount: 1
       - tool: shield
@@ -5912,7 +5912,7 @@ items:
         level: "14"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 1500
           - id: elder_heart
             amount: 1
       - tool: shield
@@ -5920,7 +5920,7 @@ items:
         level: "15"
         cost:
           - id: canopy_bark
-            amount: 1
+            amount: 1600
           - id: elder_heart
             amount: 1
 
@@ -5929,9 +5929,9 @@ items:
     realm: skyisles
     region: skyisles
     released: false
-    level: 175
+    level: 245
     prestige: 9
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [cloudstone, cloud_dust]
     mobs: [sky_sheep]
     split: [shovel]
@@ -5943,120 +5943,120 @@ items:
         level: "1"
         cost:
           - id: cloud_fleece
-            amount: 40
+            amount: 120
       - tool: pick
         stat: level
         level: "1"
         cost:
           - id: cloudstone
-            amount: 1600
+            amount: 3200
       - tool: pick
         stat: level
         level: "2"
         cost:
           - id: cloudstone
-            amount: 2000
+            amount: 4000
       - tool: pick
         stat: level
         level: "3"
         cost:
           - id: cloudstone
-            amount: 2500
+            amount: 5000
       - tool: pick
         stat: level
         level: "4"
         cost:
           - id: cloud_dust
-            amount: 300
+            amount: 400
       - tool: pick
         stat: level
         level: "5"
         cost:
           - id: cloudstone
-            amount: 3000
+            amount: 6000
           - id: cloud_fleece
-            amount: 48
+            amount: 150
       - tool: shovel
         stat: level
         level: "1"
-        cost:
-          - id: cloud_dust
-            amount: 320
-      - tool: shovel
-        stat: level
-        level: "2"
-        cost:
-          - id: cloud_dust
-            amount: 400
-      - tool: shovel
-        stat: level
-        level: "3"
         cost:
           - id: cloud_dust
             amount: 500
       - tool: shovel
         stat: level
+        level: "2"
+        cost:
+          - id: cloud_dust
+            amount: 640
+      - tool: shovel
+        stat: level
+        level: "3"
+        cost:
+          - id: cloud_dust
+            amount: 800
+      - tool: shovel
+        stat: level
         level: "4"
         cost:
           - id: cloud_dust
-            amount: 600
+            amount: 1000
       - tool: shovel
         stat: level
         level: "5"
         cost:
           - id: cloud_dust
-            amount: 640
+            amount: 1200
       - tool: armor
         stat: level
         level: "1"
         cost:
           - id: cloudstone
-            amount: 5000
+            amount: 10000
       - tool: armor
         stat: level
         level: "2"
         cost:
           - id: cloud_dust
-            amount: 800
+            amount: 1500
       - tool: sword
         stat: level
         level: "1"
         cost:
           - id: cloudstone
-            amount: 6000
+            amount: 12000
           - id: cloud_fleece
-            amount: 64
+            amount: 160
       - tool: mace
         stat: sharpness
         level: "1"
         cost:
           - id: cloud_fleece
-            amount: 100
+            amount: 400
       - tool: sword
         stat: level
         level: "2"
         cost:
           - id: cloudstone
-            amount: 6400
+            amount: 15000
           - id: cloud_fleece
-            amount: 120
+            amount: 480
       - tool: sword
         stat: level
         level: "3"
         cost:
           - id: cloudstone
-            amount: 7500
+            amount: 16000
           - id: cloud_fleece
-            amount: 150
+            amount: 500
 
   skyshard_spires:
     name: "Skyshard Spires"
     realm: skyisles
     region: skyisles
     released: false
-    level: 175
+    level: 245
     prestige: 9
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [skyshard, sky_quartz]
     mobs: [sky_phantom]
     split: []
@@ -6068,84 +6068,84 @@ items:
         level: "6"
         cost:
           - id: skyshard
-            amount: 2500
+            amount: 4800
       - tool: pick
         stat: level
         level: "7"
         cost:
           - id: skyshard
-            amount: 3200
+            amount: 6400
       - tool: pick
         stat: level
         level: "8"
         cost:
           - id: skyshard
-            amount: 4800
+            amount: 8000
       - tool: pick
         stat: level
         level: "9"
         cost:
           - id: skyshard
-            amount: 5000
+            amount: 10000
       - tool: pick
         stat: level
         level: "10"
         cost:
           - id: skyshard
-            amount: 6000
+            amount: 12000
           - id: phantom_veil
-            amount: 160
+            amount: 750
       - tool: armor
         stat: level
         level: "3"
         cost:
           - id: skyshard
-            amount: 8000
+            amount: 15000
       - tool: sword
         stat: level
         level: "4"
         cost:
           - id: skyshard
-            amount: 10000
+            amount: 16000
           - id: phantom_veil
-            amount: 200
+            amount: 800
       - tool: sword
         stat: level
         level: "5"
         cost:
           - id: phantom_veil
-            amount: 250
+            amount: 1000
       - tool: mace
         stat: sharpness
         level: "2"
         cost:
           - id: phantom_veil
-            amount: 300
+            amount: 1200
       - tool: sword
         stat: level
         level: "6"
         cost:
           - id: skyshard
-            amount: 12000
+            amount: 20000
           - id: phantom_veil
-            amount: 320
+            amount: 1500
       - tool: sword
         stat: level
         level: "7"
         cost:
           - id: skyshard
-            amount: 15000
+            amount: 25000
           - id: phantom_veil
-            amount: 400
+            amount: 1600
 
   storm_front:
     name: "Storm Front"
     realm: skyisles
     region: skyisles
     released: false
-    level: 175
+    level: 245
     prestige: 9
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [storm_copper, storm_grate]
     mobs: [storm_wraith]
     split: []
@@ -6157,86 +6157,86 @@ items:
         level: "11"
         cost:
           - id: storm_copper
-            amount: 2000
+            amount: 4800
       - tool: pick
         stat: level
         level: "12"
         cost:
           - id: storm_copper
-            amount: 2500
+            amount: 6400
       - tool: pick
         stat: level
         level: "13"
         cost:
           - id: storm_copper
-            amount: 3200
+            amount: 8000
       - tool: pick
         stat: level
         level: "14"
         cost:
           - id: storm_copper
-            amount: 5000
+            amount: 10000
       - tool: pick
         stat: level
         level: "15"
         cost:
           - id: storm_copper
-            amount: 6000
+            amount: 12000
           - id: storm_essence
-            amount: 120
+            amount: 750
       - tool: armor
         stat: level
         level: "4"
         cost:
           - id: storm_copper
-            amount: 7500
+            amount: 15000
       - tool: sword
         stat: level
         level: "8"
         cost:
           - id: storm_copper
-            amount: 8000
+            amount: 16000
           - id: storm_essence
-            amount: 150
+            amount: 800
       - tool: mace
         stat: sharpness
         level: "3"
         cost:
           - id: storm_essence
-            amount: 160
+            amount: 1000
       - tool: sword
         stat: level
         level: "9"
         cost:
           - id: storm_copper
-            amount: 10000
+            amount: 20000
           - id: storm_essence
-            amount: 200
+            amount: 1200
       - tool: sword
         stat: level
         level: "10"
         cost:
           - id: storm_copper
-            amount: 12000
+            amount: 25000
           - id: storm_essence
-            amount: 250
+            amount: 1500
       - tool: sword
         stat: level
         level: "11"
         cost:
           - id: storm_copper
-            amount: 15000
+            amount: 30000
           - id: storm_essence
-            amount: 300
+            amount: 1600
 
   sky_harbour:
     name: "Sky Harbour"
     realm: skyisles
     region: skyisles
     released: false
-    level: 175
+    level: 245
     prestige: 9
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: []
     mobs: [sky_pirate, pirate_captain]
     split: []
@@ -6248,124 +6248,124 @@ items:
         level: "5"
         cost:
           - id: pirate_doubloon
-            amount: 24
+            amount: 250
       - tool: armor
         stat: level
         level: "6"
         cost:
           - id: captain_compass
-            amount: 12
+            amount: 200
       - tool: sword
         stat: level
         level: "12"
         cost:
           - id: pirate_doubloon
-            amount: 32
+            amount: 300
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 40
+            amount: 320
       - tool: sword
         stat: level
         level: "13"
         cost:
           - id: captain_compass
-            amount: 20
+            amount: 300
       - tool: sword
         stat: level
         level: "14"
         cost:
           - id: captain_compass
-            amount: 24
+            amount: 320
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 48
+            amount: 400
           - id: captain_compass
-            amount: 32
+            amount: 400
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 48
+            amount: 400
           - id: captain_compass
-            amount: 32
+            amount: 400
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 48
+            amount: 400
           - id: captain_compass
-            amount: 32
+            amount: 400
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 48
+            amount: 400
           - id: captain_compass
-            amount: 32
+            amount: 400
       - tool: sword
         stat: level
         level: "15"
         cost:
           - id: pirate_doubloon
-            amount: 64
+            amount: 480
           - id: captain_compass
-            amount: 40
+            amount: 480
       - tool: mace
         stat: sharpness
         level: "4"
         cost:
           - id: pirate_doubloon
-            amount: 80
+            amount: 500
           - id: captain_compass
-            amount: 48
+            amount: 500
       - tool: pick
         stat: level
         level: "16"
         cost:
           - id: pirate_doubloon
-            amount: 100
+            amount: 640
       - tool: pick
         stat: level
         level: "17"
         cost:
           - id: pirate_doubloon
-            amount: 120
+            amount: 750
       - tool: pick
         stat: level
         level: "18"
         cost:
           - id: pirate_doubloon
-            amount: 150
+            amount: 800
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: pirate_doubloon
-            amount: 160
+            amount: 1000
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: pirate_doubloon
-            amount: 200
+            amount: 1200
 
   outer_walls:
     name: "Outer Walls"
     realm: kingdom
     region: kingdom
     released: false
-    level: 190
+    level: 260
     prestige: 9
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front, sky_harbour]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, sky_harbour, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [royal_quartz, royal_pillar]
     mobs: [royal_guard]
     split: []
@@ -6377,120 +6377,120 @@ items:
         level: "1"
         cost:
           - id: royal_quartz
-            amount: 2500
+            amount: 5000
       - tool: sword
         stat: level
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 32
+            amount: 500
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 40
+            amount: 600
       - tool: sword
         stat: level
         level: "2"
         cost:
           - id: guard_insignia
-            amount: 48
+            amount: 640
       - tool: sword
         stat: level
         level: "3"
         cost:
           - id: guard_insignia
-            amount: 64
+            amount: 750
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 80
+            amount: 800
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 80
+            amount: 800
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 80
+            amount: 800
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 80
+            amount: 800
       - tool: pick
         stat: level
         level: "1"
         cost:
           - id: royal_quartz
-            amount: 5000
+            amount: 10000
       - tool: pick
         stat: level
         level: "2"
-        cost:
-          - id: royal_quartz
-            amount: 6400
-      - tool: pick
-        stat: level
-        level: "3"
-        cost:
-          - id: royal_quartz
-            amount: 7500
-      - tool: pick
-        stat: level
-        level: "4"
-        cost:
-          - id: royal_quartz
-            amount: 8000
-      - tool: pick
-        stat: level
-        level: "5"
-        cost:
-          - id: royal_quartz
-            amount: 10000
-      - tool: sword
-        stat: level
-        level: "4"
         cost:
           - id: royal_quartz
             amount: 12000
+      - tool: pick
+        stat: level
+        level: "3"
+        cost:
+          - id: royal_quartz
+            amount: 15000
+      - tool: pick
+        stat: level
+        level: "4"
+        cost:
+          - id: royal_quartz
+            amount: 16000
+      - tool: pick
+        stat: level
+        level: "5"
+        cost:
+          - id: royal_quartz
+            amount: 20000
+      - tool: sword
+        stat: level
+        level: "4"
+        cost:
+          - id: royal_quartz
+            amount: 25000
           - id: guard_insignia
-            amount: 160
+            amount: 1600
       - tool: sword
         stat: level
         level: "5"
         cost:
           - id: guard_insignia
-            amount: 200
+            amount: 2000
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: guard_insignia
-            amount: 250
+            amount: 2500
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: guard_insignia
-            amount: 300
+            amount: 3000
 
   gilded_gardens:
     name: "Gilded Gardens"
     realm: kingdom
     region: kingdom
     released: false
-    level: 190
+    level: 260
     prestige: 9
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [cherry_log, sunpetal]
     mobs: [garden_bee, gardener]
     split: [axe]
@@ -6502,166 +6502,166 @@ items:
         level: "2"
         cost:
           - id: cherry_log
-            amount: 200
+            amount: 400
       - tool: armor
         stat: level
         level: "3"
         cost:
           - id: sunpetal
-            amount: 2000
+            amount: 3200
       - tool: sword
         stat: level
         level: "6"
         cost:
           - id: golden_pollen
-            amount: 32
+            amount: 480
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: golden_pollen
-            amount: 40
+            amount: 500
       - tool: sword
         stat: level
         level: "7"
         cost:
           - id: gardener_seed
-            amount: 40
+            amount: 500
       - tool: sword
         stat: level
         level: "8"
         cost:
           - id: gardener_seed
-            amount: 48
+            amount: 600
       - tool: helmet
         stat: sustenance
         level: "2"
         cost:
           - id: golden_pollen
-            amount: 48
+            amount: 600
           - id: gardener_seed
-            amount: 64
+            amount: 640
       - tool: chestplate
         stat: sustenance
         level: "2"
         cost:
           - id: golden_pollen
-            amount: 48
+            amount: 600
           - id: gardener_seed
-            amount: 64
+            amount: 640
       - tool: leggings
         stat: sustenance
         level: "2"
         cost:
           - id: golden_pollen
-            amount: 48
+            amount: 600
           - id: gardener_seed
-            amount: 64
+            amount: 640
       - tool: boots
         stat: sustenance
         level: "2"
         cost:
           - id: golden_pollen
-            amount: 48
+            amount: 600
           - id: gardener_seed
-            amount: 64
+            amount: 640
       - tool: pick
         stat: level
         level: "6"
-        cost:
-          - id: sunpetal
-            amount: 3200
-      - tool: pick
-        stat: level
-        level: "7"
-        cost:
-          - id: sunpetal
-            amount: 4000
-      - tool: pick
-        stat: level
-        level: "8"
         cost:
           - id: sunpetal
             amount: 5000
       - tool: pick
         stat: level
+        level: "7"
+        cost:
+          - id: sunpetal
+            amount: 6400
+      - tool: pick
+        stat: level
+        level: "8"
+        cost:
+          - id: sunpetal
+            amount: 8000
+      - tool: pick
+        stat: level
         level: "9"
         cost:
           - id: sunpetal
-            amount: 6000
+            amount: 10000
       - tool: pick
         stat: level
         level: "10"
         cost:
           - id: sunpetal
-            amount: 6400
+            amount: 12000
       - tool: sword
         stat: level
         level: "9"
         cost:
           - id: sunpetal
-            amount: 7500
+            amount: 15000
           - id: golden_pollen
-            amount: 64
+            amount: 640
           - id: gardener_seed
-            amount: 120
+            amount: 1500
       - tool: axe
         stat: level
         level: "1"
         cost:
           - id: cherry_log
-            amount: 500
+            amount: 800
       - tool: axe
         stat: level
         level: "2"
         cost:
           - id: cherry_log
-            amount: 640
+            amount: 1000
       - tool: axe
         stat: level
         level: "3"
         cost:
           - id: cherry_log
-            amount: 750
+            amount: 1200
       - tool: axe
         stat: level
         level: "4"
         cost:
           - id: cherry_log
-            amount: 800
+            amount: 1500
       - tool: axe
         stat: level
         level: "5"
         cost:
           - id: cherry_log
-            amount: 1000
+            amount: 1600
       - tool: sword
         stat: level
         level: "10"
         cost:
           - id: golden_pollen
-            amount: 160
+            amount: 1600
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: golden_pollen
-            amount: 200
+            amount: 2000
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: golden_pollen
-            amount: 250
+            amount: 2500
 
   royal_treasury:
     name: "Royal Treasury"
     realm: kingdom
     region: kingdom
     released: false
-    level: 190
+    level: 260
     prestige: 9
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gilded_gardens]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gilded_gardens, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: [celestine, aurium]
     mobs: [treasury_knight, crossbowman]
     split: []
@@ -6673,130 +6673,130 @@ items:
         level: "4"
         cost:
           - id: celestine
-            amount: 2500
+            amount: 5000
       - tool: sword
         stat: level
         level: "11"
         cost:
           - id: knight_crest
-            amount: 20
+            amount: 750
       - tool: shield
         stat: protection
         level: "7"
         cost:
           - id: knight_crest
-            amount: 24
+            amount: 800
       - tool: sword
         stat: level
         level: "12"
         cost:
           - id: crossbow_bolt
-            amount: 64
+            amount: 750
       - tool: sword
         stat: level
         level: "13"
         cost:
           - id: crossbow_bolt
-            amount: 80
+            amount: 800
       - tool: helmet
         stat: sustenance
         level: "3"
         cost:
           - id: knight_crest
-            amount: 32
+            amount: 1000
           - id: crossbow_bolt
-            amount: 100
+            amount: 1000
       - tool: chestplate
         stat: sustenance
         level: "3"
         cost:
           - id: knight_crest
-            amount: 32
+            amount: 1000
           - id: crossbow_bolt
-            amount: 100
+            amount: 1000
       - tool: leggings
         stat: sustenance
         level: "3"
         cost:
           - id: knight_crest
-            amount: 32
+            amount: 1000
           - id: crossbow_bolt
-            amount: 100
+            amount: 1000
       - tool: boots
         stat: sustenance
         level: "3"
         cost:
           - id: knight_crest
-            amount: 32
+            amount: 1000
           - id: crossbow_bolt
-            amount: 100
+            amount: 1000
       - tool: pick
         stat: level
         level: "11"
         cost:
           - id: celestine
-            amount: 5000
+            amount: 10000
       - tool: pick
         stat: level
         level: "12"
         cost:
           - id: celestine
-            amount: 6400
+            amount: 12000
       - tool: pick
         stat: level
         level: "13"
         cost:
           - id: celestine
-            amount: 7500
+            amount: 15000
       - tool: pick
         stat: level
         level: "14"
         cost:
           - id: celestine
-            amount: 8000
+            amount: 16000
       - tool: pick
         stat: level
         level: "15"
         cost:
           - id: celestine
-            amount: 10000
+            amount: 20000
       - tool: sword
         stat: level
         level: "14"
         cost:
           - id: celestine
-            amount: 12000
+            amount: 25000
           - id: knight_crest
-            amount: 48
+            amount: 1500
           - id: crossbow_bolt
-            amount: 120
+            amount: 1200
       - tool: sword
         stat: level
         level: "15"
         cost:
           - id: knight_crest
-            amount: 64
+            amount: 1600
       - tool: shield
         stat: protection
         level: "8"
         cost:
           - id: knight_crest
-            amount: 80
+            amount: 2000
       - tool: shield
         stat: protection
         level: "9"
         cost:
           - id: knight_crest
-            amount: 100
+            amount: 2500
 
   throne_room:
     name: "Throne Room"
     realm: kingdom
     region: kingdom
     released: false
-    level: 190
+    level: 260
     prestige: 9
-    before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gilded_gardens, royal_treasury]
+    before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gilded_gardens, royal_treasury, gravel_pits, pale_woods, maple_grove, diamond_depths, quarry_pit, golems_rest]
     blocks: []
     mobs: [throne_guard]
     split: []
@@ -6808,79 +6808,79 @@ items:
         level: "5"
         cost:
           - id: throne_seal
-            amount: 4
+            amount: 500
       - tool: armor
         stat: level
         level: "6"
         cost:
           - id: throne_seal
-            amount: 8
+            amount: 600
       - tool: sword
         stat: level
         level: "16"
         cost:
           - id: throne_seal
-            amount: 12
+            amount: 640
       - tool: shield
         stat: protection
         level: "10"
         cost:
           - id: throne_seal
-            amount: 16
+            amount: 750
       - tool: sword
         stat: level
         level: "17"
         cost:
           - id: throne_seal
-            amount: 20
+            amount: 800
       - tool: sword
         stat: level
         level: "18"
         cost:
           - id: throne_seal
-            amount: 24
+            amount: 1000
       - tool: helmet
         stat: thorns
         level: "1"
         cost:
           - id: throne_seal
-            amount: 32
+            amount: 1200
       - tool: chestplate
         stat: thorns
         level: "1"
         cost:
           - id: throne_seal
-            amount: 32
+            amount: 1200
       - tool: leggings
         stat: thorns
         level: "1"
         cost:
           - id: throne_seal
-            amount: 32
+            amount: 1200
       - tool: boots
         stat: thorns
         level: "1"
         cost:
           - id: throne_seal
-            amount: 32
+            amount: 1200
       - tool: sword
         stat: level
         level: "19"
         cost:
           - id: throne_seal
-            amount: 40
+            amount: 1500
       - tool: sword
         stat: level
         level: "20"
         cost:
           - id: throne_seal
-            amount: 48
+            amount: 1600
       - tool: pick
         stat: level
         level: "16"
         cost:
           - id: throne_seal
-            amount: 64
+            amount: 2000
           - id: kings_crown
             amount: 1
       - tool: pick
@@ -6888,7 +6888,7 @@ items:
         level: "17"
         cost:
           - id: throne_seal
-            amount: 80
+            amount: 2500
           - id: kings_crown
             amount: 1
       - tool: pick
@@ -6896,7 +6896,7 @@ items:
         level: "18"
         cost:
           - id: throne_seal
-            amount: 100
+            amount: 3000
           - id: kings_crown
             amount: 1
       - tool: shield
@@ -6904,7 +6904,7 @@ items:
         level: "11"
         cost:
           - id: throne_seal
-            amount: 120
+            amount: 3200
           - id: kings_crown
             amount: 1
       - tool: shield
@@ -6912,7 +6912,7 @@ items:
         level: "12"
         cost:
           - id: throne_seal
-            amount: 150
+            amount: 4000
           - id: kings_crown
             amount: 1
 

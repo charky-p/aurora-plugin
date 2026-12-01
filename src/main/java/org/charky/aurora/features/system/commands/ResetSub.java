@@ -71,6 +71,7 @@ public class ResetSub implements AuroraSubCommand {
             StarterKit.give(target, plugin.getRegistry());
             // As on a first join, so the tutorial plays again, and the questline after it
             plugin.getQuestManager().reset(target);
+            if (plugin.getQuests() != null) plugin.getQuests().reset(target);
             plugin.getTutorialManager().begin(target);
         }
         TextUtils.success(sender, "Reset " + target.getName() + (all ? " to a fresh start" : "'s tools"));

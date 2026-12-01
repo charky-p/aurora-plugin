@@ -126,5 +126,6 @@ public class MobDeathListener implements Listener {
         if (looting >= density) players.showGain(killer, xp, coins, mobDrops);
         collections.add(killer, mobDrops);
         metrics.killed(killer, mobId, mobDrops, looting < density);
+        if (plugin.getQuests() != null) plugin.getQuests().killed(killer, mobId);
     }
 }

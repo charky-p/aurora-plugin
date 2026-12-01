@@ -520,3 +520,8 @@ items:
     gui: gauntlet_duels
     profession: weaponsmith
     biome: plains
+
+  reward_cart:
+    display: "<gold><b>Reward Cart"
+    entity: CHEST_MINECART
+    gui: reward_cart

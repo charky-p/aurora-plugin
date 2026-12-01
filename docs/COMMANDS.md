@@ -16,6 +16,7 @@ Arguments: `<required>`, `[optional]`. Coordinates take `~` for your own positio
 | `/ranks`, `/rank` | Choose the rank shown by your name, from the ones you have unlocked |
 | `/playtime [player]` | How long you have played, or an online player has, and how long until the next playtime rank |
 | `/collections`, `/collection` | Every resource you have gathered, its tier and what the next one pays |
+| `/quests`, `/quest` | Your daily quests (also the Quests button in `/a`): five a day, from about 5 minutes to about 2 hours, one each of mine blocks, mine one block, kill mobs, kill one mob and play (online time). Click an unfinished one twice to reroll it, one free reroll a day; new ones at midnight server time. Finishing all five pays a bonus booster. The Milestones button shows the lifetime goals (blocks, mobs, playtime, dailies done), and the Reward Cart button holds every reward until you collect it. The Reward Cart is also the chest minecart trader (`reward_cart`, placed with `/a trader create reward_cart`) |
 | `/leaderboard` | The top ten by level, blocks mined, mob kills, Essence and playtime, as player heads; the arrows switch stats, and your own place is shown |
 | `/trash` | A bin: whatever is left in it when you close it is deleted. Tools and keys are handed back |
 | `/spawn` | Teleport to this world's spawn. In the Gauntlet's world, to its lobby: from a run it ends the run (keeping what it earned), from the PvP zone after 5 seconds |

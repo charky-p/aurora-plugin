@@ -172,7 +172,7 @@ items:
     layout:
       - "BBBBBBBBB"
       - "B  p q  B"
-      - "B  4 6  B"
+      - "B  4k6  B"
       - "B 7 s w B"
       - "B 9 z g B"
       - "BBBBoBBBX"
@@ -193,6 +193,10 @@ items:
         type: ACTION
         id: boosters
         icon: icon_boosters
+      k:
+        type: ACTION
+        id: quests
+        icon: icon_quests
       '4':
         type: ACTION
         id: backpack

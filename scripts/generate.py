@@ -618,6 +618,87 @@ SCHEMAS["chat_games"] = {
     ]),
 }
 
+QUEST_DAILY_HEADER = """# ===========================================================
+# AURORA DAILY QUESTS - generated from data/quests/quest_dailies.csv
+# ===========================================================
+# Five dailies a day, one of each type shuffled over the slots: mine blocks, mine one
+# block, kill mobs, kill one mob, play. The block and mob come from the player's region.
+# [id]:
+#   kind: slot (a daily) or bonus (paid for finishing every slot)
+#   name: "Quick Task"
+#   minutes: about how long it takes
+#   blocks / one_block / mobs / one_mob / playtime: its target for each type (playtime in minutes)
+#   coin_minutes: Coins paid, as minutes of the region's coins_per_minute (quest_regions.csv)
+#   essence: Essence paid
+#   boosters: [coin_booster, xp_booster] (one of these, at random, boosters.csv)
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["quest_dailies"] = {
+    "csv": "quest_dailies.csv",
+    "out": "quests/dailies.yml",
+    "header": QUEST_DAILY_HEADER,
+    "fields": OrderedDict([
+        ("kind",         Str(required=True)),
+        ("name",         Str(quote=True, required=True)),
+        ("minutes",      Int(default=0, always=True)),
+        ("blocks",       Int(default=0, always=True)),
+        ("one_block",    Int(default=0, always=True)),
+        ("mobs",         Int(default=0, always=True)),
+        ("one_mob",      Int(default=0, always=True)),
+        ("playtime",     Int(default=0, always=True)),
+        ("coin_minutes", Float(default=0.0, always=True)),
+        ("essence",      Int(default=0, always=True)),
+        ("boosters",     StrList(default=[], always=True)),
+    ]),
+}
+
+QUEST_MILESTONE_HEADER = """# ===========================================================
+# AURORA QUEST MILESTONES - generated from data/quests/quest_milestones.csv
+# ===========================================================
+# Lifetime milestones, paid into the Reward Cart as each tier is reached.
+# [id]:
+#   line: blocks, mobs, playtime (minutes online) or dailies (dailies finished)
+#   tier: 1, 2, ... in order along the line
+#   target: the count it needs
+#   essence: Essence paid
+#   cosmetic: suffix_delver (a cosmetic given with it, Cosmetics.java)
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["quest_milestones"] = {
+    "csv": "quest_milestones.csv",
+    "out": "quests/milestones.yml",
+    "header": QUEST_MILESTONE_HEADER,
+    "fields": OrderedDict([
+        ("line",     Str(required=True)),
+        ("tier",     Int(required=True)),
+        ("target",   Int(required=True)),
+        ("essence",  Int(default=0, always=True)),
+        ("cosmetic", Str(default="", always=True)),
+    ]),
+}
+
+QUEST_REGION_HEADER = """# ===========================================================
+# AURORA QUEST COIN RATES - generated from data/quests/quest_regions.csv
+# ===========================================================
+# [region id]:
+#   coins_per_minute: what a minute of play earns there, sizing the dailies' Coins
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["quest_regions"] = {
+    "csv": "quest_regions.csv",
+    "out": "quests/regions.yml",
+    "header": QUEST_REGION_HEADER,
+    "fields": OrderedDict([
+        ("coins_per_minute", Float(required=True)),
+    ]),
+}
+
 PET_HEADER = """# ===========================================================
 # AURORA PETS - generated from data/pets/wisp_pets.csv
 # ===========================================================
@@ -855,7 +936,7 @@ _Dumper.add_representer(Quoted, _quoted_representer)
 GUI_SPECIAL = set("BIX ")
 UPGRADES_ACTION = "upgrades:"
 FISHING_ACTION = "fishing:"
-ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings", "wisp", "prestige", "boosters"}       # MenuActions.java
+ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings", "wisp", "prestige", "boosters", "quests", "reward_cart"}       # MenuActions.java
 EQUIP_SLOTS = {"head", "chest", "legs", "feet", "hand", "off_hand"}
 
 def _drop_ids(entry):
@@ -919,6 +1000,20 @@ def validate(built):
             errors.append(f"chat game '{gid}': kind must be word or flag")
         if entry.get("kind") == "flag" and not re.fullmatch(r"[hv](\|#[0-9A-Fa-f]{6}){2,4}", str(entry.get("stripes") or "")):
             errors.append(f"chat game '{gid}': stripes must be h or v then 2 to 4 #RRGGBB colours")
+
+    region_ids = {row["id"] for row in read_rows(data_path("regions.csv")) or []}
+    for rid in get("quest_regions"):
+        if rid not in region_ids:
+            errors.append(f"quest_regions.csv: unknown region '{rid}'")
+    for did, entry in get("quest_dailies").items():
+        if entry.get("kind") not in ("slot", "bonus"):
+            errors.append(f"daily '{did}': kind must be slot or bonus")
+        for booster in entry.get("boosters") or []:
+            if booster not in get("boosters"):
+                errors.append(f"daily '{did}': unknown booster '{booster}'")
+    for mid, entry in get("quest_milestones").items():
+        if entry.get("line") not in ("blocks", "mobs", "playtime", "dailies"):
+            errors.append(f"milestone '{mid}': line must be blocks, mobs, playtime or dailies")
 
     for sid, entry in get("stats").items():
         if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(entry.get("colour"))):

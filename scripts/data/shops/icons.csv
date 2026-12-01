@@ -34,3 +34,4 @@ icon_settings,<gray><b>Settings,COMPARATOR,false,<gray>Tips and chat pings on or
 icon_wisp,<gradient:#7F7FD5:#91EAE4><b>Aurora Wisp,END_CRYSTAL,true,<gray>Your companion and its pets.|<gray>Pets give Fortune and boost|<gray>your XP and Coins.,to open
 icon_boosters,<#FFE14D><b>Boosters,EXPERIENCE_BOTTLE,true,<gray>Turn on your XP and Coin|<gray>boosters and more. Global ones|<gray>boost everyone online.,to open
 icon_prestige,<gradient:#7F7FD5:#91EAE4><b>Prestige,NETHER_STAR,true,<gray>At level 350 start again|<gray>for more Coins and XP for good|<gray>and the next world.,to open
+icon_quests,<gold><b>Quests,WRITABLE_BOOK,true,<gray>Five dailies a day. Lifetime|<gray>milestones and the Reward Cart|<gray>where their rewards wait.,to open

@@ -29,6 +29,8 @@ public class RefreshCommand implements CommandExecutor {
             plugin.getSpawnerManager().reloadMobs();
             // Traders respawn with their new name and type on the next check
             plugin.getTraderManager().respawnAll();
+            // The quest files (quests/*.yml) are the quests' own
+            if (plugin.getQuests() != null) plugin.getQuests().reload();
             TextUtils.success(sender, "Registry reloaded");
         } catch (Exception e) {
             // Anything thrown by bad data. Loading starts from empty, so the data may

@@ -212,6 +212,7 @@ public class MineListener implements Listener {
         players.showGain(player, xp, coins, blockDrops);
         wisps.mined(player, dropId, base, 0);
         collections.add(player, blockDrops);
+        if (plugin.getQuests() != null) plugin.getQuests().mined(player, dropId);
         if (automine) {
             // A mob it wakes stands on top of it
             miningMobs.rolled(player, dropId, block.getRelative(org.bukkit.block.BlockFace.UP), 0);

@@ -81,6 +81,11 @@ public final class Cosmetics {
         suffix("afk", "<gray>[<dark_gray>AFK<gray>]", Source.DEFAULT, 0, "For when you step away");
         suffix("newcomer", "<gray>[<green>NEWCOMER<gray>]", Source.GRANT, 0, "Finish the tutorial");
         suffix("islander", "<gray>[<aqua>ISLANDER<gray>]", Source.GRANT, 0, "Finish the Origin Isles quest");
+        // The top tier of each quest milestone line (quest_milestones.csv)
+        suffix("delver", "<gray>[<gold>DELVER<gray>]", Source.GRANT, 0, "Mine 10,000,000 blocks");
+        suffix("hunter", "<gray>[<red>HUNTER<gray>]", Source.GRANT, 0, "Kill 1,000,000 mobs");
+        suffix("stalwart", "<gray>[<aqua>STALWART<gray>]", Source.GRANT, 0, "Play for 500 hours");
+        suffix("questmaster", "<gray>[<gradient:#F7971E:#FFD200>QUESTMASTER</gradient><gray>]", Source.GRANT, 0, "Finish 1,000 dailies");
         // Gauntlet milestones, for the best floor reached (scripts/data/gauntlet/milestones.csv)
         suffix("challenger", "<gray>[<red>CHALLENGER<gray>]", Source.GRANT, 0, "Reach floor 10 of the Gauntlet");
         suffix("gladiator", "<gray>[<gold>GLADIATOR<gray>]", Source.GRANT, 0, "Reach floor 20 of the Gauntlet");

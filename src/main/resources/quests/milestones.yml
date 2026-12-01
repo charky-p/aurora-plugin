@@ -1,0 +1,154 @@
+# ===========================================================
+# AURORA QUEST MILESTONES - generated from data/quests/quest_milestones.csv
+# ===========================================================
+# Lifetime milestones, paid into the Reward Cart as each tier is reached.
+# [id]:
+#   line: blocks, mobs, playtime (minutes online) or dailies (dailies finished)
+#   tier: 1, 2, ... in order along the line
+#   target: the count it needs
+#   essence: Essence paid
+#   cosmetic: suffix_delver (a cosmetic given with it, Cosmetics.java)
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  blocks_1:
+    line: blocks
+    tier: 1
+    target: 1000
+    essence: 5
+    cosmetic: ''
+
+  blocks_2:
+    line: blocks
+    tier: 2
+    target: 10000
+    essence: 15
+    cosmetic: ''
+
+  blocks_3:
+    line: blocks
+    tier: 3
+    target: 100000
+    essence: 40
+    cosmetic: ''
+
+  blocks_4:
+    line: blocks
+    tier: 4
+    target: 1000000
+    essence: 100
+    cosmetic: ''
+
+  blocks_5:
+    line: blocks
+    tier: 5
+    target: 10000000
+    essence: 250
+    cosmetic: suffix_delver
+
+  mobs_1:
+    line: mobs
+    tier: 1
+    target: 100
+    essence: 5
+    cosmetic: ''
+
+  mobs_2:
+    line: mobs
+    tier: 2
+    target: 1000
+    essence: 15
+    cosmetic: ''
+
+  mobs_3:
+    line: mobs
+    tier: 3
+    target: 10000
+    essence: 40
+    cosmetic: ''
+
+  mobs_4:
+    line: mobs
+    tier: 4
+    target: 100000
+    essence: 100
+    cosmetic: ''
+
+  mobs_5:
+    line: mobs
+    tier: 5
+    target: 1000000
+    essence: 250
+    cosmetic: suffix_hunter
+
+  playtime_1:
+    line: playtime
+    tier: 1
+    target: 60
+    essence: 5
+    cosmetic: ''
+
+  playtime_2:
+    line: playtime
+    tier: 2
+    target: 600
+    essence: 15
+    cosmetic: ''
+
+  playtime_3:
+    line: playtime
+    tier: 3
+    target: 3000
+    essence: 40
+    cosmetic: ''
+
+  playtime_4:
+    line: playtime
+    tier: 4
+    target: 12000
+    essence: 100
+    cosmetic: ''
+
+  playtime_5:
+    line: playtime
+    tier: 5
+    target: 30000
+    essence: 250
+    cosmetic: suffix_stalwart
+
+  dailies_1:
+    line: dailies
+    tier: 1
+    target: 10
+    essence: 5
+    cosmetic: ''
+
+  dailies_2:
+    line: dailies
+    tier: 2
+    target: 50
+    essence: 15
+    cosmetic: ''
+
+  dailies_3:
+    line: dailies
+    tier: 3
+    target: 200
+    essence: 40
+    cosmetic: ''
+
+  dailies_4:
+    line: dailies
+    tier: 4
+    target: 500
+    essence: 100
+    cosmetic: ''
+
+  dailies_5:
+    line: dailies
+    tier: 5
+    target: 1000
+    essence: 250
+    cosmetic: suffix_questmaster

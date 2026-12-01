@@ -25,7 +25,9 @@ public class LoadoutStore {
             // Pets and the wisp are kept in memory by WispManager, so they stay the person's in every loadout
             "player_pets", "player_wisp",
             // Boosters too, kept in memory by Boosters
-            "player_boosters", "player_active_boosts");
+            "player_boosters", "player_active_boosts",
+            // Dailies, milestones and the Reward Cart, kept in memory by Quests
+            "quest_daily", "quest_day", "quest_lifetime", "reward_cart");
 
     // What a loadout was holding when it was put away
     public record Stash(byte[] items, byte[] enderChest) {

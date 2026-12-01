@@ -1,0 +1,97 @@
+# ===========================================================
+# AURORA DAILY QUESTS - generated from data/quests/quest_dailies.csv
+# ===========================================================
+# Five dailies a day, one of each type shuffled over the slots: mine blocks, mine one
+# block, kill mobs, kill one mob, play. The block and mob come from the player's region.
+# [id]:
+#   kind: slot (a daily) or bonus (paid for finishing every slot)
+#   name: "Quick Task"
+#   minutes: about how long it takes
+#   blocks / one_block / mobs / one_mob / playtime: its target for each type (playtime in minutes)
+#   coin_minutes: Coins paid, as minutes of the region's coins_per_minute (quest_regions.csv)
+#   essence: Essence paid
+#   boosters: [coin_booster, xp_booster] (one of these, at random, boosters.csv)
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  slot_1:
+    kind: slot
+    name: "Quick Task"
+    minutes: 5
+    blocks: 500
+    one_block: 150
+    mobs: 30
+    one_mob: 10
+    playtime: 5
+    coin_minutes: 2.5
+    essence: 1
+    boosters: &id001 []
+
+  slot_2:
+    kind: slot
+    name: "Short Task"
+    minutes: 15
+    blocks: 1500
+    one_block: 450
+    mobs: 90
+    one_mob: 30
+    playtime: 15
+    coin_minutes: 7.5
+    essence: 2
+    boosters: *id001
+
+  slot_3:
+    kind: slot
+    name: "Task"
+    minutes: 30
+    blocks: 3000
+    one_block: 900
+    mobs: 180
+    one_mob: 60
+    playtime: 30
+    coin_minutes: 15.0
+    essence: 3
+    boosters: *id001
+
+  slot_4:
+    kind: slot
+    name: "Long Task"
+    minutes: 60
+    blocks: 6000
+    one_block: 1800
+    mobs: 360
+    one_mob: 120
+    playtime: 60
+    coin_minutes: 30.0
+    essence: 5
+    boosters: *id001
+
+  slot_5:
+    kind: slot
+    name: "Grand Task"
+    minutes: 120
+    blocks: 12000
+    one_block: 3600
+    mobs: 720
+    one_mob: 240
+    playtime: 120
+    coin_minutes: 60.0
+    essence: 10
+    boosters: *id001
+
+  all_done:
+    kind: bonus
+    name: "Daily Bonus"
+    minutes: 0
+    blocks: 0
+    one_block: 0
+    mobs: 0
+    one_mob: 0
+    playtime: 0
+    coin_minutes: 0.0
+    essence: 0
+    boosters:
+      - "coin_booster"
+      - "xp_booster"

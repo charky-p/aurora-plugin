@@ -1,0 +1,10 @@
+id,kind,name,minutes,blocks,one_block,mobs,one_mob,playtime,coin_minutes,essence,boosters
+# Five dailies a day, one of each type (blocks / one block / mobs / one mob / playtime) shuffled over the slots.
+# Targets are what the slot asks for each type; coin_minutes x the region's coins_per_minute (quest_regions.csv) is its Coins
+slot_1,slot,Quick Task,5,500,150,30,10,5,2.5,1,
+slot_2,slot,Short Task,15,1500,450,90,30,15,7.5,2,
+slot_3,slot,Task,30,3000,900,180,60,30,15,3,
+slot_4,slot,Long Task,60,6000,1800,360,120,60,30,5,
+slot_5,slot,Grand Task,120,12000,3600,720,240,120,60,10,
+# Finishing all five pays one of these boosters (boosters.csv), at random
+all_done,bonus,Daily Bonus,,,,,,,,,coin_booster|xp_booster

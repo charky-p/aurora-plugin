@@ -35,6 +35,10 @@ commands:
     description: Ranks, suffixes, colours, join messages, trails and kill effects
     usage: /customise
     aliases: [ customize, cosmetics ]
+  quests:
+    description: Your daily quests, milestones and the Reward Cart
+    usage: /quests
+    aliases: [ quest ]
   leaderboard:
     description: The ten highest levels on the server
     usage: /leaderboard

@@ -20,6 +20,7 @@ public class CommandFilter implements Listener {
             "ranks", "rank",
             "playtime",
             "collections", "collection",
+            "quests", "quest",
             "leaderboard",
             "tutorial",
             "gauntlet",

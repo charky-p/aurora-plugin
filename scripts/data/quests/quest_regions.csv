@@ -1,0 +1,15 @@
+id,coins_per_minute
+# Coins a minute of play earns in each region (from scripts/balance/audit_balance.py), what a daily's coin_minutes are worth.
+# Peaks is set to Marsh's (the audit gives it 37, below Marsh), and the regions the audit doesn't reach use Quarry's
+origin_isles,30
+verdant,35
+marsh,90
+peaks,90
+quarry,215
+gormak,215
+khorvath,215
+elderwood,215
+duat,215
+elderheart,215
+skyisles,215
+kingdom,215

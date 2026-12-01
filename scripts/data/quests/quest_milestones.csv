@@ -1,0 +1,23 @@
+id,line,tier,target,essence,cosmetic
+# Lifetime milestones, counted from when quests came in. line: blocks, mobs, playtime (minutes online) or dailies (dailies finished)
+# cosmetic: a suffix id from Cosmetics.java, given with the tier
+blocks_1,blocks,1,1000,5,
+blocks_2,blocks,2,10000,15,
+blocks_3,blocks,3,100000,40,
+blocks_4,blocks,4,1000000,100,
+blocks_5,blocks,5,10000000,250,suffix_delver
+mobs_1,mobs,1,100,5,
+mobs_2,mobs,2,1000,15,
+mobs_3,mobs,3,10000,40,
+mobs_4,mobs,4,100000,100,
+mobs_5,mobs,5,1000000,250,suffix_hunter
+playtime_1,playtime,1,60,5,
+playtime_2,playtime,2,600,15,
+playtime_3,playtime,3,3000,40,
+playtime_4,playtime,4,12000,100,
+playtime_5,playtime,5,30000,250,suffix_stalwart
+dailies_1,dailies,1,10,5,
+dailies_2,dailies,2,50,15,
+dailies_3,dailies,3,200,40,
+dailies_4,dailies,4,500,100,
+dailies_5,dailies,5,1000,250,suffix_questmaster

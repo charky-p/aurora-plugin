@@ -123,6 +123,10 @@ import org.charky.aurora.features.gauntlet.GauntletSpectate;
 import org.charky.aurora.features.gauntlet.GauntletWorld;
 import org.charky.aurora.features.gauntlet.GauntletSetup;
 import org.charky.aurora.features.quest.QuestManager;
+import org.charky.aurora.features.quest.Quests;
+import org.charky.aurora.features.quest.QuestsMenu;
+import org.charky.aurora.features.quest.RewardCartMenu;
+import org.charky.aurora.core.database.DailyQuestStore;
 import org.charky.aurora.features.tutorial.TutorialCommand;
 import org.charky.aurora.features.tutorial.TutorialManager;
 import org.charky.aurora.features.system.WandListener;
@@ -189,6 +193,7 @@ public class Aurora extends JavaPlugin {
     private CosmeticManager cosmeticManager;
     private TutorialManager tutorialManager;
     private QuestManager questManager;
+    private Quests quests;
     private GauntletManager gauntletManager;
     private WispManager wispManager;
     private AuroraStorms storms;
@@ -249,6 +254,10 @@ public class Aurora extends JavaPlugin {
         boosters.setOnTick(scoreboard::updateBoard);
         getServer().getPluginManager().registerEvents(boosters, this);
         boosters.start();
+        // Dailies, milestones and the Reward Cart, once boosters and cosmetics exist
+        quests = new Quests(this, registry, db, new DailyQuestStore(db), players, scoreboard, cosmeticManager, boosters);
+        getServer().getPluginManager().registerEvents(quests, this);
+        quests.start();
         miningMobs.setBoost(() -> storms.active() ? AuroraStorms.STORM_MOBS : 1.0);
         ChatGames chatGames = new ChatGames(this, registry, players, perkManager);
         getServer().getPluginManager().registerEvents(chatGames, this);
@@ -469,6 +478,8 @@ public class Aurora extends JavaPlugin {
         registry.registerAction("settings", player -> new SettingsMenu(registry, perkManager).open(player));
         registry.registerAction("wisp", player -> new WispMenu(registry, wispManager, players).open(player));
         registry.registerAction("boosters", player -> new BoostersMenu(registry, boosters).open(player));
+        registry.registerAction("quests", player -> new QuestsMenu(registry, quests).open(player));
+        registry.registerAction("reward_cart", player -> new RewardCartMenu(registry, quests, null).open(player));
         registry.registerAction("prestige", player -> new Prestige.Menu(registry, players, toolManager,
                 who -> backpackManager.clear(who.getUniqueId())).open(player));
         registry.registerAction("collections", collectionManager::open);
@@ -548,6 +559,7 @@ public class Aurora extends JavaPlugin {
         command("leaderboard", new TopCommand(registry, players));
         command("trash", trash);
         command("collections", new OpenMenuCommand(collectionManager::open));
+        command("quests", new OpenMenuCommand(player -> new QuestsMenu(registry, quests).open(player)));
         command("tutorial", new TutorialCommand(tutorialManager));
         command("gauntlet", new GauntletCommand(gauntletManager, gauntletRuns));
         command("shop", new OpenMenuCommand(player -> new RankShopMenu(this).open(player)));
@@ -632,6 +644,11 @@ public class Aurora extends JavaPlugin {
 
     public Boosters getBoosters() {
         return boosters;
+    }
+
+    // Null until onEnable has made it, after the listeners
+    public Quests getQuests() {
+        return quests;
     }
 
     public WispManager getWispManager() {
@@ -806,6 +823,10 @@ public class Aurora extends JavaPlugin {
         // saves below
         if (db != null) db.flush();
         if (boosters != null) boosters.saveAll();
+        if (quests != null) {
+            quests.shutdown();
+            quests.saveAll();
+        }
 
         int count = 0;
         for (World world : Bukkit.getWorlds()) {

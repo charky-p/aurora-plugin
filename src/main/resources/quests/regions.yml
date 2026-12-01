@@ -1,0 +1,45 @@
+# ===========================================================
+# AURORA QUEST COIN RATES - generated from data/quests/quest_regions.csv
+# ===========================================================
+# [region id]:
+#   coins_per_minute: what a minute of play earns there, sizing the dailies' Coins
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  origin_isles:
+    coins_per_minute: 30.0
+
+  verdant:
+    coins_per_minute: 35.0
+
+  marsh:
+    coins_per_minute: 90.0
+
+  peaks:
+    coins_per_minute: 90.0
+
+  quarry:
+    coins_per_minute: 215.0
+
+  gormak:
+    coins_per_minute: 215.0
+
+  khorvath:
+    coins_per_minute: 215.0
+
+  elderwood:
+    coins_per_minute: 215.0
+
+  duat:
+    coins_per_minute: 215.0
+
+  elderheart:
+    coins_per_minute: 215.0
+
+  skyisles:
+    coins_per_minute: 215.0
+
+  kingdom:
+    coins_per_minute: 215.0

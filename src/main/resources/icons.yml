@@ -297,3 +297,13 @@ items:
       - "<gray>for more Coins and XP for good"
       - "<gray>and the next world."
     action: "to open"
+
+  icon_quests:
+    display: "<gold><b>Quests"
+    material: WRITABLE_BOOK
+    glow: true
+    lore:
+      - "<gray>Five dailies a day. Lifetime"
+      - "<gray>milestones and the Reward Cart"
+      - "<gray>where their rewards wait."
+    action: "to open"

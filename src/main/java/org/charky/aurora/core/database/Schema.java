@@ -190,6 +190,48 @@ public final class Schema {
                     "uuid TEXT PRIMARY KEY, " +
                     "step TEXT)",
 
+            // Today's dailies, one row a slot (quest_dailies.csv): the day they were rolled
+            // for, what they ask (blocks, one_block, mobs, one_mob or playtime, and which
+            // block or mob), how far along, and what they pay, fixed when rolled
+            "CREATE TABLE IF NOT EXISTS quest_daily (" +
+                    "uuid TEXT NOT NULL, " +
+                    "slot TEXT NOT NULL, " +
+                    "day TEXT NOT NULL, " +
+                    "kind TEXT NOT NULL, " +
+                    "target TEXT, " +
+                    "goal INTEGER NOT NULL, " +
+                    "progress INTEGER NOT NULL DEFAULT 0, " +
+                    "coins REAL NOT NULL DEFAULT 0, " +
+                    "essence INTEGER NOT NULL DEFAULT 0, " +
+                    "PRIMARY KEY (uuid, slot))",
+
+            // A player's quest day: rerolls used and whether the all-done bonus was paid
+            "CREATE TABLE IF NOT EXISTS quest_day (" +
+                    "uuid TEXT PRIMARY KEY, " +
+                    "day TEXT NOT NULL, " +
+                    "rerolls INTEGER NOT NULL DEFAULT 0, " +
+                    "bonus INTEGER NOT NULL DEFAULT 0)",
+
+            // Lifetime counts for the milestones (blocks, mobs, playtime minutes, dailies)
+            // and the highest tier paid on each line
+            "CREATE TABLE IF NOT EXISTS quest_lifetime (" +
+                    "uuid TEXT NOT NULL, " +
+                    "line TEXT NOT NULL, " +
+                    "count INTEGER NOT NULL DEFAULT 0, " +
+                    "tier INTEGER NOT NULL DEFAULT 0, " +
+                    "PRIMARY KEY (uuid, line))",
+
+            // Rewards waiting in the Reward Cart until collected
+            "CREATE TABLE IF NOT EXISTS reward_cart (" +
+                    "id TEXT PRIMARY KEY, " +
+                    "uuid TEXT NOT NULL, " +
+                    "created INTEGER NOT NULL, " +
+                    "title TEXT NOT NULL, " +
+                    "coins REAL NOT NULL DEFAULT 0, " +
+                    "essence INTEGER NOT NULL DEFAULT 0, " +
+                    "booster TEXT, " +
+                    "cosmetic TEXT)",
+
             // The gauntlet, kept for the person whatever loadout is in play: Shards and
             // Cores to spend, the best floor cleared, runs played and the care package level
             "CREATE TABLE IF NOT EXISTS gauntlet_players (" +

@@ -32,6 +32,13 @@ public class ZoneSources {
         return blocks.values().stream().anyMatch(zones -> zones.contains(zone.toLowerCase()));
     }
 
+    // Every block mined in a zone, empty for a zone with no mine
+    public List<String> blocksOfZone(String zone) {
+        if (zone == null) return List.of();
+        return blocks.entrySet().stream().filter(entry -> entry.getValue().contains(zone.toLowerCase()))
+                .map(Map.Entry::getKey).sorted().toList();
+    }
+
     // Every mob of a zone, empty for a zone with none
     public List<String> mobsOfZone(String zone) {
         if (zone == null) return List.of();

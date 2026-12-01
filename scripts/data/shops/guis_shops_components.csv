@@ -4,6 +4,7 @@ aurora_hub,p,ACTION,profile,,,icon_profile
 aurora_hub,o,ACTION,settings,,,icon_settings
 aurora_hub,q,ACTION,wisp,,,icon_wisp
 aurora_hub,z,ACTION,boosters,,,icon_boosters
+aurora_hub,k,ACTION,quests,,,icon_quests
 aurora_hub,4,ACTION,backpack,,,icon_backpack
 aurora_hub,6,ACTION,collections,,,icon_collections
 aurora_hub,7,ACTION,customise,,,icon_customise

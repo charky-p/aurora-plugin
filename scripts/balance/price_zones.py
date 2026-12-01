@@ -145,7 +145,7 @@ def kill_seconds(state, mob_id):
     what the fight cost, and never less than its spawner takes to bring the next one.
     Infinite if the sword cannot hurt it."""
     mob = sim.MOBS[mob_id]
-    hit = max(0, round(10 + sim.sharpness_bonus(level(state, "sword", "sharpness")) - mob["def"]))
+    hit = max(0, round(10 + sim.sharpness_bonus(round(stat(state, "sword", "sharpness"))) - mob["def"]))
     if hit == 0:
         return math.inf
     fight = math.ceil(mob["hp"] / hit) / sim.HITS_PER_SEC
@@ -166,7 +166,7 @@ def per_kill(state, mob_id, resource):
     Fortune past a block's: nothing below it, then the Fortune curve, rare drops (under
     100%) by its cube root (Looting.java)."""
     mob = sim.MOBS[mob_id]
-    effective = level(state, "sword", "looting") - mob["density"]
+    effective = round(stat(state, "sword", "looting")) - mob["density"]
     if effective < 0:
         return 0.0
     common, rare = prices.fortune_multiplier(effective, 0), prices.rare_multiplier(effective, 0)

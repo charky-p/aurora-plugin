@@ -88,13 +88,13 @@ items:
           - id: cobblestone
             amount: 24
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "1"
         cost:
           - id: cobblestone
             amount: 32
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "2"
         cost:
           - id: cobblestone
@@ -145,20 +145,20 @@ items:
           - id: coal
             amount: 64
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "3"
         cost:
           - id: coal
             amount: 100
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "4"
         cost:
           - id: coal
             amount: 120
       - tool: sword
-        stat: looting
-        level: "1"
+        stat: level
+        level: "5"
         cost:
           - id: coal
             amount: 150
@@ -220,8 +220,8 @@ items:
           - id: copper
             amount: 20
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: copper
             amount: 24
@@ -230,7 +230,7 @@ items:
         level: "11"
         cost:
           - id: feather
-            amount: 1
+            amount: 2
       - tool: pick
         stat: level
         level: "12"
@@ -238,7 +238,7 @@ items:
           - id: copper
             amount: 32
           - id: feather
-            amount: 1
+            amount: 2
       - tool: pick
         stat: level
         level: "13"
@@ -246,7 +246,7 @@ items:
           - id: copper
             amount: 40
           - id: feather
-            amount: 1
+            amount: 2
       - tool: pick
         stat: level
         level: "14"
@@ -254,7 +254,7 @@ items:
           - id: copper
             amount: 48
           - id: feather
-            amount: 1
+            amount: 2
       - tool: pick
         stat: level
         level: "15"
@@ -262,25 +262,25 @@ items:
           - id: copper
             amount: 64
           - id: feather
-            amount: 1
+            amount: 2
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "7"
         cost:
           - id: feather
-            amount: 1
+            amount: 2
       - tool: sword
-        stat: looting
-        level: "2"
-        cost:
-          - id: feather
-            amount: 1
-      - tool: sword
-        stat: looting
-        level: "3"
+        stat: level
+        level: "8"
         cost:
           - id: feather
             amount: 3
+      - tool: sword
+        stat: level
+        level: "9"
+        cost:
+          - id: feather
+            amount: 5
       - tool: armor
         stat: level
         level: "3"
@@ -339,8 +339,8 @@ items:
           - id: iron
             amount: 48
       - tool: sword
-        stat: sharpness
-        level: "7"
+        stat: level
+        level: "10"
         cost:
           - id: iron
             amount: 80
@@ -349,7 +349,7 @@ items:
         level: "16"
         cost:
           - id: wool
-            amount: 3
+            amount: 2
       - tool: pick
         stat: level
         level: "17"
@@ -363,7 +363,7 @@ items:
           - id: iron
             amount: 100
           - id: wool
-            amount: 3
+            amount: 4
       - tool: pick
         stat: level
         level: "19"
@@ -377,23 +377,23 @@ items:
           - id: iron
             amount: 200
       - tool: sword
-        stat: luck
-        level: "1"
+        stat: level
+        level: "11"
         cost:
           - id: wool
-            amount: 3
+            amount: 8
       - tool: sword
-        stat: looting
-        level: "4"
+        stat: level
+        level: "12"
         cost:
           - id: wool
-            amount: 4
+            amount: 12
       - tool: sword
-        stat: looting
-        level: "5"
+        stat: level
+        level: "13"
         cost:
           - id: wool
-            amount: 5
+            amount: 16
       - tool: armor
         stat: level
         level: "4"
@@ -462,37 +462,37 @@ items:
         level: "22"
         cost:
           - id: leather
-            amount: 1
+            amount: 2
       - tool: pick
         stat: level
         level: "23"
         cost:
           - id: leather
-            amount: 2
+            amount: 3
       - tool: pick
         stat: level
         level: "24"
         cost:
           - id: leather
-            amount: 3
+            amount: 4
       - tool: pick
         stat: level
         level: "25"
         cost:
           - id: leather
-            amount: 4
+            amount: 8
       - tool: sword
-        stat: luck
-        level: "2"
+        stat: level
+        level: "14"
         cost:
           - id: gold
             amount: 300
       - tool: sword
-        stat: sharpness
-        level: "8"
+        stat: level
+        level: "15"
         cost:
           - id: leather
-            amount: 8
+            amount: 12
       - tool: pick
         stat: blast
         level: "1"
@@ -500,19 +500,19 @@ items:
           - id: gold
             amount: 320
           - id: leather
-            amount: 12
-      - tool: sword
-        stat: looting
-        level: "6"
-        cost:
-          - id: leather
             amount: 16
       - tool: sword
-        stat: looting
-        level: "7"
+        stat: level
+        level: "16"
         cost:
           - id: leather
             amount: 20
+      - tool: sword
+        stat: level
+        level: "17"
+        cost:
+          - id: leather
+            amount: 24
       - tool: armor
         stat: level
         level: "5"
@@ -539,13 +539,13 @@ items:
         level: "1"
         cost:
           - id: ancient_scrap
-            amount: 12
+            amount: 20
       - tool: sword
-        stat: luck
+        stat: level
         level: "1"
         cost:
           - id: ancient_scrap
-            amount: 16
+            amount: 24
       - tool: armor
         stat: level
         level: "1"
@@ -553,11 +553,11 @@ items:
           - id: carved_brick
             amount: 120
       - tool: sword
-        stat: sharpness
-        level: "1"
+        stat: level
+        level: "2"
         cost:
           - id: ancient_scrap
-            amount: 24
+            amount: 40
       - tool: pick
         stat: level
         level: "1"
@@ -593,41 +593,41 @@ items:
         level: "1"
         cost:
           - id: ancient_scrap
-            amount: 64
+            amount: 120
       - tool: sword
-        stat: sharpness
-        level: "2"
+        stat: level
+        level: "3"
         cost:
           - id: tattered_cloth
-            amount: 32
+            amount: 48
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: tattered_cloth
-            amount: 40
+            amount: 64
       - tool: sword
-        stat: looting
-        level: "1"
+        stat: level
+        level: "4"
         cost:
           - id: tattered_cloth
-            amount: 48
+            amount: 80
       - tool: sword
-        stat: bloodlust
-        level: "1"
+        stat: level
+        level: "5"
         cost:
           - id: carved_brick
             amount: 480
           - id: ancient_scrap
-            amount: 80
+            amount: 150
           - id: tattered_cloth
-            amount: 64
+            amount: 100
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: ancient_scrap
-            amount: 100
+            amount: 160
 
   dunes:
     name: "The Dunes"
@@ -644,11 +644,11 @@ items:
     number: 2
     steps:
       - tool: sword
-        stat: luck
-        level: "2"
+        stat: level
+        level: "6"
         cost:
           - id: ancient_flesh
-            amount: 4
+            amount: 12
       - tool: bow
         stat: unlock
         level: "1"
@@ -666,43 +666,43 @@ items:
         level: "1"
         cost:
           - id: ancient_flesh
-            amount: 12
+            amount: 24
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: ancient_flesh
-            amount: 16
+            amount: 32
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "7"
         cost:
           - id: ancient_flesh
-            amount: 20
+            amount: 40
       - tool: bow
         stat: power
         level: "2"
         cost:
           - id: ancient_flesh
-            amount: 24
+            amount: 48
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: ancient_flesh
-            amount: 32
+            amount: 64
       - tool: sword
-        stat: luck
-        level: "3"
+        stat: level
+        level: "8"
         cost:
           - id: ancient_bone
-            amount: 4
+            amount: 12
       - tool: bow
         stat: power
         level: "3"
         cost:
           - id: ancient_flesh
-            amount: 40
+            amount: 80
       - tool: pick
         stat: level
         level: "6"
@@ -738,35 +738,35 @@ items:
         level: "4"
         cost:
           - id: ancient_bone
-            amount: 16
+            amount: 32
       - tool: bow
         stat: power
         level: "5"
         cost:
           - id: ancient_bone
-            amount: 20
+            amount: 40
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: ancient_bone
-            amount: 24
+            amount: 48
       - tool: sword
-        stat: sharpness
-        level: "4"
+        stat: level
+        level: "9"
         cost:
           - id: ancient_bone
-            amount: 32
+            amount: 64
       - tool: sword
-        stat: looting
-        level: "2"
+        stat: level
+        level: "10"
         cost:
           - id: sunbaked_sand
             amount: 400
           - id: ancient_flesh
-            amount: 48
+            amount: 100
           - id: ancient_bone
-            amount: 40
+            amount: 80
       - tool: camel
         stat: unlock
         level: "1"
@@ -789,11 +789,11 @@ items:
     number: 3
     steps:
       - tool: sword
-        stat: luck
-        level: "4"
+        stat: level
+        level: "11"
         cost:
           - id: ancient_nugget
-            amount: 4
+            amount: 16
       - tool: armor
         stat: level
         level: "3"
@@ -805,43 +805,43 @@ items:
         level: "6"
         cost:
           - id: ancient_nugget
-            amount: 12
-      - tool: shield
-        stat: protection
-        level: "7"
-        cost:
-          - id: ancient_nugget
-            amount: 16
-      - tool: sword
-        stat: sharpness
-        level: "5"
-        cost:
-          - id: ancient_nugget
-            amount: 20
-      - tool: bow
-        stat: power
-        level: "7"
-        cost:
-          - id: ancient_nugget
-            amount: 24
-      - tool: shield
-        stat: protection
-        level: "8"
-        cost:
-          - id: ancient_nugget
             amount: 32
-      - tool: sword
-        stat: luck
-        level: "5"
-        cost:
-          - id: vizier_scroll
-            amount: 4
-      - tool: bow
-        stat: power
-        level: "8"
+      - tool: shield
+        stat: protection
+        level: "7"
         cost:
           - id: ancient_nugget
             amount: 40
+      - tool: sword
+        stat: level
+        level: "12"
+        cost:
+          - id: ancient_nugget
+            amount: 48
+      - tool: bow
+        stat: power
+        level: "7"
+        cost:
+          - id: ancient_nugget
+            amount: 64
+      - tool: shield
+        stat: protection
+        level: "8"
+        cost:
+          - id: ancient_nugget
+            amount: 80
+      - tool: sword
+        stat: level
+        level: "13"
+        cost:
+          - id: vizier_scroll
+            amount: 8
+      - tool: bow
+        stat: power
+        level: "8"
+        cost:
+          - id: ancient_nugget
+            amount: 100
       - tool: pick
         stat: level
         level: "11"
@@ -877,35 +877,35 @@ items:
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 8
+            amount: 24
       - tool: bow
         stat: power
         level: "10"
         cost:
           - id: vizier_scroll
-            amount: 12
+            amount: 32
       - tool: shield
         stat: protection
         level: "9"
         cost:
           - id: vizier_scroll
-            amount: 16
+            amount: 40
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "14"
         cost:
           - id: vizier_scroll
-            amount: 20
+            amount: 48
       - tool: sword
-        stat: looting
-        level: "3"
+        stat: level
+        level: "15"
         cost:
           - id: raw_gold
             amount: 750
           - id: ancient_nugget
-            amount: 64
+            amount: 120
           - id: vizier_scroll
-            amount: 24
+            amount: 64
       - tool: camel
         stat: mount_speed
         level: "1"
@@ -913,7 +913,7 @@ items:
           - id: raw_gold
             amount: 800
           - id: vizier_scroll
-            amount: 32
+            amount: 80
 
   tomb:
     name: "Royal Tomb"
@@ -934,137 +934,137 @@ items:
         level: "4"
         cost:
           - id: tomb_dust
-            amount: 4
+            amount: 2
       - tool: armor
         stat: level
         level: "5"
         cost:
           - id: tomb_dust
-            amount: 5
+            amount: 3
       - tool: bow
         stat: power
         level: "11"
         cost:
           - id: tomb_dust
-            amount: 6
+            amount: 4
       - tool: sword
-        stat: sharpness
-        level: "7"
+        stat: level
+        level: "16"
         cost:
           - id: tomb_dust
-            amount: 6
+            amount: 8
       - tool: sword
-        stat: looting
-        level: "4"
+        stat: level
+        level: "17"
         cost:
           - id: guardian_sigil
-            amount: 16
+            amount: 40
       - tool: bow
         stat: power
         level: "12"
         cost:
           - id: tomb_dust
-            amount: 15
+            amount: 12
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 20
+            amount: 48
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 20
+            amount: 48
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 20
+            amount: 48
       - tool: bow
         stat: power
         level: "13"
         cost:
           - id: tomb_dust
-            amount: 37
+            amount: 16
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 20
+            amount: 48
       - tool: sword
-        stat: sharpness
-        level: "8"
+        stat: level
+        level: "18"
         cost:
           - id: guardian_sigil
-            amount: 24
+            amount: 64
       - tool: helmet
         stat: thorns
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 32
+            amount: 80
       - tool: bow
         stat: power
         level: "14"
         cost:
           - id: tomb_dust
-            amount: 48
+            amount: 20
       - tool: chestplate
         stat: thorns
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 32
+            amount: 80
       - tool: leggings
         stat: thorns
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 32
+            amount: 80
       - tool: boots
         stat: thorns
         level: "1"
         cost:
           - id: guardian_sigil
-            amount: 32
+            amount: 80
       - tool: bow
         stat: power
         level: "15"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 24
       - tool: sword
-        stat: bloodlust
-        level: "2"
+        stat: level
+        level: "19"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 32
           - id: guardian_sigil
-            amount: 120
+            amount: 300
           - id: ancient_nugget
-            amount: 20
+            amount: 40
       - tool: sword
-        stat: sharpness
-        level: "9"
+        stat: level
+        level: "20"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 40
       - tool: pick
         stat: level
         level: "16"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 48
       - tool: pick
         stat: level
         level: "17"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 64
           - id: ancient_heart
             amount: 1
       - tool: pick
@@ -1072,7 +1072,7 @@ items:
         level: "18"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 80
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1080,7 +1080,7 @@ items:
         level: "10"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 100
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1088,7 +1088,7 @@ items:
         level: "11"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 120
           - id: ancient_heart
             amount: 1
       - tool: shield
@@ -1096,7 +1096,7 @@ items:
         level: "12"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 150
           - id: ancient_heart
             amount: 1
       - tool: camel
@@ -1104,7 +1104,7 @@ items:
         level: "2"
         cost:
           - id: tomb_dust
-            amount: 59
+            amount: 160
 
   oak:
     name: "Oak Grove"
@@ -1175,7 +1175,7 @@ items:
           - id: tin
             amount: 250
           - id: horsehair
-            amount: 2
+            amount: 3
       - tool: pick
         stat: level
         level: "3"
@@ -1185,7 +1185,7 @@ items:
           - id: oak_log
             amount: 80
           - id: horsehair
-            amount: 3
+            amount: 4
       - tool: pick
         stat: level
         level: "4"
@@ -1195,7 +1195,7 @@ items:
           - id: oak_log
             amount: 100
           - id: horsehair
-            amount: 4
+            amount: 8
       - tool: pick
         stat: level
         level: "5"
@@ -1205,13 +1205,13 @@ items:
           - id: oak_log
             amount: 120
           - id: horsehair
-            amount: 8
+            amount: 12
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "1"
         cost:
           - id: horsehair
-            amount: 12
+            amount: 16
       - tool: armor
         stat: level
         level: "1"
@@ -1225,29 +1225,29 @@ items:
           - id: tin
             amount: 600
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "2"
-        cost:
-          - id: horsehair
-            amount: 16
-      - tool: sword
-        stat: looting
-        level: "1"
         cost:
           - id: horsehair
             amount: 20
       - tool: sword
-        stat: looting
-        level: "2"
+        stat: level
+        level: "3"
         cost:
           - id: horsehair
             amount: 24
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "4"
         cost:
           - id: horsehair
             amount: 32
+      - tool: sword
+        stat: level
+        level: "5"
+        cost:
+          - id: horsehair
+            amount: 40
       - tool: horse
         stat: unlock
         level: "1"
@@ -1261,7 +1261,7 @@ items:
           - id: tin
             amount: 640
           - id: horsehair
-            amount: 40
+            amount: 48
 
   birch:
     name: "Birch Hollow"
@@ -1328,7 +1328,7 @@ items:
           - id: birch_log
             amount: 40
           - id: fox_fur
-            amount: 1
+            amount: 2
       - tool: pick
         stat: level
         level: "8"
@@ -1338,7 +1338,7 @@ items:
           - id: birch_log
             amount: 48
           - id: fox_fur
-            amount: 2
+            amount: 3
       - tool: pick
         stat: level
         level: "9"
@@ -1348,7 +1348,7 @@ items:
           - id: birch_log
             amount: 64
           - id: fox_fur
-            amount: 3
+            amount: 4
       - tool: pick
         stat: level
         level: "10"
@@ -1358,7 +1358,7 @@ items:
           - id: birch_log
             amount: 80
           - id: fox_fur
-            amount: 4
+            amount: 8
       - tool: armor
         stat: level
         level: "3"
@@ -1378,37 +1378,37 @@ items:
           - id: bronze
             amount: 600
           - id: fox_fur
-            amount: 8
-      - tool: sword
-        stat: sharpness
-        level: "4"
-        cost:
-          - id: fox_fur
             amount: 12
       - tool: sword
-        stat: looting
-        level: "3"
+        stat: level
+        level: "6"
         cost:
           - id: fox_fur
             amount: 16
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "7"
         cost:
           - id: fox_fur
             amount: 20
       - tool: sword
-        stat: looting
-        level: "4"
+        stat: level
+        level: "8"
         cost:
           - id: fox_fur
             amount: 24
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "9"
         cost:
           - id: fox_fur
             amount: 32
+      - tool: sword
+        stat: level
+        level: "10"
+        cost:
+          - id: fox_fur
+            amount: 40
       - tool: horse
         stat: mount_speed
         level: "2"
@@ -1416,7 +1416,7 @@ items:
           - id: bronze
             amount: 750
           - id: fox_fur
-            amount: 40
+            amount: 48
 
   spruce:
     name: "Spruce Ridge"
@@ -1515,11 +1515,11 @@ items:
           - id: wolf_pelt
             amount: 8
       - tool: sword
-        stat: sharpness
-        level: "7"
+        stat: level
+        level: "11"
         cost:
           - id: wolf_pelt
-            amount: 12
+            amount: 16
       - tool: armor
         stat: level
         level: "5"
@@ -1533,29 +1533,29 @@ items:
           - id: lead
             amount: 1200
       - tool: sword
-        stat: sharpness
-        level: "8"
-        cost:
-          - id: wolf_pelt
-            amount: 16
-      - tool: sword
-        stat: looting
-        level: "5"
-        cost:
-          - id: wolf_pelt
-            amount: 20
-      - tool: sword
-        stat: looting
-        level: "6"
+        stat: level
+        level: "12"
         cost:
           - id: wolf_pelt
             amount: 24
       - tool: sword
-        stat: sharpness
-        level: "9"
+        stat: level
+        level: "13"
         cost:
           - id: wolf_pelt
             amount: 32
+      - tool: sword
+        stat: level
+        level: "14"
+        cost:
+          - id: wolf_pelt
+            amount: 40
+      - tool: sword
+        stat: level
+        level: "15"
+        cost:
+          - id: wolf_pelt
+            amount: 48
       - tool: horse
         stat: mount_jump
         level: "1"
@@ -1563,7 +1563,7 @@ items:
           - id: lead
             amount: 1500
           - id: wolf_pelt
-            amount: 40
+            amount: 64
 
   darkoak:
     name: "Dark Oak Thicket"
@@ -1674,35 +1674,35 @@ items:
           - id: silver
             amount: 1000
       - tool: sword
-        stat: sharpness
-        level: "10"
-        cost:
-          - id: ancient_seed
-            amount: 12
-      - tool: sword
-        stat: looting
-        level: "7"
+        stat: level
+        level: "16"
         cost:
           - id: ancient_seed
             amount: 16
       - tool: sword
-        stat: sharpness
-        level: "11"
+        stat: level
+        level: "17"
         cost:
           - id: ancient_seed
             amount: 20
       - tool: sword
-        stat: looting
-        level: "8"
+        stat: level
+        level: "18"
         cost:
           - id: ancient_seed
             amount: 24
       - tool: sword
-        stat: sharpness
-        level: "12"
+        stat: level
+        level: "19"
         cost:
           - id: ancient_seed
             amount: 32
+      - tool: sword
+        stat: level
+        level: "20"
+        cost:
+          - id: ancient_seed
+            amount: 40
       - tool: grapple
         stat: unlock
         level: "1"
@@ -1718,7 +1718,7 @@ items:
           - id: silver
             amount: 1200
           - id: ancient_seed
-            amount: 40
+            amount: 48
       - tool: horse
         stat: mount_speed
         level: "3"
@@ -1726,7 +1726,7 @@ items:
           - id: silver
             amount: 1500
           - id: ancient_seed
-            amount: 48
+            amount: 64
 
   canyons:
     name: "Howling Canyons"
@@ -1743,7 +1743,7 @@ items:
     number: 4
     steps:
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "1"
         cost:
           - id: crimson_sand
@@ -1779,7 +1779,7 @@ items:
           - id: deserter_coin
             amount: 1
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "2"
         cost:
           - id: deserter_coin
@@ -1851,33 +1851,33 @@ items:
           - id: crimson_sand
             amount: 320
       - tool: sword
-        stat: luck
-        level: "1"
+        stat: level
+        level: "3"
         cost:
           - id: legion_plate
-            amount: 32
+            amount: 100
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: legion_plate
-            amount: 40
+            amount: 120
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "4"
         cost:
           - id: legion_plate
-            amount: 48
+            amount: 150
       - tool: sword
-        stat: looting
-        level: "1"
+        stat: level
+        level: "5"
         cost:
           - id: crimson_sand
             amount: 400
           - id: deserter_coin
-            amount: 4
+            amount: 8
           - id: legion_plate
-            amount: 64
+            amount: 160
       - tool: camel
         stat: mount_speed
         level: "1"
@@ -1885,7 +1885,7 @@ items:
           - id: crimson_sand
             amount: 480
           - id: deserter_coin
-            amount: 8
+            amount: 12
 
   ruins:
     name: "Ancient Ruins"
@@ -1908,61 +1908,61 @@ items:
           - id: relic_stone
             amount: 120
       - tool: sword
-        stat: sharpness
-        level: "4"
+        stat: level
+        level: "6"
         cost:
           - id: scarab_shell
-            amount: 20
+            amount: 64
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: scarab_shell
-            amount: 24
+            amount: 80
       - tool: sword
-        stat: looting
-        level: "2"
+        stat: level
+        level: "7"
         cost:
           - id: relic_shard
-            amount: 8
+            amount: 32
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "8"
         cost:
           - id: relic_shard
-            amount: 12
+            amount: 40
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: scarab_shell
-            amount: 32
+            amount: 100
           - id: relic_shard
-            amount: 16
+            amount: 48
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: scarab_shell
-            amount: 32
+            amount: 100
           - id: relic_shard
-            amount: 16
+            amount: 48
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: scarab_shell
-            amount: 32
+            amount: 100
           - id: relic_shard
-            amount: 16
+            amount: 48
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: scarab_shell
-            amount: 32
+            amount: 100
           - id: relic_shard
-            amount: 16
+            amount: 48
       - tool: pick
         stat: level
         level: "6"
@@ -1994,33 +1994,33 @@ items:
           - id: relic_stone
             amount: 500
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "9"
         cost:
           - id: relic_stone
             amount: 600
           - id: scarab_shell
-            amount: 48
+            amount: 120
           - id: relic_shard
-            amount: 20
+            amount: 80
       - tool: sword
-        stat: sharpness
-        level: "7"
+        stat: level
+        level: "10"
         cost:
           - id: scarab_shell
-            amount: 64
+            amount: 160
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: scarab_shell
-            amount: 80
+            amount: 200
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: scarab_shell
-            amount: 100
+            amount: 250
       - tool: camel
         stat: mount_speed
         level: "2"
@@ -2028,7 +2028,7 @@ items:
           - id: relic_stone
             amount: 640
           - id: scarab_shell
-            amount: 120
+            amount: 300
 
   catacombs:
     name: "Catacombs"
@@ -2051,61 +2051,61 @@ items:
           - id: ossuary_bone
             amount: 160
       - tool: sword
-        stat: sharpness
-        level: "8"
+        stat: level
+        level: "11"
         cost:
           - id: eternal_soul
-            amount: 3
+            amount: 40
       - tool: shield
         stat: protection
         level: "7"
         cost:
           - id: eternal_soul
-            amount: 4
+            amount: 48
       - tool: sword
-        stat: looting
-        level: "3"
+        stat: level
+        level: "12"
         cost:
           - id: royal_seal
-            amount: 4
+            amount: 40
       - tool: sword
-        stat: sharpness
-        level: "9"
+        stat: level
+        level: "13"
         cost:
           - id: royal_seal
-            amount: 8
+            amount: 48
       - tool: helmet
         stat: sustenance
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 8
+            amount: 64
           - id: royal_seal
-            amount: 12
+            amount: 64
       - tool: chestplate
         stat: sustenance
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 8
+            amount: 64
           - id: royal_seal
-            amount: 12
+            amount: 64
       - tool: leggings
         stat: sustenance
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 8
+            amount: 64
           - id: royal_seal
-            amount: 12
+            amount: 64
       - tool: boots
         stat: sustenance
         level: "2"
         cost:
           - id: eternal_soul
-            amount: 8
+            amount: 64
           - id: royal_seal
-            amount: 12
+            amount: 64
       - tool: pick
         stat: level
         level: "11"
@@ -2137,33 +2137,33 @@ items:
           - id: ossuary_bone
             amount: 640
       - tool: sword
-        stat: sharpness
-        level: "10"
+        stat: level
+        level: "14"
         cost:
           - id: ossuary_bone
             amount: 750
           - id: eternal_soul
-            amount: 12
+            amount: 80
           - id: royal_seal
-            amount: 16
+            amount: 80
       - tool: sword
-        stat: sharpness
-        level: "11"
+        stat: level
+        level: "15"
         cost:
           - id: eternal_soul
-            amount: 16
+            amount: 100
       - tool: shield
         stat: protection
         level: "8"
         cost:
           - id: eternal_soul
-            amount: 20
+            amount: 120
       - tool: shield
         stat: protection
         level: "9"
         cost:
           - id: eternal_soul
-            amount: 24
+            amount: 150
       - tool: camel
         stat: mount_speed
         level: "3"
@@ -2171,7 +2171,7 @@ items:
           - id: ossuary_bone
             amount: 800
           - id: eternal_soul
-            amount: 32
+            amount: 160
 
   sanctuary:
     name: "Sanctuary of the Sun"
@@ -2192,89 +2192,89 @@ items:
         level: "5"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 2
       - tool: armor
         stat: level
         level: "6"
         cost:
           - id: sphinx_claw
-            amount: 1
+            amount: 3
       - tool: sword
-        stat: sharpness
-        level: "12"
+        stat: level
+        level: "16"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 3
       - tool: shield
         stat: protection
         level: "10"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 4
       - tool: sword
-        stat: looting
-        level: "4"
+        stat: level
+        level: "17"
         cost:
           - id: sphinx_claw
-            amount: 1
+            amount: 4
       - tool: sword
-        stat: sharpness
-        level: "13"
+        stat: level
+        level: "18"
         cost:
           - id: sphinx_claw
-            amount: 1
+            amount: 8
       - tool: helmet
         stat: thorns
         level: "1"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 8
           - id: sphinx_claw
-            amount: 1
+            amount: 12
       - tool: chestplate
         stat: thorns
         level: "1"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 8
           - id: sphinx_claw
-            amount: 1
+            amount: 12
       - tool: leggings
         stat: thorns
         level: "1"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 8
           - id: sphinx_claw
-            amount: 1
+            amount: 12
       - tool: boots
         stat: thorns
         level: "1"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 8
           - id: sphinx_claw
-            amount: 1
+            amount: 12
       - tool: sword
-        stat: bloodlust
-        level: "1"
+        stat: level
+        level: "19"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 12
           - id: sphinx_claw
-            amount: 1
+            amount: 16
       - tool: sword
-        stat: sharpness
-        level: "14"
+        stat: level
+        level: "20"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 16
       - tool: pick
         stat: level
         level: "16"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 24
           - id: solar_core
             amount: 1
       - tool: pick
@@ -2282,7 +2282,7 @@ items:
         level: "17"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 32
           - id: solar_core
             amount: 1
       - tool: pick
@@ -2290,7 +2290,7 @@ items:
         level: "18"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 40
           - id: solar_core
             amount: 1
       - tool: shield
@@ -2298,7 +2298,7 @@ items:
         level: "11"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 48
           - id: solar_core
             amount: 1
       - tool: shield
@@ -2306,7 +2306,7 @@ items:
         level: "12"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 64
           - id: solar_core
             amount: 1
       - tool: camel
@@ -2314,7 +2314,7 @@ items:
         level: "4"
         cost:
           - id: anubite_mark
-            amount: 1
+            amount: 80
 
   jungle:
     name: "Jungle Floor"
@@ -2361,7 +2361,7 @@ items:
           - id: jungle_log
             amount: 200
           - id: panda_fur
-            amount: 4
+            amount: 8
       - tool: armor
         stat: level
         level: "1"
@@ -2369,63 +2369,63 @@ items:
           - id: jungle_log
             amount: 250
       - tool: sword
-        stat: looting
+        stat: level
         level: "1"
         cost:
           - id: jungle_log
             amount: 300
           - id: panda_fur
-            amount: 8
+            amount: 12
       - tool: pick
         stat: level
         level: "1"
         cost:
           - id: panda_fur
-            amount: 16
+            amount: 24
       - tool: pick
         stat: level
         level: "2"
         cost:
           - id: panda_fur
-            amount: 20
+            amount: 32
       - tool: pick
         stat: level
         level: "3"
         cost:
           - id: panda_fur
-            amount: 24
+            amount: 40
       - tool: sword
-        stat: looting
+        stat: level
         level: "2"
         cost:
           - id: jungle_log
             amount: 320
           - id: panda_fur
-            amount: 32
+            amount: 48
       - tool: sword
-        stat: looting
+        stat: level
         level: "3"
         cost:
           - id: jungle_log
             amount: 400
           - id: panda_fur
-            amount: 40
+            amount: 64
       - tool: sword
-        stat: looting
+        stat: level
         level: "4"
         cost:
           - id: jungle_log
             amount: 480
           - id: panda_fur
-            amount: 48
+            amount: 80
       - tool: sword
-        stat: sharpness
-        level: "1"
+        stat: level
+        level: "5"
         cost:
           - id: jungle_log
             amount: 500
           - id: panda_fur
-            amount: 64
+            amount: 100
 
   bamboo:
     name: "Bamboo Thicket"
@@ -2472,7 +2472,7 @@ items:
           - id: bamboo
             amount: 250
           - id: ocelot_whisker
-            amount: 4
+            amount: 8
       - tool: armor
         stat: level
         level: "2"
@@ -2480,63 +2480,63 @@ items:
           - id: bamboo
             amount: 320
       - tool: sword
-        stat: looting
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: bamboo
             amount: 400
           - id: ocelot_whisker
-            amount: 8
+            amount: 12
       - tool: pick
         stat: level
         level: "4"
         cost:
           - id: ocelot_whisker
-            amount: 20
+            amount: 24
       - tool: pick
         stat: level
         level: "5"
         cost:
           - id: ocelot_whisker
-            amount: 24
+            amount: 32
       - tool: pick
         stat: level
         level: "6"
         cost:
           - id: ocelot_whisker
-            amount: 32
+            amount: 40
       - tool: sword
-        stat: looting
-        level: "6"
+        stat: level
+        level: "7"
         cost:
           - id: bamboo
             amount: 480
           - id: ocelot_whisker
-            amount: 40
+            amount: 48
       - tool: sword
-        stat: looting
-        level: "7"
+        stat: level
+        level: "8"
         cost:
           - id: bamboo
             amount: 500
           - id: ocelot_whisker
-            amount: 48
+            amount: 64
       - tool: sword
-        stat: looting
-        level: "8"
+        stat: level
+        level: "9"
         cost:
           - id: bamboo
             amount: 600
           - id: ocelot_whisker
-            amount: 64
+            amount: 80
       - tool: sword
-        stat: sharpness
-        level: "2"
+        stat: level
+        level: "10"
         cost:
           - id: bamboo
             amount: 640
           - id: ocelot_whisker
-            amount: 80
+            amount: 100
 
   amber:
     name: "Amber Hollow"
@@ -2583,7 +2583,7 @@ items:
           - id: elderbark
             amount: 100
           - id: royal_jelly
-            amount: 12
+            amount: 16
       - tool: armor
         stat: level
         level: "3"
@@ -2591,63 +2591,63 @@ items:
           - id: elderbark
             amount: 160
       - tool: sword
-        stat: looting
-        level: "9"
+        stat: level
+        level: "11"
         cost:
           - id: elderbark
             amount: 200
           - id: royal_jelly
-            amount: 16
+            amount: 20
       - tool: pick
         stat: level
         level: "7"
         cost:
           - id: royal_jelly
-            amount: 20
+            amount: 24
       - tool: pick
         stat: level
         level: "8"
         cost:
           - id: royal_jelly
-            amount: 24
+            amount: 32
       - tool: pick
         stat: level
         level: "9"
         cost:
           - id: royal_jelly
-            amount: 32
+            amount: 40
       - tool: sword
-        stat: looting
-        level: "10"
+        stat: level
+        level: "12"
         cost:
           - id: elderbark
             amount: 250
           - id: royal_jelly
-            amount: 40
+            amount: 48
       - tool: sword
-        stat: looting
-        level: "11"
+        stat: level
+        level: "13"
         cost:
           - id: elderbark
             amount: 300
           - id: royal_jelly
-            amount: 48
+            amount: 64
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "14"
         cost:
           - id: elderbark
             amount: 320
           - id: royal_jelly
-            amount: 64
+            amount: 80
       - tool: sword
-        stat: looting
-        level: "12"
+        stat: level
+        level: "15"
         cost:
           - id: elderbark
             amount: 400
           - id: royal_jelly
-            amount: 80
+            amount: 100
 
   treehouse:
     name: "Treant Grove"
@@ -2668,19 +2668,19 @@ items:
         level: "4"
         cost:
           - id: tree_sap
-            amount: 24
+            amount: 32
       - tool: armor
         stat: level
         level: "5"
         cost:
           - id: tree_sap
-            amount: 32
+            amount: 40
       - tool: pick
         stat: level
         level: "10"
         cost:
           - id: tree_sap
-            amount: 40
+            amount: 48
           - id: ancient_seed
             amount: 40
       - tool: pick
@@ -2688,7 +2688,7 @@ items:
         level: "11"
         cost:
           - id: tree_sap
-            amount: 48
+            amount: 64
           - id: ancient_seed
             amount: 48
       - tool: pick
@@ -2696,57 +2696,57 @@ items:
         level: "12"
         cost:
           - id: tree_sap
-            amount: 64
+            amount: 80
           - id: ancient_seed
             amount: 64
       - tool: sword
-        stat: sharpness
-        level: "4"
-        cost:
-          - id: tree_sap
-            amount: 80
-      - tool: sword
-        stat: looting
-        level: "13"
+        stat: level
+        level: "16"
         cost:
           - id: tree_sap
             amount: 100
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "17"
         cost:
           - id: tree_sap
             amount: 120
       - tool: sword
-        stat: looting
-        level: "14"
+        stat: level
+        level: "18"
         cost:
           - id: tree_sap
             amount: 150
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "19"
         cost:
           - id: tree_sap
             amount: 160
-      - tool: shield
-        stat: protection
-        level: "1"
+      - tool: sword
+        stat: level
+        level: "20"
         cost:
           - id: tree_sap
             amount: 200
       - tool: shield
         stat: protection
-        level: "2"
+        level: "1"
         cost:
           - id: tree_sap
             amount: 250
       - tool: shield
         stat: protection
-        level: "3"
+        level: "2"
         cost:
           - id: tree_sap
             amount: 300
+      - tool: shield
+        stat: protection
+        level: "3"
+        cost:
+          - id: tree_sap
+            amount: 320
 
   mudflats:
     name: "Mudflats"
@@ -2793,7 +2793,7 @@ items:
           - id: packed_mud
             amount: 480
           - id: frog_leg
-            amount: 1
+            amount: 3
       - tool: shovel
         stat: unlock
         level: "1"
@@ -2849,45 +2849,45 @@ items:
           - id: mud
             amount: 100
       - tool: sword
-        stat: looting
+        stat: level
         level: "1"
         cost:
           - id: packed_mud
             amount: 750
           - id: frog_leg
-            amount: 3
+            amount: 4
       - tool: sword
-        stat: looting
+        stat: level
         level: "2"
         cost:
           - id: mud
             amount: 120
           - id: frog_leg
-            amount: 4
+            amount: 8
       - tool: sword
-        stat: looting
+        stat: level
         level: "3"
         cost:
           - id: packed_mud
             amount: 800
           - id: frog_leg
-            amount: 8
+            amount: 12
       - tool: sword
-        stat: looting
+        stat: level
         level: "4"
         cost:
           - id: packed_mud
             amount: 1000
           - id: frog_leg
-            amount: 12
+            amount: 16
       - tool: sword
-        stat: sharpness
-        level: "1"
+        stat: level
+        level: "5"
         cost:
           - id: packed_mud
             amount: 1200
           - id: frog_leg
-            amount: 16
+            amount: 20
       - tool: grapple
         stat: thrust
         level: "1"
@@ -2895,7 +2895,7 @@ items:
           - id: mud
             amount: 150
           - id: frog_leg
-            amount: 20
+            amount: 24
       - tool: grapple
         stat: recharge
         level: "1"
@@ -2903,7 +2903,7 @@ items:
           - id: mud
             amount: 160
           - id: frog_leg
-            amount: 24
+            amount: 32
       - tool: horse
         stat: mount_speed
         level: "4"
@@ -2911,7 +2911,7 @@ items:
           - id: packed_mud
             amount: 1500
           - id: frog_leg
-            amount: 32
+            amount: 40
 
   slime_hollow:
     name: "Slime Hollow"
@@ -3028,37 +3028,37 @@ items:
           - id: mangrove_log
             amount: 160
       - tool: sword
-        stat: looting
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: bog_slime
             amount: 100
           - id: swamp_gel
             amount: 12
       - tool: sword
-        stat: sharpness
-        level: "2"
-        cost:
-          - id: swamp_gel
-            amount: 20
-      - tool: sword
-        stat: looting
-        level: "6"
+        stat: level
+        level: "7"
         cost:
           - id: swamp_gel
             amount: 24
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "8"
         cost:
           - id: swamp_gel
             amount: 32
       - tool: sword
-        stat: looting
-        level: "7"
+        stat: level
+        level: "9"
         cost:
           - id: swamp_gel
             amount: 40
+      - tool: sword
+        stat: level
+        level: "10"
+        cost:
+          - id: swamp_gel
+            amount: 48
       - tool: grapple
         stat: thrust
         level: "2"
@@ -3066,7 +3066,7 @@ items:
           - id: mangrove_log
             amount: 200
           - id: swamp_gel
-            amount: 48
+            amount: 64
       - tool: grapple
         stat: recharge
         level: "2"
@@ -3074,7 +3074,7 @@ items:
           - id: mangrove_log
             amount: 250
           - id: swamp_gel
-            amount: 64
+            amount: 80
       - tool: horse
         stat: mount_jump
         level: "2"
@@ -3227,43 +3227,43 @@ items:
           - id: moss
             amount: 80
       - tool: sword
-        stat: sharpness
-        level: "4"
+        stat: level
+        level: "11"
         cost:
           - id: bog_rag
-            amount: 32
+            amount: 48
       - tool: sword
-        stat: looting
-        level: "8"
+        stat: level
+        level: "12"
         cost:
           - id: fen_soil
             amount: 80
           - id: bog_rag
-            amount: 40
+            amount: 64
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "13"
         cost:
           - id: fen_soil
             amount: 100
           - id: bog_rag
-            amount: 48
+            amount: 80
       - tool: sword
-        stat: looting
-        level: "9"
+        stat: level
+        level: "14"
         cost:
           - id: fen_soil
             amount: 120
           - id: bog_rag
-            amount: 64
+            amount: 100
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "15"
         cost:
           - id: fen_soil
             amount: 150
           - id: bog_rag
-            amount: 80
+            amount: 120
       - tool: grapple
         stat: thrust
         level: "3"
@@ -3271,7 +3271,7 @@ items:
           - id: bog_stone
             amount: 1000
           - id: bog_rag
-            amount: 100
+            amount: 150
       - tool: grapple
         stat: recharge
         level: "3"
@@ -3279,7 +3279,7 @@ items:
           - id: bog_stone
             amount: 1200
           - id: bog_rag
-            amount: 120
+            amount: 160
       - tool: horse
         stat: mount_speed
         level: "5"
@@ -3287,7 +3287,7 @@ items:
           - id: bog_stone
             amount: 1500
           - id: bog_rag
-            amount: 150
+            amount: 200
 
   sunken_ruins:
     name: "Sunken Ruins"
@@ -3364,7 +3364,7 @@ items:
           - id: mangrove_leaves
             amount: 32
           - id: poison_quill
-            amount: 16
+            amount: 20
       - tool: hoe
         stat: level
         level: "10"
@@ -3372,7 +3372,7 @@ items:
           - id: mangrove_leaves
             amount: 40
           - id: poison_quill
-            amount: 20
+            amount: 24
       - tool: armor
         stat: level
         level: "8"
@@ -3392,43 +3392,43 @@ items:
           - id: mushroom_stem
             amount: 48
       - tool: sword
-        stat: sharpness
-        level: "7"
+        stat: level
+        level: "16"
         cost:
           - id: poison_quill
-            amount: 24
+            amount: 32
       - tool: sword
-        stat: looting
-        level: "10"
+        stat: level
+        level: "17"
         cost:
           - id: verdigris
             amount: 600
           - id: poison_quill
-            amount: 32
+            amount: 40
       - tool: sword
-        stat: sharpness
-        level: "8"
+        stat: level
+        level: "18"
         cost:
           - id: verdigris
             amount: 640
           - id: poison_quill
-            amount: 40
+            amount: 48
       - tool: sword
-        stat: looting
-        level: "11"
+        stat: level
+        level: "19"
         cost:
           - id: verdigris
             amount: 750
           - id: poison_quill
-            amount: 48
+            amount: 64
       - tool: sword
-        stat: sharpness
-        level: "9"
+        stat: level
+        level: "20"
         cost:
           - id: verdigris
             amount: 800
           - id: poison_quill
-            amount: 64
+            amount: 80
       - tool: grapple
         stat: thrust
         level: "4"
@@ -3436,7 +3436,7 @@ items:
           - id: mangrove_leaves
             amount: 64
           - id: poison_quill
-            amount: 80
+            amount: 100
       - tool: grapple
         stat: recharge
         level: "4"
@@ -3444,7 +3444,7 @@ items:
           - id: mangrove_leaves
             amount: 80
           - id: poison_quill
-            amount: 100
+            amount: 120
       - tool: axe
         stat: level
         level: "6"
@@ -3482,7 +3482,7 @@ items:
           - id: verdigris
             amount: 1000
           - id: poison_quill
-            amount: 120
+            amount: 150
 
   glowmire:
     name: "Glowmire"
@@ -3551,43 +3551,43 @@ items:
           - id: wisp_dust
             amount: 5
       - tool: sword
-        stat: sharpness
-        level: "10"
+        stat: level
+        level: "21"
         cost:
           - id: wisp_dust
-            amount: 15
+            amount: 14
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: wisp_dust
-            amount: 17
+            amount: 15
       - tool: sword
-        stat: looting
-        level: "12"
+        stat: level
+        level: "22"
         cost:
           - id: verdant_froglight
             amount: 24
           - id: wisp_dust
-            amount: 17
+            amount: 15
       - tool: sword
-        stat: sharpness
-        level: "11"
+        stat: level
+        level: "23"
         cost:
           - id: wisp_dust
-            amount: 17
+            amount: 15
       - tool: sword
-        stat: bloodlust
-        level: "1"
+        stat: level
+        level: "24"
         cost:
           - id: wisp_dust
-            amount: 17
+            amount: 18
       - tool: sword
-        stat: sharpness
-        level: "12"
+        stat: level
+        level: "25"
         cost:
           - id: wisp_dust
-            amount: 20
+            amount: 23
       - tool: pick
         stat: level
         level: "19"
@@ -3617,13 +3617,13 @@ items:
         level: "2"
         cost:
           - id: wisp_dust
-            amount: 29
+            amount: 30
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: wisp_dust
-            amount: 29
+            amount: 31
       - tool: grapple
         stat: thrust
         level: "5"
@@ -3631,7 +3631,7 @@ items:
           - id: ochre_froglight
             amount: 64
           - id: wisp_dust
-            amount: 29
+            amount: 31
       - tool: grapple
         stat: recharge
         level: "5"
@@ -3639,7 +3639,7 @@ items:
           - id: verdant_froglight
             amount: 64
           - id: wisp_dust
-            amount: 29
+            amount: 31
       - tool: axe
         stat: level
         level: "11"
@@ -3691,7 +3691,7 @@ items:
           - id: pearlescent_froglight
             amount: 100
           - id: wisp_dust
-            amount: 29
+            amount: 31
       - tool: horse
         stat: material
         level: "COPPER"
@@ -3699,7 +3699,7 @@ items:
           - id: verdant_froglight
             amount: 100
           - id: wisp_dust
-            amount: 29
+            amount: 31
       - tool: horse
         stat: mount_speed
         level: "6"
@@ -3707,7 +3707,7 @@ items:
           - id: verdant_froglight
             amount: 120
           - id: wisp_dust
-            amount: 29
+            amount: 31
 
   foothills:
     name: "Foothills"
@@ -3754,7 +3754,7 @@ items:
           - id: dirt
             amount: 100
           - id: pork
-            amount: 4
+            amount: 8
       - tool: shovel
         stat: level
         level: "5"
@@ -3762,7 +3762,7 @@ items:
           - id: dirt
             amount: 120
           - id: pork
-            amount: 8
+            amount: 12
       - tool: axe
         stat: level
         level: "1"
@@ -3788,7 +3788,7 @@ items:
           - id: pumpkin
             amount: 300
           - id: pork
-            amount: 12
+            amount: 16
       - tool: axe
         stat: level
         level: "5"
@@ -3808,63 +3808,63 @@ items:
           - id: pumpkin
             amount: 400
       - tool: sword
-        stat: looting
+        stat: level
         level: "1"
         cost:
           - id: dirt
             amount: 200
           - id: pork
-            amount: 16
+            amount: 20
       - tool: pick
         stat: level
         level: "1"
-        cost:
-          - id: pork
-            amount: 24
-      - tool: pick
-        stat: level
-        level: "2"
         cost:
           - id: pork
             amount: 32
       - tool: pick
         stat: level
-        level: "3"
+        level: "2"
         cost:
           - id: pork
             amount: 40
+      - tool: pick
+        stat: level
+        level: "3"
+        cost:
+          - id: pork
+            amount: 48
       - tool: sword
-        stat: looting
+        stat: level
         level: "2"
         cost:
           - id: dirt
             amount: 250
           - id: pork
-            amount: 48
+            amount: 64
       - tool: sword
-        stat: looting
+        stat: level
         level: "3"
         cost:
           - id: pumpkin
             amount: 480
           - id: pork
-            amount: 64
+            amount: 80
       - tool: sword
-        stat: looting
+        stat: level
         level: "4"
         cost:
           - id: pumpkin
             amount: 500
           - id: pork
-            amount: 80
+            amount: 100
       - tool: sword
-        stat: sharpness
-        level: "1"
+        stat: level
+        level: "5"
         cost:
           - id: pumpkin
             amount: 600
           - id: pork
-            amount: 100
+            amount: 120
       - tool: grapple
         stat: thrust
         level: "1"
@@ -3872,7 +3872,7 @@ items:
           - id: dirt
             amount: 300
           - id: pork
-            amount: 120
+            amount: 150
       - tool: grapple
         stat: recharge
         level: "1"
@@ -3880,7 +3880,7 @@ items:
           - id: pumpkin
             amount: 640
           - id: pork
-            amount: 150
+            amount: 160
       - tool: horse
         stat: mount_speed
         level: "7"
@@ -3888,7 +3888,7 @@ items:
           - id: dirt
             amount: 320
           - id: pork
-            amount: 160
+            amount: 200
 
   stony_crags:
     name: "Stony Crags"
@@ -3929,7 +3929,7 @@ items:
           - id: calcite
             amount: 1200
           - id: goat_hide
-            amount: 16
+            amount: 24
       - tool: pick
         stat: level
         level: "8"
@@ -3961,7 +3961,7 @@ items:
           - id: melon
             amount: 320
           - id: goat_hide
-            amount: 24
+            amount: 32
       - tool: axe
         stat: level
         level: "10"
@@ -3969,7 +3969,7 @@ items:
           - id: melon
             amount: 400
           - id: goat_hide
-            amount: 32
+            amount: 40
       - tool: armor
         stat: level
         level: "3"
@@ -3983,45 +3983,45 @@ items:
           - id: calcite
             amount: 2500
       - tool: sword
-        stat: looting
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: calcite
             amount: 3000
           - id: goat_hide
-            amount: 40
+            amount: 48
       - tool: sword
-        stat: looting
-        level: "6"
+        stat: level
+        level: "7"
         cost:
           - id: melon
             amount: 500
           - id: goat_hide
-            amount: 48
+            amount: 64
       - tool: sword
-        stat: looting
-        level: "7"
+        stat: level
+        level: "8"
         cost:
           - id: calcite
             amount: 3200
           - id: goat_hide
-            amount: 64
+            amount: 80
       - tool: sword
-        stat: looting
-        level: "8"
+        stat: level
+        level: "9"
         cost:
           - id: calcite
             amount: 4000
           - id: goat_hide
-            amount: 80
+            amount: 100
       - tool: sword
-        stat: sharpness
-        level: "2"
+        stat: level
+        level: "10"
         cost:
           - id: calcite
             amount: 4800
           - id: goat_hide
-            amount: 100
+            amount: 120
       - tool: grapple
         stat: thrust
         level: "2"
@@ -4029,7 +4029,7 @@ items:
           - id: calcite
             amount: 5000
           - id: goat_hide
-            amount: 120
+            amount: 150
       - tool: grapple
         stat: recharge
         level: "2"
@@ -4037,7 +4037,7 @@ items:
           - id: melon
             amount: 600
           - id: goat_hide
-            amount: 150
+            amount: 160
       - tool: horse
         stat: mount_jump
         level: "4"
@@ -4045,7 +4045,7 @@ items:
           - id: calcite
             amount: 6000
           - id: goat_hide
-            amount: 160
+            amount: 200
 
   frozen_slopes:
     name: "Frozen Slopes"
@@ -4086,7 +4086,7 @@ items:
           - id: packed_ice
             amount: 1500
           - id: frost_arrow
-            amount: 24
+            amount: 32
       - tool: pick
         stat: level
         level: "12"
@@ -4124,7 +4124,7 @@ items:
           - id: snow
             amount: 320
           - id: frost_arrow
-            amount: 48
+            amount: 80
       - tool: shovel
         stat: level
         level: "10"
@@ -4132,7 +4132,7 @@ items:
           - id: snow
             amount: 400
           - id: frost_arrow
-            amount: 64
+            amount: 100
       - tool: armor
         stat: level
         level: "5"
@@ -4146,45 +4146,45 @@ items:
           - id: packed_ice
             amount: 3200
       - tool: sword
-        stat: looting
-        level: "9"
+        stat: level
+        level: "11"
         cost:
           - id: packed_ice
             amount: 4000
           - id: frost_arrow
-            amount: 80
+            amount: 120
       - tool: sword
-        stat: looting
-        level: "10"
+        stat: level
+        level: "12"
         cost:
           - id: snow
             amount: 500
           - id: frost_arrow
-            amount: 100
+            amount: 150
       - tool: sword
-        stat: looting
-        level: "11"
+        stat: level
+        level: "13"
         cost:
           - id: packed_ice
             amount: 4800
           - id: frost_arrow
-            amount: 120
+            amount: 160
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "14"
         cost:
           - id: packed_ice
             amount: 5000
           - id: frost_arrow
-            amount: 150
+            amount: 200
       - tool: sword
-        stat: looting
-        level: "12"
+        stat: level
+        level: "15"
         cost:
           - id: packed_ice
             amount: 6000
           - id: frost_arrow
-            amount: 160
+            amount: 250
       - tool: grapple
         stat: thrust
         level: "3"
@@ -4192,7 +4192,7 @@ items:
           - id: packed_ice
             amount: 6400
           - id: frost_arrow
-            amount: 200
+            amount: 300
       - tool: grapple
         stat: recharge
         level: "3"
@@ -4200,7 +4200,7 @@ items:
           - id: snow
             amount: 600
           - id: frost_arrow
-            amount: 250
+            amount: 320
       - tool: horse
         stat: material
         level: "IRON"
@@ -4208,7 +4208,7 @@ items:
           - id: packed_ice
             amount: 7500
           - id: frost_arrow
-            amount: 300
+            amount: 400
 
   redstone_grotto:
     name: "Redstone Grotto"
@@ -4255,7 +4255,7 @@ items:
           - id: redstone
             amount: 2000
           - id: spider_silk
-            amount: 100
+            amount: 120
       - tool: armor
         stat: level
         level: "7"
@@ -4263,45 +4263,45 @@ items:
           - id: redstone
             amount: 2500
       - tool: sword
-        stat: looting
-        level: "13"
+        stat: level
+        level: "16"
         cost:
           - id: redstone
             amount: 3000
           - id: spider_silk
-            amount: 120
+            amount: 150
       - tool: sword
-        stat: looting
-        level: "14"
+        stat: level
+        level: "17"
         cost:
           - id: redstone
             amount: 3200
           - id: spider_silk
-            amount: 150
+            amount: 160
       - tool: sword
-        stat: looting
-        level: "15"
+        stat: level
+        level: "18"
         cost:
           - id: redstone
             amount: 4000
           - id: spider_silk
-            amount: 160
+            amount: 200
       - tool: sword
-        stat: sharpness
-        level: "4"
+        stat: level
+        level: "19"
         cost:
           - id: redstone
             amount: 4800
           - id: spider_silk
-            amount: 200
+            amount: 250
       - tool: sword
-        stat: looting
-        level: "16"
+        stat: level
+        level: "20"
         cost:
           - id: redstone
             amount: 5000
           - id: spider_silk
-            amount: 250
+            amount: 300
       - tool: grapple
         stat: thrust
         level: "4"
@@ -4309,7 +4309,7 @@ items:
           - id: redstone
             amount: 6000
           - id: spider_silk
-            amount: 300
+            amount: 320
       - tool: grapple
         stat: recharge
         level: "4"
@@ -4317,7 +4317,7 @@ items:
           - id: redstone
             amount: 6400
           - id: spider_silk
-            amount: 320
+            amount: 400
       - tool: horse
         stat: mount_speed
         level: "8"
@@ -4325,7 +4325,7 @@ items:
           - id: redstone
             amount: 7500
           - id: spider_silk
-            amount: 400
+            amount: 480
 
   emerald_depths:
     name: "Emerald Depths"
@@ -4366,7 +4366,7 @@ items:
           - id: lapis
             amount: 2000
           - id: venom_sac
-            amount: 100
+            amount: 120
       - tool: pick
         stat: level
         level: "23"
@@ -4382,45 +4382,45 @@ items:
           - id: emerald
             amount: 2000
       - tool: sword
-        stat: looting
-        level: "17"
+        stat: level
+        level: "21"
         cost:
           - id: emerald
             amount: 2500
           - id: venom_sac
-            amount: 120
+            amount: 160
       - tool: sword
-        stat: looting
-        level: "18"
+        stat: level
+        level: "22"
         cost:
           - id: emerald
             amount: 3000
           - id: venom_sac
-            amount: 150
+            amount: 200
       - tool: sword
-        stat: looting
-        level: "19"
+        stat: level
+        level: "23"
         cost:
           - id: emerald
             amount: 3200
           - id: venom_sac
-            amount: 160
+            amount: 250
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "24"
         cost:
           - id: emerald
             amount: 4000
           - id: venom_sac
-            amount: 200
+            amount: 300
       - tool: sword
-        stat: looting
-        level: "20"
+        stat: level
+        level: "25"
         cost:
           - id: emerald
             amount: 4800
           - id: venom_sac
-            amount: 250
+            amount: 320
       - tool: grapple
         stat: thrust
         level: "5"
@@ -4428,7 +4428,7 @@ items:
           - id: emerald
             amount: 5000
           - id: venom_sac
-            amount: 300
+            amount: 400
       - tool: grapple
         stat: recharge
         level: "5"
@@ -4436,7 +4436,7 @@ items:
           - id: emerald
             amount: 6000
           - id: venom_sac
-            amount: 320
+            amount: 480
       - tool: horse
         stat: mount_jump
         level: "5"
@@ -4444,7 +4444,7 @@ items:
           - id: emerald
             amount: 6400
           - id: venom_sac
-            amount: 400
+            amount: 500
 
   arachne_cave:
     name: "Arachne Cave"
@@ -4465,91 +4465,91 @@ items:
         level: "9"
         cost:
           - id: rider_bone
-            amount: 40
+            amount: 64
       - tool: armor
         stat: level
         level: "10"
         cost:
           - id: rider_bone
-            amount: 48
+            amount: 80
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "26"
         cost:
           - id: rider_bone
-            amount: 64
+            amount: 100
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: rider_bone
-            amount: 80
-      - tool: sword
-        stat: looting
-        level: "21"
-        cost:
-          - id: rider_bone
-            amount: 100
-      - tool: sword
-        stat: sharpness
-        level: "7"
-        cost:
-          - id: rider_bone
             amount: 120
+      - tool: sword
+        stat: level
+        level: "27"
+        cost:
+          - id: rider_bone
+            amount: 150
+      - tool: sword
+        stat: level
+        level: "28"
+        cost:
+          - id: rider_bone
+            amount: 160
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: rider_bone
-            amount: 150
+            amount: 200
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: rider_bone
-            amount: 150
+            amount: 200
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: rider_bone
-            amount: 150
+            amount: 200
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: rider_bone
-            amount: 150
-      - tool: sword
-        stat: bloodlust
-        level: "1"
-        cost:
-          - id: rider_bone
-            amount: 160
-      - tool: sword
-        stat: sharpness
-        level: "8"
-        cost:
-          - id: rider_bone
             amount: 200
-      - tool: pick
+      - tool: sword
         stat: level
-        level: "24"
+        level: "29"
         cost:
           - id: rider_bone
             amount: 250
-      - tool: pick
+      - tool: sword
         stat: level
-        level: "25"
+        level: "30"
         cost:
           - id: rider_bone
             amount: 300
       - tool: pick
         stat: level
-        level: "26"
+        level: "24"
         cost:
           - id: rider_bone
             amount: 320
+      - tool: pick
+        stat: level
+        level: "25"
+        cost:
+          - id: rider_bone
+            amount: 400
+      - tool: pick
+        stat: level
+        level: "26"
+        cost:
+          - id: rider_bone
+            amount: 480
           - id: arachne_eye
             amount: 1
       - tool: shield
@@ -4557,7 +4557,7 @@ items:
         level: "2"
         cost:
           - id: rider_bone
-            amount: 400
+            amount: 500
           - id: arachne_eye
             amount: 1
       - tool: shield
@@ -4565,7 +4565,7 @@ items:
         level: "3"
         cost:
           - id: rider_bone
-            amount: 480
+            amount: 600
           - id: arachne_eye
             amount: 1
       - tool: grapple
@@ -4573,7 +4573,7 @@ items:
         level: "6"
         cost:
           - id: rider_bone
-            amount: 500
+            amount: 640
           - id: arachne_eye
             amount: 1
       - tool: grapple
@@ -4581,7 +4581,7 @@ items:
         level: "6"
         cost:
           - id: rider_bone
-            amount: 600
+            amount: 750
           - id: arachne_eye
             amount: 1
       - tool: horse
@@ -4589,13 +4589,13 @@ items:
         level: "GOLDEN"
         cost:
           - id: rider_bone
-            amount: 640
+            amount: 800
       - tool: horse
         stat: mount_speed
         level: "9"
         cost:
           - id: rider_bone
-            amount: 750
+            amount: 1000
 
   ashen:
     name: "Ashen River"
@@ -4612,7 +4612,7 @@ items:
     number: 7
     steps:
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "1"
         cost:
           - id: basalt
@@ -4630,7 +4630,7 @@ items:
           - id: ash
             amount: 48
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "2"
         cost:
           - id: anubis_sigil
@@ -4642,14 +4642,14 @@ items:
           - id: sobek_sigil
             amount: 1
       - tool: sword
-        stat: looting
-        level: "1"
+        stat: level
+        level: "3"
         cost:
           - id: osiris_sigil
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "4"
         cost:
           - id: osiris_sigil
             amount: 1
@@ -4684,8 +4684,8 @@ items:
           - id: basalt
             amount: 750
       - tool: sword
-        stat: sharpness
-        level: "4"
+        stat: level
+        level: "5"
         cost:
           - id: ash
             amount: 64
@@ -4706,7 +4706,7 @@ items:
         level: "3"
         cost:
           - id: sobek_sigil
-            amount: 1
+            amount: 3
       - tool: shovel
         stat: level
         level: "1"
@@ -4744,7 +4744,7 @@ items:
           - id: basalt
             amount: 2000
           - id: sobek_sigil
-            amount: 1
+            amount: 3
 
   judgement:
     name: "Hall of Judgement"
@@ -4767,8 +4767,8 @@ items:
           - id: scale_gold
             amount: 250
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: thoth_sigil
             amount: 1
@@ -4779,14 +4779,14 @@ items:
           - id: maat_sigil
             amount: 1
       - tool: sword
-        stat: looting
-        level: "2"
+        stat: level
+        level: "7"
         cost:
           - id: horus_sigil
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "8"
         cost:
           - id: horus_sigil
             amount: 1
@@ -4861,8 +4861,8 @@ items:
           - id: scale_gold
             amount: 1200
       - tool: sword
-        stat: sharpness
-        level: "7"
+        stat: level
+        level: "9"
         cost:
           - id: scale_gold
             amount: 1500
@@ -4873,8 +4873,8 @@ items:
           - id: horus_sigil
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "8"
+        stat: level
+        level: "10"
         cost:
           - id: thoth_sigil
             amount: 1
@@ -4920,8 +4920,8 @@ items:
           - id: solar_slag
             amount: 250
       - tool: sword
-        stat: sharpness
-        level: "9"
+        stat: level
+        level: "11"
         cost:
           - id: sekhmet_sigil
             amount: 1
@@ -4932,14 +4932,14 @@ items:
           - id: ptah_sigil
             amount: 1
       - tool: sword
-        stat: looting
-        level: "3"
+        stat: level
+        level: "12"
         cost:
           - id: khnum_sigil
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "10"
+        stat: level
+        level: "13"
         cost:
           - id: khnum_sigil
             amount: 1
@@ -5014,8 +5014,8 @@ items:
           - id: solar_slag
             amount: 1200
       - tool: sword
-        stat: sharpness
-        level: "11"
+        stat: level
+        level: "14"
         cost:
           - id: solar_slag
             amount: 1500
@@ -5026,8 +5026,8 @@ items:
           - id: khnum_sigil
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "12"
+        stat: level
+        level: "15"
         cost:
           - id: sekhmet_sigil
             amount: 1
@@ -5073,8 +5073,8 @@ items:
           - id: nightstone
             amount: 300
       - tool: sword
-        stat: sharpness
-        level: "13"
+        stat: level
+        level: "16"
         cost:
           - id: set_sigil
             amount: 1
@@ -5085,14 +5085,14 @@ items:
           - id: apep_sigil
             amount: 1
       - tool: sword
-        stat: looting
-        level: "4"
+        stat: level
+        level: "17"
         cost:
           - id: nephthys_sigil
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "14"
+        stat: level
+        level: "18"
         cost:
           - id: nephthys_sigil
             amount: 1
@@ -5169,8 +5169,8 @@ items:
           - id: sol_heart
             amount: 1
       - tool: sword
-        stat: bloodlust
-        level: "1"
+        stat: level
+        level: "19"
         cost:
           - id: nightstone
             amount: 1500
@@ -5183,8 +5183,8 @@ items:
           - id: sol_heart
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "15"
+        stat: level
+        level: "20"
         cost:
           - id: set_sigil
             amount: 1
@@ -5266,97 +5266,97 @@ items:
           - id: heartwood_log
             amount: 250
       - tool: sword
-        stat: sharpness
-        level: "1"
-        cost:
-          - id: sapling_twig
-            amount: 2
-      - tool: shield
-        stat: protection
+        stat: level
         level: "1"
         cost:
           - id: sapling_twig
             amount: 3
-      - tool: sword
-        stat: looting
+      - tool: shield
+        stat: protection
         level: "1"
         cost:
           - id: sapling_twig
             amount: 4
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "2"
         cost:
           - id: sapling_twig
             amount: 8
+      - tool: sword
+        stat: level
+        level: "3"
+        cost:
+          - id: sapling_twig
+            amount: 12
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 12
+            amount: 16
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 12
+            amount: 16
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 12
+            amount: 16
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: sapling_twig
-            amount: 12
+            amount: 16
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "4"
         cost:
           - id: heartwood_log
             amount: 300
           - id: sapling_twig
-            amount: 16
-      - tool: sword
-        stat: sharpness
-        level: "4"
-        cost:
-          - id: sapling_twig
             amount: 20
-      - tool: pick
+      - tool: sword
         stat: level
-        level: "1"
+        level: "5"
         cost:
           - id: sapling_twig
             amount: 24
       - tool: pick
         stat: level
-        level: "2"
+        level: "1"
         cost:
           - id: sapling_twig
             amount: 32
       - tool: pick
         stat: level
-        level: "3"
+        level: "2"
         cost:
           - id: sapling_twig
             amount: 40
-      - tool: shield
-        stat: protection
-        level: "2"
+      - tool: pick
+        stat: level
+        level: "3"
         cost:
           - id: sapling_twig
             amount: 48
       - tool: shield
         stat: protection
-        level: "3"
+        level: "2"
         cost:
           - id: sapling_twig
             amount: 64
+      - tool: shield
+        stat: protection
+        level: "3"
+        cost:
+          - id: sapling_twig
+            amount: 80
 
   vine_halls:
     name: "Vine Halls"
@@ -5379,8 +5379,8 @@ items:
           - id: elder_vine
             amount: 64
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: canopy_silk
             amount: 4
@@ -5391,14 +5391,14 @@ items:
           - id: canopy_silk
             amount: 8
       - tool: sword
-        stat: looting
-        level: "2"
+        stat: level
+        level: "7"
         cost:
           - id: elder_vine
             amount: 100
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "8"
         cost:
           - id: elder_vine
             amount: 120
@@ -5465,49 +5465,49 @@ items:
           - id: elder_vine
             amount: 320
       - tool: sword
-        stat: sharpness
-        level: "7"
+        stat: level
+        level: "9"
         cost:
           - id: elder_vine
             amount: 400
           - id: canopy_silk
-            amount: 16
-      - tool: sword
-        stat: sharpness
-        level: "8"
-        cost:
-          - id: canopy_silk
             amount: 20
-      - tool: pick
+      - tool: sword
         stat: level
-        level: "4"
+        level: "10"
         cost:
           - id: canopy_silk
             amount: 24
       - tool: pick
         stat: level
-        level: "5"
+        level: "4"
         cost:
           - id: canopy_silk
             amount: 32
       - tool: pick
         stat: level
-        level: "6"
+        level: "5"
         cost:
           - id: canopy_silk
             amount: 40
-      - tool: shield
-        stat: protection
-        level: "5"
+      - tool: pick
+        stat: level
+        level: "6"
         cost:
           - id: canopy_silk
             amount: 48
       - tool: shield
         stat: protection
-        level: "6"
+        level: "5"
         cost:
           - id: canopy_silk
             amount: 64
+      - tool: shield
+        stat: protection
+        level: "6"
+        cost:
+          - id: canopy_silk
+            amount: 80
 
   hive_chambers:
     name: "Hive Chambers"
@@ -5536,11 +5536,11 @@ items:
           - id: beeswax
             amount: 300
       - tool: sword
-        stat: sharpness
-        level: "9"
+        stat: level
+        level: "11"
         cost:
           - id: hive_stinger
-            amount: 2
+            amount: 1
       - tool: shield
         stat: protection
         level: "7"
@@ -5548,14 +5548,14 @@ items:
           - id: hive_stinger
             amount: 3
       - tool: sword
-        stat: looting
-        level: "3"
+        stat: level
+        level: "12"
         cost:
           - id: hive_stinger
             amount: 4
       - tool: sword
-        stat: sharpness
-        level: "10"
+        stat: level
+        level: "13"
         cost:
           - id: hive_stinger
             amount: 8
@@ -5614,8 +5614,8 @@ items:
           - id: beeswax
             amount: 1000
       - tool: sword
-        stat: sharpness
-        level: "11"
+        stat: level
+        level: "14"
         cost:
           - id: beeswax
             amount: 1200
@@ -5652,23 +5652,23 @@ items:
           - id: wax_comb
             amount: 480
       - tool: sword
-        stat: sharpness
-        level: "12"
-        cost:
-          - id: hive_stinger
-            amount: 20
-      - tool: shield
-        stat: protection
-        level: "8"
+        stat: level
+        level: "15"
         cost:
           - id: hive_stinger
             amount: 24
       - tool: shield
         stat: protection
-        level: "9"
+        level: "8"
         cost:
           - id: hive_stinger
             amount: 32
+      - tool: shield
+        stat: protection
+        level: "9"
+        cost:
+          - id: hive_stinger
+            amount: 40
 
   upper_canopy:
     name: "Upper Canopy"
@@ -5689,7 +5689,7 @@ items:
         level: "5"
         cost:
           - id: sentry_arrowhead
-            amount: 2
+            amount: 1
       - tool: armor
         stat: level
         level: "6"
@@ -5697,26 +5697,26 @@ items:
           - id: canopy_bark
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "13"
+        stat: level
+        level: "16"
         cost:
           - id: sentry_arrowhead
-            amount: 4
+            amount: 1
       - tool: shield
         stat: protection
         level: "10"
         cost:
           - id: sentry_arrowhead
-            amount: 4
+            amount: 1
       - tool: sword
-        stat: looting
-        level: "4"
+        stat: level
+        level: "17"
         cost:
           - id: canopy_bark
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "14"
+        stat: level
+        level: "18"
         cost:
           - id: canopy_bark
             amount: 1
@@ -5725,7 +5725,7 @@ items:
         level: "4"
         cost:
           - id: sentry_arrowhead
-            amount: 4
+            amount: 1
           - id: canopy_bark
             amount: 1
       - tool: chestplate
@@ -5733,7 +5733,7 @@ items:
         level: "4"
         cost:
           - id: sentry_arrowhead
-            amount: 4
+            amount: 1
           - id: canopy_bark
             amount: 1
       - tool: leggings
@@ -5741,7 +5741,7 @@ items:
         level: "4"
         cost:
           - id: sentry_arrowhead
-            amount: 4
+            amount: 1
           - id: canopy_bark
             amount: 1
       - tool: boots
@@ -5749,29 +5749,29 @@ items:
         level: "4"
         cost:
           - id: sentry_arrowhead
-            amount: 4
+            amount: 1
           - id: canopy_bark
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "15"
+        stat: level
+        level: "19"
         cost:
           - id: sentry_arrowhead
-            amount: 8
+            amount: 6
           - id: canopy_bark
-            amount: 3
+            amount: 1
       - tool: sword
-        stat: sharpness
-        level: "16"
+        stat: level
+        level: "20"
         cost:
           - id: sentry_arrowhead
-            amount: 13
+            amount: 7
       - tool: pick
         stat: level
         level: "12"
         cost:
           - id: sentry_arrowhead
-            amount: 16
+            amount: 15
       - tool: pick
         stat: level
         level: "13"
@@ -5783,19 +5783,19 @@ items:
         level: "14"
         cost:
           - id: sentry_arrowhead
-            amount: 17
+            amount: 16
       - tool: shield
         stat: protection
         level: "11"
         cost:
           - id: sentry_arrowhead
-            amount: 18
+            amount: 17
       - tool: shield
         stat: protection
         level: "12"
         cost:
           - id: sentry_arrowhead
-            amount: 19
+            amount: 18
 
   the_crown:
     name: "The Crown"
@@ -5816,79 +5816,79 @@ items:
         level: "7"
         cost:
           - id: canopy_bark
-            amount: 2
+            amount: 1
       - tool: armor
         stat: level
         level: "8"
         cost:
           - id: canopy_bark
-            amount: 3
+            amount: 1
       - tool: sword
-        stat: sharpness
-        level: "17"
+        stat: level
+        level: "21"
         cost:
           - id: canopy_bark
-            amount: 3
+            amount: 1
       - tool: shield
         stat: protection
         level: "13"
         cost:
           - id: canopy_bark
-            amount: 4
+            amount: 1
       - tool: sword
-        stat: looting
-        level: "5"
+        stat: level
+        level: "22"
         cost:
           - id: canopy_bark
-            amount: 5
+            amount: 1
       - tool: sword
-        stat: sharpness
-        level: "18"
+        stat: level
+        level: "23"
         cost:
           - id: canopy_bark
-            amount: 7
+            amount: 1
       - tool: helmet
         stat: thorns
         level: "1"
         cost:
           - id: canopy_bark
-            amount: 7
+            amount: 1
       - tool: chestplate
         stat: thorns
         level: "1"
         cost:
           - id: canopy_bark
-            amount: 7
+            amount: 1
       - tool: leggings
         stat: thorns
         level: "1"
         cost:
           - id: canopy_bark
-            amount: 7
+            amount: 1
       - tool: boots
         stat: thorns
         level: "1"
         cost:
           - id: canopy_bark
-            amount: 7
+            amount: 1
       - tool: sword
-        stat: bloodlust
-        level: "1"
+        stat: level
+        level: "24"
         cost:
           - id: canopy_bark
-            amount: 7
+            amount: 1
       - tool: sword
-        stat: sharpness
-        level: "19"
+        stat: level
+        level: "25"
         cost:
           - id: canopy_bark
-            amount: 7
+            amount: 1
       - tool: pick
         stat: level
         level: "15"
         cost:
           - id: canopy_bark
-            amount: 7
+            amount: 1
           - id: elder_heart
             amount: 1
       - tool: pick
@@ -5896,7 +5896,7 @@ items:
         level: "16"
         cost:
           - id: canopy_bark
-            amount: 11
+            amount: 1
           - id: elder_heart
             amount: 1
       - tool: pick
@@ -5904,7 +5904,7 @@ items:
         level: "17"
         cost:
           - id: canopy_bark
-            amount: 15
+            amount: 1
           - id: elder_heart
             amount: 1
       - tool: shield
@@ -5912,7 +5912,7 @@ items:
         level: "14"
         cost:
           - id: canopy_bark
-            amount: 15
+            amount: 1
           - id: elder_heart
             amount: 1
       - tool: shield
@@ -5920,7 +5920,7 @@ items:
         level: "15"
         cost:
           - id: canopy_bark
-            amount: 16
+            amount: 1
           - id: elder_heart
             amount: 1
 
@@ -5943,7 +5943,7 @@ items:
         level: "1"
         cost:
           - id: cloud_fleece
-            amount: 24
+            amount: 40
       - tool: pick
         stat: level
         level: "1"
@@ -5975,7 +5975,7 @@ items:
           - id: cloudstone
             amount: 3000
           - id: cloud_fleece
-            amount: 32
+            amount: 48
       - tool: shovel
         stat: level
         level: "1"
@@ -6019,35 +6019,35 @@ items:
           - id: cloud_dust
             amount: 800
       - tool: sword
-        stat: looting
+        stat: level
         level: "1"
         cost:
           - id: cloudstone
             amount: 6000
           - id: cloud_fleece
-            amount: 40
+            amount: 64
       - tool: mace
         stat: sharpness
         level: "1"
         cost:
           - id: cloud_fleece
-            amount: 80
+            amount: 100
       - tool: sword
-        stat: looting
+        stat: level
         level: "2"
         cost:
           - id: cloudstone
             amount: 6400
           - id: cloud_fleece
-            amount: 100
+            amount: 120
       - tool: sword
-        stat: looting
+        stat: level
         level: "3"
         cost:
           - id: cloudstone
             amount: 7500
           - id: cloud_fleece
-            amount: 120
+            amount: 150
 
   skyshard_spires:
     name: "Skyshard Spires"
@@ -6094,7 +6094,7 @@ items:
           - id: skyshard
             amount: 6000
           - id: phantom_veil
-            amount: 120
+            amount: 160
       - tool: armor
         stat: level
         level: "3"
@@ -6102,41 +6102,41 @@ items:
           - id: skyshard
             amount: 8000
       - tool: sword
-        stat: looting
+        stat: level
         level: "4"
         cost:
           - id: skyshard
             amount: 10000
           - id: phantom_veil
-            amount: 150
+            amount: 200
       - tool: sword
-        stat: sharpness
-        level: "1"
+        stat: level
+        level: "5"
         cost:
           - id: phantom_veil
-            amount: 160
+            amount: 250
       - tool: mace
         stat: sharpness
         level: "2"
         cost:
           - id: phantom_veil
-            amount: 200
+            amount: 300
       - tool: sword
-        stat: looting
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: skyshard
             amount: 12000
           - id: phantom_veil
-            amount: 250
+            amount: 320
       - tool: sword
-        stat: sharpness
-        level: "2"
+        stat: level
+        level: "7"
         cost:
           - id: skyshard
             amount: 15000
           - id: phantom_veil
-            amount: 300
+            amount: 400
 
   storm_front:
     name: "Storm Front"
@@ -6183,7 +6183,7 @@ items:
           - id: storm_copper
             amount: 6000
           - id: storm_essence
-            amount: 80
+            amount: 120
       - tool: armor
         stat: level
         level: "4"
@@ -6191,43 +6191,43 @@ items:
           - id: storm_copper
             amount: 7500
       - tool: sword
-        stat: looting
-        level: "6"
+        stat: level
+        level: "8"
         cost:
           - id: storm_copper
             amount: 8000
           - id: storm_essence
-            amount: 100
+            amount: 150
       - tool: mace
         stat: sharpness
         level: "3"
         cost:
           - id: storm_essence
-            amount: 120
+            amount: 160
       - tool: sword
-        stat: looting
-        level: "7"
+        stat: level
+        level: "9"
         cost:
           - id: storm_copper
             amount: 10000
           - id: storm_essence
-            amount: 150
+            amount: 200
       - tool: sword
-        stat: looting
-        level: "8"
+        stat: level
+        level: "10"
         cost:
           - id: storm_copper
             amount: 12000
           - id: storm_essence
-            amount: 160
+            amount: 250
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "11"
         cost:
           - id: storm_copper
             amount: 15000
           - id: storm_essence
-            amount: 200
+            amount: 300
 
   sky_harbour:
     name: "Sky Harbour"
@@ -6248,115 +6248,115 @@ items:
         level: "5"
         cost:
           - id: pirate_doubloon
-            amount: 12
+            amount: 24
       - tool: armor
         stat: level
         level: "6"
         cost:
           - id: captain_compass
-            amount: 4
+            amount: 12
       - tool: sword
-        stat: sharpness
-        level: "4"
+        stat: level
+        level: "12"
         cost:
           - id: pirate_doubloon
-            amount: 16
+            amount: 32
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: pirate_doubloon
+            amount: 40
+      - tool: sword
+        stat: level
+        level: "13"
+        cost:
+          - id: captain_compass
             amount: 20
       - tool: sword
-        stat: looting
-        level: "9"
+        stat: level
+        level: "14"
         cost:
           - id: captain_compass
-            amount: 8
-      - tool: sword
-        stat: sharpness
-        level: "5"
-        cost:
-          - id: captain_compass
-            amount: 12
+            amount: 24
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 24
+            amount: 48
           - id: captain_compass
-            amount: 16
+            amount: 32
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 24
+            amount: 48
           - id: captain_compass
-            amount: 16
+            amount: 32
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 24
+            amount: 48
           - id: captain_compass
-            amount: 16
+            amount: 32
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: pirate_doubloon
-            amount: 24
+            amount: 48
           - id: captain_compass
-            amount: 16
+            amount: 32
       - tool: sword
-        stat: bloodlust
-        level: "1"
+        stat: level
+        level: "15"
         cost:
           - id: pirate_doubloon
-            amount: 32
+            amount: 64
           - id: captain_compass
-            amount: 20
+            amount: 40
       - tool: mace
         stat: sharpness
         level: "4"
         cost:
           - id: pirate_doubloon
-            amount: 40
+            amount: 80
           - id: captain_compass
-            amount: 24
+            amount: 48
       - tool: pick
         stat: level
         level: "16"
         cost:
           - id: pirate_doubloon
-            amount: 48
+            amount: 100
       - tool: pick
         stat: level
         level: "17"
         cost:
           - id: pirate_doubloon
-            amount: 64
+            amount: 120
       - tool: pick
         stat: level
         level: "18"
         cost:
           - id: pirate_doubloon
-            amount: 80
+            amount: 150
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: pirate_doubloon
-            amount: 100
+            amount: 160
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: pirate_doubloon
-            amount: 120
+            amount: 200
 
   outer_walls:
     name: "Outer Walls"
@@ -6379,53 +6379,53 @@ items:
           - id: royal_quartz
             amount: 2500
       - tool: sword
-        stat: sharpness
+        stat: level
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 20
+            amount: 32
       - tool: shield
         stat: protection
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 24
+            amount: 40
       - tool: sword
-        stat: looting
-        level: "1"
-        cost:
-          - id: guard_insignia
-            amount: 32
-      - tool: sword
-        stat: sharpness
+        stat: level
         level: "2"
         cost:
           - id: guard_insignia
-            amount: 40
+            amount: 48
+      - tool: sword
+        stat: level
+        level: "3"
+        cost:
+          - id: guard_insignia
+            amount: 64
       - tool: helmet
         stat: sustenance
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 48
+            amount: 80
       - tool: chestplate
         stat: sustenance
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 48
+            amount: 80
       - tool: leggings
         stat: sustenance
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 48
+            amount: 80
       - tool: boots
         stat: sustenance
         level: "1"
         cost:
           - id: guard_insignia
-            amount: 48
+            amount: 80
       - tool: pick
         stat: level
         level: "1"
@@ -6457,31 +6457,31 @@ items:
           - id: royal_quartz
             amount: 10000
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "4"
         cost:
           - id: royal_quartz
             amount: 12000
           - id: guard_insignia
-            amount: 100
+            amount: 160
       - tool: sword
-        stat: sharpness
-        level: "4"
+        stat: level
+        level: "5"
         cost:
           - id: guard_insignia
-            amount: 120
+            amount: 200
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: guard_insignia
-            amount: 150
+            amount: 250
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: guard_insignia
-            amount: 160
+            amount: 300
 
   gilded_gardens:
     name: "Gilded Gardens"
@@ -6510,61 +6510,61 @@ items:
           - id: sunpetal
             amount: 2000
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: golden_pollen
-            amount: 20
+            amount: 32
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: golden_pollen
-            amount: 24
+            amount: 40
       - tool: sword
-        stat: looting
-        level: "2"
+        stat: level
+        level: "7"
         cost:
           - id: gardener_seed
-            amount: 24
+            amount: 40
       - tool: sword
-        stat: sharpness
-        level: "6"
+        stat: level
+        level: "8"
         cost:
           - id: gardener_seed
-            amount: 32
+            amount: 48
       - tool: helmet
         stat: sustenance
         level: "2"
         cost:
           - id: golden_pollen
-            amount: 32
+            amount: 48
           - id: gardener_seed
-            amount: 40
+            amount: 64
       - tool: chestplate
         stat: sustenance
         level: "2"
         cost:
           - id: golden_pollen
-            amount: 32
+            amount: 48
           - id: gardener_seed
-            amount: 40
+            amount: 64
       - tool: leggings
         stat: sustenance
         level: "2"
         cost:
           - id: golden_pollen
-            amount: 32
+            amount: 48
           - id: gardener_seed
-            amount: 40
+            amount: 64
       - tool: boots
         stat: sustenance
         level: "2"
         cost:
           - id: golden_pollen
-            amount: 32
+            amount: 48
           - id: gardener_seed
-            amount: 40
+            amount: 64
       - tool: pick
         stat: level
         level: "6"
@@ -6596,15 +6596,15 @@ items:
           - id: sunpetal
             amount: 6400
       - tool: sword
-        stat: sharpness
-        level: "7"
+        stat: level
+        level: "9"
         cost:
           - id: sunpetal
             amount: 7500
           - id: golden_pollen
-            amount: 48
+            amount: 64
           - id: gardener_seed
-            amount: 80
+            amount: 120
       - tool: axe
         stat: level
         level: "1"
@@ -6636,23 +6636,23 @@ items:
           - id: cherry_log
             amount: 1000
       - tool: sword
-        stat: sharpness
-        level: "8"
+        stat: level
+        level: "10"
         cost:
           - id: golden_pollen
-            amount: 100
+            amount: 160
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: golden_pollen
-            amount: 120
+            amount: 200
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: golden_pollen
-            amount: 150
+            amount: 250
 
   royal_treasury:
     name: "Royal Treasury"
@@ -6675,61 +6675,61 @@ items:
           - id: celestine
             amount: 2500
       - tool: sword
-        stat: sharpness
-        level: "9"
+        stat: level
+        level: "11"
         cost:
           - id: knight_crest
-            amount: 12
+            amount: 20
       - tool: shield
         stat: protection
         level: "7"
         cost:
           - id: knight_crest
-            amount: 16
+            amount: 24
       - tool: sword
-        stat: looting
-        level: "3"
+        stat: level
+        level: "12"
         cost:
           - id: crossbow_bolt
-            amount: 40
+            amount: 64
       - tool: sword
-        stat: sharpness
-        level: "10"
+        stat: level
+        level: "13"
         cost:
           - id: crossbow_bolt
-            amount: 48
+            amount: 80
       - tool: helmet
         stat: sustenance
         level: "3"
         cost:
           - id: knight_crest
-            amount: 20
+            amount: 32
           - id: crossbow_bolt
-            amount: 64
+            amount: 100
       - tool: chestplate
         stat: sustenance
         level: "3"
         cost:
           - id: knight_crest
-            amount: 20
+            amount: 32
           - id: crossbow_bolt
-            amount: 64
+            amount: 100
       - tool: leggings
         stat: sustenance
         level: "3"
         cost:
           - id: knight_crest
-            amount: 20
+            amount: 32
           - id: crossbow_bolt
-            amount: 64
+            amount: 100
       - tool: boots
         stat: sustenance
         level: "3"
         cost:
           - id: knight_crest
-            amount: 20
+            amount: 32
           - id: crossbow_bolt
-            amount: 64
+            amount: 100
       - tool: pick
         stat: level
         level: "11"
@@ -6761,33 +6761,33 @@ items:
           - id: celestine
             amount: 10000
       - tool: sword
-        stat: sharpness
-        level: "11"
+        stat: level
+        level: "14"
         cost:
           - id: celestine
             amount: 12000
           - id: knight_crest
-            amount: 40
-          - id: crossbow_bolt
-            amount: 80
-      - tool: sword
-        stat: sharpness
-        level: "12"
-        cost:
-          - id: knight_crest
             amount: 48
-      - tool: shield
-        stat: protection
-        level: "8"
+          - id: crossbow_bolt
+            amount: 120
+      - tool: sword
+        stat: level
+        level: "15"
         cost:
           - id: knight_crest
             amount: 64
       - tool: shield
         stat: protection
-        level: "9"
+        level: "8"
         cost:
           - id: knight_crest
             amount: 80
+      - tool: shield
+        stat: protection
+        level: "9"
+        cost:
+          - id: knight_crest
+            amount: 100
 
   throne_room:
     name: "Throne Room"
@@ -6816,8 +6816,8 @@ items:
           - id: throne_seal
             amount: 8
       - tool: sword
-        stat: sharpness
-        level: "13"
+        stat: level
+        level: "16"
         cost:
           - id: throne_seal
             amount: 12
@@ -6828,14 +6828,14 @@ items:
           - id: throne_seal
             amount: 16
       - tool: sword
-        stat: looting
-        level: "4"
+        stat: level
+        level: "17"
         cost:
           - id: throne_seal
             amount: 20
       - tool: sword
-        stat: sharpness
-        level: "14"
+        stat: level
+        level: "18"
         cost:
           - id: throne_seal
             amount: 24
@@ -6864,14 +6864,14 @@ items:
           - id: throne_seal
             amount: 32
       - tool: sword
-        stat: bloodlust
-        level: "1"
+        stat: level
+        level: "19"
         cost:
           - id: throne_seal
             amount: 40
       - tool: sword
-        stat: sharpness
-        level: "15"
+        stat: level
+        level: "20"
         cost:
           - id: throne_seal
             amount: 48
@@ -7019,45 +7019,45 @@ items:
           - id: tungsten
             amount: 3000
       - tool: sword
-        stat: looting
+        stat: level
         level: "1"
         cost:
           - id: tungsten
             amount: 3200
           - id: pillager_ration
-            amount: 1
+            amount: 3
       - tool: sword
-        stat: looting
+        stat: level
         level: "2"
         cost:
           - id: tungsten
             amount: 4000
           - id: pillager_ration
-            amount: 1
+            amount: 4
       - tool: sword
-        stat: looting
+        stat: level
         level: "3"
         cost:
           - id: tungsten
             amount: 4800
           - id: pillager_ration
-            amount: 1
+            amount: 8
       - tool: sword
-        stat: sharpness
-        level: "1"
+        stat: level
+        level: "4"
         cost:
           - id: tungsten
             amount: 5000
           - id: pillager_ration
-            amount: 1
+            amount: 12
       - tool: sword
-        stat: looting
-        level: "4"
+        stat: level
+        level: "5"
         cost:
           - id: tungsten
             amount: 6000
           - id: pillager_ration
-            amount: 1
+            amount: 16
       - tool: grapple
         stat: thrust
         level: "1"
@@ -7065,7 +7065,7 @@ items:
           - id: tungsten
             amount: 6400
           - id: pillager_ration
-            amount: 1
+            amount: 20
       - tool: grapple
         stat: recharge
         level: "1"
@@ -7073,7 +7073,7 @@ items:
           - id: tungsten
             amount: 7500
           - id: pillager_ration
-            amount: 1
+            amount: 24
       - tool: horse
         stat: mount_speed
         level: "10"
@@ -7128,7 +7128,7 @@ items:
           - id: pale_log
             amount: 200
           - id: iron_tag
-            amount: 3
+            amount: 4
       - tool: pick
         stat: level
         level: "6"
@@ -7176,45 +7176,45 @@ items:
           - id: platinum
             amount: 6400
       - tool: sword
-        stat: looting
-        level: "5"
+        stat: level
+        level: "6"
         cost:
           - id: pale_log
             amount: 500
           - id: iron_tag
-            amount: 10
+            amount: 12
       - tool: sword
-        stat: looting
-        level: "6"
+        stat: level
+        level: "7"
         cost:
           - id: pale_log
             amount: 600
           - id: iron_tag
-            amount: 10
+            amount: 16
       - tool: sword
-        stat: looting
-        level: "7"
+        stat: level
+        level: "8"
         cost:
           - id: pale_log
             amount: 640
           - id: iron_tag
-            amount: 10
+            amount: 20
       - tool: sword
-        stat: sharpness
-        level: "2"
+        stat: level
+        level: "9"
         cost:
           - id: pale_log
             amount: 750
           - id: iron_tag
-            amount: 10
+            amount: 24
       - tool: sword
-        stat: looting
-        level: "8"
+        stat: level
+        level: "10"
         cost:
           - id: pale_log
             amount: 800
           - id: iron_tag
-            amount: 10
+            amount: 32
       - tool: grapple
         stat: thrust
         level: "2"
@@ -7222,7 +7222,7 @@ items:
           - id: pale_log
             amount: 1000
           - id: iron_tag
-            amount: 10
+            amount: 40
       - tool: grapple
         stat: recharge
         level: "2"
@@ -7230,7 +7230,7 @@ items:
           - id: pale_log
             amount: 1200
           - id: iron_tag
-            amount: 10
+            amount: 48
       - tool: horse
         stat: mount_jump
         level: "6"
@@ -7238,7 +7238,7 @@ items:
           - id: pale_log
             amount: 1500
           - id: iron_tag
-            amount: 10
+            amount: 64
 
   maple_grove:
     name: "Maple Grove"
@@ -7285,7 +7285,7 @@ items:
           - id: maple
             amount: 80
           - id: iron_tag
-            amount: 1
+            amount: 4
       - tool: shovel
         stat: level
         level: "6"
@@ -7321,7 +7321,7 @@ items:
         level: "5"
         cost:
           - id: maple
-            amount: 150
+            amount: 160
       - tool: armor
         stat: level
         level: "6"
@@ -7335,13 +7335,13 @@ items:
           - id: titanium
             amount: 1500
       - tool: sword
-        stat: looting
-        level: "9"
+        stat: level
+        level: "11"
         cost:
           - id: maple
-            amount: 160
+            amount: 200
           - id: iron_tag
-            amount: 2
+            amount: 16
       - tool: pick
         stat: level
         level: "11"
@@ -7393,37 +7393,37 @@ items:
           - id: maple
             amount: 400
       - tool: sword
-        stat: looting
-        level: "10"
+        stat: level
+        level: "12"
         cost:
           - id: maple
             amount: 480
           - id: iron_tag
-            amount: 3
+            amount: 20
       - tool: sword
-        stat: looting
-        level: "11"
+        stat: level
+        level: "13"
         cost:
           - id: maple
             amount: 500
           - id: iron_tag
-            amount: 4
+            amount: 24
       - tool: sword
-        stat: sharpness
-        level: "3"
+        stat: level
+        level: "14"
         cost:
           - id: maple
             amount: 600
           - id: iron_tag
-            amount: 8
+            amount: 32
       - tool: sword
-        stat: looting
-        level: "12"
+        stat: level
+        level: "15"
         cost:
           - id: maple
             amount: 640
           - id: iron_tag
-            amount: 12
+            amount: 40
       - tool: grapple
         stat: thrust
         level: "3"
@@ -7431,7 +7431,7 @@ items:
           - id: maple
             amount: 750
           - id: iron_tag
-            amount: 16
+            amount: 48
       - tool: grapple
         stat: recharge
         level: "3"
@@ -7439,7 +7439,7 @@ items:
           - id: maple
             amount: 800
           - id: iron_tag
-            amount: 20
+            amount: 64
       - tool: horse
         stat: mount_speed
         level: "11"
@@ -7447,7 +7447,7 @@ items:
           - id: maple
             amount: 1000
           - id: iron_tag
-            amount: 24
+            amount: 80
 
   diamond_depths:
     name: "Diamond Depths"
@@ -7510,43 +7510,43 @@ items:
           - id: diamond
             amount: 4800
       - tool: sword
-        stat: looting
-        level: "13"
+        stat: level
+        level: "16"
         cost:
           - id: diamond
             amount: 5000
           - id: ravager_horn
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "4"
+        stat: level
+        level: "17"
         cost:
           - id: ravager_horn
             amount: 1
       - tool: sword
-        stat: looting
-        level: "14"
+        stat: level
+        level: "18"
         cost:
           - id: diamond
             amount: 6000
           - id: ravager_horn
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "5"
+        stat: level
+        level: "19"
         cost:
           - id: diamond
             amount: 6400
           - id: ravager_horn
             amount: 1
       - tool: sword
-        stat: looting
-        level: "15"
+        stat: level
+        level: "20"
         cost:
           - id: diamond
             amount: 7500
           - id: ravager_horn
-            amount: 1
+            amount: 3
       - tool: grapple
         stat: thrust
         level: "4"
@@ -7554,7 +7554,7 @@ items:
           - id: diamond
             amount: 8000
           - id: ravager_horn
-            amount: 1
+            amount: 5
       - tool: grapple
         stat: recharge
         level: "4"
@@ -7562,7 +7562,7 @@ items:
           - id: diamond
             amount: 10000
           - id: ravager_horn
-            amount: 1
+            amount: 5
       - tool: horse
         stat: material
         level: "DIAMOND"
@@ -7570,7 +7570,7 @@ items:
           - id: diamond
             amount: 12000
           - id: ravager_horn
-            amount: 1
+            amount: 6
       - tool: horse
         stat: mount_jump
         level: "7"
@@ -7578,7 +7578,7 @@ items:
           - id: diamond
             amount: 15000
           - id: ravager_horn
-            amount: 1
+            amount: 6
 
   quarry_pit:
     name: "The Quarry Pit"
@@ -7607,125 +7607,125 @@ items:
           - id: warden_plate
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "6"
-        cost:
-          - id: captain_banner
-            amount: 1
-      - tool: shield
-        stat: protection
-        level: "1"
-        cost:
-          - id: captain_banner
-            amount: 1
-      - tool: sword
-        stat: looting
-        level: "16"
-        cost:
-          - id: warden_plate
-            amount: 1
-      - tool: sword
-        stat: sharpness
-        level: "7"
-        cost:
-          - id: warden_plate
-            amount: 1
-      - tool: helmet
-        stat: thorns
-        level: "1"
-        cost:
-          - id: captain_banner
-            amount: 1
-          - id: warden_plate
-            amount: 1
-      - tool: chestplate
-        stat: thorns
-        level: "1"
-        cost:
-          - id: captain_banner
-            amount: 1
-          - id: warden_plate
-            amount: 1
-      - tool: leggings
-        stat: thorns
-        level: "1"
-        cost:
-          - id: captain_banner
-            amount: 1
-          - id: warden_plate
-            amount: 1
-      - tool: boots
-        stat: thorns
-        level: "1"
-        cost:
-          - id: captain_banner
-            amount: 1
-          - id: warden_plate
-            amount: 1
-      - tool: sword
-        stat: bloodlust
-        level: "1"
-        cost:
-          - id: captain_banner
-            amount: 1
-          - id: warden_plate
-            amount: 1
-      - tool: sword
-        stat: sharpness
-        level: "8"
-        cost:
-          - id: captain_banner
-            amount: 1
-      - tool: pick
         stat: level
         level: "21"
         cost:
           - id: captain_banner
             amount: 1
+      - tool: shield
+        stat: protection
+        level: "1"
+        cost:
+          - id: captain_banner
+            amount: 1
+      - tool: sword
+        stat: level
+        level: "22"
+        cost:
+          - id: warden_plate
+            amount: 2
+      - tool: sword
+        stat: level
+        level: "23"
+        cost:
+          - id: warden_plate
+            amount: 3
+      - tool: helmet
+        stat: thorns
+        level: "1"
+        cost:
+          - id: captain_banner
+            amount: 3
+          - id: warden_plate
+            amount: 3
+      - tool: chestplate
+        stat: thorns
+        level: "1"
+        cost:
+          - id: captain_banner
+            amount: 3
+          - id: warden_plate
+            amount: 3
+      - tool: leggings
+        stat: thorns
+        level: "1"
+        cost:
+          - id: captain_banner
+            amount: 3
+          - id: warden_plate
+            amount: 3
+      - tool: boots
+        stat: thorns
+        level: "1"
+        cost:
+          - id: captain_banner
+            amount: 3
+          - id: warden_plate
+            amount: 3
+      - tool: sword
+        stat: level
+        level: "24"
+        cost:
+          - id: captain_banner
+            amount: 6
+          - id: warden_plate
+            amount: 5
+      - tool: sword
+        stat: level
+        level: "25"
+        cost:
+          - id: captain_banner
+            amount: 9
+      - tool: pick
+        stat: level
+        level: "21"
+        cost:
+          - id: captain_banner
+            amount: 13
       - tool: pick
         stat: level
         level: "22"
         cost:
           - id: captain_banner
-            amount: 1
+            amount: 14
       - tool: pick
         stat: level
         level: "23"
         cost:
           - id: captain_banner
-            amount: 1
+            amount: 15
       - tool: shield
         stat: protection
         level: "2"
         cost:
           - id: captain_banner
-            amount: 1
+            amount: 15
       - tool: shield
         stat: protection
         level: "3"
         cost:
           - id: captain_banner
-            amount: 1
+            amount: 15
       - tool: grapple
         stat: thrust
         level: "5"
         cost:
           - id: captain_banner
-            amount: 1
+            amount: 17
       - tool: grapple
         stat: recharge
         level: "5"
         cost:
           - id: captain_banner
-            amount: 1
+            amount: 17
       - tool: horse
         stat: mount_speed
         level: "12"
         cost:
           - id: captain_banner
-            amount: 1
+            amount: 17
           - id: warden_plate
-            amount: 1
+            amount: 8
 
   golems_rest:
     name: "Golem Rest"
@@ -7754,14 +7754,14 @@ items:
           - id: golem_shard
             amount: 1
       - tool: sword
-        stat: sharpness
-        level: "9"
+        stat: level
+        level: "26"
         cost:
           - id: golem_shard
             amount: 1
       - tool: sword
-        stat: looting
-        level: "17"
+        stat: level
+        level: "27"
         cost:
           - id: golem_shard
             amount: 1
@@ -7770,70 +7770,70 @@ items:
         level: "24"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 2
       - tool: pick
         stat: level
         level: "25"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 3
       - tool: pick
         stat: level
         level: "26"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 3
       - tool: sword
-        stat: sharpness
-        level: "10"
+        stat: level
+        level: "28"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 3
       - tool: sword
-        stat: looting
-        level: "18"
+        stat: level
+        level: "29"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 3
       - tool: sword
-        stat: sharpness
-        level: "11"
+        stat: level
+        level: "30"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 3
       - tool: shield
         stat: protection
         level: "4"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 4
       - tool: shield
         stat: protection
         level: "5"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 5
       - tool: shield
         stat: protection
         level: "6"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 5
       - tool: grapple
         stat: thrust
         level: "6"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 6
       - tool: horse
         stat: material
         level: "NETHERITE"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 6
       - tool: horse
         stat: mount_jump
         level: "8"
         cost:
           - id: golem_shard
-            amount: 1
+            amount: 6

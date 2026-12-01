@@ -49,7 +49,7 @@ public class ProgressionLoader {
                 return;
             }
             tools.put(id.toLowerCase(), new ToolType(id.toLowerCase(), model.name, model.kind,
-                    model.item.toUpperCase(), List.copyOf(model.materials), Map.copyOf(model.per_level)));
+                    model.item.toUpperCase(), List.copyOf(model.materials), java.util.Collections.unmodifiableMap(new LinkedHashMap<>(model.per_level))));
         });
 
         Map<String, UpgradeZone> zones = new LinkedHashMap<>();

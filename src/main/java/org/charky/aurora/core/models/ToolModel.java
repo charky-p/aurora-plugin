@@ -9,5 +9,5 @@ public class ToolModel {
     public String item;
     public List<String> materials = new ArrayList<>();
     // What one level of the tool gives of each stat
-    public java.util.Map<String, Double> per_level = new java.util.HashMap<>();
+    public java.util.Map<String, Double> per_level = new java.util.LinkedHashMap<>();
 }

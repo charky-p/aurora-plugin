@@ -330,10 +330,9 @@ public class DataRegistry {
         GearModel model = new GearModel();
         // A tool that only comes one way, a shield, has no material in its name
         boolean plain = material.equalsIgnoreCase(ToolLevels.NO_MATERIAL);
-        // The tool's level after its name, "Iron Pickaxe ✦12", when the shops sell it in levels
+        // The shops sell levels of a tool, but the player only ever sees the stats they add
         int toolLevel = levels.getOrDefault(ToolType.LEVEL, 0);
-        model.display = "<white><b>" + (plain ? "" : material.charAt(0) + material.substring(1).toLowerCase() + " ") + tool.name()
-                + (toolLevel > 0 ? " <gold>✦" + toolLevel : "");
+        model.display = "<white><b>" + (plain ? "" : material.charAt(0) + material.substring(1).toLowerCase() + " ") + tool.name();
         model.material = plain ? tool.item() : material + "_" + tool.item();
         if (Material.matchMaterial(model.material) == null) model.material = tool.materials().getFirst() + "_" + tool.item();
         // A tool whose materials are only a look, the horse's armour, keeps its own item

@@ -89,6 +89,9 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      sharpness: 0.45
+      looting: 0.6
 
   helmet:
     name: Helmet

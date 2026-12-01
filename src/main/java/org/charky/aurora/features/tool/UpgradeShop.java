@@ -12,6 +12,7 @@ import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.player.BackpackData;
 import org.charky.aurora.features.tool.Realms.Realm;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -157,20 +158,29 @@ public class UpgradeShop {
         Realm realm = tools.realmOf(player);
         int total = realm == null ? 0 : tools.effective(player.getUniqueId(), realm, tool.id()).getOrDefault(step.stat(), 0);
         int after = total - own(player, zone, tool.id(), step.stat()) + step.level();
-        if (step.stat().equals(ToolType.LEVEL)) return TextUtils.parse("<gold>✦ Level " + after);
+        if (step.stat().equals(ToolType.LEVEL)) {
+            // The stats the tool has once it is bought, "⛏ Efficiency +2.5 ☘ Fortune +1", never the level
+            List<String> parts = new ArrayList<>();
+            tool.perLevel().forEach((id, per) -> {
+                StatData stat = registry.getStat(id);
+                if (stat != null) parts.add(stat.line(per * after));
+            });
+            return TextUtils.parse(String.join(" ", parts));
+        }
         StatData stat = registry.getStat(step.stat());
         return TextUtils.parse(stat == null ? step.stat() + " " + after : stat.line(after));
     }
 
-    // "✦ Level 4 → 5 ⛏ +0.5 ☘ +0.2": a tool level and what the step adds (tools.csv per_level)
+    // "⛏ Efficiency 2 → 2.5 ☘ Fortune 0.8 → 1": what a tool level changes, as its stats
+    // (tools.csv per_level). Players see the stat buffs, never the level itself
     private Component levelChange(ToolType tool, int now, int after) {
-        StringBuilder line = new StringBuilder("<gold>✦ Level <gray>" + now + " <dark_gray>→ <gold><b>" + after + "</b>");
+        List<String> parts = new ArrayList<>();
         tool.perLevel().forEach((id, per) -> {
             StatData stat = registry.getStat(id);
-            if (stat != null) line.append(" <").append(stat.colour()).append(">").append(stat.symbol()).append(" +")
-                    .append(stat.format(per * (after - now)));
+            if (stat != null) parts.add(stat.label() + " <gray>" + stat.format(per * now) + " <dark_gray>→ <"
+                    + stat.colour() + "><b>" + stat.format(per * after) + "</b>");
         });
-        return TextUtils.parse(line.toString());
+        return TextUtils.parse(String.join(" ", parts));
     }
 
     // What buying the step changes, before and after: "☘ Fortune 5 → 8", or

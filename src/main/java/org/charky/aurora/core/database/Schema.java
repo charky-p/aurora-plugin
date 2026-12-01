@@ -400,6 +400,12 @@ public final class Schema {
                     "until INTEGER, " +
                     "lifted INTEGER DEFAULT 0)",
 
+            // Each player's prestige tokens and what they bought with them, as id:level|id:level
+            "CREATE TABLE IF NOT EXISTS player_prestige (" +
+                    "uuid VARCHAR(36) PRIMARY KEY, " +
+                    "tokens INTEGER DEFAULT 0, " +
+                    "upgrades TEXT DEFAULT '')",
+
             // The water of a fishing spot, a box the hook has to land in
             "CREATE TABLE IF NOT EXISTS fishing_areas (" +
                     "name TEXT PRIMARY KEY, " +

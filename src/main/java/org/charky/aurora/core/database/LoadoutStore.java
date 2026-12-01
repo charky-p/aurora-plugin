@@ -27,7 +27,9 @@ public class LoadoutStore {
             // Boosters too, kept in memory by Boosters
             "player_boosters", "player_active_boosts",
             // Dailies, milestones and the Reward Cart, kept in memory by Quests
-            "quest_daily", "quest_day", "quest_lifetime", "reward_cart");
+            "quest_daily", "quest_day", "quest_lifetime", "reward_cart",
+            // Prestige tokens and upgrades, kept in memory by PrestigeTokens
+            "player_prestige");
 
     // What a loadout was holding when it was put away
     public record Stash(byte[] items, byte[] enderChest) {

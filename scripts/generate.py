@@ -771,6 +771,40 @@ SCHEMAS["pet_rarities"] = {
     ]),
 }
 
+PRESTIGE_UPGRADE_HEADER = """# ===========================================================
+# AURORA PRESTIGE UPGRADES - generated from data/shops/prestige_upgrades.csv
+# ===========================================================
+# Bought with prestige tokens, kept for good. A prestige pays tokens for every zone
+# the run maxed (Prestige.tokensFor).
+# [id]:
+#   name: "Head Start"
+#   icon: GOLDEN_PICKAXE
+#   description: "..."
+#   effect: pick_levels (pick levels to start a run with), xp_coins (% more XP and
+#           Coins) or pet_xp (% faster pet XP)
+#   per_level: what one level of it gives
+#   max: how many levels it has
+#   base_cost / growth: the first level costs base_cost tokens, each next one growth times more
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["prestige_upgrades"] = {
+    "csv": "prestige_upgrades.csv",
+    "out": "prestige_upgrades.yml",
+    "header": PRESTIGE_UPGRADE_HEADER,
+    "fields": OrderedDict([
+        ("name",        Str(quote=True, required=True)),
+        ("icon",        Str(required=True)),
+        ("description", Str(quote=True, default="", always=True)),
+        ("effect",      Str(required=True)),
+        ("per_level",   Float(required=True)),
+        ("max",         Int(required=True)),
+        ("base_cost",   Float(required=True)),
+        ("growth",      Float(required=True)),
+    ]),
+}
+
 SCHEMAS["wisp"] = {
     "csv": "wisp.csv",
     "out": "wisp.yml",
@@ -1019,6 +1053,9 @@ def validate(built):
             errors.append(f"booster '{bid}': scope must be personal or global")
         if (entry.get("minutes") or 0) <= 0 or (entry.get("amount") or 0) <= 0:
             errors.append(f"booster '{bid}': amount and minutes must be above 0")
+    for uid, entry in get("prestige_upgrades").items():
+        if entry.get("effect") not in ("pick_levels", "xp_coins", "pet_xp"):
+            errors.append(f"prestige upgrade '{uid}': effect must be pick_levels, xp_coins or pet_xp")
     for wid, entry in get("wisp").items():
         if entry.get("kind") not in ("slots", "speed"):
             errors.append(f"wisp '{wid}': kind must be slots or speed")
@@ -1391,6 +1428,17 @@ def upgrades_text():
         if opens.startswith(UPGRADES_ACTION) and "@" in opens:
             target_zone, _, only = opens[len(UPGRADES_ACTION):].partition("@")
             split.setdefault(target_zone, []).append(only)
+    # Where each zone stands in its world (regions.csv world), in zones.csv order: its
+    # place among all of them, and its number among those with a mine (ZONE #n)
+    region_world = {r["id"]: r.get("world") or "" for r in regions}
+    places, numbers, counted, mined = {}, {}, {}, {}
+    for zone, _ in zones:
+        world = region_world.get(zone["region"], "")
+        counted[world] = counted.get(world, 0) + 1
+        places[zone["id"]] = counted[world]
+        if split_ids(zone.get("mine")):
+            mined[world] = mined.get(world, 0) + 1
+            numbers[zone["id"]] = mined[world]
     for zone, priced in zones:
         blocks = [b for mine in split_ids(zone.get("mine")) for b in mine_blocks.get(mine, [])]
         lines.append(f"  {zone['id']}:")
@@ -1404,6 +1452,8 @@ def upgrades_text():
         lines.append(f"    blocks: [{', '.join(blocks)}]")
         lines.append(f"    mobs: [{', '.join(split_ids(zone.get('mob')))}]")
         lines.append(f"    split: [{', '.join(split.get(zone['id'], []))}]")
+        lines.append(f"    place: {places[zone['id']]}")
+        lines.append(f"    number: {numbers.get(zone['id'], 0)}")
         lines.append("    steps:")
         for row in priced:
             lines.append(f"      - tool: {row['tool']}")

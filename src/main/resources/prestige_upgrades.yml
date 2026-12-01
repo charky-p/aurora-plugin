@@ -1,0 +1,48 @@
+# ===========================================================
+# AURORA PRESTIGE UPGRADES - generated from data/shops/prestige_upgrades.csv
+# ===========================================================
+# Bought with prestige tokens, kept for good. A prestige pays tokens for every zone
+# the run maxed (Prestige.tokensFor).
+# [id]:
+#   name: "Head Start"
+#   icon: GOLDEN_PICKAXE
+#   description: "..."
+#   effect: pick_levels (pick levels to start a run with), xp_coins (% more XP and
+#           Coins) or pet_xp (% faster pet XP)
+#   per_level: what one level of it gives
+#   max: how many levels it has
+#   base_cost / growth: the first level costs base_cost tokens, each next one growth times more
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  head_start:
+    name: "Head Start"
+    icon: GOLDEN_PICKAXE
+    description: "Start every run with your pickaxe this many levels up"
+    effect: pick_levels
+    per_level: 2.0
+    max: 12
+    base_cost: 8.0
+    growth: 1.45
+
+  prospector:
+    name: "Prospector"
+    icon: EXPERIENCE_BOTTLE
+    description: "More XP and Coins from everything"
+    effect: xp_coins
+    per_level: 10.0
+    max: 10
+    base_cost: 15.0
+    growth: 1.6
+
+  pet_trainer:
+    name: "Pet Trainer"
+    icon: BONE
+    description: "Your pets level up faster"
+    effect: pet_xp
+    per_level: 30.0
+    max: 5
+    base_cost: 25.0
+    growth: 1.8

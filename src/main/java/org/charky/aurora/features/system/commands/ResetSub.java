@@ -56,6 +56,7 @@ public class ResetSub implements AuroraSubCommand {
                 data.setPrestige(0);
             }
             plugin.getWispManager().reset(target);
+            plugin.getPrestigeTokens().reset(target.getUniqueId());
             plugin.getPerkManager().reset(target);
             plugin.getCollectionManager().reset(target.getUniqueId());
             plugin.getArmoryManager().reset(target.getUniqueId());

@@ -72,7 +72,8 @@ public class ProgressionLoader {
             }
             List<String> before = model.before == null ? List.of() : model.before.stream().map(String::toLowerCase).toList();
             List<String> split = model.split == null ? List.of() : model.split.stream().map(String::toLowerCase).toList();
-            zones.put(zoneId, new UpgradeZone(zoneId, model.name, model.realm == null ? "" : model.realm.toLowerCase(), before, steps, split));
+            zones.put(zoneId, new UpgradeZone(zoneId, model.name, model.realm == null ? "" : model.realm.toLowerCase(), before, steps, split,
+                    model.place, model.number));
             String region = model.region == null ? "" : model.region.toLowerCase();
             zoneRegions.put(zoneId, region);
             if (model.released) released.add(region);

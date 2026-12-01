@@ -54,6 +54,8 @@ public class DataRegistry {
     // The Aurora Wisp's pets, in wisp_pets.csv order, and its upgrade levels
     private final Map<String, PetModel> pets = new LinkedHashMap<>();
     private final List<WispModel> wispLevels = new ArrayList<>();
+    // What prestige tokens buy, in prestige_upgrades.csv order
+    private final Map<String, org.charky.aurora.core.models.PrestigeUpgradeModel> prestigeUpgrades = new LinkedHashMap<>();
     // In pet_rarities.csv order, the first is what bought pets are
     private final Map<String, org.charky.aurora.core.models.PetRarityModel> petRarities = new LinkedHashMap<>();
     private final Map<String, BoosterModel> boosters = new LinkedHashMap<>();
@@ -159,6 +161,9 @@ public class DataRegistry {
         petRarities.clear();
         yaml.load("pet_rarities.yml", org.charky.aurora.core.models.PetRarityModel.class)
                 .forEach((id, model) -> petRarities.put(id.toLowerCase(), model));
+        prestigeUpgrades.clear();
+        yaml.load("prestige_upgrades.yml", org.charky.aurora.core.models.PrestigeUpgradeModel.class)
+                .forEach((id, model) -> prestigeUpgrades.put(id.toLowerCase(), model));
         wispLevels.clear();
         wispLevels.addAll(yaml.load("wisp.yml", WispModel.class).values());
         boosters.clear();
@@ -203,19 +208,11 @@ public class DataRegistry {
     }
 
     // The number of a zone's mine, ZONE #3: its place among the zones with a mine in the
-    // same prestige line (so Overworld isn't offset by Duneworld), in zones.csv order.
-    // 0 for a zone with no mine
+    // same world (so the Overworld isn't offset by the Duneworld), in zones.csv order,
+    // worked out by generate.py. 0 for a zone with no mine
     public int getMineNumber(String zoneId) {
-        if (zoneId == null) return 0;
-        int targetPrestige = regions.prestigeFor(zoneId);
-        int number = 0;
-        for (String id : upgradeZones.keySet()) {
-            if (!zoneSources.hasMine(id)) continue;
-            if (regions.prestigeFor(id) != targetPrestige) continue;
-            number++;
-            if (id.equalsIgnoreCase(zoneId)) return number;
-        }
-        return 0;
+        UpgradeZone zone = zoneId == null ? null : upgradeZones.get(zoneId.toLowerCase());
+        return zone == null ? 0 : zone.number();
     }
 
     // The tools a new player starts with: the ones the first zone upgrades
@@ -280,6 +277,10 @@ public class DataRegistry {
     // Null for an id that is not a booster
     public BoosterModel getBooster(String id) {
         return id == null ? null : boosters.get(id.toLowerCase());
+    }
+
+    public Map<String, org.charky.aurora.core.models.PrestigeUpgradeModel> getPrestigeUpgrades() {
+        return prestigeUpgrades;
     }
 
     public Map<String, org.charky.aurora.core.models.PetRarityModel> getPetRarities() {

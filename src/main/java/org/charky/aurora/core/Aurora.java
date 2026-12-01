@@ -197,6 +197,7 @@ public class Aurora extends JavaPlugin {
     private Quests quests;
     private GauntletManager gauntletManager;
     private WispManager wispManager;
+    private org.charky.aurora.features.player.PrestigeTokens prestigeTokens;
     private AuroraStorms storms;
     private Boosters boosters;
     private WispFollower wispFollower;
@@ -341,6 +342,9 @@ public class Aurora extends JavaPlugin {
         this.cosmeticManager = new CosmeticManager(this, db, new CosmeticStore(db), players, rankManager, scoreboard, tabManager);
         this.perkManager = new PerkManager(this, db, new PerkStore(db), players, scoreboard);
         this.wispManager = new WispManager(registry, new PetStore(db), players);
+        this.prestigeTokens = new org.charky.aurora.features.player.PrestigeTokens(registry, new org.charky.aurora.core.database.PrestigeStore(db));
+        // Pet Trainer, a prestige upgrade, levels pets faster
+        wispManager.setPetXpBonus(uuid -> prestigeTokens.effect(uuid, org.charky.aurora.features.player.PrestigeTokens.PET_XP));
         // Like the storm, boosters leave the Gauntlet alone
         this.boosters = new Boosters(this, registry, new BoosterStore(db), player -> gauntletManager != null && gauntletManager.isHere(player));
         levelManager.setOnMilestone(player -> boosters.giveRandomPersonal(player));
@@ -482,7 +486,7 @@ public class Aurora extends JavaPlugin {
         registry.registerAction("quests", player -> new QuestsMenu(registry, quests).open(player));
         registry.registerAction("reward_cart", player -> new RewardCartMenu(registry, quests, null).open(player));
         // A prestige also empties the backpack and takes every pet back to level 1
-        registry.registerAction("prestige", player -> new Prestige.Menu(registry, players, toolManager, who -> {
+        registry.registerAction("prestige", player -> new Prestige.Menu(registry, players, toolManager, upgradeShop, prestigeTokens, who -> {
             backpackManager.clear(who.getUniqueId());
             wispManager.resetLevels(who);
         }).open(player));
@@ -654,6 +658,10 @@ public class Aurora extends JavaPlugin {
     // Null until onEnable has made it, after the listeners
     public Quests getQuests() {
         return quests;
+    }
+
+    public org.charky.aurora.features.player.PrestigeTokens getPrestigeTokens() {
+        return prestigeTokens;
     }
 
     public WispManager getWispManager() {

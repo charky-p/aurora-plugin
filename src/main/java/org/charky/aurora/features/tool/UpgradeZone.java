@@ -13,9 +13,12 @@ import java.util.function.ToIntFunction;
 // its steps there are bought (ToolManager checks it, since it needs those zones)
 // split is the tools a trader of their own sells (upgrades:<zone>@<tool>), which the
 // zone's main trader leaves out
-public record UpgradeZone(String id, String name, String realm, List<String> before, List<Step> steps, List<String> split) {
+// place is the zone's place among every zone of its world and number its number among
+// those with a mine (ZONE #n), both from generate.py
+public record UpgradeZone(String id, String name, String realm, List<String> before, List<Step> steps, List<String> split,
+                          int place, int number) {
     public UpgradeZone(String id, String name, String realm, List<String> before, List<Step> steps) {
-        this(id, name, realm, before, steps, List.of());
+        this(id, name, realm, before, steps, List.of(), 0, 0);
     }
 
     // One level of one stat of one tool. For the material the level is its place

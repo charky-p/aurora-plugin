@@ -23,6 +23,10 @@ public class UpgradeModel {
     // Tools a trader of their own sells here (traders.csv upgrades:<zone>@<tool>), left
     // out of the zone's main trader
     public List<String> split = new ArrayList<>();
+    // Its place among every zone of its world, and its number among those with a mine
+    // (ZONE #n), worked out by generate.py
+    public int place;
+    public int number;
 
     public static class StepModel {
         public String tool;

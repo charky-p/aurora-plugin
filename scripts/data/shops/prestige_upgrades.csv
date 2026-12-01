@@ -1,0 +1,4 @@
+id,name,icon,description,effect,per_level,max,base_cost,growth
+head_start,Head Start,GOLDEN_PICKAXE,Start every run with your pickaxe this many levels up,pick_levels,2,12,8,1.45
+prospector,Prospector,EXPERIENCE_BOTTLE,More XP and Coins from everything,xp_coins,10,10,15,1.6
+pet_trainer,Pet Trainer,BONE,Your pets level up faster,pet_xp,30,5,25,1.8

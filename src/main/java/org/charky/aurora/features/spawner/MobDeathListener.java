@@ -88,14 +88,13 @@ public class MobDeathListener implements Listener {
         long killXp = Math.max(MIN_KILL_XP, Math.round(Math.sqrt(registry.getMob(mobId).health()) * 2.0));
         long base = Math.round(killXp * plugin.getStorms().multiplier());
         WispManager wisps = plugin.getWispManager();
-        int prestige = players.get(killer) == null ? 0 : players.get(killer).getPrestige();
         // A personal booster adds its % to the pets', a global one multiplies the lot
         Boosters boosters = plugin.getBoosters();
         UUID uuid = killer.getUniqueId();
         long xp = Math.round(base * ((wisps.bonus(uuid, "xp_boost") + boosters.personal(uuid, "xp")) / 100
-                + Prestige.xpMultiplier(prestige)) * boosters.multiplier("xp"));
+                + plugin.getPrestigeTokens().multiplier(killer.getUniqueId())) * boosters.multiplier("xp"));
         double coins = base * Prestige.COINS_PER_XP * ((wisps.bonus(uuid, "coin_boost") + boosters.personal(uuid, "coins")) / 100
-                + Prestige.coinMultiplier(prestige)) * boosters.multiplier("coins");
+                + plugin.getPrestigeTokens().multiplier(killer.getUniqueId())) * boosters.multiplier("coins");
         levels.addXp(killer, xp);
         players.addCoins(killer, coins);
         // Same roll as mining, with the sword's Luck

@@ -47,6 +47,13 @@ public class WispManager {
     private final Map<UUID, List<OwnedPet>> pets;
     // uuid -> {slots level, speed level}, both from 1
     private final Map<UUID, int[]> wisps;
+    // Extra pet XP as a fraction (Pet Trainer, a prestige upgrade), 0 until it is set
+    private java.util.function.ToDoubleFunction<UUID> petXpBonus = uuid -> 0;
+
+    public void setPetXpBonus(java.util.function.ToDoubleFunction<UUID> petXpBonus) {
+        this.petXpBonus = petXpBonus;
+    }
+
     // Bumped whenever what a player carries changes, so the wisp redraws its pets
     private final Map<UUID, Integer> versions = new HashMap<>();
 
@@ -253,7 +260,7 @@ public class WispManager {
     // upgrade), and its zone's pet may drop, likelier with Luck
     public void mined(Player player, String blockId, long xp, int luck) {
         UUID uuid = player.getUniqueId();
-        long petXp = Math.round(xp * upgradeValue(uuid, SPEED) / 100.0);
+        long petXp = Math.round(xp * upgradeValue(uuid, SPEED) / 100.0 * (1 + petXpBonus.applyAsDouble(uuid)));
         for (OwnedPet pet : carried(uuid)) {
             if (pet.level() >= MAX_LEVEL) continue;
             int level = pet.level();

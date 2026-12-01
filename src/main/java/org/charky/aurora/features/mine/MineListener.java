@@ -209,12 +209,11 @@ public class MineListener implements Listener {
         // scaled by Aurora Storms, Wisp pets and Prestige
         long base = Math.round(registry.getBlockXp(dropId) * plugin.getStorms().multiplier());
         // The wisp's pets boost both by their percent
-        int prestige = players.get(player) == null ? 0 : players.get(player).getPrestige();
         // A personal booster adds its % to the pets', a global one multiplies the lot
         long xp = blasted ? 0 : Math.round(base * ((wisps.bonus(player.getUniqueId(), "xp_boost") + boosters.personal(player.getUniqueId(), "xp")) / 100
-                + Prestige.xpMultiplier(prestige)) * boosters.multiplier("xp"));
+                + plugin.getPrestigeTokens().multiplier(player.getUniqueId())) * boosters.multiplier("xp"));
         double coins = base * Prestige.COINS_PER_XP * ((wisps.bonus(player.getUniqueId(), "coin_boost") + boosters.personal(player.getUniqueId(), "coins")) / 100
-                + Prestige.coinMultiplier(prestige)) * boosters.multiplier("coins");
+                + plugin.getPrestigeTokens().multiplier(player.getUniqueId())) * boosters.multiplier("coins");
         levels.addXp(player, xp);
         players.addCoins(player, coins);
         players.showGain(player, xp, coins, blockDrops);

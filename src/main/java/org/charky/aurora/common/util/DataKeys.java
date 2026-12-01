@@ -25,4 +25,6 @@ public final class DataKeys {
     public static final NamespacedKey BURN_BY_KEY = new NamespacedKey("aurora", "burn_by");
     public static final NamespacedKey BURN_UNTIL_KEY = new NamespacedKey("aurora", "burn_until");
     public static final NamespacedKey SUSTENANCE_KEY = new NamespacedKey("aurora", "sustenance_progress");
+    // On the boss an Aurora Storm leaves behind for a player (MiningMobs.stormBoss)
+    public static final NamespacedKey STORM_BOSS_KEY = new NamespacedKey("aurora", "storm_boss");
 }

@@ -86,7 +86,9 @@ public class MobDeathListener implements Listener {
         players.addKill(killer);
         // A kill pays sqrt(health) * 2 XP so kills stay ahead of blocks without exploding at high HP
         long killXp = Math.max(MIN_KILL_XP, Math.round(Math.sqrt(registry.getMob(mobId).health()) * 2.0));
-        long base = Math.round(killXp * plugin.getStorms().multiplier());
+        // A Storm boss pays MiningMobs.STORM_REWARD times as much
+        boolean stormBoss = MiningMobs.isStormBoss(victim);
+        long base = Math.round(killXp * plugin.getStorms().multiplier() * (stormBoss ? MiningMobs.STORM_REWARD : 1));
         WispManager wisps = plugin.getWispManager();
         // A personal booster adds its % to the pets', a global one multiplies the lot
         Boosters boosters = plugin.getBoosters();
@@ -112,13 +114,15 @@ public class MobDeathListener implements Listener {
         List<MenuItem> mobDrops = new ArrayList<>();
         // One out of a mined block drops its loot a few times over
         boolean mining = SpawnerManager.MINING.equals(spawnerName);
-        for (int roll = 0; roll < (mining ? MiningMobs.BONUS_ROLLS : 1); roll++) {
+        int rolls = stormBoss ? MiningMobs.STORM_ROLLS : mining ? MiningMobs.BONUS_ROLLS : 1;
+        for (int roll = 0; roll < rolls; roll++) {
             for (MenuItem drop : registry.getMobDrops(mobId, looting, luck)) {
                 if (registry.isResource(drop.getId())) mobDrops.add(drop);
                 else armoryManager.handleDrop(killer, drop.getId());
             }
         }
-        if (mining && !mobDrops.isEmpty()) killer.sendMessage(TextUtils.parse("<action><b>BONUS LOOT!</b> <gray>x" + MiningMobs.BONUS_ROLLS + " drops"));
+        if (rolls > 1 && !mobDrops.isEmpty()) killer.sendMessage(TextUtils.parse((stormBoss ? "<gradient:#7F7FD5:#91EAE4><b>STORM LOOT!</b>"
+                : "<action><b>BONUS LOOT!</b>") + " <gray>x" + rolls + " drops"));
 
         backpackManager.get(killer.getUniqueId()).collect(killer, mobDrops);
         // What it gave, unless the Looting warning above is showing

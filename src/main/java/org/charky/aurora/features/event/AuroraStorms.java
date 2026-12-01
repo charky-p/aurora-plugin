@@ -35,6 +35,12 @@ public class AuroraStorms {
     private final Predicate<Player> outside;
     private final BossBar bar = BossBar.bossBar(TextUtils.parse(""), 1f, BossBar.Color.BLUE, BossBar.Overlay.PROGRESS);
     private long endsAt;
+    // What happens as a storm passes: the Storm bosses (MiningMobs.stormEnded)
+    private Runnable onEnd = () -> {};
+
+    public void setOnEnd(Runnable onEnd) {
+        this.onEnd = onEnd;
+    }
 
     public AuroraStorms(Plugin plugin, Predicate<Player> outside) {
         this.plugin = plugin;
@@ -111,6 +117,7 @@ public class AuroraStorms {
 
     private void end() {
         endsAt = 0;
+        onEnd.run();
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.hideBossBar(bar);
             player.resetPlayerTime();

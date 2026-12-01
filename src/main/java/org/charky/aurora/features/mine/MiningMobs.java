@@ -7,7 +7,10 @@ import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
+import org.charky.aurora.common.util.DataKeys;
+import org.charky.aurora.features.combat.CustomHealth;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.spawner.SpawnerManager;
@@ -27,6 +30,16 @@ public class MiningMobs {
     static final double LUCK_BONUS = 0.05;
     public static final int BONUS_ROLLS = 3;
     private static final long LIFETIME_TICKS = 60 * 20L;
+    // The Storm boss: what an Aurora Storm leaves behind for everyone who mined in it, a
+    // mob of the zone they were mining, STORM_HEALTH times as tough and half as big again,
+    // paying STORM_ROLLS times its loot and STORM_REWARD times its XP and Coins
+    // (MobDeathListener). Gone after STORM_LIFETIME_TICKS if not killed
+    public static final double STORM_HEALTH = 20;
+    public static final int STORM_ROLLS = 10;
+    public static final double STORM_REWARD = 10;
+    private static final long STORM_LIFETIME_TICKS = 2 * 60 * 20L;
+    // The zone each player last mined in during this storm, cleared when it ends
+    private final Map<UUID, String> stormZones = new HashMap<>();
 
     private final Plugin plugin;
     private final DataRegistry registry;
@@ -48,6 +61,10 @@ public class MiningMobs {
 
     // After a block of the mine was broken: maybe a mob of its zone jumps out
     public void rolled(Player player, String blockId, Block where, int luck) {
+        if (boost.getAsDouble() > 1) {
+            List<String> mined = registry.getZoneSources().zonesOfBlock(blockId);
+            if (!mined.isEmpty()) stormZones.put(player.getUniqueId(), mined.getFirst());
+        }
         UUID current = out.get(player.getUniqueId());
         if (current != null && Bukkit.getEntity(current) instanceof LivingEntity alive && alive.isValid()) return;
         if (ThreadLocalRandom.current().nextDouble() >= chance(luck) * boost.getAsDouble()) return;
@@ -76,6 +93,41 @@ public class MiningMobs {
             }
             out.remove(player.getUniqueId(), mob.getUniqueId());
         }, LIFETIME_TICKS);
+    }
+
+    // When an Aurora Storm ends: everyone online who mined in it meets a Storm boss of the
+    // zone they mined in last, beside them
+    public void stormEnded() {
+        for (Map.Entry<UUID, String> entry : stormZones.entrySet()) {
+            Player player = Bukkit.getPlayer(entry.getKey());
+            if (player == null || !player.isOnline()) continue;
+            List<String> mobs = registry.getZoneSources().mobsOfZone(entry.getValue());
+            if (mobs.isEmpty()) continue;
+            String mobId = mobs.get(ThreadLocalRandom.current().nextInt(mobs.size()));
+            Location at = player.getLocation().add(player.getLocation().getDirection().setY(0).normalize().multiply(3));
+            LivingEntity boss = spawners.spawnMiningMob(mobId, at);
+            if (boss == null) continue;
+            boss.getPersistentDataContainer().set(DataKeys.STORM_BOSS_KEY, PersistentDataType.BYTE, (byte) 1);
+            CustomHealth.scale(boss, STORM_HEALTH, registry);
+            boss.setGlowing(true);
+            org.bukkit.attribute.AttributeInstance scale = boss.getAttribute(org.bukkit.attribute.Attribute.SCALE);
+            if (scale != null) scale.setBaseValue(scale.getBaseValue() * 1.5);
+            at.getWorld().strikeLightningEffect(at);
+            at.getWorld().spawnParticle(Particle.END_ROD, at.clone().add(0, 1, 0), 60, 0.6, 1.2, 0.6, 0.05);
+            player.showTitle(net.kyori.adventure.title.Title.title(TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b>STORM BOSS"),
+                    TextUtils.parse("<gray>The storm left something behind: <white>x" + STORM_ROLLS + " loot")));
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (boss.isValid()) {
+                    boss.getWorld().spawnParticle(Particle.POOF, boss.getLocation().add(0, 0.5, 0), 25, 0.4, 0.4, 0.4, 0.02);
+                    boss.remove();
+                }
+            }, STORM_LIFETIME_TICKS);
+        }
+        stormZones.clear();
+    }
+
+    public static boolean isStormBoss(LivingEntity entity) {
+        return entity.getPersistentDataContainer().has(DataKeys.STORM_BOSS_KEY, PersistentDataType.BYTE);
     }
 
     // What the burst looks like: the block it came from, the one under it once that is air

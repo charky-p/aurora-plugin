@@ -261,6 +261,7 @@ public class Aurora extends JavaPlugin {
         getServer().getPluginManager().registerEvents(quests, this);
         quests.start();
         miningMobs.setBoost(() -> storms.active() ? AuroraStorms.STORM_MOBS : 1.0);
+        storms.setOnEnd(miningMobs::stormEnded);
         ChatGames chatGames = new ChatGames(this, registry, players, perkManager);
         getServer().getPluginManager().registerEvents(chatGames, this);
         chatGames.start();

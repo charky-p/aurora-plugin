@@ -32,15 +32,20 @@ public class UpgradeMenu extends PagedMenu {
     private final List<ToolType> types = new ArrayList<>();
     private final List<TraderItem> trades = new ArrayList<>();
 
-    public UpgradeMenu(UpgradeShop shop, DataRegistry registry, UpgradeZone zone) {
-        super(registry, "<gold><b>" + zone.name());
+    // only is the one tool a trader of its own sells (upgrades:<zone>@<tool>); null for the
+    // zone's main trader, which sells every tool but those split off to their own trader
+    public UpgradeMenu(UpgradeShop shop, DataRegistry registry, UpgradeZone zone, String only) {
+        super(registry, "<gold><b>" + zone.name() + (only == null ? "" : " <dark_gray>| <white>" + toolName(registry, only)));
         this.shop = shop;
         this.tools = shop.tools();
         this.zone = zone;
         for (String id : zone.tools()) {
+            if (only != null ? !id.equals(only) : zone.split().contains(id)) continue;
             ToolType type = registry.getToolType(id);
             if (type != null) types.add(type);
         }
+        // The trades (a boss key...) are the main trader's
+        if (only != null) return;
         TraderMenu extra = registry.getGui(zone.id() + TRADES_SUFFIX);
         if (extra != null) {
             for (TraderNode node : extra.nodes()) {
@@ -52,6 +57,11 @@ public class UpgradeMenu extends PagedMenu {
     // The menu of things a zone's upgrades also sell
     public static final String TRADES_SUFFIX = "_trades";
 
+    private static String toolName(DataRegistry registry, String id) {
+        ToolType type = registry.getToolType(id);
+        return type == null ? id : type.name();
+    }
+
     @Override
     protected List<ItemStack> entries(Player player) {
         BackpackData backpack = shop.backpackOf(player);
@@ -59,7 +69,10 @@ public class UpgradeMenu extends PagedMenu {
         for (ToolType type : types) {
             Step next = shop.next(player, zone, type.id());
             Status status = shop.status(player, zone, type.id());
-            boolean owned = tools.owns(player.getUniqueId(), type.id());
+            // The Armour is levels every piece reads, never an item to own or carry
+            boolean set = type.isSet();
+            boolean owned = set || tools.owns(player.getUniqueId(), type.id());
+            boolean carried = set || tools.carries(player, type);
 
             ItemStack item = tools.build(player, type);
             item.editMeta(meta -> {
@@ -69,7 +82,7 @@ public class UpgradeMenu extends PagedMenu {
                         + "<gray>/<white>" + zone.chain(type.id()).size()));
                 String gated = shop.gate(player, zone);
 
-                if (owned && !tools.carries(player, type)) {
+                if (owned && !carried) {
                     lore.add(TextUtils.parse("<!italic>" + Style.action("to take it")));
                 } else if (gated != null && status != Status.MAXED) {
                     lore.add(TextUtils.parse("<!italic><bad>" + gated));
@@ -103,7 +116,7 @@ public class UpgradeMenu extends PagedMenu {
             });
             // A finished tool is shown as an emerald block wearing the tool's name and
             // stats, so a maxed shop reads at a glance
-            items.add(status == Status.MAXED && owned && tools.carries(player, type) ? item.withType(Material.EMERALD_BLOCK) : item);
+            items.add(status == Status.MAXED && owned && carried ? item.withType(Material.EMERALD_BLOCK) : item);
         }
         for (TraderItem trade : trades) items.add(trade.getDisplayItem(player));
         return items;
@@ -127,7 +140,7 @@ public class UpgradeMenu extends PagedMenu {
 
         ToolType type = types.get(index);
         // A tool of theirs they do not carry is handed back, one they never had is bought
-        if (tools.owns(player.getUniqueId(), type.id()) && !tools.carries(player, type)) {
+        if (!type.isSet() && tools.owns(player.getUniqueId(), type.id()) && !tools.carries(player, type)) {
             if (!tools.give(player, type)) TextUtils.error(player, "Your inventory is full.");
             render(player);
             return;

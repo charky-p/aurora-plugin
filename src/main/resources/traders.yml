@@ -80,6 +80,13 @@ items:
     profession: armorer
     biome: desert
 
+  canyons_shovel_trader:
+    display: "<#B4462A><b>Canyon Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:canyons@shovel
+    profession: mason
+    biome: desert
+
   temple_trader:
     display: "<gold><b>Temple Shop"
     entity: VILLAGER
@@ -101,10 +108,24 @@ items:
     profession: fletcher
     biome: taiga
 
+  oak_axe_trader:
+    display: "<#7BA05B><b>Oak Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:oak@axe
+    profession: fletcher
+    biome: taiga
+
   birch_trader:
     display: "<#D9D3B0><b>Birch Shop"
     entity: VILLAGER
     gui: upgrades:birch
+    profession: fletcher
+    biome: taiga
+
+  birch_axe_trader:
+    display: "<#D9D3B0><b>Birch Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:birch@axe
     profession: fletcher
     biome: taiga
 
@@ -115,10 +136,24 @@ items:
     profession: fletcher
     biome: taiga
 
+  spruce_axe_trader:
+    display: "<#4F7A4A><b>Spruce Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:spruce@axe
+    profession: fletcher
+    biome: taiga
+
   darkoak_trader:
     display: "<#6B4F35><b>Dark Oak Shop"
     entity: VILLAGER
     gui: upgrades:darkoak
+    profession: fletcher
+    biome: taiga
+
+  darkoak_axe_trader:
+    display: "<#6B4F35><b>Dark Oak Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:darkoak@axe
     profession: fletcher
     biome: taiga
 
@@ -199,11 +234,25 @@ items:
     profession: toolsmith
     biome: swamp
 
+  mudflats_shovel_trader:
+    display: "<#8B6B4A><b>Mudflats Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:mudflats@shovel
+    profession: mason
+    biome: swamp
+
   slime_trader:
     display: "<#7BC96F><b>Slime Hollow Shop"
     entity: VILLAGER
     gui: upgrades:slime_hollow
     profession: toolsmith
+    biome: swamp
+
+  slime_axe_trader:
+    display: "<#7BC96F><b>Slime Hollow Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:slime_hollow@axe
+    profession: fletcher
     biome: swamp
 
   fens_trader:
@@ -213,11 +262,39 @@ items:
     profession: toolsmith
     biome: swamp
 
+  fens_shovel_trader:
+    display: "<#6B7F5A><b>Fens Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:fens@shovel
+    profession: mason
+    biome: swamp
+
+  fens_hoe_trader:
+    display: "<#6B7F5A><b>Fens Hoe Shop"
+    entity: VILLAGER
+    gui: upgrades:fens@hoe
+    profession: farmer
+    biome: swamp
+
   sunken_trader:
     display: "<#4FB39A><b>Sunken Ruins Shop"
     entity: VILLAGER
     gui: upgrades:sunken_ruins
     profession: toolsmith
+    biome: swamp
+
+  sunken_hoe_trader:
+    display: "<#4FB39A><b>Sunken Ruins Hoe Shop"
+    entity: VILLAGER
+    gui: upgrades:sunken_ruins@hoe
+    profession: farmer
+    biome: swamp
+
+  sunken_axe_trader:
+    display: "<#4FB39A><b>Sunken Ruins Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:sunken_ruins@axe
+    profession: fletcher
     biome: swamp
 
   glowmire_trader:
@@ -227,11 +304,25 @@ items:
     profession: cleric
     biome: swamp
 
+  glowmire_axe_trader:
+    display: "<#F5D76E><b>Glowmire Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:glowmire@axe
+    profession: fletcher
+    biome: swamp
+
   foothills_trader:
     display: "<#8B6B4A><b>Foothills Shop"
     entity: VILLAGER
     gui: upgrades:foothills
     profession: farmer
+    biome: snow
+
+  foothills_axe_trader:
+    display: "<#8B6B4A><b>Foothills Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:foothills@axe
+    profession: fletcher
     biome: snow
 
   crags_trader:
@@ -241,11 +332,25 @@ items:
     profession: mason
     biome: snow
 
+  crags_axe_trader:
+    display: "<white><b>Crags Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:stony_crags@axe
+    profession: fletcher
+    biome: snow
+
   slopes_trader:
     display: "<aqua><b>Slopes Shop"
     entity: VILLAGER
     gui: upgrades:frozen_slopes
     profession: toolsmith
+    biome: snow
+
+  slopes_shovel_trader:
+    display: "<aqua><b>Slopes Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:frozen_slopes@shovel
+    profession: mason
     biome: snow
 
   grotto_trader:
@@ -274,6 +379,13 @@ items:
     entity: VILLAGER
     gui: upgrades:ashen
     profession: armorer
+    biome: desert
+
+  ashen_shovel_trader:
+    display: "<gray><b>Ashen Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:ashen@shovel
+    profession: mason
     biome: desert
 
   judgement_trader:
@@ -318,6 +430,13 @@ items:
     profession: armorer
     biome: jungle
 
+  hive_axe_trader:
+    display: "<gold><b>Hive Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:hive_chambers@axe
+    profession: fletcher
+    biome: jungle
+
   canopy_trader:
     display: "<dark_green><b>Canopy Shop"
     entity: VILLAGER
@@ -337,6 +456,13 @@ items:
     entity: VILLAGER
     gui: upgrades:cloudbank
     profession: toolsmith
+    biome: plains
+
+  cloudbank_shovel_trader:
+    display: "<white><b>Cloud Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:cloudbank@shovel
+    profession: mason
     biome: plains
 
   spires_trader:
@@ -374,6 +500,13 @@ items:
     profession: armorer
     biome: plains
 
+  gardens_axe_trader:
+    display: "<yellow><b>Garden Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:gilded_gardens@axe
+    profession: fletcher
+    biome: plains
+
   treasury_trader:
     display: "<gold><b>Treasury Shop"
     entity: VILLAGER
@@ -395,10 +528,24 @@ items:
     profession: mason
     biome: savanna
 
+  gravel_shovel_trader:
+    display: "<gray><b>Gravel Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:gravel_pits@shovel
+    profession: mason
+    biome: savanna
+
   pale_trader:
     display: "<white><b>Pale Shop"
     entity: VILLAGER
     gui: upgrades:pale_woods
+    profession: fletcher
+    biome: savanna
+
+  pale_axe_trader:
+    display: "<white><b>Pale Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:pale_woods@axe
     profession: fletcher
     biome: savanna
 
@@ -407,6 +554,20 @@ items:
     entity: VILLAGER
     gui: upgrades:maple_grove
     profession: fletcher
+    biome: savanna
+
+  maple_axe_trader:
+    display: "<red><b>Maple Axe Shop"
+    entity: VILLAGER
+    gui: upgrades:maple_grove@axe
+    profession: fletcher
+    biome: savanna
+
+  maple_shovel_trader:
+    display: "<red><b>Maple Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:maple_grove@shovel
+    profession: mason
     biome: savanna
 
   diamond_trader:

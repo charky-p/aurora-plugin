@@ -4,10 +4,11 @@
 # A tool lives on the player as levels, the item is drawn from them.
 # [tool_id]:
 #   name: Pickaxe
-#   kind: mining (Options: mining, combat, armor)
+#   kind: mining (Options: mining, combat, armor, set: levels every armour piece reads, no item of its own)
 #   item: PICKAXE (The vanilla name after the material, IRON_PICKAXE)
 #   materials: (In the order they are unlocked)
 #     - WOODEN
+#   per_level: {efficiency: 0.5, fortune: 0.2} (What one level of the tool gives, the shops sell levels)
 # ===========================================================
 
 
@@ -24,6 +25,9 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      efficiency: 0.5
+      fortune: 0.2
 
   axe:
     name: Axe
@@ -37,6 +41,9 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      efficiency: 0.5
+      fortune: 0.2
 
   shovel:
     name: Shovel
@@ -50,6 +57,9 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      efficiency: 0.5
+      fortune: 0.2
 
   hoe:
     name: Hoe
@@ -63,6 +73,9 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      efficiency: 0.5
+      fortune: 0.2
 
   sword:
     name: Sword
@@ -88,6 +101,8 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      protection: 1.0
 
   chestplate:
     name: Chestplate
@@ -100,6 +115,8 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      protection: 1.0
 
   leggings:
     name: Leggings
@@ -112,6 +129,8 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      protection: 1.0
 
   boots:
     name: Boots
@@ -124,6 +143,17 @@ items:
       - "GOLDEN"
       - "DIAMOND"
       - "NETHERITE"
+    per_level:
+      protection: 1.0
+
+  armor:
+    name: Armour
+    kind: set
+    item: IRON_CHESTPLATE
+    materials:
+      - "NONE"
+    per_level:
+      protection: 1.0
 
   shield:
     name: Shield

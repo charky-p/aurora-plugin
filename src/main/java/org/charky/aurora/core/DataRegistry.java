@@ -315,7 +315,10 @@ public class DataRegistry {
         GearModel model = new GearModel();
         // A tool that only comes one way, a shield, has no material in its name
         boolean plain = material.equalsIgnoreCase(ToolLevels.NO_MATERIAL);
-        model.display = "<white><b>" + (plain ? "" : material.charAt(0) + material.substring(1).toLowerCase() + " ") + tool.name();
+        // The tool's level after its name, "Iron Pickaxe ✦12", when the shops sell it in levels
+        int toolLevel = levels.getOrDefault(ToolType.LEVEL, 0);
+        model.display = "<white><b>" + (plain ? "" : material.charAt(0) + material.substring(1).toLowerCase() + " ") + tool.name()
+                + (toolLevel > 0 ? " <gold>✦" + toolLevel : "");
         model.material = plain ? tool.item() : material + "_" + tool.item();
         if (Material.matchMaterial(model.material) == null) model.material = tool.materials().getFirst() + "_" + tool.item();
         // A tool whose materials are only a look, the horse's armour, keeps its own item
@@ -324,8 +327,14 @@ public class DataRegistry {
         // The last line of the lore, the world these levels are for
         model.world = world;
         levels.forEach((stat, level) -> {
-            if (level > 0 && stats.containsKey(stat)) model.stats.put(stat, level.doubleValue());
+            if (level > 0 && stats.containsKey(stat)) model.stats.merge(stat, level.doubleValue(), Double::sum);
         });
+        // Each level adds the tool's per_level stats (tools.csv), on top of any stat bought on its own
+        if (toolLevel > 0) {
+            tool.perLevel().forEach((stat, per) -> {
+                if (stats.containsKey(stat)) model.stats.merge(stat, toolLevel * per, Double::sum);
+            });
+        }
 
         ItemStack item = itemFactory.createGear(model, stats);
         if (!material.equals(best)) {

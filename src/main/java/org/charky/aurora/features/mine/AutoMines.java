@@ -87,7 +87,8 @@ public class AutoMines implements Listener {
             String blockId = target == null ? null : spots.get(key(target));
             ItemStack tool = player.getInventory().getItemInMainHand();
             Progress progress = working.get(player.getUniqueId());
-            if (blockId == null || !registry.hasBlock(blockId) || !mining.mines(tool, target.getType())) {
+            if (blockId == null || !registry.hasBlock(blockId) || !mining.mines(tool, target.getType())
+                    || org.charky.aurora.features.tool.ToolManager.someoneElses(player, tool)) {
                 if (progress != null) stop(player, progress);
                 continue;
             }
@@ -96,7 +97,7 @@ public class AutoMines implements Listener {
             if (progress != null && !progress.block().equals(at)) stop(player, progress);
             // The same time as the block in a mine (MiningSpeed); too far short of its
             // density, it doesn't crack, and mining it once says what it needs
-            int efficiency = ItemStats.level(tool, "efficiency");
+            double efficiency = ItemStats.value(tool, "efficiency");
             int density = registry.getDensity(blockId);
             if (!MiningSpeed.canMine(efficiency, density)) {
                 if (progress != null) stop(player, progress);

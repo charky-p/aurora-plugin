@@ -20,6 +20,9 @@ public class UpgradeModel {
     public List<String> blocks = new ArrayList<>();
     public List<String> mobs = new ArrayList<>();
     public List<StepModel> steps = new ArrayList<>();
+    // Tools a trader of their own sells here (traders.csv upgrades:<zone>@<tool>), left
+    // out of the zone's main trader
+    public List<String> split = new ArrayList<>();
 
     public static class StepModel {
         public String tool;

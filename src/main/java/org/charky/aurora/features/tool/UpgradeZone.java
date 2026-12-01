@@ -11,7 +11,13 @@ import java.util.function.ToIntFunction;
 // zone, bought one at a time in order. Levels bought here belong to the zone's realm.
 // before is every zone played on the way here: a tool is only sold here once all of
 // its steps there are bought (ToolManager checks it, since it needs those zones)
-public record UpgradeZone(String id, String name, String realm, List<String> before, List<Step> steps) {
+// split is the tools a trader of their own sells (upgrades:<zone>@<tool>), which the
+// zone's main trader leaves out
+public record UpgradeZone(String id, String name, String realm, List<String> before, List<Step> steps, List<String> split) {
+    public UpgradeZone(String id, String name, String realm, List<String> before, List<Step> steps) {
+        this(id, name, realm, before, steps, List.of());
+    }
+
     // One level of one stat of one tool. For the material the level is its place
     // in the tool's list of materials
     public record Step(String tool, String stat, int level, List<MenuItem> costs) {

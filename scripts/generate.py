@@ -577,10 +577,11 @@ TOOL_HEADER = """\
 # A tool lives on the player as levels, the item is drawn from them.
 # [tool_id]:
 #   name: Pickaxe
-#   kind: mining (Options: mining, combat, armor)
+#   kind: mining (Options: mining, combat, armor, set: levels every armour piece reads, no item of its own)
 #   item: PICKAXE (The vanilla name after the material, IRON_PICKAXE)
 #   materials: (In the order they are unlocked)
 #     - WOODEN
+#   per_level: {efficiency: 0.5, fortune: 0.2} (What one level of the tool gives, the shops sell levels)
 # ===========================================================
 """
 
@@ -593,6 +594,7 @@ SCHEMAS["tools"] = {
         ("kind",      Str(required=True)),
         ("item",      Str(required=True)),
         ("materials", StrList()),
+        ("per_level", PairMap(value=float)),
     ]),
 }
 
@@ -1110,11 +1112,19 @@ def validate(built):
         if entry.get("tag") and entry["tag"] not in tags:
             errors.append(f"warp '{wid}': no key unlocks the tag '{entry['tag']}'")
 
+    # (zone, tool) pairs upgrades.csv sells, for the traders that sell one tool. It has no
+    # id column, so it is read as it is
+    with open(data_path("upgrades.csv"), newline="", encoding="utf-8") as f:
+        sold_tools = {(r["zone"], r["tool"]) for r in csv.DictReader(f)}
     for tid, entry in get("traders").items():
         opens = entry.get("gui") or ""
         if opens.startswith(UPGRADES_ACTION):
-            if opens[len(UPGRADES_ACTION):] not in upgrade_zones:
-                errors.append(f"trader '{tid}': no zone '{opens[len(UPGRADES_ACTION):]}' in zones.csv")
+            # upgrades:<zone>, or upgrades:<zone>@<tool> for a trader that sells one tool
+            target_zone, _, only = opens[len(UPGRADES_ACTION):].partition("@")
+            if target_zone not in upgrade_zones:
+                errors.append(f"trader '{tid}': no zone '{target_zone}' in zones.csv")
+            elif only and (target_zone, only) not in sold_tools:
+                errors.append(f"trader '{tid}': zone '{target_zone}' sells nothing for '{only}'")
         elif opens.startswith(FISHING_ACTION):
             if opens[len(FISHING_ACTION):] not in fishing_spots:
                 errors.append(f"trader '{tid}': no fishing spot '{opens[len(FISHING_ACTION):]}' in fishing/spots.csv")
@@ -1348,6 +1358,13 @@ def upgrades_text():
     # Each mine's block ids, so a zone can list the blocks it is mined for
     mine_blocks = {m["id"]: [b.split(":")[0].strip() for b in (m.get("blocks") or "").split("|") if b.strip()]
                    for m in read_rows(data_path("mines.csv")) or []}
+    # Tools a trader of their own sells in a zone (traders.csv upgrades:<zone>@<tool>)
+    split = {}
+    for trader in read_rows(data_path("traders.csv")) or []:
+        opens = trader.get("gui") or ""
+        if opens.startswith(UPGRADES_ACTION) and "@" in opens:
+            target_zone, _, only = opens[len(UPGRADES_ACTION):].partition("@")
+            split.setdefault(target_zone, []).append(only)
     for zone, priced in zones:
         blocks = [b for mine in split_ids(zone.get("mine")) for b in mine_blocks.get(mine, [])]
         lines.append(f"  {zone['id']}:")
@@ -1360,6 +1377,7 @@ def upgrades_text():
         lines.append(f"    before: [{', '.join(before[zone['id']])}]")
         lines.append(f"    blocks: [{', '.join(blocks)}]")
         lines.append(f"    mobs: [{', '.join(split_ids(zone.get('mob')))}]")
+        lines.append(f"    split: [{', '.join(split.get(zone['id'], []))}]")
         lines.append("    steps:")
         for row in priced:
             lines.append(f"      - tool: {row['tool']}")

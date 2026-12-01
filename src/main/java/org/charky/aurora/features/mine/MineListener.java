@@ -6,6 +6,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
+import org.charky.aurora.features.tool.ToolManager;
 import org.charky.aurora.features.perk.PerkManager;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -153,6 +154,11 @@ public class MineListener implements Listener {
 
     private void mine(Player player, ItemStack pick, Block block, String dropId, boolean automine) {
         if (!registry.hasBlock(dropId)) return;
+        // Someone else's tool mines nothing, so nobody is boosted by a friend's pick
+        if (ToolManager.someoneElses(player, pick)) {
+            player.sendActionBar(TextUtils.parse("<bad><b>That isn't your tool"));
+            return;
+        }
 
         int density = registry.getDensity(dropId);
         // Only the right tool mines a block at all: a pick does nothing to a log. A bare
@@ -165,7 +171,7 @@ public class MineListener implements Listener {
         // A block's density is the Efficiency it is meant for (MiningSpeed): short of it
         // the block mines slowly with its base drops only, too far short not at all.
         // Fortune only adds drops, from the held tool and the wisp's pets
-        int efficiency = ItemStats.level(pick, "efficiency");
+        double efficiency = ItemStats.value(pick, "efficiency");
         if (!MiningSpeed.canMine(efficiency, density)) {
             metrics.gatedBlock(player, dropId);
             player.sendActionBar(TextUtils.parse("<bad><b>Needs ⛏ Efficiency " + (density - MiningSpeed.MAX_SHORT)));
@@ -173,7 +179,7 @@ public class MineListener implements Listener {
         }
         boolean below = MiningSpeed.belowDensity(efficiency, density);
         Boosters boosters = plugin.getBoosters();
-        double fortune = below ? 0 : ItemStats.level(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune")
+        double fortune = below ? 0 : ItemStats.value(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune")
                 + boosters.personal(player.getUniqueId(), "fortune");
         List<MenuItem> blockDrops = registry.getBlockDrops(dropId, fortune);
         // A global Fortune booster multiplies what dropped, never below the density
@@ -239,8 +245,13 @@ public class MineListener implements Listener {
             setBreakSpeed(player, 1.0);
             return;
         }
+        if (ToolManager.someoneElses(player, tool)) {
+            setBreakSpeed(player, 0.0);
+            player.sendActionBar(TextUtils.parse("<bad><b>That isn't your tool"));
+            return;
+        }
         int density = registry.getDensity(dropId);
-        int efficiency = ItemStats.level(tool, "efficiency");
+        double efficiency = ItemStats.value(tool, "efficiency");
         if (!MiningSpeed.canMine(efficiency, density)) {
             setBreakSpeed(player, 0.0);
             player.sendActionBar(TextUtils.parse("<bad><b>Needs ⛏ Efficiency " + (density - MiningSpeed.MAX_SHORT)));

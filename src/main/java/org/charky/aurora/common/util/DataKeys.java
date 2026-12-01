@@ -13,6 +13,8 @@ public final class DataKeys {
     public static final NamespacedKey ITEM_KEY = new NamespacedKey("aurora", "item_id");
     // On an item drawn from a player's tool levels, which tool it is
     public static final NamespacedKey TOOL_KEY = new NamespacedKey("aurora", "tool_id");
+    // Whose tool it is, a player UUID: nobody else can use it (ToolBinding)
+    public static final NamespacedKey OWNER_KEY = new NamespacedKey("aurora", "tool_owner");
     // Every stat an item has, see ItemStats
     public static final NamespacedKey STAT_KEY = new NamespacedKey("aurora", "stats");
     public static final NamespacedKey HEALTH_KEY = new NamespacedKey("aurora", "health");

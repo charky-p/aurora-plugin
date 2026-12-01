@@ -63,6 +63,8 @@ AMBIENT_FIGHT = 0.3
 # a time, 1 for someone keeping them all level. In between, a region played alone is
 # slower than its target and one played alongside the others faster
 PARALLEL_SHARE = 0.35
+# Count the wisp's pets in what a zone earns (off: price as if there were none)
+PETS = True
 
 # What a new player holds: wooden tools, leather armour, nothing levelled
 START = {("pick", "material"): "WOODEN", ("axe", "material"): "WOODEN", ("sword", "material"): "WOODEN"}
@@ -76,20 +78,39 @@ def level(state, tool, stat):
     return state.get((tool, stat), 0)
 
 
-def dig_seconds(state, block_id, tool):
-    """Dig time with the tool that mines the block, matching MineListener density gating & slowdown."""
-    density = sim.BLOCKS[block_id]["density"]
-    eff = level(state, tool, "efficiency")
-    if eff < density:
+# MiningSpeed.java: ticks to break from the gap, Efficiency minus density
+SPEED_AT_DENSITY, SPEED_PER_LEVEL, SPEED_FASTEST, MAX_SHORT = 16, 0.75, 2, 3
+# Vanilla waits this many ticks after a block that did not break at once
+BREAK_DELAY = 5
+
+
+def gap_ticks(eff, density):
+    gap = eff - density
+    if gap < -MAX_SHORT:
         return math.inf
-    _, speed = sim.TOOL[state.get((tool, "material"), "WOODEN")]
-    effective_eff = max(0, eff - density)
-    speed += effective_eff * effective_eff + 1 if effective_eff else 0
-    hardness, _ = sim.BLOCK[sim.PLACED.get(block_id, sim.BLOCKS[block_id]["material"])]
-    per_tick = speed / hardness / 30
-    if per_tick >= 1:
-        return 1 / sim.HUMAN_BLOCKS_PER_SEC
-    return (math.ceil(1 / per_tick) + 5) / 20
+    if gap < 0:
+        return SPEED_AT_DENSITY * 2 ** -gap
+    return max(SPEED_FASTEST, round(SPEED_AT_DENSITY * SPEED_PER_LEVEL ** gap))
+
+
+def dig_seconds(state, block_id, tool):
+    """Seconds a block takes with the tool that mines it, MiningSpeed.java: the same for
+    every block, from how far the tool's Efficiency is past the block's density."""
+    ticks = gap_ticks(stat(state, tool, "efficiency"), sim.BLOCKS[block_id]["density"])
+    return math.inf if ticks == math.inf else (ticks + BREAK_DELAY) / 20
+
+
+# What one level of a tool gives, tools.csv per_level: a pick level is 0.5 Efficiency
+# and 0.2 Fortune. The shops sell levels, each piece of armour reads the Armour's
+TOOL_PER = {r["id"]: {k: float(v) for k, v in (p.split(":") for p in (r.get("per_level") or "").split("|") if p)}
+            for r in rows("tools")}
+ARMOR_SET = "armor"
+
+
+def stat(state, tool, name):
+    """A tool's stat: what was bought of it on its own, plus its levels' worth."""
+    levels = level(state, ARMOR_SET if tool in sim.SLOTS else tool, "level")
+    return level(state, tool, name) + levels * TOOL_PER.get(tool, {}).get(name, 0.0)
 
 
 def blocks_per_swing(state, tool):
@@ -101,17 +122,20 @@ def blocks_per_swing(state, tool):
 
 
 def mine_income(state, mine):
-    """Resource per second from a mine, 0 if a block's density is out of reach."""
+    """Resource per second from a mine, 0 if a block's density is out of reach. Short of
+    the density a block is slow and gives only its base drops, no Fortune."""
     tool = sim.tool_kind(mine)
-    fortune = level(state, tool, "fortune")
+    fortune = stat(state, tool, "fortune") + level(state, "pets", "fortune")
+    eff = stat(state, tool, "efficiency")
     per_block = seconds = 0.0
     for block_id, share in sim.MINES[mine].items():
         dig = dig_seconds(state, block_id, tool)
         if dig == math.inf:
             return 0.0
         block = sim.BLOCKS[block_id]
+        here = 0.0 if eff < block["density"] else fortune
         per_block += share * prices.block_income(1, sum(c * avg for _, c, avg in block["drops"]),
-                                                 fortune, 0)
+                                                 here, 0)
         seconds += share * dig
     return per_block * blocks_per_swing(state, tool) / (seconds / sim.MINING_EFFICIENCY)
 
@@ -127,8 +151,8 @@ def kill_seconds(state, mob_id):
     fight = math.ceil(mob["hp"] / hit) / sim.HITS_PER_SEC
     total = fight + sim.KILL_OVERHEAD_S
     if mob["atk"] > 0:
-        protection = sum(level(state, slot, "protection") for slot in sim.SLOTS) / len(sim.SLOTS)
-        defence = sum(level(state, slot, "protection") for slot in sim.SLOTS) + level(state, "shield", "protection")
+        protection = sum(stat(state, slot, "protection") for slot in sim.SLOTS) / len(sim.SLOTS)
+        defence = sum(stat(state, slot, "protection") for slot in sim.SLOTS) + level(state, "shield", "protection")
         scale = sim.MOB_DAMAGE_SCALE * mob["dmg"] * (sim.RANGED_SCALE if mob["entity"] in sim.RANGED else 1.0)
         taken = sim.hearts((mob["atk"] - defence) / sim.LEVELS_PER_TIER) * sim.protection_multiplier(protection) * scale
         lost = taken * sim.mob_rate(mob_id) * fight
@@ -313,7 +337,10 @@ def zone_states(zones=None, steps_by_zone=None):
         entry = dict(START)
         leads = leading(region)
         for other, ids in chain.items():
-            if other == region or not (released(other) or other in leads):
+            # Only the regions the player came through: a region beside this one, or one
+            # behind a prestige (Gormak), is not counted, so nothing is priced or made
+            # dense for levels a player on this line does not have
+            if other == region or other not in leads:
                 continue
             other_stage = min(stage(by_id[i]) for i in ids)
             if other_stage < here:
@@ -322,6 +349,26 @@ def zone_states(zones=None, steps_by_zone=None):
                 entry = add(entry, own(other, int(progress * PARALLEL_SHARE * len(ids))))
         states[zone["id"]] = (entry, add(entry, own(region, index)))
     return states
+
+
+# Pets drop about once in 2000 blocks, so a zone counts on the pets of the regions
+# before it, at level 1, the best Fortune ones in as many slots as the wisp has by then
+# (one per stage, at most 5). Bought pets (zone custom) are left out
+def pet_fortune(zone, zones):
+    regions = {r["id"]: r for r in rows("regions")}
+    stage = int(zone.get("stage") or regions[zone["region"]]["stage"])
+    slots = min(5, stage)
+    # the regions the player came through, by after or the portal leading in
+    came, row = set(), regions.get(zone["region"])
+    while row:
+        parent = (row.get("after") or "").strip() or (row.get("portal") or "").strip()
+        if not parent or parent in came:
+            break
+        came.add(parent)
+        row = regions.get(parent)
+    before = {z["id"] for z in zones if z["region"] in came}
+    found = sorted((float(p["fortune"] or 0) for p in rows("wisp_pets") if p["zone"] in before), reverse=True)
+    return sum(found[:slots])
 
 
 def price_all():
@@ -341,6 +388,7 @@ def price_all():
     result = []
     for zone in zones:
         entry, state = states[zone["id"]]
+        state = {**state, ("pets", "fortune"): pet_fortune(zone, zones)} if PETS else state
         steps = [dict(step) for step in steps_by_zone.get(zone["id"], [])]
         for step in steps:
             if step["stat"] == "material":

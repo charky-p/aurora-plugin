@@ -180,7 +180,7 @@ public class ToolManager implements Listener, LoadoutData {
         }
         for (String id : owned) {
             ToolType tool = registry.getToolType(id);
-            if (tool != null) give(player, tool);
+            if (tool != null && !tool.isSet()) give(player, tool);
         }
     }
 
@@ -213,11 +213,22 @@ public class ToolManager implements Listener, LoadoutData {
         else player.playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 0.6f, 1f);
     }
 
-    // The tool as this player has it where they stand
+    // The tool as this player has it where they stand. An armour piece takes its level
+    // from the Armour (ToolType.ARMOR_SET), which the zones sell for every piece at once.
+    // The item names its owner, so nobody else can use it (ToolBinding)
     public ItemStack build(Player player, ToolType tool) {
         Realm realm = realmOf(player);
         Map<String, Integer> stats = realm == null ? Map.of() : effective(player.getUniqueId(), realm, tool.id());
+        if (realm != null && ARMOR_KIND.equals(tool.kind())) {
+            int armor = effective(player.getUniqueId(), realm, ToolType.ARMOR_SET).getOrDefault(ToolType.LEVEL, 0);
+            if (armor > 0) {
+                stats = new HashMap<>(stats);
+                stats.merge(ToolType.LEVEL, armor, Integer::sum);
+            }
+        }
         ItemStack item = registry.createTool(tool, stats, realm, looks.apply(player, ARMOR_KIND.equals(tool.kind())));
+        item.editMeta(meta -> meta.getPersistentDataContainer().set(DataKeys.OWNER_KEY, PersistentDataType.STRING,
+                player.getUniqueId().toString()));
 
         // Only armour has an ArmorMeta, so this leaves every other tool alone
         ArmorTrim trim = trims.apply(player);
@@ -230,8 +241,10 @@ public class ToolManager implements Listener, LoadoutData {
         return item;
     }
 
-    // Hands the tool over, false if they carry it already or have no room
+    // Hands the tool over, false if they carry it already or have no room. A set (the
+    // Armour) is never an item of its own, so there is nothing to hand over
     public boolean give(Player player, ToolType tool) {
+        if (tool.isSet()) return false;
         PlayerInventory inventory = player.getInventory();
         for (ItemStack item : inventory.getContents()) {
             if (tool.id().equals(toolId(item))) return false;
@@ -293,6 +306,25 @@ public class ToolManager implements Listener, LoadoutData {
     public static String toolId(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return null;
         return item.getItemMeta().getPersistentDataContainer().get(DataKeys.TOOL_KEY, PersistentDataType.STRING);
+    }
+
+    // Whose tool this is, null for one drawn before tools named their owner
+    public static UUID owner(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return null;
+        String owner = item.getItemMeta().getPersistentDataContainer().get(DataKeys.OWNER_KEY, PersistentDataType.STRING);
+        try {
+            return owner == null ? null : UUID.fromString(owner);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    // A tool of someone else's, which this player may not use. Anything that is not
+    // one of these tools, or an old one with no owner, is anyone's
+    public static boolean someoneElses(Player player, ItemStack item) {
+        if (toolId(item) == null) return false;
+        UUID owner = owner(item);
+        return owner != null && !owner.equals(player.getUniqueId());
     }
 
     @EventHandler

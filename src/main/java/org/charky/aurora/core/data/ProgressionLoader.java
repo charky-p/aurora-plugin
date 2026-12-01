@@ -49,7 +49,7 @@ public class ProgressionLoader {
                 return;
             }
             tools.put(id.toLowerCase(), new ToolType(id.toLowerCase(), model.name, model.kind,
-                    model.item.toUpperCase(), List.copyOf(model.materials)));
+                    model.item.toUpperCase(), List.copyOf(model.materials), Map.copyOf(model.per_level)));
         });
 
         Map<String, UpgradeZone> zones = new LinkedHashMap<>();
@@ -71,7 +71,8 @@ public class ProgressionLoader {
                 steps.add(new UpgradeZone.Step(tool.id(), step.stat.toLowerCase(), level, costs(id, step, items)));
             }
             List<String> before = model.before == null ? List.of() : model.before.stream().map(String::toLowerCase).toList();
-            zones.put(zoneId, new UpgradeZone(zoneId, model.name, model.realm == null ? "" : model.realm.toLowerCase(), before, steps));
+            List<String> split = model.split == null ? List.of() : model.split.stream().map(String::toLowerCase).toList();
+            zones.put(zoneId, new UpgradeZone(zoneId, model.name, model.realm == null ? "" : model.realm.toLowerCase(), before, steps, split));
             String region = model.region == null ? "" : model.region.toLowerCase();
             zoneRegions.put(zoneId, region);
             if (model.released) released.add(region);
@@ -102,7 +103,8 @@ public class ProgressionLoader {
         if (stat == null || level == null) return -1;
         if (stat.equalsIgnoreCase(ToolLevels.MATERIAL)) return ToolLevels.materialLevel(tool.materials(), level);
         if (stat.equalsIgnoreCase(ToolLevels.UNLOCK)) return 1;
-        if (!isEnchant.test(stat.toLowerCase())) return -1;
+        // A level of the tool itself, worth its per_level stats (tools.csv)
+        if (!stat.equalsIgnoreCase(ToolType.LEVEL) && !isEnchant.test(stat.toLowerCase())) return -1;
         try {
             return Integer.parseInt(level);
         } catch (NumberFormatException e) {

@@ -138,6 +138,7 @@ import org.charky.aurora.features.system.commands.OpenMenuCommand;
 import org.charky.aurora.features.system.commands.RefreshCommand;
 import org.charky.aurora.features.system.commands.SpawnCommand;
 import org.charky.aurora.features.system.commands.TopCommand;
+import org.charky.aurora.features.tool.ToolBinding;
 import org.charky.aurora.features.tool.ToolManager;
 import org.charky.aurora.features.tool.UpgradeShop;
 import org.charky.aurora.features.metrics.MetricsManager;
@@ -580,6 +581,7 @@ public class Aurora extends JavaPlugin {
                 rankManager,
                 cosmeticManager,
                 toolManager,
+                new ToolBinding(),
                 perkManager,
                 new MobDeathListener(this),
                 new LeftoverMobListener(),

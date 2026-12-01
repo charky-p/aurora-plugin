@@ -103,31 +103,39 @@ class ProgressionDataTest {
         assertNone(problems);
     }
 
-    // A block of density d needs Fortune d, so the upgrades must take some tool that
-    // far. Each realm counts its own levels from 1 and they add up, so the furthest a
-    // tool gets is its best in every realm together, and the best tool is the bound.
-    // Blocks do not say which tool or realm mines them, so this is an upper bound
+    // A block of density d is meant for Efficiency d (MiningSpeed), so the upgrades must
+    // take some tool that far. The shops sell tool levels, each worth the tool's
+    // per_level Efficiency (tools.yml). Each realm counts its own levels from 1 and they
+    // add up, so the furthest a tool gets is its best in every realm together, and the
+    // best tool is the bound. Blocks do not say which tool or realm mines them, so this
+    // is an upper bound
     @Test
     void everyBlockCanBeMinedByAToolTheUpgradesReach() throws IOException {
         Map<String, Map<String, Integer>> bestByToolAndRealm = new HashMap<>();
         for (Map<String, Object> zone : items("upgrades.yml").values()) {
             if (!(zone.get("steps") instanceof List<?> steps)) continue;
             for (Object step : steps) {
-                if (step instanceof Map<?, ?> map && "fortune".equals(map.get("stat"))) {
+                if (step instanceof Map<?, ?> map && "level".equals(map.get("stat"))) {
                     bestByToolAndRealm.computeIfAbsent(String.valueOf(map.get("tool")), tool -> new HashMap<>())
                             .merge(String.valueOf(zone.get("realm")), Integer.parseInt(map.get("level").toString()), Math::max);
                 }
             }
         }
-        int bestFortune = bestByToolAndRealm.values().stream()
-                .mapToInt(byRealm -> byRealm.values().stream().mapToInt(Integer::intValue).sum())
-                .max().orElse(0);
+        Map<String, Map<String, Object>> tools = items("tools.yml");
+        double bestEfficiency = 0;
+        for (Map.Entry<String, Map<String, Integer>> tool : bestByToolAndRealm.entrySet()) {
+            Map<String, Object> type = tools.get(tool.getKey());
+            Object perLevel = type == null ? null : type.get("per_level");
+            double per = perLevel instanceof Map<?, ?> map && map.get("efficiency") instanceof Number number ? number.doubleValue() : 0;
+            int levels = tool.getValue().values().stream().mapToInt(Integer::intValue).sum();
+            bestEfficiency = Math.max(bestEfficiency, levels * per);
+        }
 
         List<String> problems = new ArrayList<>();
         for (Map.Entry<String, Map<String, Object>> block : blocks.entrySet()) {
             int density = block.getValue().get("density") instanceof Number number ? number.intValue() : 0;
-            if (density > bestFortune) {
-                problems.add(block.getKey() + " has density " + density + ", the upgrades stop at Fortune " + bestFortune);
+            if (density > bestEfficiency) {
+                problems.add(block.getKey() + " has density " + density + ", the upgrades stop at Efficiency " + bestEfficiency);
             }
         }
         assertNone(problems);

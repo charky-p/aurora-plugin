@@ -157,8 +157,20 @@ public class UpgradeShop {
         Realm realm = tools.realmOf(player);
         int total = realm == null ? 0 : tools.effective(player.getUniqueId(), realm, tool.id()).getOrDefault(step.stat(), 0);
         int after = total - own(player, zone, tool.id(), step.stat()) + step.level();
+        if (step.stat().equals(ToolType.LEVEL)) return TextUtils.parse("<gold>✦ Level " + after);
         StatData stat = registry.getStat(step.stat());
         return TextUtils.parse(stat == null ? step.stat() + " " + after : stat.line(after));
+    }
+
+    // "✦ Level 4 → 5 ⛏ +0.5 ☘ +0.2": a tool level and what the step adds (tools.csv per_level)
+    private Component levelChange(ToolType tool, int now, int after) {
+        StringBuilder line = new StringBuilder("<gold>✦ Level <gray>" + now + " <dark_gray>→ <gold><b>" + after + "</b>");
+        tool.perLevel().forEach((id, per) -> {
+            StatData stat = registry.getStat(id);
+            if (stat != null) line.append(" <").append(stat.colour()).append(">").append(stat.symbol()).append(" +")
+                    .append(stat.format(per * (after - now)));
+        });
+        return TextUtils.parse(line.toString());
     }
 
     // What buying the step changes, before and after: "☘ Fortune 5 → 8", or
@@ -175,6 +187,7 @@ public class UpgradeShop {
             return TextUtils.parse("<gray>" + name + " <dark_gray>→ <white>").append(describe(player, zone, tool, step));
         }
         int after = total - own(player, zone, tool.id(), step.stat()) + step.level();
+        if (step.stat().equals(ToolType.LEVEL)) return levelChange(tool, total, after);
         StatData stat = registry.getStat(step.stat());
         if (stat == null) return TextUtils.parse("<white>" + step.stat() + " " + total + " → " + after);
         return TextUtils.parse(stat.label() + " <gray>" + stat.format(total) + " <dark_gray>→ <" + stat.colour() + "><b>" + stat.format(after));
@@ -204,7 +217,7 @@ public class UpgradeShop {
         if (gated != null) return gated;
         if (status(player, zone, toolId) == UpgradeZone.Status.BEHIND) return behindReason(player, zone, tool);
         boolean unlock = step.stat().equals(ToolLevels.UNLOCK);
-        if (!unlock && !tools.owns(player.getUniqueId(), toolId)) return "You need to buy the " + tool.name() + " first";
+        if (!unlock && !tool.isSet() && !tools.owns(player.getUniqueId(), toolId)) return "You need to buy the " + tool.name() + " first";
         if (!backpack.hasItems(player, step.costs())) return "Not enough items";
 
         backpack.removeItems(player, step.costs());
@@ -212,7 +225,7 @@ public class UpgradeShop {
         // Bought before it is handed over, so a full inventory never costs the tool
         if (unlock) tools.set(player.getUniqueId(), zone.realm(), toolId, ToolLevels.MATERIAL, 0);
         else tools.set(player.getUniqueId(), zone.realm(), toolId, step.stat(), step.level());
-        if (!tools.carries(player, tool) && !tools.give(player, tool)) {
+        if (!tool.isSet() && !tools.carries(player, tool) && !tools.give(player, tool)) {
             TextUtils.error(player, "Your inventory is full, click the trader again to take it.");
         }
 
@@ -226,13 +239,18 @@ public class UpgradeShop {
         return null;
     }
 
-    public void open(Player player, String zoneId) {
+    // upgrades:<zone> opens a zone's main trader, upgrades:<zone>@<tool> the trader that
+    // sells only that tool
+    public void open(Player player, String target) {
+        int at = target.indexOf('@');
+        String zoneId = at < 0 ? target : target.substring(0, at);
+        String only = at < 0 ? null : target.substring(at + 1).toLowerCase();
         UpgradeZone zone = registry.getUpgradeZone(zoneId);
         if (zone == null) {
             TextUtils.error(player, "There are no upgrades here yet.");
             return;
         }
-        new UpgradeMenu(this, registry, zone).open(player);
+        new UpgradeMenu(this, registry, zone, only).open(player);
         onOpened.accept(player, zoneId);
     }
 }

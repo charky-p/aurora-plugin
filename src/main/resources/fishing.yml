@@ -34,28 +34,28 @@ items:
         min: 1
         max: 2
         density: 0
-        essence: 0.0693
+        essence: 0.152
       - id: perch
         tier: common
         score: 20
         min: 1
         max: 2
         density: 0
-        essence: 0.277
+        essence: 0.609
       - id: rainbow_trout
         tier: uncommon
         score: 60
         min: 1
         max: 1
         density: 1
-        essence: 0.745
+        essence: 1.3
       - id: golden_carp
         tier: rare
         score: 95
         min: 1
         max: 1
         density: 2
-        essence: 3.8
+        essence: 5.07
     rod:
       - stat: fortune
         level: 1
@@ -70,7 +70,7 @@ items:
           - id: pond_weed
             amount: 1
           - id: perch
-            amount: 3
+            amount: 2
       - stat: luck
         level: 1
         costs:
@@ -87,35 +87,35 @@ items:
         level: 2
         costs:
           - id: pond_weed
-            amount: 2
+            amount: 1
           - id: perch
-            amount: 8
+            amount: 4
       - stat: luck
         level: 2
         costs:
           - id: rainbow_trout
-            amount: 3
+            amount: 2
           - id: golden_carp
             amount: 1
       - stat: fortune
         level: 3
         costs:
           - id: perch
-            amount: 12
+            amount: 8
           - id: rainbow_trout
-            amount: 2
+            amount: 1
       - stat: lure
         level: 3
         costs:
           - id: pond_weed
-            amount: 4
+            amount: 2
           - id: perch
-            amount: 20
+            amount: 8
       - stat: luck
         level: 3
         costs:
           - id: rainbow_trout
-            amount: 8
+            amount: 4
           - id: golden_carp
             amount: 1
 
@@ -130,90 +130,90 @@ items:
         min: 1
         max: 2
         density: 0
-        essence: 0.0932
+        essence: 0.205
       - id: sand_eel
         tier: common
         score: 20
         min: 1
         max: 2
         density: 3
-        essence: 0.373
+        essence: 0.821
       - id: desert_catfish
         tier: uncommon
         score: 60
         min: 1
         max: 1
         density: 4
-        essence: 1.01
+        essence: 1.76
       - id: sun_koi
         tier: rare
         score: 95
         min: 1
         max: 1
         density: 5
-        essence: 3.42
+        essence: 4.56
     rod:
       - stat: fortune
         level: 4
         costs:
           - id: oasis_reed
-            amount: 2
+            amount: 1
           - id: sand_eel
             amount: 1
       - stat: lure
         level: 4
+        costs:
+          - id: oasis_reed
+            amount: 1
+          - id: sand_eel
+            amount: 3
+      - stat: luck
+        level: 4
+        costs:
+          - id: desert_catfish
+            amount: 2
+      - stat: fortune
+        level: 5
+        costs:
+          - id: sand_eel
+            amount: 4
+          - id: desert_catfish
+            amount: 1
+      - stat: lure
+        level: 5
+        costs:
+          - id: oasis_reed
+            amount: 2
+          - id: sand_eel
+            amount: 4
+      - stat: luck
+        level: 5
+        costs:
+          - id: desert_catfish
+            amount: 4
+          - id: sun_koi
+            amount: 1
+      - stat: fortune
+        level: 6
+        costs:
+          - id: sand_eel
+            amount: 8
+          - id: desert_catfish
+            amount: 2
+      - stat: lure
+        level: 6
         costs:
           - id: oasis_reed
             amount: 3
           - id: sand_eel
-            amount: 4
-      - stat: luck
-        level: 4
-        costs:
-          - id: desert_catfish
-            amount: 2
-      - stat: fortune
-        level: 5
-        costs:
-          - id: sand_eel
-            amount: 4
-          - id: desert_catfish
-            amount: 1
-      - stat: lure
-        level: 5
-        costs:
-          - id: oasis_reed
-            amount: 4
-          - id: sand_eel
             amount: 12
       - stat: luck
-        level: 5
+        level: 6
         costs:
           - id: desert_catfish
             amount: 4
           - id: sun_koi
             amount: 1
-      - stat: fortune
-        level: 6
-        costs:
-          - id: sand_eel
-            amount: 20
-          - id: desert_catfish
-            amount: 2
-      - stat: lure
-        level: 6
-        costs:
-          - id: oasis_reed
-            amount: 12
-          - id: sand_eel
-            amount: 24
-      - stat: luck
-        level: 6
-        costs:
-          - id: desert_catfish
-            amount: 12
-          - id: sun_koi
-            amount: 2
 
   rootwater:
     name: "<dark_green><b>Rootwater Lake"
@@ -226,41 +226,41 @@ items:
         min: 1
         max: 2
         density: 0
-        essence: 0.0998
+        essence: 0.22
       - id: mossback_bass
         tier: common
         score: 20
         min: 1
         max: 2
         density: 6
-        essence: 0.399
+        essence: 0.878
       - id: glowgill
         tier: uncommon
         score: 60
         min: 1
         max: 1
         density: 7
-        essence: 1.07
+        essence: 1.88
       - id: elder_sturgeon
         tier: rare
         score: 95
         min: 1
         max: 1
         density: 8
-        essence: 2.74
+        essence: 3.66
     rod:
       - stat: fortune
         level: 7
         costs:
           - id: root_tangle
-            amount: 4
+            amount: 1
           - id: mossback_bass
             amount: 2
       - stat: lure
         level: 7
         costs:
           - id: root_tangle
-            amount: 4
+            amount: 1
           - id: mossback_bass
             amount: 4
       - stat: luck
@@ -279,9 +279,9 @@ items:
         level: 8
         costs:
           - id: root_tangle
-            amount: 8
+            amount: 2
           - id: mossback_bass
-            amount: 16
+            amount: 8
       - stat: luck
         level: 8
         costs:
@@ -293,23 +293,23 @@ items:
         level: 9
         costs:
           - id: mossback_bass
-            amount: 24
+            amount: 16
           - id: glowgill
-            amount: 4
+            amount: 3
       - stat: lure
         level: 9
         costs:
           - id: root_tangle
-            amount: 8
+            amount: 2
           - id: mossback_bass
-            amount: 40
+            amount: 16
       - stat: luck
         level: 9
         costs:
           - id: glowgill
-            amount: 16
+            amount: 8
           - id: elder_sturgeon
-            amount: 4
+            amount: 3
 
   cloud_pool:
     name: "<#BFE9FF><b>Cloud Pool"
@@ -322,28 +322,28 @@ items:
         min: 1
         max: 2
         density: 0
-        essence: 0.113
+        essence: 0.247
       - id: skyfin
         tier: common
         score: 20
         min: 1
         max: 2
         density: 9
-        essence: 0.45
+        essence: 0.99
       - id: storm_ray
         tier: uncommon
         score: 60
         min: 1
         max: 1
         density: 10
-        essence: 1.06
+        essence: 1.86
       - id: star_koi
         tier: rare
         score: 95
         min: 1
         max: 1
         density: 11
-        essence: 2.17
+        essence: 2.89
     rod:
       - stat: fortune
         level: 10
@@ -356,9 +356,9 @@ items:
         level: 10
         costs:
           - id: cloud_fluff
-            amount: 2
+            amount: 1
           - id: skyfin
-            amount: 8
+            amount: 4
       - stat: luck
         level: 10
         costs:
@@ -368,7 +368,7 @@ items:
         level: 11
         costs:
           - id: skyfin
-            amount: 16
+            amount: 12
           - id: storm_ray
             amount: 2
       - stat: lure
@@ -377,19 +377,19 @@ items:
           - id: cloud_fluff
             amount: 1
           - id: skyfin
-            amount: 24
+            amount: 16
       - stat: luck
         level: 11
         costs:
           - id: storm_ray
-            amount: 12
+            amount: 8
           - id: star_koi
             amount: 3
       - stat: fortune
         level: 12
         costs:
           - id: skyfin
-            amount: 40
+            amount: 24
           - id: storm_ray
             amount: 4
       - stat: lure
@@ -398,11 +398,11 @@ items:
           - id: cloud_fluff
             amount: 1
           - id: skyfin
-            amount: 64
+            amount: 24
       - stat: luck
         level: 12
         costs:
           - id: storm_ray
-            amount: 32
+            amount: 20
           - id: star_koi
             amount: 8

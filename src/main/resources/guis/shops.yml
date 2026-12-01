@@ -172,10 +172,10 @@ items:
     layout:
       - "BBBBBBBBB"
       - "B  p q  B"
-      - "B 1 4 6 B"
+      - "B  4 6  B"
       - "B 7 s w B"
-      - "B 9 g l B"
-      - "BBBroBBBX"
+      - "B  9 g  B"
+      - "BBBBoBBBX"
     components:
       p:
         type: ACTION
@@ -189,14 +189,6 @@ items:
         type: ACTION
         id: wisp
         icon: icon_wisp
-      r:
-        type: ACTION
-        id: prestige
-        icon: icon_prestige
-      '1':
-        type: ACTION
-        id: howto
-        icon: icon_howto
       '4':
         type: ACTION
         id: backpack
@@ -221,10 +213,6 @@ items:
         type: ACTION
         id: shop
         icon: icon_shop
-      l:
-        type: ACTION
-        id: leaderboard
-        icon: icon_leaderboard
       g:
         type: ACTION
         id: gauntlet

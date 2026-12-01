@@ -94,7 +94,7 @@ items:
     display: "<white><b>The Overworld Golem"
     entity: IRON_GOLEM
     health: 150000.0
-    defence: 1258.0
+    defence: 950.0
     attack: 96.0
     damage: 2.74
     density: 46

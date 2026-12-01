@@ -18,9 +18,10 @@ items:
     name: "Cobblestone Pet"
     item: COBBLESTONE
     zone: cobble
-    fortune: 1.0
-    xp_boost: 2.0
-    coin_boost: 2.0
+    fortune: 0.25
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 20.0
     sell: 5.0
     drop_chance: 0.05
@@ -29,9 +30,10 @@ items:
     name: "Coal Pet"
     item: COAL_ORE
     zone: coal
-    fortune: 1.0
+    fortune: 0.0
     xp_boost: 3.0
-    coin_boost: 3.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 80.0
     sell: 20.0
     drop_chance: 0.05
@@ -40,9 +42,10 @@ items:
     name: "Copper Pet"
     item: COPPER_ORE
     zone: copper
-    fortune: 1.0
-    xp_boost: 4.0
+    fortune: 0.0
+    xp_boost: 0.0
     coin_boost: 4.0
+    essence_boost: 0.0
     price: 180.0
     sell: 45.0
     drop_chance: 0.05
@@ -51,9 +54,10 @@ items:
     name: "Iron Pet"
     item: IRON_ORE
     zone: iron
-    fortune: 1.0
-    xp_boost: 5.0
-    coin_boost: 5.0
+    fortune: 0.5
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 320.0
     sell: 80.0
     drop_chance: 0.05
@@ -62,9 +66,10 @@ items:
     name: "Gold Pet"
     item: GOLD_ORE
     zone: gold
-    fortune: 2.0
-    xp_boost: 6.0
+    fortune: 0.0
+    xp_boost: 0.0
     coin_boost: 6.0
+    essence_boost: 0.0
     price: 500.0
     sell: 125.0
     drop_chance: 0.05
@@ -73,9 +78,10 @@ items:
     name: "Carved Brick Pet"
     item: STONE_BRICKS
     zone: city
-    fortune: 2.0
-    xp_boost: 7.0
-    coin_boost: 7.0
+    fortune: 0.6
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 720.0
     sell: 180.0
     drop_chance: 0.05
@@ -84,9 +90,10 @@ items:
     name: "Sunbaked Sand Pet"
     item: SANDSTONE
     zone: dunes
-    fortune: 2.0
-    xp_boost: 8.0
+    fortune: 0.0
+    xp_boost: 0.0
     coin_boost: 8.0
+    essence_boost: 0.0
     price: 980.0
     sell: 245.0
     drop_chance: 0.05
@@ -95,9 +102,10 @@ items:
     name: "Raw Gold Pet"
     item: RAW_GOLD_BLOCK
     zone: temple
-    fortune: 2.0
-    xp_boost: 9.0
-    coin_boost: 9.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 10.0
+    essence_boost: 0.0
     price: 1280.0
     sell: 320.0
     drop_chance: 0.05
@@ -106,9 +114,10 @@ items:
     name: "Oak Log Pet"
     item: OAK_LOG
     zone: oak
-    fortune: 3.0
-    xp_boost: 10.0
-    coin_boost: 10.0
+    fortune: 0.0
+    xp_boost: 6.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 1620.0
     sell: 405.0
     drop_chance: 0.05
@@ -117,9 +126,10 @@ items:
     name: "Birch Log Pet"
     item: BIRCH_LOG
     zone: birch
-    fortune: 3.0
-    xp_boost: 11.0
-    coin_boost: 11.0
+    fortune: 0.0
+    xp_boost: 7.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 2000.0
     sell: 500.0
     drop_chance: 0.05
@@ -128,9 +138,10 @@ items:
     name: "Spruce Log Pet"
     item: SPRUCE_LOG
     zone: spruce
-    fortune: 3.0
-    xp_boost: 12.0
-    coin_boost: 12.0
+    fortune: 0.0
+    xp_boost: 8.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 2420.0
     sell: 605.0
     drop_chance: 0.05
@@ -139,9 +150,10 @@ items:
     name: "Dark Oak Log Pet"
     item: DARK_OAK_LOG
     zone: darkoak
-    fortune: 3.0
-    xp_boost: 13.0
-    coin_boost: 13.0
+    fortune: 0.0
+    xp_boost: 9.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 2880.0
     sell: 720.0
     drop_chance: 0.05
@@ -150,9 +162,10 @@ items:
     name: "Crimson Sand Pet"
     item: RED_SANDSTONE
     zone: canyons
-    fortune: 4.0
-    xp_boost: 14.0
-    coin_boost: 14.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 12.0
+    essence_boost: 0.0
     price: 3380.0
     sell: 845.0
     drop_chance: 0.05
@@ -161,9 +174,10 @@ items:
     name: "Relic Stone Pet"
     item: CHISELED_RED_SANDSTONE
     zone: ruins
-    fortune: 4.0
-    xp_boost: 15.0
-    coin_boost: 15.0
+    fortune: 0.8
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 3920.0
     sell: 980.0
     drop_chance: 0.05
@@ -172,9 +186,10 @@ items:
     name: "Ossuary Bone Pet"
     item: BONE_BLOCK
     zone: catacombs
-    fortune: 4.0
-    xp_boost: 16.0
-    coin_boost: 16.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 10.0
     price: 4500.0
     sell: 1125.0
     drop_chance: 0.05
@@ -183,9 +198,10 @@ items:
     name: "Jungle Log Pet"
     item: JUNGLE_LOG
     zone: jungle
-    fortune: 4.0
-    xp_boost: 17.0
-    coin_boost: 17.0
+    fortune: 0.0
+    xp_boost: 11.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 5120.0
     sell: 1280.0
     drop_chance: 0.05
@@ -194,9 +210,10 @@ items:
     name: "Bamboo Pet"
     item: BAMBOO_BLOCK
     zone: bamboo
-    fortune: 5.0
-    xp_boost: 18.0
-    coin_boost: 18.0
+    fortune: 0.0
+    xp_boost: 12.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 5780.0
     sell: 1445.0
     drop_chance: 0.05
@@ -205,9 +222,10 @@ items:
     name: "Elderbark Pet"
     item: JUNGLE_WOOD
     zone: amber
-    fortune: 5.0
-    xp_boost: 19.0
-    coin_boost: 19.0
+    fortune: 0.0
+    xp_boost: 13.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 6480.0
     sell: 1620.0
     drop_chance: 0.05
@@ -216,9 +234,10 @@ items:
     name: "Packed Mud Pet"
     item: PACKED_MUD
     zone: mudflats
-    fortune: 5.0
-    xp_boost: 20.0
-    coin_boost: 20.0
+    fortune: 0.0
+    xp_boost: 14.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 7220.0
     sell: 1805.0
     drop_chance: 0.05
@@ -227,9 +246,10 @@ items:
     name: "Bog Slime Pet"
     item: SLIME_BLOCK
     zone: slime_hollow
-    fortune: 5.0
-    xp_boost: 21.0
-    coin_boost: 21.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 14.0
     price: 8000.0
     sell: 2000.0
     drop_chance: 0.05
@@ -238,9 +258,10 @@ items:
     name: "Bog Stone Pet"
     item: MOSSY_COBBLESTONE
     zone: fens
-    fortune: 6.0
-    xp_boost: 22.0
-    coin_boost: 22.0
+    fortune: 1.1
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 8820.0
     sell: 2205.0
     drop_chance: 0.05
@@ -249,9 +270,10 @@ items:
     name: "Verdigris Pet"
     item: OXIDIZED_COPPER
     zone: sunken_ruins
-    fortune: 6.0
-    xp_boost: 23.0
-    coin_boost: 23.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 16.0
     price: 9680.0
     sell: 2420.0
     drop_chance: 0.05
@@ -260,9 +282,10 @@ items:
     name: "Ochre Froglight Pet"
     item: OCHRE_FROGLIGHT
     zone: glowmire
-    fortune: 6.0
-    xp_boost: 24.0
-    coin_boost: 24.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 18.0
     price: 10580.0
     sell: 2645.0
     drop_chance: 0.05
@@ -271,9 +294,10 @@ items:
     name: "Dirt Pet"
     item: DIRT
     zone: foothills
-    fortune: 6.0
-    xp_boost: 25.0
-    coin_boost: 25.0
+    fortune: 0.0
+    xp_boost: 16.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 11520.0
     sell: 2880.0
     drop_chance: 0.05
@@ -282,9 +306,10 @@ items:
     name: "Melon Pet"
     item: MELON
     zone: stony_crags
-    fortune: 7.0
-    xp_boost: 26.0
-    coin_boost: 26.0
+    fortune: 0.0
+    xp_boost: 17.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 12500.0
     sell: 3125.0
     drop_chance: 0.05
@@ -293,9 +318,10 @@ items:
     name: "Snow Pet"
     item: SNOW_BLOCK
     zone: frozen_slopes
-    fortune: 7.0
-    xp_boost: 27.0
-    coin_boost: 27.0
+    fortune: 0.0
+    xp_boost: 18.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 13520.0
     sell: 3380.0
     drop_chance: 0.05
@@ -304,9 +330,10 @@ items:
     name: "Redstone Pet"
     item: REDSTONE_ORE
     zone: redstone_grotto
-    fortune: 7.0
-    xp_boost: 28.0
-    coin_boost: 28.0
+    fortune: 1.4
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 14580.0
     sell: 3645.0
     drop_chance: 0.05
@@ -315,9 +342,10 @@ items:
     name: "Emerald Pet"
     item: EMERALD_ORE
     zone: emerald_depths
-    fortune: 7.0
-    xp_boost: 29.0
-    coin_boost: 29.0
+    fortune: 1.5
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 15680.0
     sell: 3920.0
     drop_chance: 0.05
@@ -326,9 +354,10 @@ items:
     name: "Basalt Pet"
     item: BASALT
     zone: ashen
-    fortune: 8.0
-    xp_boost: 30.0
-    coin_boost: 30.0
+    fortune: 1.6
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 16820.0
     sell: 4205.0
     drop_chance: 0.05
@@ -337,9 +366,10 @@ items:
     name: "Scale Gold Pet"
     item: POLISHED_BLACKSTONE_BRICKS
     zone: judgement
-    fortune: 8.0
-    xp_boost: 31.0
-    coin_boost: 31.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 22.0
+    essence_boost: 0.0
     price: 18000.0
     sell: 4500.0
     drop_chance: 0.05
@@ -348,9 +378,10 @@ items:
     name: "Solar Slag Pet"
     item: MAGMA_BLOCK
     zone: forge
-    fortune: 8.0
-    xp_boost: 32.0
-    coin_boost: 32.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 24.0
     price: 19220.0
     sell: 4805.0
     drop_chance: 0.05
@@ -359,9 +390,10 @@ items:
     name: "Nightstone Pet"
     item: BLACK_CONCRETE
     zone: throne
-    fortune: 8.0
-    xp_boost: 33.0
-    coin_boost: 33.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 26.0
     price: 20480.0
     sell: 5120.0
     drop_chance: 0.05
@@ -370,9 +402,10 @@ items:
     name: "Heartwood Log Pet"
     item: STRIPPED_JUNGLE_WOOD
     zone: root_cellar
-    fortune: 9.0
-    xp_boost: 34.0
-    coin_boost: 34.0
+    fortune: 0.0
+    xp_boost: 20.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 21780.0
     sell: 5445.0
     drop_chance: 0.05
@@ -381,9 +414,10 @@ items:
     name: "Elder Vine Pet"
     item: MUSHROOM_STEM
     zone: vine_halls
-    fortune: 9.0
-    xp_boost: 35.0
-    coin_boost: 35.0
+    fortune: 0.0
+    xp_boost: 21.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 23120.0
     sell: 5780.0
     drop_chance: 0.05
@@ -392,9 +426,10 @@ items:
     name: "Wax Comb Pet"
     item: BEEHIVE
     zone: hive_chambers
-    fortune: 9.0
-    xp_boost: 36.0
-    coin_boost: 36.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 25.0
+    essence_boost: 0.0
     price: 24500.0
     sell: 6125.0
     drop_chance: 0.05
@@ -403,9 +438,10 @@ items:
     name: "Cloudstone Pet"
     item: WHITE_CONCRETE
     zone: cloudbank
-    fortune: 9.0
-    xp_boost: 37.0
-    coin_boost: 37.0
+    fortune: 1.9
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 25920.0
     sell: 6480.0
     drop_chance: 0.05
@@ -414,9 +450,10 @@ items:
     name: "Skyshard Pet"
     item: LIGHT_BLUE_GLAZED_TERRACOTTA
     zone: skyshard_spires
-    fortune: 10.0
-    xp_boost: 38.0
-    coin_boost: 38.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 30.0
     price: 27380.0
     sell: 6845.0
     drop_chance: 0.05
@@ -425,9 +462,10 @@ items:
     name: "Storm Copper Pet"
     item: WEATHERED_CUT_COPPER
     zone: storm_front
-    fortune: 10.0
-    xp_boost: 39.0
-    coin_boost: 39.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 27.0
+    essence_boost: 0.0
     price: 28880.0
     sell: 7220.0
     drop_chance: 0.05
@@ -436,9 +474,10 @@ items:
     name: "Royal Quartz Pet"
     item: QUARTZ_BRICKS
     zone: outer_walls
-    fortune: 10.0
-    xp_boost: 40.0
-    coin_boost: 40.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 29.0
+    essence_boost: 0.0
     price: 30420.0
     sell: 7605.0
     drop_chance: 0.05
@@ -447,9 +486,10 @@ items:
     name: "Cherry Log Pet"
     item: CHERRY_LOG
     zone: gilded_gardens
-    fortune: 10.0
-    xp_boost: 41.0
-    coin_boost: 41.0
+    fortune: 0.0
+    xp_boost: 23.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 32000.0
     sell: 8000.0
     drop_chance: 0.05
@@ -458,9 +498,10 @@ items:
     name: "Celestine Pet"
     item: LIGHT_BLUE_CONCRETE
     zone: royal_treasury
-    fortune: 11.0
-    xp_boost: 42.0
-    coin_boost: 42.0
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 35.0
     price: 33620.0
     sell: 8405.0
     drop_chance: 0.05
@@ -469,9 +510,10 @@ items:
     name: "Gravel Pet"
     item: GRAVEL
     zone: gravel_pits
-    fortune: 11.0
-    xp_boost: 43.0
-    coin_boost: 43.0
+    fortune: 2.2
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 35280.0
     sell: 8820.0
     drop_chance: 0.05
@@ -480,9 +522,10 @@ items:
     name: "Pale Log Pet"
     item: PALE_OAK_LOG
     zone: pale_woods
-    fortune: 11.0
-    xp_boost: 44.0
-    coin_boost: 44.0
+    fortune: 0.0
+    xp_boost: 24.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 36980.0
     sell: 9245.0
     drop_chance: 0.05
@@ -491,9 +534,10 @@ items:
     name: "Maple Pet"
     item: MANGROVE_LOG
     zone: maple_grove
-    fortune: 11.0
-    xp_boost: 45.0
-    coin_boost: 45.0
+    fortune: 0.0
+    xp_boost: 25.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 38720.0
     sell: 9680.0
     drop_chance: 0.05
@@ -502,9 +546,82 @@ items:
     name: "Diamond Pet"
     item: DIAMOND_ORE
     zone: diamond_depths
-    fortune: 12.0
-    xp_boost: 46.0
-    coin_boost: 46.0
+    fortune: 2.5
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
     price: 40500.0
     sell: 10125.0
     drop_chance: 0.05
+
+  wolf_pet:
+    name: "Wolf Pet"
+    item: BONE
+    zone: custom
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 5.0
+    essence_boost: 0.0
+    price: 100.0
+    sell: 25.0
+    drop_chance: 0.0
+
+  cat_pet:
+    name: "Cat Pet"
+    item: COD
+    zone: custom
+    fortune: 0.0
+    xp_boost: 5.0
+    coin_boost: 0.0
+    essence_boost: 0.0
+    price: 100.0
+    sell: 25.0
+    drop_chance: 0.0
+
+  fox_pet:
+    name: "Fox Pet"
+    item: SWEET_BERRIES
+    zone: custom
+    fortune: 0.35
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 0.0
+    price: 250.0
+    sell: 60.0
+    drop_chance: 0.0
+
+  parrot_pet:
+    name: "Parrot Pet"
+    item: FEATHER
+    zone: custom
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 10.0
+    essence_boost: 0.0
+    price: 600.0
+    sell: 150.0
+    drop_chance: 0.0
+
+  axolotl_pet:
+    name: "Axolotl Pet"
+    item: TROPICAL_FISH_BUCKET
+    zone: custom
+    fortune: 0.0
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 10.0
+    price: 1000.0
+    sell: 250.0
+    drop_chance: 0.0
+
+  allay_pet:
+    name: "Allay Pet"
+    item: AMETHYST_SHARD
+    zone: custom
+    fortune: 0.6
+    xp_boost: 0.0
+    coin_boost: 0.0
+    essence_boost: 15.0
+    price: 2500.0
+    sell: 625.0
+    drop_chance: 0.0

@@ -58,10 +58,10 @@ items:
 
   essence_boost:
     name: "Essence Boost"
-    symbol: "\U0001F525"
-    colour: "#91EAE4"
+    symbol: "✦"
+    colour: "#00AAAA"
     decimals: 0
-    icon: BLAZE_POWDER
+    icon: PRISMARINE_CRYSTALS
 
   sharpness:
     name: "Damage"
@@ -104,20 +104,6 @@ items:
     colour: "#5DA9FF"
     decimals: 0
     icon: IRON_CHESTPLATE
-
-  defence:
-    name: "Defence"
-    symbol: "❈"
-    colour: "#5DA9FF"
-    decimals: 0
-    icon: SHIELD
-
-  deflection:
-    name: "Deflection"
-    symbol: "⛉"
-    colour: "#5DA9FF"
-    decimals: 0
-    icon: IRON_BARS
 
   regen:
     name: "Regen"

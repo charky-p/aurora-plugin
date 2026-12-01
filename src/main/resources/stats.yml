@@ -84,13 +84,6 @@ items:
     decimals: 0
     icon: CHEST
 
-  bloodlust:
-    name: "Bloodlust"
-    symbol: "☠"
-    colour: "#B22222"
-    decimals: 0
-    icon: REDSTONE
-
   health:
     name: "Health"
     symbol: "❤"

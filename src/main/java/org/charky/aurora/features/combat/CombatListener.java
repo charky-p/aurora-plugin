@@ -20,7 +20,6 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
@@ -29,7 +28,6 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.charky.aurora.common.util.DataKeys;
-import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.core.Aurora;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.features.spawner.MobData;
@@ -37,7 +35,7 @@ import org.charky.aurora.features.spawner.MobData;
 import java.util.UUID;
 
 // Routes combat events to the damage rules, the rules themselves live in
-// PlayerDamage, MobDamage, Thorns and Bloodlust
+// PlayerDamage, MobDamage and Thorns
 public class CombatListener implements Listener {
     private final DataRegistry registry;
     private final SwingTimer swings = new SwingTimer();
@@ -175,15 +173,6 @@ public class CombatListener implements Listener {
 
         MobData data = registry.mobOf(mob);
         if (data == null || data.attack() <= 0) event.setCancelled(true);
-    }
-
-    @EventHandler
-    public void onKill(EntityDeathEvent event) {
-        LivingEntity victim = event.getEntity();
-        Player killer = victim.getKiller();
-        if (killer == null || !CustomHealth.isTracked(victim)) return;
-
-        if (ItemStats.level(killer.getInventory().getItemInMainHand(), "bloodlust") > 0) Bloodlust.addStack(killer);
     }
 
     // Swing timings are per player, drop them when the player leaves

@@ -7,8 +7,6 @@ import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.charky.aurora.features.tool.ToolManager;
-import org.charky.aurora.features.perk.PerkManager;
-import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
@@ -56,9 +54,6 @@ public class MineListener implements Listener {
     private final LevelManager levels;
     private final CollectionManager collections;
 
-    private final PerkManager perks;
-    private static final int CRIT_MULTIPLIER = 2;
-
     private final TutorialManager tutorial;
     private final MiningMobs miningMobs;
     // For the storm, made after the listeners
@@ -78,7 +73,6 @@ public class MineListener implements Listener {
         this.backpackManager = plugin.getBackpackManager();
         this.levels = plugin.getLevelManager();
         this.collections = plugin.getCollectionManager();
-        this.perks = plugin.getPerkManager();
         this.build = plugin.getBuildManager();
         this.metrics = plugin.getMetricsManager();
     }
@@ -187,11 +181,6 @@ public class MineListener implements Listener {
         // A global Fortune booster multiplies what dropped, never below the density
         double dropBoost = boosters.multiplier("fortune");
         if (!below && dropBoost > 1) blockDrops.forEach(drop -> drop.setAmount((int) Math.round(drop.getAmount() * dropBoost)));
-        // The Crit Rate perk, on top of Fortune and likewise never below the density
-        if (!below && !blockDrops.isEmpty() && perks.rollCrit(player)) {
-            blockDrops.forEach(drop -> drop.setAmount(drop.getAmount() * CRIT_MULTIPLIER));
-            player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.3f, 1.8f);
-        }
         backpackManager.get(player.getUniqueId()).collect(player, blockDrops);
         tutorial.mined(player, blockDrops);
 

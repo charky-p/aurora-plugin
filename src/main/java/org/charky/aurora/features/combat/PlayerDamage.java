@@ -6,7 +6,7 @@ import org.bukkit.inventory.ItemStack;
 import org.charky.aurora.common.util.ItemStats;
 import org.charky.aurora.features.spawner.MobData;
 
-// What a player's hit does to a mob: Sharpness, Bloodlust, swing charge, a jump crit
+// What a player's hit does to a mob: Sharpness, swing charge, a jump crit
 // and a mace's smash, less the mob's defence
 public class PlayerDamage {
     private final SwingTimer swings;
@@ -19,7 +19,6 @@ public class PlayerDamage {
         ItemStack weapon = attacker.getInventory().getItemInMainHand();
 
         double raw = baseHit(weapon)
-                * Bloodlust.multiplier(attacker, ItemStats.level(weapon, "bloodlust"))
                 * swings.swing(attacker)
                 * (critical ? CombatFormulas.CRIT_MULTIPLIER : 1.0)
                 * (weapon.getType() == Material.MACE ? smash(attacker.getFallDistance()) : 1.0);

@@ -35,7 +35,6 @@ items:
     region: "gormak_tomb"
     stats:
       luck: 10.0
-      bloodlust: 1.0
     lore:
       - "<gray>Held in the off hand."
       - "<gray>Carries the weight of the tomb."

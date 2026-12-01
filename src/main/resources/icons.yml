@@ -293,9 +293,9 @@ items:
     material: NETHER_STAR
     glow: true
     lore:
-      - "<gray>At level 350 start again"
-      - "<gray>for more Coins and XP for good"
-      - "<gray>and the next world."
+      - "<gray>From level 35 start again"
+      - "<gray>for prestige tokens and upgrades"
+      - "<gray>kept for good. Opens more regions."
     action: "to open"
 
   icon_quests:

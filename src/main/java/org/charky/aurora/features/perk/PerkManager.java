@@ -23,7 +23,6 @@ import org.charky.aurora.features.loadout.LoadoutData;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiPredicate;
 
 // The perk levels each player has bought, and what those levels do
@@ -52,11 +51,6 @@ public class PerkManager implements Listener, LoadoutData {
 
     public int level(Player player, Perk perk) {
         return levels.getOrDefault(player.getUniqueId(), Map.of()).getOrDefault(perk.id(), 0);
-    }
-
-    // A crit doubles a mined block's drops, one roll a block
-    public boolean rollCrit(Player player) {
-        return ThreadLocalRandom.current().nextInt(100) < level(player, Perk.CRIT_RATE);
     }
 
     public boolean hasKeyring(Player player) {
@@ -114,11 +108,11 @@ public class PerkManager implements Listener, LoadoutData {
         return null;
     }
 
-    // Vitality is real health: mobs hit for a set number of hearts, so twice the
-    // hearts takes twice the hits
+    // Everyone has the same health: the Vitality perk is gone, so any extra it gave is
+    // put back to the base on join
     private void apply(Player player) {
         AttributeInstance maxHealth = player.getAttribute(Attribute.MAX_HEALTH);
-        if (maxHealth != null) maxHealth.setBaseValue(BASE_HEALTH + level(player, Perk.VITALITY));
+        if (maxHealth != null) maxHealth.setBaseValue(BASE_HEALTH);
     }
 
     @EventHandler

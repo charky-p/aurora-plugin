@@ -58,7 +58,6 @@ items:
       sharpness: 21.0
       luck: 7.0
       looting: 4.0
-      bloodlust: 1.0
     lore:
       - "<gray>Light enough to run with."
       - "<dark_gray>Dropped by Dune Scouts"
@@ -74,7 +73,6 @@ items:
       sharpness: 22.0
       luck: 6.0
       looting: 5.0
-      bloodlust: 1.0
     lore:
       - "<gray>It was never a blade. It was a tooth."
       - "<dark_gray>Dropped by Sand Stalkers"
@@ -90,7 +88,6 @@ items:
       sharpness: 23.0
       luck: 8.0
       looting: 5.0
-      bloodlust: 1.0
     lore:
       - "<gray>The hooked blade of the beetle-priests."
       - "<dark_gray>Dropped by Scarab Zealots"
@@ -106,7 +103,6 @@ items:
       sharpness: 24.0
       luck: 7.0
       looting: 5.0
-      bloodlust: 1.0
     lore:
       - "<gray>A spear for a line that never broke."
       - "<dark_gray>Dropped by Hollowed Legionnaires"
@@ -122,7 +118,6 @@ items:
       sharpness: 25.0
       luck: 9.0
       looting: 6.0
-      bloodlust: 1.0
     lore:
       - "<gray>Still standing its post."
       - "<dark_gray>Dropped by Tomb Guards"
@@ -153,7 +148,6 @@ items:
       sharpness: 27.0
       luck: 10.0
       looting: 7.0
-      bloodlust: 1.0
     lore:
       - "<gray>Forged for the ones who never left."
       - "<dark_gray>Dropped by Royal Myrmidons"
@@ -169,7 +163,6 @@ items:
       sharpness: 27.0
       luck: 10.0
       looting: 8.0
-      bloodlust: 1.0
     lore:
       - "<gray>It ruled before it killed."
       - "<dark_gray>Dropped by Pharaohs"
@@ -185,7 +178,6 @@ items:
       sharpness: 29.0
       luck: 12.0
       looting: 9.0
-      bloodlust: 2.0
     lore:
       - "<gray>The only thing that outlasted him."
       - "<dark_gray>Dropped by Gormak the Eternal"
@@ -211,7 +203,6 @@ items:
       sharpness: 26.0
       luck: 15.0
       looting: 8.0
-      bloodlust: 1.0
     lore:
       - "<gray>You are not certain you are holding it."
       - "<dark_gray>Dropped by the Mirage"
@@ -227,7 +218,6 @@ items:
       sharpness: 74.0
       luck: 12.0
       looting: 44.0
-      bloodlust: 6.0
     lore:
       - "<gray>Forged in the eye of a sky storm."
       - "<dark_gray>Dropped by Pirate Captains"

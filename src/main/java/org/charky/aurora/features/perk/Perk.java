@@ -6,13 +6,6 @@ import org.bukkit.Material;
 // costs more than the last: level n costs costStep * n. Only utility is sold: dash, double jump,
 // mounts and the Keyring. Pure numbers, tested directly
 public enum Perk {
-    // Not sold any more, they change how fast the game goes. Levels bought still count
-    // Half a heart a level, 20 levels doubles the player's health
-    VITALITY("vitality", "<red><b>Vitality", Material.GOLDEN_APPLE, 20, 50,
-            "+half a heart of health per level", false),
-    // A crit doubles what a mined block drops, 100 levels makes every block a crit
-    CRIT_RATE("crit_rate", "<yellow><b>Crit Rate", Material.DIAMOND_PICKAXE, 100, 10,
-            "+1% chance per level for a mined block to drop double", false),
     // Utility, bought once each. None of them makes a zone faster to finish
     // Keys found before can then be taken from Collections again
     KEYRING("keyring", "<gold><b>Keyring", Material.TRIAL_KEY, 1, 5_000,

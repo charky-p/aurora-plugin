@@ -24,7 +24,5 @@ public final class DataKeys {
     public static final NamespacedKey BURN_KEY = new NamespacedKey("aurora", "burn");
     public static final NamespacedKey BURN_BY_KEY = new NamespacedKey("aurora", "burn_by");
     public static final NamespacedKey BURN_UNTIL_KEY = new NamespacedKey("aurora", "burn_until");
-    public static final NamespacedKey BLOODLUST_STACKS_KEY = new NamespacedKey("aurora", "bloodlust_stacks");
-    public static final NamespacedKey BLOODLUST_UNTIL_KEY = new NamespacedKey("aurora", "bloodlust_until");
     public static final NamespacedKey SUSTENANCE_KEY = new NamespacedKey("aurora", "sustenance_progress");
 }

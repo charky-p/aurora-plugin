@@ -171,11 +171,11 @@ items:
     rows: 6
     layout:
       - "BBBBBBBBB"
-      - "B  p q  B"
+      - "B p r q B"
       - "B  4k6  B"
       - "B 7 s w B"
       - "B 9 z g B"
-      - "BBBBoBBBX"
+      - "BB1BoBlBX"
     components:
       p:
         type: ACTION
@@ -225,6 +225,18 @@ items:
         type: ACTION
         id: gauntlet
         icon: icon_gauntlet
+      r:
+        type: ACTION
+        id: prestige
+        icon: icon_prestige
+      '1':
+        type: ACTION
+        id: howto
+        icon: icon_howto
+      l:
+        type: ACTION
+        id: leaderboard
+        icon: icon_leaderboard
 
   food_shop:
     title: "<gold><b>Camp Cook"

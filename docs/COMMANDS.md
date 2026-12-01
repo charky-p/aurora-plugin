@@ -10,7 +10,7 @@ Arguments: `<required>`, `[optional]`. Coordinates take `~` for your own positio
 
 | Command | Does |
 |---|---|
-| `/a`, `/aurora` | Open the Aurora menu: How to Play, backpack, collections, customise, the Essence shop, warps (supporters only: a donor or staff rank), spawn, the Gauntlet and the leaderboard |
+| `/a`, `/aurora` | Open the Aurora menu: Profile, Prestige (and Prestige Upgrades), the Aurora Wisp (pets: put on, feed, sell), backpack, quests, collections, customise, the Essence shop, warps, spawn, boosters, the Gauntlet, settings, How to Play and the leaderboard |
 | `/backpack`, `/bp` | Open your backpack |
 | `/customise`, `/customize`, `/cosmetics` | Choose how you look: rank, suffixes, chat and name colour, join and death message, trail, kill effect, the trim on your armour, and the look of your tools and armour (any material you have bought, wood to gold; Best Owned shows the newest). A look changes only how it shows: a tool digs at its best material's speed. Cosmetics are bought here with Essence |
 | `/ranks`, `/rank` | Choose the rank shown by your name, from the ones you have unlocked |

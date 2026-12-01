@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+OUT OF DATE (2026-12-01): written before tool levels, the Efficiency-vs-density mining
+speed, XP paced by playtime and prestige tokens, so its numbers no longer match the game.
+Use price_zones.py (prices and mining speed) and xp_pace.py (XP and levels) instead.
+
 Aurora Balance Calculator & Auditor.
 
 Simulates the Overworld progression line (Origin Isles -> Verdant -> Marsh -> Peaks -> Quarry)

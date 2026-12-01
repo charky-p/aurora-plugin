@@ -56,6 +56,7 @@ public class AuroraCommand implements CommandExecutor, TabCompleter {
         register(new CosmeticSub(plugin));
         register(new ToolSub(plugin));
         register(new ResetSub(plugin));
+        register(new StormSub(plugin));
         register(new TutorialSub(plugin));
         register(new GauntletSub(plugin));
         register(new AccessSub(plugin));

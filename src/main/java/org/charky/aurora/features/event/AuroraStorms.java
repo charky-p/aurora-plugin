@@ -115,6 +115,12 @@ public class AuroraStorms {
         }
     }
 
+    // Ends the storm now: the next tick sees it over and ends it (onEnd included)
+    public void stop() {
+        if (active()) endsAt = System.currentTimeMillis();
+        tick();
+    }
+
     private void end() {
         endsAt = 0;
         onEnd.run();

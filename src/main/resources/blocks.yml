@@ -24,11 +24,13 @@
 items:
   cobblestone:
     material: COBBLESTONE
+    xp: 8
     independent:
       - id: cobblestone
 
   stone:
     material: STONE
+    xp: 8
     independent:
       - id: cobblestone
         max: 3
@@ -36,14 +38,14 @@ items:
   coal_ore:
     material: COAL_ORE
     density: 2
-    xp: 2
+    xp: 8
     independent:
       - id: coal
 
   coal_block:
     material: COAL_BLOCK
     density: 2
-    xp: 2
+    xp: 8
     independent:
       - id: coal
         min: 5
@@ -52,14 +54,14 @@ items:
   copper_ore:
     material: COPPER_ORE
     density: 5
-    xp: 3
+    xp: 8
     independent:
       - id: copper
 
   copper_block:
     material: COPPER_BLOCK
     density: 5
-    xp: 3
+    xp: 8
     independent:
       - id: copper
         min: 5
@@ -68,14 +70,14 @@ items:
   iron_ore:
     material: IRON_ORE
     density: 7
-    xp: 4
+    xp: 8
     independent:
       - id: iron
 
   iron_block:
     material: IRON_BLOCK
     density: 7
-    xp: 4
+    xp: 8
     independent:
       - id: iron
         min: 5
@@ -84,14 +86,14 @@ items:
   gold_ore:
     material: GOLD_ORE
     density: 10
-    xp: 5
+    xp: 8
     independent:
       - id: gold
 
   gold_block:
     material: GOLD_BLOCK
     density: 10
-    xp: 5
+    xp: 8
     independent:
       - id: gold
         min: 5
@@ -177,13 +179,13 @@ items:
 
   oak_log:
     material: OAK_LOG
-    xp: 6
+    xp: 10
     independent:
       - id: oak_log
 
   oak_wood:
     material: OAK_WOOD
-    xp: 6
+    xp: 10
     independent:
       - id: oak_log
         min: 2
@@ -191,7 +193,7 @@ items:
 
   stripped_oak_log:
     material: STRIPPED_OAK_LOG
-    xp: 6
+    xp: 10
     independent:
       - id: oak_log
         min: 2
@@ -200,14 +202,14 @@ items:
   tin_ore:
     material: LIGHT_GRAY_CONCRETE
     density: 12
-    xp: 6
+    xp: 10
     independent:
       - id: tin
 
   tin_rich:
     material: LIGHT_GRAY_GLAZED_TERRACOTTA
     density: 12
-    xp: 6
+    xp: 10
     independent:
       - id: tin
         min: 5
@@ -216,14 +218,14 @@ items:
   birch_log:
     material: BIRCH_LOG
     density: 2
-    xp: 7
+    xp: 10
     independent:
       - id: birch_log
 
   birch_wood:
     material: BIRCH_WOOD
     density: 2
-    xp: 7
+    xp: 10
     independent:
       - id: birch_log
         min: 2
@@ -232,7 +234,7 @@ items:
   stripped_birch_log:
     material: STRIPPED_BIRCH_LOG
     density: 2
-    xp: 7
+    xp: 10
     independent:
       - id: birch_log
         min: 2
@@ -241,14 +243,14 @@ items:
   bronze_ore:
     material: BROWN_CONCRETE
     density: 15
-    xp: 7
+    xp: 10
     independent:
       - id: bronze
 
   bronze_rich:
     material: BROWN_GLAZED_TERRACOTTA
     density: 15
-    xp: 7
+    xp: 10
     independent:
       - id: bronze
         min: 5
@@ -257,14 +259,14 @@ items:
   spruce_log:
     material: SPRUCE_LOG
     density: 5
-    xp: 8
+    xp: 10
     independent:
       - id: spruce_log
 
   spruce_wood:
     material: SPRUCE_WOOD
     density: 5
-    xp: 8
+    xp: 10
     independent:
       - id: spruce_log
         min: 2
@@ -273,7 +275,7 @@ items:
   stripped_spruce_log:
     material: STRIPPED_SPRUCE_LOG
     density: 5
-    xp: 8
+    xp: 10
     independent:
       - id: spruce_log
         min: 2
@@ -282,14 +284,14 @@ items:
   lead_ore:
     material: GRAY_CONCRETE
     density: 17
-    xp: 8
+    xp: 10
     independent:
       - id: lead
 
   lead_rich:
     material: GRAY_GLAZED_TERRACOTTA
     density: 17
-    xp: 8
+    xp: 10
     independent:
       - id: lead
         min: 5
@@ -298,14 +300,14 @@ items:
   dark_oak_log:
     material: DARK_OAK_LOG
     density: 7
-    xp: 9
+    xp: 10
     independent:
       - id: dark_oak_log
 
   darkoak_wood:
     material: DARK_OAK_WOOD
     density: 7
-    xp: 9
+    xp: 10
     independent:
       - id: dark_oak_log
         min: 2
@@ -314,7 +316,7 @@ items:
   stripped_dark_oak_log:
     material: STRIPPED_DARK_OAK_LOG
     density: 7
-    xp: 9
+    xp: 10
     independent:
       - id: dark_oak_log
         min: 2
@@ -323,14 +325,14 @@ items:
   silver_ore:
     material: IRON_BLOCK
     density: 20
-    xp: 9
+    xp: 10
     independent:
       - id: silver
 
   silver_rich:
     material: WHITE_GLAZED_TERRACOTTA
     density: 20
-    xp: 9
+    xp: 10
     independent:
       - id: silver
         min: 5
@@ -419,14 +421,14 @@ items:
   packed_mud:
     material: PACKED_MUD
     density: 22
-    xp: 10
+    xp: 23
     independent:
       - id: packed_mud
 
   mud_brick:
     material: MUD_BRICKS
     density: 22
-    xp: 10
+    xp: 23
     independent:
       - id: packed_mud
         min: 2
@@ -434,13 +436,13 @@ items:
 
   mud:
     material: MUD
-    xp: 10
+    xp: 23
     independent:
       - id: mud
 
   muddy_roots:
     material: MUDDY_MANGROVE_ROOTS
-    xp: 10
+    xp: 23
     independent:
       - id: mud
         min: 2
@@ -449,7 +451,7 @@ items:
   slime_block:
     material: SLIME_BLOCK
     density: 2
-    xp: 11
+    xp: 23
     independent:
       - id: bog_slime
 
@@ -463,7 +465,7 @@ items:
   mangrove_wood:
     material: MANGROVE_WOOD
     density: 10
-    xp: 11
+    xp: 23
     independent:
       - id: mangrove_log
         min: 2
@@ -472,21 +474,21 @@ items:
   mangrove_roots:
     material: MANGROVE_ROOTS
     density: 10
-    xp: 11
+    xp: 23
     independent:
       - id: mangrove_log
 
   mossy_cobble:
     material: MOSSY_COBBLESTONE
     density: 26
-    xp: 12
+    xp: 23
     independent:
       - id: bog_stone
 
   mossy_bricks:
     material: MOSSY_STONE_BRICKS
     density: 26
-    xp: 12
+    xp: 23
     independent:
       - id: bog_stone
         min: 2
@@ -495,27 +497,27 @@ items:
   fen_soil:
     material: COARSE_DIRT
     density: 5
-    xp: 12
+    xp: 23
     independent:
       - id: fen_soil
 
   bog_moss:
     material: MOSS_BLOCK
-    xp: 12
+    xp: 23
     independent:
       - id: moss
 
   verdigris:
     material: OXIDIZED_COPPER
     density: 29
-    xp: 13
+    xp: 23
     independent:
       - id: verdigris
 
   verdigris_cut:
     material: OXIDIZED_CUT_COPPER
     density: 29
-    xp: 13
+    xp: 23
     independent:
       - id: verdigris
         min: 2
@@ -524,63 +526,63 @@ items:
   mangrove_leaves:
     material: MANGROVE_LEAVES
     density: 2
-    xp: 13
+    xp: 23
     independent:
       - id: mangrove_leaves
 
   mushroom_stem:
     material: MUSHROOM_STEM
     density: 12
-    xp: 13
+    xp: 23
     independent:
       - id: mushroom_stem
 
   ochre_froglight:
     material: OCHRE_FROGLIGHT
     density: 5
-    xp: 14
+    xp: 23
     independent:
       - id: ochre_froglight
 
   verdant_froglight:
     material: VERDANT_FROGLIGHT
     density: 5
-    xp: 14
+    xp: 23
     independent:
       - id: verdant_froglight
 
   pearlescent_froglight:
     material: PEARLESCENT_FROGLIGHT
     density: 5
-    xp: 14
+    xp: 23
     independent:
       - id: pearlescent_froglight
 
   red_mushroom:
     material: RED_MUSHROOM_BLOCK
     density: 15
-    xp: 14
+    xp: 23
     independent:
       - id: red_mushroom
 
   brown_mushroom:
     material: BROWN_MUSHROOM_BLOCK
     density: 15
-    xp: 14
+    xp: 23
     independent:
       - id: brown_mushroom
 
   mountain_dirt:
     material: DIRT
     density: 7
-    xp: 15
+    xp: 23
     independent:
       - id: dirt
 
   coarse_mountain_dirt:
     material: COARSE_DIRT
     density: 7
-    xp: 15
+    xp: 23
     independent:
       - id: dirt
         min: 2
@@ -589,7 +591,7 @@ items:
   pumpkin:
     material: PUMPKIN
     density: 17
-    xp: 15
+    xp: 23
     independent:
       - id: pumpkin
         max: 2
@@ -597,7 +599,7 @@ items:
   jack_o_lantern:
     material: JACK_O_LANTERN
     density: 17
-    xp: 15
+    xp: 23
     independent:
       - id: pumpkin
         min: 2
@@ -606,7 +608,7 @@ items:
   melon:
     material: MELON
     density: 20
-    xp: 16
+    xp: 23
     independent:
       - id: melon
         max: 2
@@ -614,14 +616,14 @@ items:
   calcite:
     material: CALCITE
     density: 34
-    xp: 16
+    xp: 23
     independent:
       - id: calcite
 
   dripstone:
     material: DRIPSTONE_BLOCK
     density: 34
-    xp: 16
+    xp: 23
     independent:
       - id: calcite
         min: 2
@@ -630,7 +632,7 @@ items:
   snow_block:
     material: SNOW_BLOCK
     density: 10
-    xp: 17
+    xp: 23
     independent:
       - id: snow
         max: 2
@@ -638,14 +640,14 @@ items:
   packed_ice:
     material: PACKED_ICE
     density: 37
-    xp: 17
+    xp: 23
     independent:
       - id: packed_ice
 
   blue_ice:
     material: BLUE_ICE
     density: 37
-    xp: 17
+    xp: 23
     independent:
       - id: packed_ice
         min: 2
@@ -654,14 +656,14 @@ items:
   redstone_ore:
     material: REDSTONE_ORE
     density: 39
-    xp: 18
+    xp: 23
     independent:
       - id: redstone
 
   redstone_block:
     material: REDSTONE_BLOCK
     density: 39
-    xp: 18
+    xp: 23
     independent:
       - id: redstone
         min: 2
@@ -670,14 +672,14 @@ items:
   lapis_ore:
     material: LAPIS_ORE
     density: 42
-    xp: 19
+    xp: 23
     independent:
       - id: lapis
 
   lapis_block:
     material: LAPIS_BLOCK
     density: 42
-    xp: 19
+    xp: 23
     independent:
       - id: lapis
         min: 2
@@ -686,14 +688,14 @@ items:
   emerald_ore:
     material: EMERALD_ORE
     density: 42
-    xp: 19
+    xp: 23
     independent:
       - id: emerald
 
   deepslate_emerald_ore:
     material: DEEPSLATE_EMERALD_ORE
     density: 42
-    xp: 19
+    xp: 23
     independent:
       - id: emerald
         min: 2
@@ -910,7 +912,7 @@ items:
   gravel:
     material: GRAVEL
     density: 12
-    xp: 20
+    xp: 83
     independent:
       - id: gravel
         max: 2
@@ -918,14 +920,14 @@ items:
   tungsten_ore:
     material: DEEPSLATE_IRON_ORE
     density: 46
-    xp: 20
+    xp: 83
     independent:
       - id: tungsten
 
   tungsten_rich:
     material: RAW_IRON_BLOCK
     density: 46
-    xp: 20
+    xp: 83
     independent:
       - id: tungsten
         min: 2
@@ -934,14 +936,14 @@ items:
   pale_log:
     material: PALE_OAK_LOG
     density: 22
-    xp: 21
+    xp: 83
     independent:
       - id: pale_log
 
   stripped_pale_log:
     material: STRIPPED_PALE_OAK_LOG
     density: 22
-    xp: 21
+    xp: 83
     independent:
       - id: pale_log
         min: 2
@@ -950,7 +952,7 @@ items:
   platinum:
     material: SMOOTH_QUARTZ
     density: 48
-    xp: 21
+    xp: 83
     independent:
       - id: platinum
         max: 2
@@ -958,14 +960,14 @@ items:
   maple_log:
     material: MANGROVE_LOG
     density: 25
-    xp: 22
+    xp: 83
     independent:
       - id: maple
 
   stripped_maple_log:
     material: STRIPPED_MANGROVE_LOG
     density: 25
-    xp: 22
+    xp: 83
     independent:
       - id: maple
         min: 2
@@ -974,7 +976,7 @@ items:
   clay:
     material: CLAY
     density: 15
-    xp: 22
+    xp: 83
     independent:
       - id: clay
         max: 2
@@ -982,7 +984,7 @@ items:
   titanium:
     material: LIGHT_BLUE_TERRACOTTA
     density: 51
-    xp: 22
+    xp: 83
     independent:
       - id: titanium
         max: 2
@@ -990,14 +992,14 @@ items:
   diamond_ore:
     material: DIAMOND_ORE
     density: 53
-    xp: 23
+    xp: 83
     independent:
       - id: diamond
 
   deepslate_diamond_ore:
     material: DEEPSLATE_DIAMOND_ORE
     density: 53
-    xp: 23
+    xp: 83
     independent:
       - id: diamond
         min: 2

@@ -23,8 +23,9 @@ import java.util.function.Consumer;
 // for good, and opens the next world at the end of the line (regions.csv prestige)
 public final class Prestige {
     public static final int LEVEL = 350;
-    // Coins a block or kill pays for each XP it gives, before boosts
-    public static final double COINS_PER_XP = 0.08;
+    // Coins a block or kill pays for each XP it gives, before boosts. Set so a first run
+    // of the Overworld still pays about 47,500 Coins with the block XP of xp_pace.py
+    public static final double COINS_PER_XP = 0.034;
     static final double COINS_PER_PRESTIGE = 0.10;
     static final double XP_PER_PRESTIGE = 0.05;
 

@@ -99,13 +99,15 @@ public class MineListener implements Listener {
         if (!manager.breaksForReal(player)) event.setCancelled(true);
 
         ItemStack pick = player.getInventory().getItemInMainHand();
-        processBlock(player, pick, event.getBlock());
+        processBlock(player, pick, event.getBlock(), false);
 
+        // The blocks Blast breaks around it pay drops and Coins but no XP, so levels go
+        // with time played, not with how many blocks one swing takes (xp_pace.py)
         int blast = ItemStats.level(pick, "blast");
         if (blast > 0) {
             for (Block target : blastArea(player, event.getBlock(), blast)) {
                 if (target.getType() != Material.BEDROCK && target.getType() != Material.AIR) {
-                    processBlock(player, pick, target);
+                    processBlock(player, pick, target, true);
                 }
             }
         }
@@ -142,17 +144,17 @@ public class MineListener implements Listener {
         if (!player.hasPermission("aurora.admin") && !build.canBuild(player, player.getWorld())) event.setCancelled(true);
     }
 
-    private void processBlock(Player player, ItemStack pick, Block block) {
-        mine(player, pick, block, manager.getBlockIdAt(block.getLocation()), false);
+    private void processBlock(Player player, ItemStack pick, Block block, boolean blasted) {
+        mine(player, pick, block, manager.getBlockIdAt(block.getLocation()), false, blasted);
     }
 
     // An automine block mined by looking at it (AutoMines): it pays like the same block
     // in a mine, but stays where it is
     public void automine(Player player, ItemStack pick, Block block, String dropId) {
-        mine(player, pick, block, dropId, true);
+        mine(player, pick, block, dropId, true, false);
     }
 
-    private void mine(Player player, ItemStack pick, Block block, String dropId, boolean automine) {
+    private void mine(Player player, ItemStack pick, Block block, String dropId, boolean automine, boolean blasted) {
         if (!registry.hasBlock(dropId)) return;
         // Someone else's tool mines nothing, so nobody is boosted by a friend's pick
         if (ToolManager.someoneElses(player, pick)) {
@@ -209,14 +211,14 @@ public class MineListener implements Listener {
         // The wisp's pets boost both by their percent
         int prestige = players.get(player) == null ? 0 : players.get(player).getPrestige();
         // A personal booster adds its % to the pets', a global one multiplies the lot
-        long xp = Math.round(base * ((wisps.bonus(player.getUniqueId(), "xp_boost") + boosters.personal(player.getUniqueId(), "xp")) / 100
+        long xp = blasted ? 0 : Math.round(base * ((wisps.bonus(player.getUniqueId(), "xp_boost") + boosters.personal(player.getUniqueId(), "xp")) / 100
                 + Prestige.xpMultiplier(prestige)) * boosters.multiplier("xp"));
         double coins = base * Prestige.COINS_PER_XP * ((wisps.bonus(player.getUniqueId(), "coin_boost") + boosters.personal(player.getUniqueId(), "coins")) / 100
                 + Prestige.coinMultiplier(prestige)) * boosters.multiplier("coins");
         levels.addXp(player, xp);
         players.addCoins(player, coins);
         players.showGain(player, xp, coins, blockDrops);
-        wisps.mined(player, dropId, base, 0);
+        wisps.mined(player, dropId, blasted ? 0 : base, 0);
         collections.add(player, blockDrops);
         if (plugin.getQuests() != null) plugin.getQuests().mined(player, dropId);
         if (automine) {

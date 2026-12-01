@@ -31,9 +31,6 @@ import java.util.UUID;
 public class AutoMines implements Listener {
     private static final long EVERY_TICKS = 2L;
     private static final double REACH = 5.0;
-    // Ticks for one block, less a tick per level of Efficiency, never under MIN_TICKS
-    static final int BASE_TICKS = 30;
-    static final int MIN_TICKS = 6;
     // How often the arm swings while mining, as a player holding the button would
     private static final int SWING_TICKS = 4;
     private static final double VIEW_DISTANCE = 32;
@@ -97,7 +94,17 @@ public class AutoMines implements Listener {
             Location at = target.getLocation();
             int ticks = (progress != null && progress.block().equals(at) ? progress.ticks() : 0) + (int) EVERY_TICKS;
             if (progress != null && !progress.block().equals(at)) stop(player, progress);
-            int needed = ticksFor(ItemStats.level(tool, "efficiency"));
+            // The same time as the block in a mine (MiningSpeed); too far short of its
+            // density, it doesn't crack, and mining it once says what it needs
+            int efficiency = ItemStats.level(tool, "efficiency");
+            int density = registry.getDensity(blockId);
+            if (!MiningSpeed.canMine(efficiency, density)) {
+                if (progress != null) stop(player, progress);
+                player.sendActionBar(org.charky.aurora.common.util.TextUtils.parse(
+                        "<bad><b>Needs ⛏ Efficiency " + (density - MiningSpeed.MAX_SHORT)));
+                continue;
+            }
+            int needed = MiningSpeed.ticks(efficiency, density);
             // Mined like any block: the arm swings and each swing knocks a crumb off
             if (ticks % SWING_TICKS == 0) {
                 player.swingMainHand();
@@ -116,10 +123,6 @@ public class AutoMines implements Listener {
 
     private static String key(Block block) {
         return block.getWorld().getName() + ":" + block.getX() + ":" + block.getY() + ":" + block.getZ();
-    }
-
-    static int ticksFor(int efficiency) {
-        return Math.max(MIN_TICKS, BASE_TICKS - Math.max(0, efficiency));
     }
 
     private void stop(Player player, Progress progress) {

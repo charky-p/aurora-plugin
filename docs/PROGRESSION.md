@@ -15,7 +15,7 @@ A zone is one mine (or two), one or two mobs, one trader and a list of steps in 
 
 ## 2. The rules
 
-**Efficiency, density and Fortune.** A block's density (`blocks.csv`) is the Efficiency (`efficiency`) it needs: a tool below it mines nothing and says "Requires ⛏ Efficiency N". Fortune only adds drops, counted from 0: `round(base x (1 + 0.75 F + 0.25 F^2))`, so 1, 2, 3.5, 5.5, 8, 11 for Fortune 0 to 5, plus the wisp's pets' Fortune. (Until the balance rework the drop counts are far higher than 0.4's, which subtracted density.)
+**Efficiency, density and Fortune.** A block's density (`blocks.csv`) is the Efficiency (`efficiency`) it is meant for, and the gap between them alone sets how long it takes to break, whatever the block looks like (`MiningSpeed`): 0.8s at the density, a quarter less for each level past it (0.6, 0.45, 0.35, 0.25, 0.2s ...), never under 0.1s. Each level short doubles it (1.6, 3.2, 6.4s) and gives only the base drops (no Fortune, global Fortune booster or Crit); four or more short can't mine it and says "Needs ⛏ Efficiency N". Automine blocks take the same time. Fortune only adds drops, counted from 0: `round(base x (1 + 0.5 F))`, decimals allowed, plus the wisp's pets' Fortune. (Until the balance rework the drop counts are far higher than 0.4's, which subtracted density.)
 
 **Looting and mob density.** Looting is Fortune for mobs. Every mob has a density: with `L = looting - density`, it drops none of its resources while `L < 0`, then the same curve as Fortune. Drops under 100% grow with the cube root of that multiplier. Gear and keys always drop at their own chance. Killing a mob with too little Looting says "Requires Looting N".
 

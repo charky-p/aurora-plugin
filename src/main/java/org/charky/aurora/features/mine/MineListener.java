@@ -6,7 +6,6 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.charky.aurora.core.data.ItemFactory;
 import org.charky.aurora.features.perk.PerkManager;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -163,22 +162,25 @@ public class MineListener implements Listener {
                     NamedTextColor.RED, TextDecoration.BOLD));
             return;
         }
-        // A block's density is the Efficiency it needs: a slower tool mines nothing.
+        // A block's density is the Efficiency it is meant for (MiningSpeed): short of it
+        // the block mines slowly with its base drops only, too far short not at all.
         // Fortune only adds drops, from the held tool and the wisp's pets
-        if (ItemStats.level(pick, "efficiency") < density) {
+        int efficiency = ItemStats.level(pick, "efficiency");
+        if (!MiningSpeed.canMine(efficiency, density)) {
             metrics.gatedBlock(player, dropId);
-            player.sendActionBar(TextUtils.parse("<bad><b>Requires ⛏ Efficiency " + density));
+            player.sendActionBar(TextUtils.parse("<bad><b>Needs ⛏ Efficiency " + (density - MiningSpeed.MAX_SHORT)));
             return;
         }
+        boolean below = MiningSpeed.belowDensity(efficiency, density);
         Boosters boosters = plugin.getBoosters();
-        double fortune = ItemStats.level(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune")
+        double fortune = below ? 0 : ItemStats.level(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune")
                 + boosters.personal(player.getUniqueId(), "fortune");
         List<MenuItem> blockDrops = registry.getBlockDrops(dropId, fortune);
-        // A global Fortune booster multiplies what dropped, so it never gets past density
+        // A global Fortune booster multiplies what dropped, never below the density
         double dropBoost = boosters.multiplier("fortune");
-        if (dropBoost > 1) blockDrops.forEach(drop -> drop.setAmount((int) Math.round(drop.getAmount() * dropBoost)));
-        // The Crit Rate perk, on top of Fortune and never a way past density
-        if (!blockDrops.isEmpty() && perks.rollCrit(player)) {
+        if (!below && dropBoost > 1) blockDrops.forEach(drop -> drop.setAmount((int) Math.round(drop.getAmount() * dropBoost)));
+        // The Crit Rate perk, on top of Fortune and likewise never below the density
+        if (!below && !blockDrops.isEmpty() && perks.rollCrit(player)) {
             blockDrops.forEach(drop -> drop.setAmount(drop.getAmount() * CRIT_MULTIPLIER));
             player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.3f, 1.8f);
         }
@@ -216,36 +218,54 @@ public class MineListener implements Listener {
             return;
         }
         block.setType(Material.AIR, false);
-        setBreakSpeed(player, 1.0);
         manager.handleBlockBreak(block.getLocation());
         miningMobs.rolled(player, dropId, block, 0);
     }
 
-    // Density reduces the pick's effective Efficiency, slowing down high-density blocks
+    // A mine block breaks in the time MiningSpeed gives for the tool's Efficiency against
+    // its density, whatever block it looks like: the player's break speed is set, when
+    // they start on it, to what makes vanilla take that long with this tool
     @EventHandler
     public void onBlockDamage(BlockDamageEvent event) {
         Player player = event.getPlayer();
-        String dropId = manager.getBlockIdAt(event.getBlock().getLocation());
-        if (dropId == null || !registry.hasBlock(dropId)) {
+        Block block = event.getBlock();
+        String dropId = manager.getBlockIdAt(block.getLocation());
+        ItemStack tool = event.getItemInHand();
+        Float toolSpeed = ruleSpeed(tool, block.getType());
+        float hardness = block.getType().getHardness();
+        // Not a mine block, a bare hand, or a block that breaks at once anyway
+        if (dropId == null || !registry.hasBlock(dropId) || toolSpeed == null || toolSpeed <= 0 || hardness <= 0) {
             setBreakSpeed(player, 1.0);
             return;
         }
         int density = registry.getDensity(dropId);
-        ItemStack tool = event.getItemInHand();
         int efficiency = ItemStats.level(tool, "efficiency");
-        if (density <= 0 || efficiency < density) {
-            setBreakSpeed(player, 1.0);
+        if (!MiningSpeed.canMine(efficiency, density)) {
+            setBreakSpeed(player, 0.0);
+            player.sendActionBar(TextUtils.parse("<bad><b>Needs ⛏ Efficiency " + (density - MiningSpeed.MAX_SHORT)));
             return;
         }
-        float tier = ItemFactory.tierSpeed(tool.getType());
-        double full = tier + ItemFactory.efficiencyBonus(efficiency);
-        double reduced = tier + ItemFactory.efficiencyBonus(Math.max(0, efficiency - density));
-        setBreakSpeed(player, Math.clamp(reduced / full, 0.05, 1.0));
+        setBreakSpeed(player, MiningSpeed.scale(toolSpeed, hardness, MiningSpeed.ticks(efficiency, density)));
     }
 
     @EventHandler
     public void onBlockDamageAbort(BlockDamageAbortEvent event) {
         setBreakSpeed(event.getPlayer(), 1.0);
+    }
+
+    // The speed is saved with the player, so one who left mid-block starts normal again
+    @EventHandler
+    public void onJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+        setBreakSpeed(event.getPlayer(), 1.0);
+    }
+
+    // The speed of the tool's own rule for a block (ItemFactory.setRules), null if none
+    private static Float ruleSpeed(ItemStack tool, Material block) {
+        if (tool == null || !tool.hasItemMeta()) return null;
+        for (org.bukkit.inventory.meta.components.ToolComponent.ToolRule rule : tool.getItemMeta().getTool().getRules()) {
+            if (rule.getBlocks().contains(block)) return rule.getSpeed();
+        }
+        return null;
     }
 
     private static void setBreakSpeed(Player player, double scale) {

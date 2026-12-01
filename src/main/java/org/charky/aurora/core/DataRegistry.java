@@ -54,6 +54,8 @@ public class DataRegistry {
     // The Aurora Wisp's pets, in wisp_pets.csv order, and its upgrade levels
     private final Map<String, PetModel> pets = new LinkedHashMap<>();
     private final List<WispModel> wispLevels = new ArrayList<>();
+    // In pet_rarities.csv order, the first is what bought pets are
+    private final Map<String, org.charky.aurora.core.models.PetRarityModel> petRarities = new LinkedHashMap<>();
     private final Map<String, BoosterModel> boosters = new LinkedHashMap<>();
     // The words and flags of the chat games
     private final List<ChatGameModel> chatGames = new ArrayList<>();
@@ -154,6 +156,9 @@ public class DataRegistry {
         fishingSpots.putAll(yaml.load("fishing.yml", FishingSpotModel.class));
         pets.clear();
         yaml.load("wisp_pets.yml", PetModel.class).forEach((id, model) -> pets.put(id.toLowerCase(), model));
+        petRarities.clear();
+        yaml.load("pet_rarities.yml", org.charky.aurora.core.models.PetRarityModel.class)
+                .forEach((id, model) -> petRarities.put(id.toLowerCase(), model));
         wispLevels.clear();
         wispLevels.addAll(yaml.load("wisp.yml", WispModel.class).values());
         boosters.clear();
@@ -275,6 +280,15 @@ public class DataRegistry {
     // Null for an id that is not a booster
     public BoosterModel getBooster(String id) {
         return id == null ? null : boosters.get(id.toLowerCase());
+    }
+
+    public Map<String, org.charky.aurora.core.models.PetRarityModel> getPetRarities() {
+        return petRarities;
+    }
+
+    // A rarity by id, null for one that is not in pet_rarities.csv
+    public org.charky.aurora.core.models.PetRarityModel getPetRarity(String id) {
+        return id == null ? null : petRarities.get(id.toLowerCase());
     }
 
     // The levels of one wisp upgrade (slots or speed), cheapest first

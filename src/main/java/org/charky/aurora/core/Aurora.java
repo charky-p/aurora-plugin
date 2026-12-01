@@ -481,8 +481,11 @@ public class Aurora extends JavaPlugin {
         registry.registerAction("boosters", player -> new BoostersMenu(registry, boosters).open(player));
         registry.registerAction("quests", player -> new QuestsMenu(registry, quests).open(player));
         registry.registerAction("reward_cart", player -> new RewardCartMenu(registry, quests, null).open(player));
-        registry.registerAction("prestige", player -> new Prestige.Menu(registry, players, toolManager,
-                who -> backpackManager.clear(who.getUniqueId())).open(player));
+        // A prestige also empties the backpack and takes every pet back to level 1
+        registry.registerAction("prestige", player -> new Prestige.Menu(registry, players, toolManager, who -> {
+            backpackManager.clear(who.getUniqueId());
+            wispManager.resetLevels(who);
+        }).open(player));
         registry.registerAction("collections", collectionManager::open);
         // Gear lives in Collections, this is its tab
         registry.registerAction("armory", collectionManager::openGear);

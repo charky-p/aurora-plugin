@@ -418,7 +418,8 @@ public final class Schema {
             new String[]{"playerData", "playtime", "INTEGER DEFAULT 0"},
             new String[]{"playerData", "coins", "INTEGER DEFAULT 0"},
             new String[]{"playerData", "prestige", "INTEGER DEFAULT 0"},
-            new String[]{"spawns", "main", "INTEGER DEFAULT 0"}
+            new String[]{"spawns", "main", "INTEGER DEFAULT 0"},
+            new String[]{"player_pets", "rarity", "TEXT DEFAULT 'common'"}
     );
 
     private Schema() {

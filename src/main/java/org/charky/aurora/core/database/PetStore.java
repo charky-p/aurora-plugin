@@ -25,7 +25,8 @@ public class PetStore {
         Map<UUID, List<OwnedPet>> pets = new HashMap<>();
         db.query("SELECT * FROM player_pets ORDER BY id", pst -> {}, rs -> pets
                 .computeIfAbsent(UUID.fromString(rs.getString("uuid")), k -> new ArrayList<>())
-                .add(new OwnedPet(rs.getInt("id"), rs.getString("pet"), rs.getInt("level"), rs.getLong("xp"), rs.getInt("slot"))));
+                .add(new OwnedPet(rs.getInt("id"), rs.getString("pet"), rs.getString("rarity"), rs.getInt("level"),
+                        rs.getLong("xp"), rs.getInt("slot"))));
         return pets;
     }
 
@@ -38,13 +39,14 @@ public class PetStore {
     }
 
     // The new pet's id, -1 if the insert failed
-    public int add(UUID uuid, String pet) {
+    public int add(UUID uuid, String pet, String rarity) {
         int[] id = {-1};
         try {
             db.runTransaction(conn -> {
-                Database.execute(conn, "INSERT INTO player_pets (uuid, pet, level, xp, slot) VALUES (?, ?, 1, 0, -1)", pst -> {
+                Database.execute(conn, "INSERT INTO player_pets (uuid, pet, rarity, level, xp, slot) VALUES (?, ?, ?, 1, 0, -1)", pst -> {
                     pst.setString(1, uuid.toString());
                     pst.setString(2, pet);
+                    pst.setString(3, rarity);
                 });
                 try (PreparedStatement pst = conn.prepareStatement("SELECT last_insert_rowid()");
                      ResultSet rs = pst.executeQuery()) {

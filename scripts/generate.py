@@ -745,6 +745,32 @@ WISP_HEADER = """# ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ==========================================================="""
 
+PET_RARITY_HEADER = """# ===========================================================
+# AURORA PET RARITIES - generated from data/pets/pet_rarities.csv
+# ===========================================================
+# A pet found while mining rolls one of these by weight; a bought pet is the first.
+# The rarity multiplies everything the pet gives and what it sells for.
+# [id]:
+#   name: Legendary
+#   colour: "<gold>"
+#   weight: 1 (the chance, against the other weights)
+#   multiplier: 3.0
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["pet_rarities"] = {
+    "csv": "pet_rarities.csv",
+    "out": "pet_rarities.yml",
+    "header": PET_RARITY_HEADER,
+    "fields": OrderedDict([
+        ("name",       Str(quote=True, required=True)),
+        ("colour",     Str(quote=True, required=True)),
+        ("weight",     Float(required=True)),
+        ("multiplier", Float(required=True)),
+    ]),
+}
+
 SCHEMAS["wisp"] = {
     "csv": "wisp.csv",
     "out": "wisp.yml",

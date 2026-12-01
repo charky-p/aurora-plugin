@@ -19,8 +19,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-// /a -> Aurora Wisp: every pet the player owns, the carried ones first. A click puts a
-// pet on the wisp or takes it off, a right click sells it. At the top the pet shop,
+// /a -> Aurora Wisp: every pet the player owns, the carried ones first, each with its
+// rarity. A click opens the pet (PetMenu): put it on or off, feed it, sell it. At the top the pet shop,
 // in the bottom row the two upgrades: more slots and faster pet XP
 public class WispMenu extends PagedMenu {
     private static final int SHOP_SLOT = 4;
@@ -55,25 +55,36 @@ public class WispMenu extends PagedMenu {
         for (OwnedPet pet : listed(player)) {
             PetModel model = registry.getPet(pet.pet());
             if (model == null) continue;
-            List<String> lore = new ArrayList<>(statLines(registry, model, pet.level()));
-            lore.add("");
-            if (pet.level() >= WispManager.MAX_LEVEL) lore.add("<gray>Level <white>" + pet.level() + " <good>(max)");
-            else lore.add("<gray>Level <white>" + pet.level() + " <dark_gray>(" + Style.compact(pet.xp()) + "/"
-                    + Style.compact(WispManager.xpForNext(pet.level())) + " XP)");
-            lore.add(pet.carried() ? "<good>On your wisp" : "<dark_gray>Not carried");
-            lore.add("");
-            lore.add(Style.action(pet.carried() ? "to take off" : "to put on your wisp"));
-            lore.add(Style.action("RIGHT CLICK", "to sell for <#FFD84D>" + Style.coins(WispManager.sellPrice(model, pet.level())) + " ⛃"));
-            entries.add(button(material(model.item, Material.STONE), "<white><b>" + model.name + " <gray>Lv " + pet.level(), lore, pet.carried()));
+            entries.add(petItem(registry, wisps, pet, model, List.of("", Style.action("to open"))));
         }
         return entries;
     }
 
+    // An owned pet as it is shown: its rarity and name, what it gives with its rarity,
+    // its level and XP, whether it rides the wisp, then any extra lines
+    static ItemStack petItem(DataRegistry registry, WispManager wisps, OwnedPet pet, PetModel model, List<String> extra) {
+        List<String> lore = new ArrayList<>();
+        lore.add(wisps.rarityName(pet.rarity()) + " <dark_gray>x" + String.valueOf(wisps.multiplier(pet.rarity())).replaceAll("\\.0$", ""));
+        lore.addAll(statLines(registry, model, pet.level(), wisps.multiplier(pet.rarity())));
+        lore.add("");
+        if (pet.level() >= WispManager.MAX_LEVEL) lore.add("<gray>Level <white>" + pet.level() + " <good>(max)");
+        else lore.add("<gray>Level <white>" + pet.level() + " <dark_gray>(" + Style.compact(pet.xp()) + "/"
+                + Style.compact(WispManager.xpForNext(pet.level())) + " XP)");
+        lore.add(pet.carried() ? "<good>On your wisp" : "<dark_gray>Not carried");
+        lore.addAll(extra);
+        return button(material(model.item, Material.STONE), "<white><b>" + model.name + " <gray>Lv " + pet.level(), lore, pet.carried());
+    }
+
     // "☘ Fortune +1.2" and the rest, what a pet of this kind gives at a level
     static List<String> statLines(DataRegistry registry, PetModel pet, int level) {
+        return statLines(registry, pet, level, 1.0);
+    }
+
+    // As above, times a rarity's multiplier
+    static List<String> statLines(DataRegistry registry, PetModel pet, int level, double multiplier) {
         List<String> lines = new ArrayList<>();
         for (String id : STATS) {
-            double value = WispManager.statAt(pet, id, level);
+            double value = WispManager.statAt(pet, id, level) * multiplier;
             StatData stat = registry.getStat(id);
             if (value <= 0 || stat == null) continue;
             lines.add(stat.line(value) + (id.endsWith("_boost") ? "%" : ""));
@@ -125,10 +136,7 @@ public class WispMenu extends PagedMenu {
     protected void onEntryClick(Player player, int index, boolean rightClick) {
         List<OwnedPet> listed = listed(player);
         if (index < 0 || index >= listed.size()) return;
-        OwnedPet pet = listed.get(index);
-        String problem = rightClick ? wisps.sell(player, pet) : wisps.toggle(player, pet);
-        if (problem != null) TextUtils.error(player, problem);
-        render(player);
+        new PetMenu(registry, wisps, players, this, listed.get(index)).open(player);
     }
 
     @Override

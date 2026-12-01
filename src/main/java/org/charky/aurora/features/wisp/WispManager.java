@@ -8,6 +8,7 @@ import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.DataRegistry;
 import org.charky.aurora.core.database.PetStore;
 import org.charky.aurora.core.models.PetModel;
+import org.charky.aurora.core.models.PetRarityModel;
 import org.charky.aurora.core.models.WispModel;
 import org.charky.aurora.features.player.PlayerData;
 import org.charky.aurora.features.player.PlayerManager;
@@ -36,6 +37,9 @@ public class WispManager {
     static final double SELL_PER_LEVEL = 0.05;
     public static final String SLOTS = "slots";
     public static final String SPEED = "speed";
+    // Feeding a pet: pet XP a Coin buys. A level costs 50 x level^2 / 10 Coins: 125 at
+    // level 5, 500 at 10, 4,500 at 30, 49,000 at 99, so level 100 is a long Coin goal
+    public static final long XP_PER_COIN = 10;
 
     private final DataRegistry registry;
     private final PetStore store;
@@ -64,6 +68,41 @@ public class WispManager {
         return pet.sell * (1 + SELL_PER_LEVEL * (Math.max(1, level) - 1));
     }
 
+    // What a rarity multiplies a pet's stats and price by, 1 for one not in pet_rarities.csv
+    public double multiplier(String rarity) {
+        PetRarityModel model = registry.getPetRarity(rarity);
+        return model == null ? 1.0 : model.multiplier;
+    }
+
+    // "<gold>Legendary", the rarity in its colour
+    public String rarityName(String rarity) {
+        PetRarityModel model = registry.getPetRarity(rarity);
+        return model == null ? "" : model.colour + model.name;
+    }
+
+    // What one owned pet sells for, its rarity included
+    public double sellPrice(OwnedPet owned) {
+        PetModel pet = registry.getPet(owned.pet());
+        return pet == null ? 0 : sellPrice(pet, owned.level()) * multiplier(owned.rarity());
+    }
+
+    // The rarity every bought pet is, the first in pet_rarities.csv
+    private String firstRarity() {
+        return registry.getPetRarities().isEmpty() ? "common" : registry.getPetRarities().keySet().iterator().next();
+    }
+
+    // A rarity by the weights of pet_rarities.csv, for a pet found while mining
+    private String rollRarity() {
+        double total = registry.getPetRarities().values().stream().mapToDouble(r -> Math.max(0, r.weight)).sum();
+        if (total <= 0) return firstRarity();
+        double roll = ThreadLocalRandom.current().nextDouble(total);
+        for (Map.Entry<String, PetRarityModel> entry : registry.getPetRarities().entrySet()) {
+            roll -= Math.max(0, entry.getValue().weight);
+            if (roll < 0) return entry.getKey();
+        }
+        return firstRarity();
+    }
+
     // What a pet of this kind gives of a stat at a level: its base, a hundredth more a level
     public static double statAt(PetModel pet, String stat, int level) {
         double base = switch (stat) {
@@ -90,14 +129,46 @@ public class WispManager {
         return versions.getOrDefault(uuid, 0);
     }
 
-    // What every carried pet adds to a stat together (fortune, xp_boost, coin_boost)
+    // What every carried pet adds to a stat together (fortune, xp_boost, coin_boost),
+    // each times its rarity
     public double bonus(UUID uuid, String stat) {
         double total = 0;
-        for (OwnedPet pet : carried(uuid)) {
-            PetModel model = registry.getPet(pet.pet());
-            if (model != null) total += statAt(model, stat, pet.level());
-        }
+        for (OwnedPet pet : carried(uuid)) total += statOf(pet, stat);
         return total;
+    }
+
+    // What one owned pet gives of a stat: its kind at its level, times its rarity
+    public double statOf(OwnedPet pet, String stat) {
+        PetModel model = registry.getPet(pet.pet());
+        return model == null ? 0 : statAt(model, stat, pet.level()) * multiplier(pet.rarity());
+    }
+
+    // Coins to feed a pet to its next level, 0 at the top
+    public static double feedCost(OwnedPet pet) {
+        if (pet.level() >= MAX_LEVEL) return 0;
+        long missing = Math.max(0, xpForNext(pet.level()) - pet.xp());
+        return Math.ceil((double) missing / XP_PER_COIN);
+    }
+
+    // Spends Coins to take a pet up one level. Null when done, otherwise why not
+    public String feed(Player player, OwnedPet pet) {
+        if (pet.level() >= MAX_LEVEL) return "That pet is at the top level";
+        if (!pets.getOrDefault(player.getUniqueId(), List.of()).contains(pet)) return "You don't have that pet";
+        if (!spend(player, feedCost(pet))) return "Not enough Coins";
+        pet.setProgress(pet.level() + 1, 0);
+        store.save(pet);
+        if (pet.carried()) changed(player.getUniqueId());
+        Sounds.LEVEL_UP.play(player);
+        return null;
+    }
+
+    // Every pet goes back to level 1, kept with its rarity: what a prestige does to pets
+    public void resetLevels(Player player) {
+        for (OwnedPet pet : pets.getOrDefault(player.getUniqueId(), List.of())) {
+            pet.setProgress(1, 0);
+            store.save(pet);
+        }
+        changed(player.getUniqueId());
     }
 
     // The level of an upgrade (1 for none bought) and what it is worth
@@ -138,7 +209,7 @@ public class WispManager {
         PetModel pet = registry.getPet(petId);
         if (pet == null) return "There is no such pet";
         if (!spend(player, pet.price)) return "Not enough Coins";
-        if (give(player, petId) == null) return "Could not save the pet, try again";
+        if (give(player, petId, firstRarity()) == null) return "Could not save the pet, try again";
         Sounds.BUY.play(player);
         return null;
     }
@@ -149,7 +220,7 @@ public class WispManager {
         List<OwnedPet> list = pets.get(player.getUniqueId());
         if (pet == null || list == null || !list.remove(owned)) return "You don't have that pet";
         store.remove(owned.id());
-        players.addCoins(player, sellPrice(pet, owned.level()));
+        players.addCoins(player, sellPrice(pet, owned.level()) * multiplier(owned.rarity()));
         if (owned.carried()) changed(player.getUniqueId());
         Sounds.BUY.play(player);
         return null;
@@ -208,23 +279,25 @@ public class WispManager {
                 if (!pet.zone.equalsIgnoreCase(zone)) continue;
                 double chance = pet.drop_chance / 100 * (1 + Math.max(0, luck) * 0.05);
                 if (ThreadLocalRandom.current().nextDouble() >= chance) continue;
-                if (give(player, entry.getKey()) == null) continue;
+                String rarity = rollRarity();
+                if (give(player, entry.getKey(), rarity) == null) continue;
+                String found = rarityName(rarity) + " <white>" + pet.name;
                 player.showTitle(Title.title(TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b>PET FOUND!"),
-                        TextUtils.parse("<white>" + pet.name)));
+                        TextUtils.parse(found)));
                 Sounds.RARE.play(player);
                 for (Player online : Bukkit.getOnlinePlayers()) {
-                    TextUtils.send(online, "<accent><b>" + player.getName() + "</b> <gray>found a <white>" + pet.name + "<gray>!");
+                    TextUtils.send(online, "<accent><b>" + player.getName() + "</b> <gray>found a " + found + "<gray>!");
                 }
             }
         }
     }
 
     // A new pet in the player's collection, carried at once when the wisp has room
-    private OwnedPet give(Player player, String petId) {
+    private OwnedPet give(Player player, String petId, String rarity) {
         UUID uuid = player.getUniqueId();
-        int id = store.add(uuid, petId);
+        int id = store.add(uuid, petId, rarity);
         if (id < 0) return null;
-        OwnedPet pet = new OwnedPet(id, petId, 1, 0, -1);
+        OwnedPet pet = new OwnedPet(id, petId, rarity, 1, 0, -1);
         pets.computeIfAbsent(uuid, k -> new ArrayList<>()).add(pet);
         if (carried(uuid).size() < upgradeValue(uuid, SLOTS)) toggle(player, pet);
         return pet;

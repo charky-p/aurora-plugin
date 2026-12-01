@@ -17,8 +17,9 @@ import java.util.List;
 import java.util.function.Consumer;
 
 // Prestige: once a player reaches LEVEL (the end of the Overworld and the Caverns) they
-// may start the main line again. Their level, XP, Coins, tool upgrades and backpack go;
-// pets, the wisp, Essence, cosmetics and ranks stay. Each prestige pays more Coins and XP
+// may start the main line again. Their level, XP, Coins, tool upgrades and backpack go,
+// and their pets go back to level 1 (kept, with their rarity); the wisp, Essence,
+// cosmetics and ranks stay. Each prestige pays more Coins and XP
 // for good, and opens the next world at the end of the line (regions.csv prestige)
 public final class Prestige {
     public static final int LEVEL = 350;
@@ -45,7 +46,7 @@ public final class Prestige {
     }
 
     // Null when done, otherwise why not
-    static String prestige(Player player, PlayerManager players, ToolManager tools, Consumer<Player> clearBackpack) {
+    static String prestige(Player player, PlayerManager players, ToolManager tools, Consumer<Player> resetOthers) {
         PlayerData data = players.get(player);
         if (data == null) return "Not ready yet, try again in a moment";
         if (data.getLevel() < LEVEL) return "You need level " + LEVEL + " to prestige";
@@ -54,7 +55,7 @@ public final class Prestige {
         data.setPrestige(prestige);
         data.setProgress(0, 0);
         data.setCoins(0);
-        clearBackpack.accept(player);
+        resetOthers.accept(player);
         tools.reset(player);
         player.setLevel(0);
         player.setExp(0);
@@ -73,13 +74,13 @@ public final class Prestige {
 
         private final PlayerManager players;
         private final ToolManager tools;
-        private final Consumer<Player> clearBackpack;
+        private final Consumer<Player> resetOthers;
 
-        public Menu(DataRegistry registry, PlayerManager players, ToolManager tools, Consumer<Player> clearBackpack) {
+        public Menu(DataRegistry registry, PlayerManager players, ToolManager tools, Consumer<Player> resetOthers) {
             super(registry, "<gradient:#7F7FD5:#91EAE4><b>Prestige");
             this.players = players;
             this.tools = tools;
-            this.clearBackpack = clearBackpack;
+            this.resetOthers = resetOthers;
         }
 
         @Override
@@ -89,7 +90,7 @@ public final class Prestige {
             return List.of(
                     button(Material.BARRIER, "<bad><b>You lose", List.of("<gray>Your level and XP", "<gray>Your Coins",
                             "<gray>Your tool upgrades", "<gray>What is in your backpack")),
-                    button(Material.CHEST, "<good><b>You keep", List.of("<gray>Your pets and wisp upgrades", "<gray>Your Essence",
+                    button(Material.CHEST, "<good><b>You keep", List.of("<gray>Your pets (back to level 1)", "<gray>Your wisp upgrades", "<gray>Your Essence",
                             "<gray>Cosmetics and ranks", "<gray>Collections")),
                     button(Material.NETHER_STAR, "<gradient:#7F7FD5:#91EAE4><b>You get", List.of(
                             "<#FFD84D>+" + Math.round(COINS_PER_PRESTIGE * 100 * next) + "% Coins <gray>for good",
@@ -117,7 +118,7 @@ public final class Prestige {
         @Override
         protected void onButtonClick(Player player, int slot) {
             if (slot != CONFIRM_SLOT) return;
-            String problem = prestige(player, players, tools, clearBackpack);
+            String problem = prestige(player, players, tools, resetOthers);
             if (problem != null) {
                 TextUtils.error(player, problem);
                 return;

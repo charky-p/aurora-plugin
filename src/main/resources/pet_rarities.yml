@@ -1,0 +1,44 @@
+# ===========================================================
+# AURORA PET RARITIES - generated from data/pets/pet_rarities.csv
+# ===========================================================
+# A pet found while mining rolls one of these by weight; a bought pet is the first.
+# The rarity multiplies everything the pet gives and what it sells for.
+# [id]:
+#   name: Legendary
+#   colour: "<gold>"
+#   weight: 1 (the chance, against the other weights)
+#   multiplier: 3.0
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  common:
+    name: "Common"
+    colour: "<white>"
+    weight: 60.0
+    multiplier: 1.0
+
+  uncommon:
+    name: "Uncommon"
+    colour: "<green>"
+    weight: 25.0
+    multiplier: 1.25
+
+  rare:
+    name: "Rare"
+    colour: "<aqua>"
+    weight: 10.0
+    multiplier: 1.6
+
+  epic:
+    name: "Epic"
+    colour: "<light_purple>"
+    weight: 4.0
+    multiplier: 2.0
+
+  legendary:
+    name: "Legendary"
+    colour: "<gold>"
+    weight: 1.0
+    multiplier: 3.0

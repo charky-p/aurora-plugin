@@ -1,0 +1,6 @@
+id,name,colour,weight,multiplier
+common,Common,<white>,60,1
+uncommon,Uncommon,<green>,25,1.25
+rare,Rare,<aqua>,10,1.6
+epic,Epic,<light_purple>,4,2
+legendary,Legendary,<gold>,1,3

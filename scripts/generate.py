@@ -673,6 +673,38 @@ SCHEMAS["wisp"] = {
     ]),
 }
 
+BOOSTER_HEADER = """# ===========================================================
+# AURORA BOOSTERS - generated from data/shops/boosters.csv
+# ===========================================================
+# Boosters a player owns and turns on from /a Boosters. Won from the Cosmetic Crates
+# (crate.csv) and every 10th level (a random personal one).
+# [id]:
+#   name: "XP Booster"
+#   stat: xp, coins, fortune or essence
+#   scope: personal (adds amount to the player's own boost: % for xp, coins and essence,
+#          Fortune for fortune) or global (multiplies it by amount for everyone online)
+#   amount: see scope
+#   minutes: how long it lasts; one of the same stat and scope already on gets this much longer
+#          (personal ones only count down while the player is online)
+#   icon: the item it shows as
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ==========================================================="""
+
+SCHEMAS["boosters"] = {
+    "csv": "boosters.csv",
+    "out": "boosters.yml",
+    "header": BOOSTER_HEADER,
+    "fields": OrderedDict([
+        ("name",    Str(quote=True, required=True)),
+        ("stat",    Str(required=True)),
+        ("scope",   Str(required=True)),
+        ("amount",  Float(required=True)),
+        ("minutes", Int(required=True)),
+        ("icon",    Str(required=True)),
+    ]),
+}
+
 SCHEMAS["stats"] = {
     "csv": "stats.csv",
     "out": "stats.yml",
@@ -823,7 +855,7 @@ _Dumper.add_representer(Quoted, _quoted_representer)
 GUI_SPECIAL = set("BIX ")
 UPGRADES_ACTION = "upgrades:"
 FISHING_ACTION = "fishing:"
-ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings", "wisp", "prestige"}       # MenuActions.java
+ACTIONS = {"backpack", "armory", "spawn", "collections", "ranks", "shop", "warps", "customise", "tools", "howto", "core", "exchange", "leaderboard", "fish_merchant", "gauntlet", "gauntlet_forge", "gauntlet_kit", "gauntlet_talents", "gauntlet_duels", "profile", "settings", "wisp", "prestige", "boosters"}       # MenuActions.java
 EQUIP_SLOTS = {"head", "chest", "legs", "feet", "hand", "off_hand"}
 
 def _drop_ids(entry):
@@ -871,6 +903,13 @@ def validate(built):
     for pid, entry in get("wisp_pets").items():
         if entry.get("zone") != "custom" and entry.get("zone") not in zone_ids:
             errors.append(f"pet '{pid}': unknown zone '{entry.get('zone')}'")
+    for bid, entry in get("boosters").items():
+        if entry.get("stat") not in ("xp", "coins", "fortune", "essence"):
+            errors.append(f"booster '{bid}': stat must be xp, coins, fortune or essence")
+        if entry.get("scope") not in ("personal", "global"):
+            errors.append(f"booster '{bid}': scope must be personal or global")
+        if (entry.get("minutes") or 0) <= 0 or (entry.get("amount") or 0) <= 0:
+            errors.append(f"booster '{bid}': amount and minutes must be above 0")
     for wid, entry in get("wisp").items():
         if entry.get("kind") not in ("slots", "speed"):
             errors.append(f"wisp '{wid}': kind must be slots or speed")
@@ -1121,7 +1160,7 @@ CRATE_HEADER = """# ===========================================================
 # cosmetic of it; one already owned gives refund percent of the price back.
 # crates: {classic: {name, icon, currency (essence or shards), price, refund, description,
 #          weights: {common: 60, rare: 30, epic: 9, legendary: 1}}}
-# items: [{cosmetic, crate, rarity}]
+# items: [{cosmetic, crate, rarity}], or {booster, crate, rarity} for a boosters.csv booster
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ===========================================================
@@ -1169,6 +1208,7 @@ def crate_text():
             lines.append(f"      {rarity}: {float(row.get(rarity) or 0)}")
     lines.append("items:")
     prizes = read_rows(data_path("crate.csv")) or []
+    boosters = {row["id"].strip() for row in read_rows(data_path("boosters.csv")) or []}
     seen = set()
     for row in prizes:
         cosmetic, crate, rarity = row["id"].strip(), row["crate"].strip(), row["rarity"].strip()
@@ -1176,8 +1216,12 @@ def crate_text():
             errors.append(f"crate prize '{cosmetic}': no crate '{crate}' in crates.csv")
         if rarity not in CRATE_RARITIES:
             errors.append(f"crate prize '{cosmetic}': unknown rarity '{rarity}'")
+        # A booster (boosters.csv) is never owned, so it may be in every crate
+        if cosmetic in boosters:
+            lines.append(f"  - {{booster: {cosmetic}, crate: {crate}, rarity: {rarity}}}")
+            continue
         if known is not None and cosmetic not in known:
-            errors.append(f"crate: no cosmetic '{cosmetic}' in Cosmetics.java")
+            errors.append(f"crate: no cosmetic or booster '{cosmetic}'")
         if cosmetic in seen:
             errors.append(f"crate: '{cosmetic}' is in more than one crate")
         seen.add(cosmetic)

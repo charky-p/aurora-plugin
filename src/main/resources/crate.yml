@@ -6,7 +6,7 @@
 # cosmetic of it; one already owned gives refund percent of the price back.
 # crates: {classic: {name, icon, currency (essence or shards), price, refund, description,
 #          weights: {common: 60, rare: 30, epic: 9, legendary: 1}}}
-# items: [{cosmetic, crate, rarity}]
+# items: [{cosmetic, crate, rarity}], or {booster, crate, rarity} for a boosters.csv booster
 # ===========================================================
 # DO NOT EDIT BY HAND -- run `python generate.py`
 # ===========================================================
@@ -167,3 +167,35 @@ items:
   - {cosmetic: kill_party, crate: critter, rarity: epic}
   - {cosmetic: suffix_menace, crate: critter, rarity: epic}
   - {cosmetic: suffix_critter_king, crate: critter, rarity: legendary}
+  - {booster: xp_booster, crate: classic, rarity: rare}
+  - {booster: coin_booster, crate: classic, rarity: rare}
+  - {booster: fortune_booster, crate: classic, rarity: rare}
+  - {booster: essence_booster, crate: classic, rarity: rare}
+  - {booster: global_xp_booster, crate: classic, rarity: epic}
+  - {booster: global_coin_booster, crate: classic, rarity: epic}
+  - {booster: global_fortune_booster, crate: classic, rarity: epic}
+  - {booster: global_essence_booster, crate: classic, rarity: epic}
+  - {booster: xp_booster, crate: critter, rarity: rare}
+  - {booster: coin_booster, crate: critter, rarity: rare}
+  - {booster: fortune_booster, crate: critter, rarity: rare}
+  - {booster: essence_booster, crate: critter, rarity: rare}
+  - {booster: global_xp_booster, crate: critter, rarity: epic}
+  - {booster: global_coin_booster, crate: critter, rarity: epic}
+  - {booster: global_fortune_booster, crate: critter, rarity: epic}
+  - {booster: global_essence_booster, crate: critter, rarity: epic}
+  - {booster: xp_booster, crate: elemental, rarity: rare}
+  - {booster: coin_booster, crate: elemental, rarity: rare}
+  - {booster: fortune_booster, crate: elemental, rarity: rare}
+  - {booster: essence_booster, crate: elemental, rarity: rare}
+  - {booster: global_xp_booster, crate: elemental, rarity: epic}
+  - {booster: global_coin_booster, crate: elemental, rarity: epic}
+  - {booster: global_fortune_booster, crate: elemental, rarity: epic}
+  - {booster: global_essence_booster, crate: elemental, rarity: epic}
+  - {booster: xp_booster, crate: cosmic, rarity: rare}
+  - {booster: coin_booster, crate: cosmic, rarity: rare}
+  - {booster: fortune_booster, crate: cosmic, rarity: rare}
+  - {booster: essence_booster, crate: cosmic, rarity: rare}
+  - {booster: global_xp_booster, crate: cosmic, rarity: epic}
+  - {booster: global_coin_booster, crate: cosmic, rarity: epic}
+  - {booster: global_fortune_booster, crate: cosmic, rarity: epic}
+  - {booster: global_essence_booster, crate: cosmic, rarity: epic}

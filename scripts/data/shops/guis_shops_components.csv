@@ -3,6 +3,7 @@ gate_shop,1,TRADE,gormak_key,1,gold*300+leather*20,
 aurora_hub,p,ACTION,profile,,,icon_profile
 aurora_hub,o,ACTION,settings,,,icon_settings
 aurora_hub,q,ACTION,wisp,,,icon_wisp
+aurora_hub,z,ACTION,boosters,,,icon_boosters
 aurora_hub,4,ACTION,backpack,,,icon_backpack
 aurora_hub,6,ACTION,collections,,,icon_collections
 aurora_hub,7,ACTION,customise,,,icon_customise

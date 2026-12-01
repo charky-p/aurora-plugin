@@ -27,10 +27,15 @@ public final class Essence {
     }
 
     public static boolean roll(Player player, int luck, double essenceBoost, PlayerManager players) {
+        return roll(player, luck, essenceBoost, 1.0, players);
+    }
+
+    // essenceBoost is % more (pets, a personal booster), multiplier a global booster's
+    public static boolean roll(Player player, int luck, double essenceBoost, double multiplier, PlayerManager players) {
         if (Math.random() >= CHANCE) return false;
 
         int raw = amount(ThreadLocalRandom.current().nextInt(MIN_AMOUNT, MAX_AMOUNT + 1), luck);
-        int found = Math.max(1, (int) Math.round(raw * (1.0 + Math.max(0.0, essenceBoost) / 100.0)));
+        int found = Math.max(1, (int) Math.round(raw * (1.0 + Math.max(0.0, essenceBoost) / 100.0) * Math.max(1.0, multiplier)));
         players.addEssence(player, found);
         Metrics.essence(player, found, "found");
         Metrics.event(player, "essence_found", Metrics.kv("amount", found, "luck", luck));

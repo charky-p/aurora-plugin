@@ -174,7 +174,7 @@ items:
       - "B  p q  B"
       - "B  4 6  B"
       - "B 7 s w B"
-      - "B  9 g  B"
+      - "B 9 z g B"
       - "BBBBoBBBX"
     components:
       p:
@@ -189,6 +189,10 @@ items:
         type: ACTION
         id: wisp
         icon: icon_wisp
+      z:
+        type: ACTION
+        id: boosters
+        icon: icon_boosters
       '4':
         type: ACTION
         id: backpack

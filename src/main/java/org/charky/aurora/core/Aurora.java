@@ -69,6 +69,9 @@ import org.charky.aurora.features.wisp.WispFollower;
 import org.charky.aurora.features.wisp.WispManager;
 import org.charky.aurora.features.wisp.WispMenu;
 import org.charky.aurora.core.database.PetStore;
+import org.charky.aurora.core.database.BoosterStore;
+import org.charky.aurora.features.booster.Boosters;
+import org.charky.aurora.features.booster.BoostersMenu;
 import org.charky.aurora.features.mine.MineManager;
 import org.charky.aurora.features.player.BackpackCommand;
 import org.charky.aurora.features.player.BackpackItemListener;
@@ -189,6 +192,7 @@ public class Aurora extends JavaPlugin {
     private GauntletManager gauntletManager;
     private WispManager wispManager;
     private AuroraStorms storms;
+    private Boosters boosters;
     private WispFollower wispFollower;
     private GauntletRuns gauntletRuns;
     private GauntletSetup gauntletSetup;
@@ -239,7 +243,12 @@ public class Aurora extends JavaPlugin {
         command("tips", Tips.start(this, perkManager));
         storms = new AuroraStorms(this, player -> gauntletManager != null && gauntletManager.isHere(player));
         storms.start();
-        scoreboard.setEvent(storms::event);
+        // A storm names the Event line, otherwise the global boosters on
+        scoreboard.setEvent(() -> storms.event() != null ? storms.event() : boosters.event());
+        scoreboard.setBoosts(player -> boosters.lines(player.getUniqueId()));
+        boosters.setOnTick(scoreboard::updateBoard);
+        getServer().getPluginManager().registerEvents(boosters, this);
+        boosters.start();
         miningMobs.setBoost(() -> storms.active() ? AuroraStorms.STORM_MOBS : 1.0);
         ChatGames chatGames = new ChatGames(this, registry, players, perkManager);
         getServer().getPluginManager().registerEvents(chatGames, this);
@@ -322,6 +331,10 @@ public class Aurora extends JavaPlugin {
         this.cosmeticManager = new CosmeticManager(this, db, new CosmeticStore(db), players, rankManager, scoreboard, tabManager);
         this.perkManager = new PerkManager(this, db, new PerkStore(db), players, scoreboard);
         this.wispManager = new WispManager(registry, new PetStore(db), players);
+        // Like the storm, boosters leave the Gauntlet alone
+        this.boosters = new Boosters(this, registry, new BoosterStore(db), player -> gauntletManager != null && gauntletManager.isHere(player));
+        levelManager.setOnMilestone(player -> boosters.giveRandomPersonal(player));
+        cosmeticManager.crate().setBoosters(boosters);
         armoryManager.setKeyring(perkManager::hasKeyring);
         armoryManager.setEssence((player, amount) -> {
             PlayerData data = players.get(player);
@@ -455,6 +468,7 @@ public class Aurora extends JavaPlugin {
         registry.registerAction("profile", player -> new ProfileMenu(registry, players, (who, stat) -> wispManager.bonus(who.getUniqueId(), stat)).open(player));
         registry.registerAction("settings", player -> new SettingsMenu(registry, perkManager).open(player));
         registry.registerAction("wisp", player -> new WispMenu(registry, wispManager, players).open(player));
+        registry.registerAction("boosters", player -> new BoostersMenu(registry, boosters).open(player));
         registry.registerAction("prestige", player -> new Prestige.Menu(registry, players, toolManager,
                 who -> backpackManager.clear(who.getUniqueId())).open(player));
         registry.registerAction("collections", collectionManager::open);
@@ -614,6 +628,10 @@ public class Aurora extends JavaPlugin {
 
     public AuroraStorms getStorms() {
         return storms;
+    }
+
+    public Boosters getBoosters() {
+        return boosters;
     }
 
     public WispManager getWispManager() {
@@ -787,6 +805,7 @@ public class Aurora extends JavaPlugin {
         // Saves queued so far land first, a loadout switch's swap among them, then the
         // saves below
         if (db != null) db.flush();
+        if (boosters != null) boosters.saveAll();
 
         int count = 0;
         for (World world : Bukkit.getWorlds()) {

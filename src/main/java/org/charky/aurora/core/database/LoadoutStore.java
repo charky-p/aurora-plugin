@@ -23,7 +23,9 @@ public class LoadoutStore {
     static final List<String> SHARED = List.of("builders", "build_inventories", "loadouts", "loadout_inventories", "loadout_homes", "punishments",
             "suggestions", "gauntlet_players", "gauntlet_gear", "gauntlet_milestones", "gauntlet_inventories", "gauntlet_setup", "gauntlet_layouts", "gauntlet_talents", "gauntlet_stats", "gauntlet_history", "gauntlet_owned",
             // Pets and the wisp are kept in memory by WispManager, so they stay the person's in every loadout
-            "player_pets", "player_wisp");
+            "player_pets", "player_wisp",
+            // Boosters too, kept in memory by Boosters
+            "player_boosters", "player_active_boosts");
 
     // What a loadout was holding when it was put away
     public record Stash(byte[] items, byte[] enderChest) {

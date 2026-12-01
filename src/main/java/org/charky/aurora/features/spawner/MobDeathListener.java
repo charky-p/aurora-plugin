@@ -30,6 +30,8 @@ import org.charky.aurora.features.player.ScoreboardManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import org.charky.aurora.features.booster.Boosters;
 
 public class MobDeathListener implements Listener {
     private static final long MIN_KILL_XP = 10;
@@ -87,13 +89,19 @@ public class MobDeathListener implements Listener {
         long base = Math.round(killXp * plugin.getStorms().multiplier());
         WispManager wisps = plugin.getWispManager();
         int prestige = players.get(killer) == null ? 0 : players.get(killer).getPrestige();
-        long xp = Math.round(base * (wisps.bonus(killer.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
-        double coins = base * Prestige.COINS_PER_XP * (wisps.bonus(killer.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige));
+        // A personal booster adds its % to the pets', a global one multiplies the lot
+        Boosters boosters = plugin.getBoosters();
+        UUID uuid = killer.getUniqueId();
+        long xp = Math.round(base * ((wisps.bonus(uuid, "xp_boost") + boosters.personal(uuid, "xp")) / 100
+                + Prestige.xpMultiplier(prestige)) * boosters.multiplier("xp"));
+        double coins = base * Prestige.COINS_PER_XP * ((wisps.bonus(uuid, "coin_boost") + boosters.personal(uuid, "coins")) / 100
+                + Prestige.coinMultiplier(prestige)) * boosters.multiplier("coins");
         levels.addXp(killer, xp);
         players.addCoins(killer, coins);
         // Same roll as mining, with the sword's Luck
         int luck = ItemStats.level(weapon, "luck");
-        Essence.roll(killer, luck, wisps.bonus(killer.getUniqueId(), "essence_boost"), players);
+        Essence.roll(killer, luck, wisps.bonus(uuid, "essence_boost") + boosters.personal(uuid, "essence"),
+                boosters.multiplier("essence"), players);
         scoreboard.updateBoard(killer);
 
         // Resources stack in the backpack, gear is unlocked in the Armory

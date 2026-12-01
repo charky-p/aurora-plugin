@@ -34,6 +34,7 @@ import org.charky.aurora.features.player.BackpackManager;
 import org.charky.aurora.features.metrics.MetricsManager;
 import org.charky.aurora.features.collection.CollectionManager;
 import org.charky.aurora.features.player.Essence;
+import org.charky.aurora.features.booster.Boosters;
 import org.charky.aurora.features.player.LevelManager;
 import org.charky.aurora.features.player.PlayerManager;
 import org.charky.aurora.features.player.ScoreboardManager;
@@ -169,8 +170,13 @@ public class MineListener implements Listener {
             player.sendActionBar(TextUtils.parse("<bad><b>Requires ⛏ Efficiency " + density));
             return;
         }
-        double fortune = ItemStats.level(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune");
+        Boosters boosters = plugin.getBoosters();
+        double fortune = ItemStats.level(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune")
+                + boosters.personal(player.getUniqueId(), "fortune");
         List<MenuItem> blockDrops = registry.getBlockDrops(dropId, fortune);
+        // A global Fortune booster multiplies what dropped, so it never gets past density
+        double dropBoost = boosters.multiplier("fortune");
+        if (dropBoost > 1) blockDrops.forEach(drop -> drop.setAmount((int) Math.round(drop.getAmount() * dropBoost)));
         // The Crit Rate perk, on top of Fortune and never a way past density
         if (!blockDrops.isEmpty() && perks.rollCrit(player)) {
             blockDrops.forEach(drop -> drop.setAmount(drop.getAmount() * CRIT_MULTIPLIER));
@@ -180,7 +186,8 @@ public class MineListener implements Listener {
         tutorial.mined(player, blockDrops);
 
         // Luck is about Coins now (below), Essence's rare roll scales with Essence Boost pets
-        Essence.roll(player, 0, wisps.bonus(player.getUniqueId(), "essence_boost"), players);
+        Essence.roll(player, 0, wisps.bonus(player.getUniqueId(), "essence_boost") + boosters.personal(player.getUniqueId(), "essence"),
+                boosters.multiplier("essence"), players);
 
         // Only break if it is a block with a drop. Counted towards the reset only
         // once broken, or swinging at a block you can't mine would reset the mine
@@ -193,8 +200,11 @@ public class MineListener implements Listener {
         long base = Math.round(registry.getBlockXp(dropId) * plugin.getStorms().multiplier());
         // The wisp's pets boost both by their percent
         int prestige = players.get(player) == null ? 0 : players.get(player).getPrestige();
-        long xp = Math.round(base * (wisps.bonus(player.getUniqueId(), "xp_boost") / 100 + Prestige.xpMultiplier(prestige)));
-        double coins = base * Prestige.COINS_PER_XP * (wisps.bonus(player.getUniqueId(), "coin_boost") / 100 + Prestige.coinMultiplier(prestige));
+        // A personal booster adds its % to the pets', a global one multiplies the lot
+        long xp = Math.round(base * ((wisps.bonus(player.getUniqueId(), "xp_boost") + boosters.personal(player.getUniqueId(), "xp")) / 100
+                + Prestige.xpMultiplier(prestige)) * boosters.multiplier("xp"));
+        double coins = base * Prestige.COINS_PER_XP * ((wisps.bonus(player.getUniqueId(), "coin_boost") + boosters.personal(player.getUniqueId(), "coins")) / 100
+                + Prestige.coinMultiplier(prestige)) * boosters.multiplier("coins");
         levels.addXp(player, xp);
         players.addCoins(player, coins);
         players.showGain(player, xp, coins, blockDrops);

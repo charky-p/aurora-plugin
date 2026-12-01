@@ -20,6 +20,8 @@ public class LevelManager implements Listener {
     private final Plugin plugin;
     private final PlayerManager players;
     private final ScoreboardManager scoreboard;
+    // Every 10th level gives a booster, see Boosters. The booster's name, null for none
+    private java.util.function.Function<Player, String> onMilestone = player -> null;
 
     public LevelManager(Plugin plugin, PlayerManager players, ScoreboardManager scoreboard) {
         this.plugin = plugin;
@@ -44,6 +46,18 @@ public class LevelManager implements Listener {
         Metrics.event(player, "level_up", Metrics.kv("level", gain.level(), "gained", gain.levelsGained(), "essence", gain.essence()));
         scoreboard.updateBoard(player);
         announce(player, gain);
+
+        // A booster for every milestone passed, even several levels at once
+        for (int level = gain.level() - gain.levelsGained() + 1; level <= gain.level(); level++) {
+            if (!Levels.isMilestone(level)) continue;
+            String booster = onMilestone.apply(player);
+            if (booster != null) TextUtils.send(player, "<#FFE14D><b>BOOSTER!</b> <gray>Level " + level
+                    + " gave you a <white>" + booster + "<gray>. Turn it on in <white>/a <gray>Boosters.");
+        }
+    }
+
+    public void setOnMilestone(java.util.function.Function<Player, String> onMilestone) {
+        this.onMilestone = onMilestone;
     }
 
     // Puts the player's level and progress on their XP bar

@@ -54,6 +54,7 @@ public class DataRegistry {
     // The Aurora Wisp's pets, in wisp_pets.csv order, and its upgrade levels
     private final Map<String, PetModel> pets = new LinkedHashMap<>();
     private final List<WispModel> wispLevels = new ArrayList<>();
+    private final Map<String, BoosterModel> boosters = new LinkedHashMap<>();
     // The words and flags of the chat games
     private final List<ChatGameModel> chatGames = new ArrayList<>();
     // In stats.csv order, the order items list them in
@@ -155,6 +156,8 @@ public class DataRegistry {
         yaml.load("wisp_pets.yml", PetModel.class).forEach((id, model) -> pets.put(id.toLowerCase(), model));
         wispLevels.clear();
         wispLevels.addAll(yaml.load("wisp.yml", WispModel.class).values());
+        boosters.clear();
+        yaml.load("boosters.yml", BoosterModel.class).forEach((id, model) -> boosters.put(id.toLowerCase(), model));
         chatGames.clear();
         chatGames.addAll(yaml.load("chat_games.yml", ChatGameModel.class).values());
         loadProgression();
@@ -263,6 +266,15 @@ public class DataRegistry {
     // Null for an id that is not a pet
     public PetModel getPet(String id) {
         return id == null ? null : pets.get(id.toLowerCase());
+    }
+
+    public Map<String, BoosterModel> getBoosters() {
+        return java.util.Collections.unmodifiableMap(boosters);
+    }
+
+    // Null for an id that is not a booster
+    public BoosterModel getBooster(String id) {
+        return id == null ? null : boosters.get(id.toLowerCase());
     }
 
     // The levels of one wisp upgrade (slots or speed), cheapest first

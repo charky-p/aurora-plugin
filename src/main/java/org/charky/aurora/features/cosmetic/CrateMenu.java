@@ -64,13 +64,13 @@ public class CrateMenu extends PagedMenu {
         prizes.sort(Comparator.comparingInt(prize -> CosmeticCrate.RARITIES.indexOf(prize.rarity())));
         for (CosmeticCrate.Prize prize : prizes) {
             boolean owned = crates.owns(player, prize);
-            ItemStack item = new ItemStack(prize.cosmetic().icon());
+            ItemStack item = new ItemStack(prize.icon());
             item.editMeta(meta -> {
-                meta.displayName(TextUtils.parse("<!italic>").append(prize.cosmetic().component()));
+                meta.displayName(TextUtils.parse("<!italic>").append(prize.component()));
                 meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-                meta.lore(List.of(TextUtils.parse("<!italic>" + prize.colour() + title(prize.rarity()) + " <gray>"
-                                + prize.cosmetic().type().title()),
-                        TextUtils.parse(owned ? "<!italic><green>Owned" : "<!italic><dark_gray>Not owned")));
+                meta.lore(List.of(TextUtils.parse("<!italic>" + prize.colour() + title(prize.rarity()) + " <gray>" + prize.kind()),
+                        TextUtils.parse(prize.isBooster() ? "<!italic><dark_gray>Booster, turn it on in /a"
+                                : owned ? "<!italic><green>Owned" : "<!italic><dark_gray>Not owned")));
                 if (owned) meta.setEnchantmentGlintOverride(true);
             });
             items.add(item);
@@ -84,7 +84,7 @@ public class CrateMenu extends PagedMenu {
         if (crate == null) return List.of();
         CosmeticCrate.Wallet wallet = crates.wallet(crate.currency());
         return List.of(TextUtils.parse("<!italic><gray>Cosmetics only this crate gives."),
-                TextUtils.parse("<!italic><gray>Owned: <white>" + crates.owned(player, crate) + "/" + crate.prizes().size()),
+                TextUtils.parse("<!italic><gray>Owned: <white>" + crates.owned(player, crate) + "/" + CosmeticCrate.cosmeticCount(crate)),
                 TextUtils.parse("<!italic><gray>Your " + wallet.name() + "<gray>: <white>" + wallet.balance(player)));
     }
 
@@ -127,20 +127,21 @@ public class CrateMenu extends PagedMenu {
         CosmeticCrate.Prize prize = result.prize();
         boolean rare = prize.rarity().equals("legendary") || prize.rarity().equals("epic");
         player.showTitle(Title.title(TextUtils.parse(prize.colour() + "<b>" + title(prize.rarity()).toUpperCase()),
-                prize.cosmetic().component(), Title.Times.times(Duration.ofMillis(100), Duration.ofMillis(1800), Duration.ofMillis(400))));
+                prize.component(), Title.Times.times(Duration.ofMillis(100), Duration.ofMillis(1800), Duration.ofMillis(400))));
         player.playSound(player.getLocation(), rare ? Sound.UI_TOAST_CHALLENGE_COMPLETE : Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.2f);
         if (result.refunded() > 0) {
-            player.sendMessage(TextUtils.parse("<gray>You already had ").append(prize.cosmetic().component())
+            player.sendMessage(TextUtils.parse("<gray>You already had ").append(prize.component())
                     .append(TextUtils.parse("<gray>, " + result.refunded() + " " + currency + " <gray>back")));
         } else {
             player.sendMessage(TextUtils.parse("<green>You won " + prize.colour() + title(prize.rarity()) + " <gray>")
-                    .append(prize.cosmetic().component()).append(TextUtils.parse(" <gray>- wear it in /customise")));
+                    .append(prize.component()).append(TextUtils.parse(prize.isBooster()
+                            ? " <gray>- turn it on in /a Boosters" : " <gray>- wear it in /customise")));
         }
     }
 
     private static ItemStack icon(CosmeticCrate.Prize prize) {
-        ItemStack item = new ItemStack(prize.cosmetic().icon());
-        item.editMeta(meta -> meta.displayName(TextUtils.parse("<!italic>").append(prize.cosmetic().component())));
+        ItemStack item = new ItemStack(prize.icon());
+        item.editMeta(meta -> meta.displayName(TextUtils.parse("<!italic>").append(prize.component())));
         return item;
     }
 

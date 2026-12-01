@@ -8,7 +8,10 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import net.kyori.adventure.text.Component;
 import org.charky.aurora.common.util.TextUtils;
+import org.charky.aurora.core.models.BoosterModel;
+import org.charky.aurora.features.booster.Boosters;
 import org.charky.aurora.features.player.PlayerData;
 import org.charky.aurora.features.player.PlayerManager;
 
@@ -43,9 +46,30 @@ public class CosmeticCrate {
         String name();
     }
 
-    public record Prize(Cosmetic cosmetic, String rarity) {
+    // A cosmetic, or a booster (boosters.csv, then cosmetic is null): never owned, so
+    // always given and never refunded
+    public record Prize(Cosmetic cosmetic, String boosterId, BoosterModel booster, String rarity) {
         public String colour() {
             return colourOf(rarity);
+        }
+
+        public boolean isBooster() {
+            return booster != null;
+        }
+
+        public Material icon() {
+            if (!isBooster()) return cosmetic.icon();
+            Material icon = Material.matchMaterial(booster.icon);
+            return icon == null || !icon.isItem() ? Material.EXPERIENCE_BOTTLE : icon;
+        }
+
+        public Component component() {
+            return isBooster() ? TextUtils.parse("<#FFE14D>" + booster.name) : cosmetic.component();
+        }
+
+        // What kind of prize, under its name
+        public String kind() {
+            return isBooster() ? Boosters.effect(booster) + " for " + booster.minutes + " min" : cosmetic.type().title();
         }
     }
 
@@ -70,6 +94,8 @@ public class CosmeticCrate {
     private final JavaPlugin plugin;
     private final CosmeticManager cosmetics;
     private final Map<String, Wallet> wallets = new HashMap<>();
+    // Gives the booster prizes, null until set (then crates have only cosmetics)
+    private Boosters boosters;
 
     public CosmeticCrate(JavaPlugin plugin, CosmeticManager cosmetics, PlayerManager players) {
         this.plugin = plugin;
@@ -104,6 +130,10 @@ public class CosmeticCrate {
         });
     }
 
+    public void setBoosters(Boosters boosters) {
+        this.boosters = boosters;
+    }
+
     // Another currency a crate can cost, the Gauntlet's Shards
     public void registerWallet(String currency, Wallet wallet) {
         wallets.put(currency, wallet);
@@ -135,10 +165,18 @@ public class CosmeticCrate {
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         Map<String, List<Prize>> prizes = new HashMap<>();
         for (Map<?, ?> row : yaml.getMapList("items")) {
-            Cosmetic cosmetic = Cosmetics.get(String.valueOf(row.get("cosmetic")));
-            if (cosmetic == null) continue;
-            prizes.computeIfAbsent(String.valueOf(row.get("crate")), k -> new ArrayList<>())
-                    .add(new Prize(cosmetic, String.valueOf(row.get("rarity"))));
+            Prize prize;
+            if (row.get("booster") != null) {
+                String id = String.valueOf(row.get("booster"));
+                BoosterModel booster = boosters == null ? null : boosters.model(id);
+                if (booster == null) continue;
+                prize = new Prize(null, id, booster, String.valueOf(row.get("rarity")));
+            } else {
+                Cosmetic cosmetic = Cosmetics.get(String.valueOf(row.get("cosmetic")));
+                if (cosmetic == null) continue;
+                prize = new Prize(cosmetic, null, null, String.valueOf(row.get("rarity")));
+            }
+            prizes.computeIfAbsent(String.valueOf(row.get("crate")), k -> new ArrayList<>()).add(prize);
         }
         List<Crate> crates = new ArrayList<>();
         ConfigurationSection section = yaml.getConfigurationSection("crates");
@@ -161,7 +199,12 @@ public class CosmeticCrate {
     }
 
     public boolean owns(Player player, Prize prize) {
-        return cosmetics.owns(player, prize.cosmetic());
+        return !prize.isBooster() && cosmetics.owns(player, prize.cosmetic());
+    }
+
+    // How many cosmetics a crate has, its boosters left out
+    public static int cosmeticCount(Crate crate) {
+        return (int) crate.prizes().stream().filter(prize -> !prize.isBooster()).count();
     }
 
     // How many of a crate's cosmetics the player has
@@ -187,14 +230,17 @@ public class CosmeticCrate {
         if (owns(player, prize)) {
             refunded = crate.price() * crate.refund() / 100;
             wallet.give(player, refunded);
+        } else if (prize.isBooster()) {
+            boosters.give(player, prize.boosterId(), 1);
         } else {
             cosmetics.give(player.getUniqueId(), prize.cosmetic().id());
         }
-        Metrics.event(player, "crate_open", Metrics.kv("crate", crate.id(), "cosmetic", prize.cosmetic().id(), "rarity", prize.rarity(),
+        String won = prize.isBooster() ? prize.boosterId() : prize.cosmetic().id();
+        Metrics.event(player, "crate_open", Metrics.kv("crate", crate.id(), "cosmetic", won, "rarity", prize.rarity(),
                 "price", crate.price(), "currency", crate.currency(), "refunded", refunded));
         if (prize.rarity().equals("legendary")) {
             Bukkit.getServer().broadcast(TextUtils.parse("<gold>✦ <white>" + player.getName() + " <gray>won a <gold>legendary</gold> from the "
-                    + crate.name() + "<reset><gray>: ").append(prize.cosmetic().component()));
+                    + crate.name() + "<reset><gray>: ").append(prize.component()));
         }
         return new Result(prize, refunded);
     }

@@ -1,0 +1,82 @@
+# ===========================================================
+# AURORA BOOSTERS - generated from data/shops/boosters.csv
+# ===========================================================
+# Boosters a player owns and turns on from /a Boosters. Won from the Cosmetic Crates
+# (crate.csv) and every 10th level (a random personal one).
+# [id]:
+#   name: "XP Booster"
+#   stat: xp, coins, fortune or essence
+#   scope: personal (adds amount to the player's own boost: % for xp, coins and essence,
+#          Fortune for fortune) or global (multiplies it by amount for everyone online)
+#   amount: see scope
+#   minutes: how long it lasts; one of the same stat and scope already on gets this much longer
+#          (personal ones only count down while the player is online)
+#   icon: the item it shows as
+# ===========================================================
+# DO NOT EDIT BY HAND -- run `python generate.py`
+# ===========================================================
+
+items:
+  xp_booster:
+    name: "XP Booster"
+    stat: xp
+    scope: personal
+    amount: 100.0
+    minutes: 30
+    icon: EXPERIENCE_BOTTLE
+
+  coin_booster:
+    name: "Coin Booster"
+    stat: coins
+    scope: personal
+    amount: 100.0
+    minutes: 30
+    icon: SUNFLOWER
+
+  fortune_booster:
+    name: "Fortune Booster"
+    stat: fortune
+    scope: personal
+    amount: 1.0
+    minutes: 30
+    icon: EMERALD
+
+  essence_booster:
+    name: "Essence Booster"
+    stat: essence
+    scope: personal
+    amount: 50.0
+    minutes: 30
+    icon: PRISMARINE_CRYSTALS
+
+  global_xp_booster:
+    name: "Global XP Booster"
+    stat: xp
+    scope: global
+    amount: 2.0
+    minutes: 20
+    icon: EXPERIENCE_BOTTLE
+
+  global_coin_booster:
+    name: "Global Coin Booster"
+    stat: coins
+    scope: global
+    amount: 2.0
+    minutes: 20
+    icon: SUNFLOWER
+
+  global_fortune_booster:
+    name: "Global Fortune Booster"
+    stat: fortune
+    scope: global
+    amount: 2.0
+    minutes: 20
+    icon: EMERALD
+
+  global_essence_booster:
+    name: "Global Essence Booster"
+    stat: essence
+    scope: global
+    amount: 2.0
+    minutes: 20
+    icon: PRISMARINE_CRYSTALS

@@ -76,6 +76,28 @@ public final class Schema {
                     "slots INTEGER DEFAULT 1, " +
                     "speed INTEGER DEFAULT 1)",
 
+            // Boosters each player owns and has not turned on yet (boosters.csv)
+            "CREATE TABLE IF NOT EXISTS player_boosters (" +
+                    "uuid VARCHAR(36) NOT NULL, " +
+                    "booster TEXT NOT NULL, " +
+                    "count INTEGER NOT NULL, " +
+                    "PRIMARY KEY (uuid, booster))",
+
+            // A player's own boosters that are on: one a stat, counting down only while online
+            "CREATE TABLE IF NOT EXISTS player_active_boosts (" +
+                    "uuid VARCHAR(36) NOT NULL, " +
+                    "stat TEXT NOT NULL, " +
+                    "amount REAL NOT NULL, " +
+                    "remaining_ms INTEGER NOT NULL, " +
+                    "PRIMARY KEY (uuid, stat))",
+
+            // Global boosters that are on, one a stat, until ends_at (epoch ms)
+            "CREATE TABLE IF NOT EXISTS global_boosts (" +
+                    "stat TEXT PRIMARY KEY, " +
+                    "amount REAL NOT NULL, " +
+                    "ends_at INTEGER NOT NULL, " +
+                    "activator TEXT NOT NULL)",
+
             // Tools live here, not on the item: every stat of every tool, per realm
             "CREATE TABLE IF NOT EXISTS player_tools (" +
                     "uuid VARCHAR(36) NOT NULL, " +

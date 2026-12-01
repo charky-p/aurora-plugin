@@ -278,6 +278,16 @@ items:
       - "<gray>your XP and Coins."
     action: "to open"
 
+  icon_boosters:
+    display: "<#FFE14D><b>Boosters"
+    material: EXPERIENCE_BOTTLE
+    glow: true
+    lore:
+      - "<gray>Turn on your XP and Coin"
+      - "<gray>boosters and more. Global ones"
+      - "<gray>boost everyone online."
+    action: "to open"
+
   icon_prestige:
     display: "<gradient:#7F7FD5:#91EAE4><b>Prestige"
     material: NETHER_STAR

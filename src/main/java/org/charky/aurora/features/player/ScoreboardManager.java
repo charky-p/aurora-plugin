@@ -33,6 +33,8 @@ public class ScoreboardManager {
     private static final String EVENT = "Alpha";
     // An event that is on right now (an Aurora Storm), null for none
     private java.util.function.Supplier<String> event = () -> null;
+    // The player's own boosters on, one line each, see Boosters
+    private Function<Player, List<String>> boosts = player -> List.of();
     private static final String IP = "auramines100.minefort.com";
 
     private final Map<UUID, Scoreboard> boards = new ConcurrentHashMap<>();
@@ -133,8 +135,13 @@ public class ScoreboardManager {
                 Style.ESSENCE.append(TextUtils.parse(" <white>Essence: <#00AAAA>" + String.format("%,d", data.getEssence()))),
                 Component.empty(),
                 eventLine()));
+        for (String boost : boosts.apply(player)) lines.add(TextUtils.parse(boost));
         lines.addAll(footer());
         return lines;
+    }
+
+    public void setBoosts(Function<Player, List<String>> boosts) {
+        this.boosts = boosts;
     }
 
     public void setEvent(java.util.function.Supplier<String> event) {

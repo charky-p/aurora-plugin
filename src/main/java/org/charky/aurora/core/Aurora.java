@@ -187,6 +187,7 @@ public class Aurora extends JavaPlugin {
     private BackpackManager backpackManager;
     private ArmoryManager armoryManager;
     private BossManager bossManager;
+    private org.charky.aurora.features.boss.RaidRavager raidRavager;
     private LevelManager levelManager;
     private RankManager rankManager;
     private CollectionManager collectionManager;
@@ -391,6 +392,7 @@ public class Aurora extends JavaPlugin {
         this.miningMobs = new MiningMobs(this, registry, spawnerManager);
         this.autoMines = new AutoMines(this, new AutoMineStore(db), registry);
         this.bossManager = new BossManager(this);
+        this.raidRavager = new org.charky.aurora.features.boss.RaidRavager(this);
         this.traderManager = new TraderManager(this, new TraderStore(db));
         this.wandManager = new WandManager();
         this.portalManager = new PortalManager(new PortalStore(db));
@@ -630,6 +632,7 @@ public class Aurora extends JavaPlugin {
                 new ServerMessages(registry, cosmeticManager, toolManager::giveStarters),
                 new CombatListener(this),
                 bossManager,
+                raidRavager,
                 new PagedMenuListener(),
                 new CommandFilter(),
                 // Last, after the join spawn, the first-join kit and the build world inventory
@@ -857,6 +860,7 @@ public class Aurora extends JavaPlugin {
         if (mineManager != null) mineManager.shutdown();
         if (players != null) players.shutdown();
         if (bossManager != null) bossManager.shutdown();
+        if (raidRavager != null) raidRavager.shutdown();
         if (spawnerManager != null) spawnerManager.shutdown();
         if (traderManager != null) traderManager.shutdown();
         if (wispFollower != null) wispFollower.shutdown();

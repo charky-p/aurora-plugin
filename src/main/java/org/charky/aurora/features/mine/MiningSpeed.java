@@ -31,6 +31,12 @@ public final class MiningSpeed {
         return Math.max(FASTEST, (int) Math.round(AT_DENSITY * Math.pow(PER_LEVEL, gap)));
     }
 
+    // The same with a Haste booster on: haste is how many times faster (1 for none), never
+    // under a tick. It speeds mining up but never lets a tool mine what it couldn't
+    public static int ticks(double efficiency, int density, double haste) {
+        return Math.max(1, (int) Math.round(ticks(efficiency, density) / Math.max(1.0, haste)));
+    }
+
     // The player's block break speed that makes vanilla break a block of this hardness,
     // with a tool of this speed, in this many ticks. Vanilla adds speed / hardness / 30
     // a tick and breaks at 1, so aiming at half a tick less never rounds a tick over

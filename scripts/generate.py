@@ -1048,8 +1048,8 @@ def validate(built):
         if entry.get("zone") != "custom" and entry.get("zone") not in zone_ids:
             errors.append(f"pet '{pid}': unknown zone '{entry.get('zone')}'")
     for bid, entry in get("boosters").items():
-        if entry.get("stat") not in ("xp", "coins", "fortune", "essence"):
-            errors.append(f"booster '{bid}': stat must be xp, coins, fortune or essence")
+        if entry.get("stat") not in ("xp", "coins", "fortune", "essence", "haste"):
+            errors.append(f"booster '{bid}': stat must be xp, coins, fortune, essence or haste")
         if entry.get("scope") not in ("personal", "global"):
             errors.append(f"booster '{bid}': scope must be personal or global")
         if (entry.get("minutes") or 0) <= 0 or (entry.get("amount") or 0) <= 0:

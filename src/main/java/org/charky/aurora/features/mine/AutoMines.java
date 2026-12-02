@@ -39,6 +39,7 @@ public class AutoMines implements Listener {
     private record Progress(Location block, int ticks) {
     }
 
+    private final Plugin plugin;
     private final AutoMineStore store;
     private final DataRegistry registry;
     // "world:x:y:z" -> block id, by name so spots in worlds loaded later still count
@@ -47,6 +48,7 @@ public class AutoMines implements Listener {
     private MineListener mining;
 
     public AutoMines(Plugin plugin, AutoMineStore store, DataRegistry registry) {
+        this.plugin = plugin;
         this.store = store;
         this.registry = registry;
         for (Spot spot : store.loadAll()) spots.put(spot.world() + ":" + spot.x() + ":" + spot.y() + ":" + spot.z(), spot.block());
@@ -105,7 +107,8 @@ public class AutoMines implements Listener {
                         "<bad><b>Needs ⛏ Efficiency " + (density - MiningSpeed.MAX_SHORT)));
                 continue;
             }
-            int needed = MiningSpeed.ticks(efficiency, density);
+            int needed = MiningSpeed.ticks(efficiency, density,
+                    ((org.charky.aurora.core.Aurora) plugin).getBoosters().haste(player.getUniqueId()));
             // Mined like any block: the arm swings and each swing knocks a crumb off
             if (ticks % SWING_TICKS == 0) {
                 player.swingMainHand();

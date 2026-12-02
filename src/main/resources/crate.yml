@@ -171,31 +171,39 @@ items:
   - {booster: coin_booster, crate: classic, rarity: rare}
   - {booster: fortune_booster, crate: classic, rarity: rare}
   - {booster: essence_booster, crate: classic, rarity: rare}
+  - {booster: haste_booster, crate: classic, rarity: rare}
   - {booster: global_xp_booster, crate: classic, rarity: epic}
   - {booster: global_coin_booster, crate: classic, rarity: epic}
   - {booster: global_fortune_booster, crate: classic, rarity: epic}
   - {booster: global_essence_booster, crate: classic, rarity: epic}
+  - {booster: global_haste_booster, crate: classic, rarity: epic}
   - {booster: xp_booster, crate: critter, rarity: rare}
   - {booster: coin_booster, crate: critter, rarity: rare}
   - {booster: fortune_booster, crate: critter, rarity: rare}
   - {booster: essence_booster, crate: critter, rarity: rare}
+  - {booster: haste_booster, crate: critter, rarity: rare}
   - {booster: global_xp_booster, crate: critter, rarity: epic}
   - {booster: global_coin_booster, crate: critter, rarity: epic}
   - {booster: global_fortune_booster, crate: critter, rarity: epic}
   - {booster: global_essence_booster, crate: critter, rarity: epic}
+  - {booster: global_haste_booster, crate: critter, rarity: epic}
   - {booster: xp_booster, crate: elemental, rarity: rare}
   - {booster: coin_booster, crate: elemental, rarity: rare}
   - {booster: fortune_booster, crate: elemental, rarity: rare}
   - {booster: essence_booster, crate: elemental, rarity: rare}
+  - {booster: haste_booster, crate: elemental, rarity: rare}
   - {booster: global_xp_booster, crate: elemental, rarity: epic}
   - {booster: global_coin_booster, crate: elemental, rarity: epic}
   - {booster: global_fortune_booster, crate: elemental, rarity: epic}
   - {booster: global_essence_booster, crate: elemental, rarity: epic}
+  - {booster: global_haste_booster, crate: elemental, rarity: epic}
   - {booster: xp_booster, crate: cosmic, rarity: rare}
   - {booster: coin_booster, crate: cosmic, rarity: rare}
   - {booster: fortune_booster, crate: cosmic, rarity: rare}
   - {booster: essence_booster, crate: cosmic, rarity: rare}
+  - {booster: haste_booster, crate: cosmic, rarity: rare}
   - {booster: global_xp_booster, crate: cosmic, rarity: epic}
   - {booster: global_coin_booster, crate: cosmic, rarity: epic}
   - {booster: global_fortune_booster, crate: cosmic, rarity: epic}
   - {booster: global_essence_booster, crate: cosmic, rarity: epic}
+  - {booster: global_haste_booster, crate: cosmic, rarity: epic}

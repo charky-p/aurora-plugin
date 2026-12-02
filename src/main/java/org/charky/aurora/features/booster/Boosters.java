@@ -28,13 +28,13 @@ import java.util.function.Predicate;
 
 // Boosters (boosters.csv): a player owns them, from the Cosmetic Crates and every 10th
 // level, and turns one on from /a Boosters. A personal one adds its amount to the
-// player's own boost (% more XP, Coins or Essence, or Fortune) and only counts down
+// player's own boost (% more XP, Coins or Essence, % faster mining for Haste, or Fortune) and only counts down
 // while they are online. A global one multiplies that stat for everyone online, like an
 // Aurora Storm, with a boss bar that names who turned it on. One booster a stat a scope:
 // turning on another of the same makes it last longer, never stronger than the best of
 // the two. Everything is loaded at start and changed on the main thread
 public class Boosters implements Listener {
-    public static final List<String> STATS = List.of("xp", "coins", "fortune", "essence");
+    public static final List<String> STATS = List.of("xp", "coins", "fortune", "essence", "haste");
     // How often the personal timers are written, they are written on quit as well
     private static final int SAVE_EVERY_SECONDS = 30;
 
@@ -86,6 +86,12 @@ public class Boosters implements Listener {
     public double personal(UUID uuid, String stat) {
         Personal on = personal.getOrDefault(uuid, Map.of()).get(stat);
         return on == null || on.remainingMs() <= 0 ? 0 : on.amount();
+    }
+
+    // How many times faster a player mines with Haste on, personal (% faster) and
+    // global (a multiplier) together. 1 for none
+    public double haste(UUID uuid) {
+        return (1 + personal(uuid, "haste") / 100) * multiplier("haste");
     }
 
     // What a global booster multiplies a stat by, 1 when none is on
@@ -286,6 +292,7 @@ public class Boosters implements Listener {
             case "coins" -> "Coins";
             case "fortune" -> "Fortune";
             case "essence" -> "Essence";
+            case "haste" -> "Haste";
             default -> stat;
         };
     }

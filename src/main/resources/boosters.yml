@@ -49,6 +49,14 @@ items:
     minutes: 30
     icon: PRISMARINE_CRYSTALS
 
+  haste_booster:
+    name: "Haste Booster"
+    stat: haste
+    scope: personal
+    amount: 25.0
+    minutes: 30
+    icon: SUGAR
+
   global_xp_booster:
     name: "Global XP Booster"
     stat: xp
@@ -80,3 +88,11 @@ items:
     amount: 2.0
     minutes: 20
     icon: PRISMARINE_CRYSTALS
+
+  global_haste_booster:
+    name: "Global Haste Booster"
+    stat: haste
+    scope: global
+    amount: 1.5
+    minutes: 20
+    icon: SUGAR

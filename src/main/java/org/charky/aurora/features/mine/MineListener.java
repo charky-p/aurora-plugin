@@ -247,7 +247,8 @@ public class MineListener implements Listener {
             player.sendActionBar(TextUtils.parse("<bad><b>Needs ⛏ Efficiency " + (density - MiningSpeed.MAX_SHORT)));
             return;
         }
-        setBreakSpeed(player, MiningSpeed.scale(toolSpeed, hardness, MiningSpeed.ticks(efficiency, density)));
+        setBreakSpeed(player, MiningSpeed.scale(toolSpeed, hardness, MiningSpeed.ticks(efficiency, density,
+                plugin.getBoosters().haste(player.getUniqueId()))));
     }
 
     @EventHandler

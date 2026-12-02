@@ -3,7 +3,9 @@ xp_booster,XP Booster,xp,personal,100,30,EXPERIENCE_BOTTLE
 coin_booster,Coin Booster,coins,personal,100,30,SUNFLOWER
 fortune_booster,Fortune Booster,fortune,personal,1.0,30,EMERALD
 essence_booster,Essence Booster,essence,personal,50,30,PRISMARINE_CRYSTALS
+haste_booster,Haste Booster,haste,personal,25,30,SUGAR
 global_xp_booster,Global XP Booster,xp,global,2,20,EXPERIENCE_BOTTLE
 global_coin_booster,Global Coin Booster,coins,global,2,20,SUNFLOWER
 global_fortune_booster,Global Fortune Booster,fortune,global,2,20,EMERALD
 global_essence_booster,Global Essence Booster,essence,global,2,20,PRISMARINE_CRYSTALS
+global_haste_booster,Global Haste Booster,haste,global,1.5,20,SUGAR

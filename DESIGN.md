@@ -30,14 +30,17 @@ The full plan for later regions, worlds and mini worlds is in [docs/PLANNING.md]
 
 For any new region: only use mobs that melee, shoot arrows, throw potions (witches; leave their `attack_cooldown` empty) or cast fangs (evokers, which summon no vexes). Creepers and slimes aren't handled by the combat system.
 
+## Wheat farming
+
+A side game mode like fishing, apart from the zones and never needed by one. A farm is a set of wheat plots. Breaking ripe wheat harvests it: the crop drops back to a seedling and regrows on its own, and unripe wheat can't be broken. The wheat goes to the backpack and collections. One hoe is levelled farm by farm, like the fishing rod:
+- **Fortune:** more wheat per crop.
+- **Growth:** faster regrowth.
+- **Sweep:** also harvests the ripe wheat around the crop you break.
+
+A Farmer sells the hoe upgrades for wheat and buys wheat for Essence. Carrots, potatoes, beetroot and pumpkins could come later as more farms. The Farmstead region in PLANNING.md could hold the first farm.
+
+A scaffold is in `features/farming/` (`FarmingManager`, `FarmPlot`): harvest and regrowth only. It isn't registered, saved or read from the CSVs yet; its comment lists what's left.
+
 ## When building
 
 - Gormak's Dunes: obstacles and parkour across the dunes, so it plays differently from the Abandoned City.
-
-## From the legacy Skript
-
-Not built yet. The Skript is gone from the repo; the `v0.4` tag still has it in `legacy/skript/`, for how each one used to work.
-
-- The Pillager Captain's abilities (`mobpillager.sk`): arrow volleys, berserk. The Captain and the Quarry Ravager are in the Ironbound Quarry
-- Talking NPCs (`npc.sk`): timed dialogue lines
-- From `test.sk`: wheat farming with regrowth, a Haste enchant

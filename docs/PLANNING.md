@@ -463,7 +463,7 @@ A calm island of giant mushrooms for new players. The first mini world: a warp f
 
 #### Farmstead (stage 3)
 
-A working farm. The DESIGN.md wheat idea from the legacy Skript fits here.
+A working farm. The wheat farming game mode in DESIGN.md fits here.
 
 | Zone | Mine | Mob |
 |---|---|---|

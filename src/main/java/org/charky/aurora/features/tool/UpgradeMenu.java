@@ -103,7 +103,7 @@ public class UpgradeMenu extends PagedMenu {
                     lore.add(Component.empty());
                     lore.add(TextUtils.parse("<!italic><gold><sc>Cost</sc>"));
                     boolean affordable = true;
-                    for (MenuItem cost : next.costs()) {
+                    for (MenuItem cost : shop.costs(player, next)) {
                         long have = backpack == null ? 0 : backpack.getAmount(player, cost.getId());
                         if (have < cost.getAmount()) affordable = false;
                         lore.add(CostLine.of(cost, have));

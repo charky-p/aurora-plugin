@@ -156,7 +156,7 @@ andesite,<gray>Andesite,ANDESITE,overworld,quarry_gravel,64000,<dark_gray>Ironbo
 pale_leaves,<white>Pale Leaves,PALE_OAK_LEAVES,overworld,quarry_pale,3200,<dark_gray>Ironbound Quarry,
 granite,<#C0745A>Granite,GRANITE,overworld,quarry_pale,30000,<dark_gray>Ironbound Quarry,
 diorite,<white>Diorite,DIORITE,overworld,quarry_pale,25000,<dark_gray>Ironbound Quarry,
-maple_leaves,<red>Maple Leaves,CHERRY_LEAVES,overworld,quarry_maple,3200,<dark_gray>Ironbound Quarry,
+maple_leaves,<red>Maple Leaves,RED_POPLAR_LEAVES,overworld,quarry_maple,3200,<dark_gray>Ironbound Quarry,
 magnetite,<dark_gray><b>Magnetite,RAW_IRON,overworld,quarry_maple,40000,<dark_gray>Ironbound Quarry,
 plundered_hay,<yellow>Plundered Hay,WHEAT,overworld,quarry_camp,1200,<dark_gray>Ironbound Quarry,
 practice_target,<red>Practice Target,TARGET,overworld,quarry_camp,1200,<dark_gray>Ironbound Quarry,

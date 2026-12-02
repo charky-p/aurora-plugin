@@ -1431,7 +1431,7 @@ items:
 
   maple_leaves:
     display: "<red>Maple Leaves"
-    material: CHERRY_LEAVES
+    material: RED_POPLAR_LEAVES
     world: "overworld"
     region: "quarry_maple"
     lore:

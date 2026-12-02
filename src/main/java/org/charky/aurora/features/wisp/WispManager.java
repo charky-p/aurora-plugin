@@ -50,6 +50,12 @@ public class WispManager {
     // Extra pet XP as a fraction (Pet Trainer, a prestige upgrade), 0 until it is set
     private java.util.function.ToDoubleFunction<UUID> petXpBonus = uuid -> 0;
 
+    private java.util.function.ToIntFunction<UUID> extraSlots = uuid -> 0;
+
+    public void setExtraSlots(java.util.function.ToIntFunction<UUID> extraSlots) {
+        this.extraSlots = extraSlots;
+    }
+
     public void setPetXpBonus(java.util.function.ToDoubleFunction<UUID> petXpBonus) {
         this.petXpBonus = petXpBonus;
     }
@@ -184,10 +190,12 @@ public class WispManager {
         return Math.max(1, kind.equals(SLOTS) ? wisp[0] : wisp[1]);
     }
 
+    // Slots include the ones prestige milestones give
     public int upgradeValue(UUID uuid, String kind) {
         List<WispModel> levels = registry.getWispLevels(kind);
-        if (levels.isEmpty()) return kind.equals(SLOTS) ? 1 : 100;
-        return levels.get(Math.min(upgradeLevel(uuid, kind), levels.size()) - 1).value;
+        int extra = kind.equals(SLOTS) ? extraSlots.applyAsInt(uuid) : 0;
+        if (levels.isEmpty()) return kind.equals(SLOTS) ? 1 + extra : 100;
+        return levels.get(Math.min(upgradeLevel(uuid, kind), levels.size()) - 1).value + extra;
     }
 
     // The next level of an upgrade, null when it is maxed

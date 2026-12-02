@@ -158,6 +158,11 @@ public class PlayerManager {
         return profiles.get(player.getUniqueId());
     }
 
+    // Null while loading or offline
+    public PlayerData get(java.util.UUID uuid) {
+        return profiles.get(uuid);
+    }
+
     public void addMined(Player player) {
         PlayerData data = get(player);
         if (data != null) data.addMined(1);

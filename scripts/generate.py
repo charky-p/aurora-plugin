@@ -775,14 +775,14 @@ SCHEMAS["pet_rarities"] = {
 PRESTIGE_UPGRADE_HEADER = """# ===========================================================
 # AURORA PRESTIGE UPGRADES - generated from data/shops/prestige_upgrades.csv
 # ===========================================================
-# Bought with prestige tokens, kept for good. A prestige pays tokens for every zone
-# the run maxed (Prestige.tokensFor).
+# Bought with prestige tokens, kept for good. A prestige pays (level / 50)^3 tokens
+# for the level reached (Prestige.tokensAt).
 # [id]:
 #   name: "Head Start"
 #   icon: GOLDEN_PICKAXE
 #   description: "..."
-#   effect: pick_levels (pick levels to start a run with), xp_coins (% more XP and
-#           Coins) or pet_xp (% faster pet XP)
+#   effect: start_levels (levels to start a run at), pick_levels (pick levels to
+#           start a run with), xp_coins (% more XP and Coins) or pet_xp (% faster pet XP)
 #   per_level: what one level of it gives
 #   max: how many levels it has
 #   base_cost / growth: the first level costs base_cost tokens, each next one growth times more
@@ -1055,8 +1055,8 @@ def validate(built):
         if (entry.get("minutes") or 0) <= 0 or (entry.get("amount") or 0) <= 0:
             errors.append(f"booster '{bid}': amount and minutes must be above 0")
     for uid, entry in get("prestige_upgrades").items():
-        if entry.get("effect") not in ("pick_levels", "xp_coins", "pet_xp"):
-            errors.append(f"prestige upgrade '{uid}': effect must be pick_levels, xp_coins or pet_xp")
+        if entry.get("effect") not in ("start_levels", "pick_levels", "xp_coins", "pet_xp"):
+            errors.append(f"prestige upgrade '{uid}': effect must be start_levels, pick_levels, xp_coins or pet_xp")
     for wid, entry in get("wisp").items():
         if entry.get("kind") not in ("slots", "speed"):
             errors.append(f"wisp '{wid}': kind must be slots or speed")

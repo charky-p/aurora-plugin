@@ -28,9 +28,10 @@ import price_zones as pz    # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".." / "src"))
 
 # The level a player should be at after this many minutes on the main line
-# (the Overworld, then the Duneworld, Elderwood and Sky World), straight between the points
-LEVEL_AT = [(0, 0), (18, 40), (42, 60), (103, 100), (174, 130), (371, 175), (399, 185), (447, 200), (520, 215),
-            (569, 230), (642, 245), (715, 260), (824, 275)]
+# (the Overworld, then the Duneworld, Elderwood and Sky World), straight between the points.
+# The end of the Overworld (the Quarry) is level 300, the first prestige (Prestige.java)
+LEVEL_AT = [(0, 0), (18, 50), (42, 90), (102, 160), (173, 220), (370, 300), (398, 315), (447, 335), (519, 355),
+            (568, 375), (641, 395), (714, 415), (824, 435)]
 # A kill gives this many blocks' worth of the zone's block XP
 MIN_KILL_XP = 10
 MAIN_LINE = ["origin_isles", "verdant", "marsh", "peaks", "quarry", "gormak", "khorvath", "duat", "elderwood",

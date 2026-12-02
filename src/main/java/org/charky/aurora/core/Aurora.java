@@ -347,6 +347,12 @@ public class Aurora extends JavaPlugin {
         this.prestigeTokens = new org.charky.aurora.features.player.PrestigeTokens(registry, new org.charky.aurora.core.database.PrestigeStore(db));
         // Pet Trainer, a prestige upgrade, levels pets faster
         wispManager.setPetXpBonus(uuid -> prestigeTokens.effect(uuid, org.charky.aurora.features.player.PrestigeTokens.PET_XP));
+        // Prestige milestones go by how often a player prestiged, and add wisp slots
+        prestigeTokens.setPrestigeOf(uuid -> {
+            org.charky.aurora.features.player.PlayerData data = players.get(uuid);
+            return data == null ? 0 : data.getPrestige();
+        });
+        wispManager.setExtraSlots(prestigeTokens::extraSlots);
         // Like the storm, boosters leave the Gauntlet alone
         this.boosters = new Boosters(this, registry, new BoosterStore(db), player -> gauntletManager != null && gauntletManager.isHere(player));
         levelManager.setOnMilestone(player -> boosters.giveRandomPersonal(player));

@@ -22,18 +22,24 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-// Prestige: quick and repeatable. From LEVEL (the end of Origin Isles) a player may
-// start the main line again. Their level, XP, Coins, tool upgrades and backpack go, and
-// their pets go back to level 1 (kept, with their rarity); the wisp, Essence, cosmetics,
-// ranks and prestige upgrades stay. It pays prestige tokens for every zone the run
-// maxed (PrestigeTokens.tokensFor its place in its world), which buy upgrades kept for
-// good, and each prestige opens more regions (regions.csv prestige: Verdant at 1, the
-// Marsh at 2, the Peaks at 4, the Quarry at 6), about one or two prestiges a region
+// Prestige: rare at first, then quicker. The first one needs level FIRST_LEVEL, the end of
+// the Overworld (the Ironbound Quarry), and every one after needs LEVEL_STEP more, so a
+// run always goes deeper than the last. Prestiging takes the level, XP, Coins, tool
+// upgrades and backpack, and puts pets back to level 1 (kept, with their rarity); the
+// wisp, Essence, cosmetics, ranks and prestige upgrades stay. It pays prestige tokens by
+// how high the run got ((level / 50)^3, so pushing deeper pays far more), which buy
+// upgrades kept for good, and free milestones by prestige count (Milestones). Zone
+// upgrades cost PRICE_GROWTH more for every prestige, which the milestones make up for
 public final class Prestige {
-    public static final int LEVEL = 35;
-    // Coins a block or kill pays for each XP it gives, before boosts. Set so a first run
-    // of the Overworld still pays about 47,500 Coins with the block XP of xp_pace.py
-    public static final double COINS_PER_XP = 0.034;
+    public static final int FIRST_LEVEL = 300;
+    public static final int LEVEL_STEP = 25;
+    // Zone upgrade prices are multiplied by this for every prestige a player has
+    public static final double PRICE_GROWTH = 1.25;
+    // Start Level never starts a run closer than this to the level it needs
+    public static final int START_GAP = 100;
+    // Coins a block or kill pays for each XP it gives, before boosts
+    // (0.034 when the Overworld ended at level 175; 0.0063 keeps its block Coins the same at 300)
+    public static final double COINS_PER_XP = 0.0063;
 
     private Prestige() {
     }
@@ -43,39 +49,52 @@ public final class Prestige {
         return prestige > 0 ? " <accent>✦" + prestige : "";
     }
 
-    // Tokens prestiging now would pay: every released zone this run maxed
-    static int earned(Player player, DataRegistry registry, UpgradeShop shop) {
-        int total = 0;
-        for (String id : registry.getRegions().releasedZones()) {
-            UpgradeZone zone = registry.getUpgradeZone(id);
-            if (zone != null && shop.maxed(player, id)) total += PrestigeTokens.tokensFor(zone.place());
-        }
-        return total;
+    // The level needed for the next prestige, for a player who has prestiged this often
+    public static int required(int done) {
+        return FIRST_LEVEL + LEVEL_STEP * done;
+    }
+
+    // Tokens a prestige at this level pays: 216 at 300, 274 at 325, 343 at 350, 512 at 400
+    public static int tokensAt(int level) {
+        return (int) Math.floor(Math.pow(level / 50.0, 3));
+    }
+
+    // The level a run starts at after this prestige: Start Level's levels, never closer
+    // than START_GAP to what the next prestige needs
+    static int startLevel(int prestige, double bought) {
+        return (int) Math.max(0, Math.min(bought, required(prestige) - START_GAP));
     }
 
     // Null when done, otherwise why not
     static String prestige(Player player, DataRegistry registry, PlayerManager players, ToolManager tools,
-                           UpgradeShop shop, PrestigeTokens tokens, Consumer<Player> resetOthers) {
+                           PrestigeTokens tokens, Consumer<Player> resetOthers) {
         PlayerData data = players.get(player);
         if (data == null) return "Not ready yet, try again in a moment";
-        if (data.getLevel() < LEVEL) return "You need level " + LEVEL + " to prestige";
+        int needed = required(data.getPrestige());
+        if (data.getLevel() < needed) return "You need level " + needed + " to prestige";
 
-        int paid = earned(player, registry, shop);
+        int paid = tokensAt(data.getLevel());
         int prestige = data.getPrestige() + 1;
+        int start = startLevel(prestige, tokens.effect(player.getUniqueId(), PrestigeTokens.START_LEVELS));
         data.setPrestige(prestige);
-        data.setProgress(0, 0);
+        // Levels started with pay no Coins or Essence, they are just set
+        data.setProgress(start, 0);
         data.setCoins(0);
         resetOthers.accept(player);
         tools.reset(player);
         headStart(player, registry, tools, tokens);
         tokens.add(player.getUniqueId(), paid);
-        player.setLevel(0);
+        player.setLevel(start);
         player.setExp(0);
         player.showTitle(Title.title(TextUtils.parse("<gradient:#7F7FD5:#91EAE4><b>PRESTIGE " + prestige),
                 TextUtils.parse("<white>+" + paid + " prestige tokens")));
         Sounds.RARE.play(player);
         for (Player online : Bukkit.getOnlinePlayers()) {
             TextUtils.send(online, "<accent><b>" + player.getName() + "</b> <gray>reached <gradient:#7F7FD5:#91EAE4><b>Prestige " + prestige + "</b></gradient><gray>!");
+        }
+        Milestones.Milestone reached = Milestones.at(prestige);
+        if (reached != null) {
+            TextUtils.send(player, "<gradient:#7F7FD5:#91EAE4><b>MILESTONE!</b></gradient> <white>" + String.join("<gray>, <white>", reached.rewards()));
         }
         return null;
     }
@@ -122,15 +141,29 @@ public final class Prestige {
 
         @Override
         protected List<ItemStack> entries(Player player) {
+            PlayerData data = players.get(player);
+            int done = data == null ? 0 : data.getPrestige();
+            int level = data == null ? 0 : data.getLevel();
+            int start = startLevel(done + 1, tokens.effect(player.getUniqueId(), PrestigeTokens.START_LEVELS));
+            List<String> milestones = new ArrayList<>();
+            for (Milestones.Milestone milestone : Milestones.ALL) {
+                String colour = milestone.prestige() <= done ? "<good>" : milestone.prestige() == done + 1 ? "<white>" : "<dark_gray>";
+                milestones.add(colour + "✦" + milestone.prestige() + " <gray>" + String.join(", ", milestone.rewards()));
+            }
+            milestones.add("");
+            milestones.add("<dark_gray>Free on prestiging, yours for good");
             return List.of(
                     button(Material.BARRIER, "<bad><b>You lose", List.of("<gray>Your level and XP", "<gray>Your Coins",
                             "<gray>Your tool upgrades", "<gray>What is in your backpack")),
                     button(Material.CHEST, "<good><b>You keep", List.of("<gray>Your pets (back to level 1)", "<gray>Your wisp upgrades",
                             "<gray>Your prestige upgrades", "<gray>Your Essence", "<gray>Cosmetics and ranks", "<gray>Collections")),
                     button(Material.NETHER_STAR, "<gradient:#7F7FD5:#91EAE4><b>You get", List.of(
-                            "<accent>+" + earned(player, registry, shop) + " prestige tokens",
-                            "<dark_gray>(for every zone you maxed this run)",
-                            "<gray>More regions open with each prestige")));
+                            "<accent>+" + tokensAt(Math.max(level, required(done))) + " prestige tokens",
+                            "<dark_gray>(more the higher your level: (level/50)³)",
+                            "<gray>Your next run starts at level <white>" + start,
+                            "<gray>Zone upgrades then cost <white>x" + String.format("%.2f", Math.pow(PRICE_GROWTH, done + 1)),
+                            "<gray>The prestige after needs level <white>" + required(done + 1))),
+                    button(Material.BEACON, "<gradient:#7F7FD5:#91EAE4><b>Milestones", milestones));
         }
 
         @Override
@@ -138,17 +171,18 @@ public final class Prestige {
             PlayerData data = players.get(player);
             return lore(List.of("<gray>Prestige <white>" + (data == null ? 0 : data.getPrestige()),
                     "<gray>Tokens <accent>" + tokens.tokens(player.getUniqueId()),
-                    "<gray>Opens at level <white>" + LEVEL));
+                    "<gray>Needs level <white>" + required(data == null ? 0 : data.getPrestige())));
         }
 
         @Override
         protected void decorate(Player player, org.bukkit.inventory.Inventory inventory) {
             PlayerData data = players.get(player);
-            boolean ready = data != null && data.getLevel() >= LEVEL;
+            int needed = required(data == null ? 0 : data.getPrestige());
+            boolean ready = data != null && data.getLevel() >= needed;
             inventory.setItem(CONFIRM_SLOT, button(ready ? Material.LIME_CONCRETE : Material.GRAY_CONCRETE,
                     ready ? "<good><b>Prestige now" : "<gray><b>Prestige", ready
                             ? List.of("<gray>Starts the main line again.", "", Style.action("to prestige"))
-                            : List.of("<bad>Needs level " + LEVEL)));
+                            : List.of("<bad>Needs level " + needed)));
             inventory.setItem(UPGRADES_SLOT, button(Material.BEACON, "<accent><b>Prestige Upgrades", List.of(
                     "<gray>Spend prestige tokens on", "<gray>upgrades kept for good.",
                     "<gray>Tokens <accent>" + tokens.tokens(player.getUniqueId()), "", Style.action("to open"))));
@@ -161,7 +195,7 @@ public final class Prestige {
                 return;
             }
             if (slot != CONFIRM_SLOT) return;
-            String problem = prestige(player, registry, players, tools, shop, tokens, resetOthers);
+            String problem = prestige(player, registry, players, tools, tokens, resetOthers);
             if (problem != null) {
                 TextUtils.error(player, problem);
                 return;
@@ -219,6 +253,7 @@ public final class Prestige {
                 case PrestigeTokens.PICK_LEVELS -> "+" + number + " pick levels";
                 case PrestigeTokens.XP_COINS -> "+" + number + "% XP and Coins";
                 case PrestigeTokens.PET_XP -> "+" + number + "% pet XP";
+                case PrestigeTokens.START_LEVELS -> "start runs at level " + number;
                 default -> "+" + number;
             };
         }

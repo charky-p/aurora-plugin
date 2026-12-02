@@ -1,14 +1,14 @@
 # ===========================================================
 # AURORA PRESTIGE UPGRADES - generated from data/shops/prestige_upgrades.csv
 # ===========================================================
-# Bought with prestige tokens, kept for good. A prestige pays tokens for every zone
-# the run maxed (Prestige.tokensFor).
+# Bought with prestige tokens, kept for good. A prestige pays (level / 50)^3 tokens
+# for the level reached (Prestige.tokensAt).
 # [id]:
 #   name: "Head Start"
 #   icon: GOLDEN_PICKAXE
 #   description: "..."
-#   effect: pick_levels (pick levels to start a run with), xp_coins (% more XP and
-#           Coins) or pet_xp (% faster pet XP)
+#   effect: start_levels (levels to start a run at), pick_levels (pick levels to
+#           start a run with), xp_coins (% more XP and Coins) or pet_xp (% faster pet XP)
 #   per_level: what one level of it gives
 #   max: how many levels it has
 #   base_cost / growth: the first level costs base_cost tokens, each next one growth times more
@@ -17,6 +17,16 @@
 # ===========================================================
 
 items:
+  start_level:
+    name: "Start Level"
+    icon: EXPERIENCE_BOTTLE
+    description: "Start every run this many levels higher (never closer than 100 to the next prestige)"
+    effect: start_levels
+    per_level: 25.0
+    max: 12
+    base_cost: 30.0
+    growth: 1.35
+
   head_start:
     name: "Head Start"
     icon: GOLDEN_PICKAXE
@@ -24,17 +34,17 @@ items:
     effect: pick_levels
     per_level: 2.0
     max: 12
-    base_cost: 8.0
+    base_cost: 40.0
     growth: 1.45
 
   prospector:
     name: "Prospector"
-    icon: EXPERIENCE_BOTTLE
+    icon: GOLD_INGOT
     description: "More XP and Coins from everything"
     effect: xp_coins
     per_level: 10.0
     max: 10
-    base_cost: 15.0
+    base_cost: 60.0
     growth: 1.6
 
   pet_trainer:
@@ -44,5 +54,5 @@ items:
     effect: pet_xp
     per_level: 30.0
     max: 5
-    base_cost: 25.0
+    base_cost: 100.0
     growth: 1.8

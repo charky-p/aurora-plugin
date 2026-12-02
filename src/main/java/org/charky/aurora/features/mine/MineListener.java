@@ -175,8 +175,9 @@ public class MineListener implements Listener {
         }
         boolean below = MiningSpeed.belowDensity(efficiency, density);
         Boosters boosters = plugin.getBoosters();
-        double fortune = below ? 0 : ItemStats.value(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune")
-                + boosters.personal(player.getUniqueId(), "fortune");
+        // Prestige milestones multiply it all
+        double fortune = below ? 0 : (ItemStats.value(pick, "fortune") + wisps.bonus(player.getUniqueId(), "fortune")
+                + boosters.personal(player.getUniqueId(), "fortune")) * plugin.getPrestigeTokens().fortuneMultiplier(player.getUniqueId());
         List<MenuItem> blockDrops = registry.getBlockDrops(dropId, fortune);
         // A global Fortune booster multiplies what dropped, never below the density
         double dropBoost = boosters.multiplier("fortune");

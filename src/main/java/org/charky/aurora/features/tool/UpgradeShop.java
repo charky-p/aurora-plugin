@@ -3,6 +3,7 @@ package org.charky.aurora.features.tool;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.charky.aurora.common.loot.MenuItem;
 import org.charky.aurora.common.util.TextUtils;
 import org.charky.aurora.core.data.StatData;
 import org.charky.aurora.common.style.Sounds;
@@ -214,6 +215,22 @@ public class UpgradeShop {
         return null;
     }
 
+    // What a step costs this player: its price grows x PRICE_GROWTH for every prestige
+    // they have, so each run is harder than the last (prestige milestones make up for it)
+    public List<MenuItem> costs(Player player, UpgradeZone.Step step) {
+        PlayerData data = plugin.getPlayerManager().get(player);
+        int prestige = data == null ? 0 : data.getPrestige();
+        if (prestige <= 0) return step.costs();
+        double scale = Math.pow(org.charky.aurora.features.player.Prestige.PRICE_GROWTH, prestige);
+        List<MenuItem> scaled = new java.util.ArrayList<>();
+        for (MenuItem cost : step.costs()) {
+            MenuItem copy = cost.copy();
+            copy.setAmount((int) Math.ceil(cost.getAmount() * scale));
+            scaled.add(copy);
+        }
+        return scaled;
+    }
+
     // Null if the next step of the tool's chain was bought, otherwise why not
     public String buy(Player player, UpgradeZone zone, String toolId) {
         ToolType tool = registry.getToolType(toolId);
@@ -228,9 +245,10 @@ public class UpgradeShop {
         if (status(player, zone, toolId) == UpgradeZone.Status.BEHIND) return behindReason(player, zone, tool);
         boolean unlock = step.stat().equals(ToolLevels.UNLOCK);
         if (!unlock && !tool.isSet() && !tools.owns(player.getUniqueId(), toolId)) return "You need to buy the " + tool.name() + " first";
-        if (!backpack.hasItems(player, step.costs())) return "Not enough items";
+        List<MenuItem> costs = costs(player, step);
+        if (!backpack.hasItems(player, costs)) return "Not enough items";
 
-        backpack.removeItems(player, step.costs());
+        backpack.removeItems(player, costs);
         Component bought = describe(player, zone, tool, step);
         // Bought before it is handed over, so a full inventory never costs the tool
         if (unlock) tools.set(player.getUniqueId(), zone.realm(), toolId, ToolLevels.MATERIAL, 0);

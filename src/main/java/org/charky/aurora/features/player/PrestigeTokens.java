@@ -11,20 +11,22 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
-// Prestige tokens: a prestige pays them for every zone the run maxed, and they buy
-// prestige upgrades that are kept for good (prestige_upgrades.csv): start a run with
-// pick levels (Head Start), more XP and Coins (Prospector), faster pet XP (Pet
-// Trainer). So prestiging early is worth a little and pushing further worth more, and
-// every run catches up faster than the last. Loaded at start, saved as it changes
+// Prestige tokens: a prestige pays them by the level reached (Prestige.tokensAt), and
+// they buy prestige upgrades that are kept for good (prestige_upgrades.csv): start a run
+// at a higher level (Start Level), with pick levels (Head Start), more XP and Coins
+// (Prospector), faster pet XP (Pet Trainer). Loaded at start, saved as it changes
 public class PrestigeTokens {
     public static final String PICK_LEVELS = "pick_levels";
     public static final String XP_COINS = "xp_coins";
     public static final String PET_XP = "pet_xp";
+    public static final String START_LEVELS = "start_levels";
 
     private final DataRegistry registry;
     private final PrestigeStore store;
     private final Map<UUID, Integer> tokens = new HashMap<>();
     private final Map<UUID, Map<String, Integer>> upgrades = new HashMap<>();
+    // How many times a player has prestiged, for the milestones
+    private java.util.function.ToIntFunction<UUID> prestigeOf = uuid -> 0;
 
     public PrestigeTokens(DataRegistry registry, PrestigeStore store) {
         this.registry = registry;
@@ -33,6 +35,10 @@ public class PrestigeTokens {
             tokens.put(uuid, saved.tokens());
             upgrades.put(uuid, new LinkedHashMap<>(saved.upgrades()));
         });
+    }
+
+    public void setPrestigeOf(java.util.function.ToIntFunction<UUID> prestigeOf) {
+        this.prestigeOf = prestigeOf;
     }
 
     public int tokens(UUID uuid) {
@@ -73,18 +79,22 @@ public class PrestigeTokens {
             if (!effect.equals(entry.getValue().effect)) continue;
             total += level(uuid, entry.getKey()) * entry.getValue().per_level;
         }
-        return effect.equals(PICK_LEVELS) ? total : total / 100.0;
+        return effect.equals(PICK_LEVELS) || effect.equals(START_LEVELS) ? total : total / 100.0;
     }
 
-    // What XP and Coins are multiplied by, 1 with no Prospector
+    // What XP and Coins are multiplied by: Prospector and the milestones, 1 with neither
     public double multiplier(UUID uuid) {
-        return 1 + effect(uuid, XP_COINS);
+        return 1 + effect(uuid, XP_COINS) + Milestones.xpCoins(prestigeOf.applyAsInt(uuid));
     }
 
-    // Tokens a prestige pays for the zones a run maxed: zone n of the main line pays
-    // 0.3 x n^1.5, so 6 for Origin, 89 up to the Marsh, 420 for the whole Overworld
-    public static int tokensFor(int zoneNumber) {
-        return (int) Math.floor(0.3 * Math.pow(zoneNumber, 1.5));
+    // What Fortune is multiplied by from the milestones, 1 before the first prestige
+    public double fortuneMultiplier(UUID uuid) {
+        return 1 + Milestones.fortune(prestigeOf.applyAsInt(uuid));
+    }
+
+    // More wisp slots from the milestones
+    public int extraSlots(UUID uuid) {
+        return Milestones.slots(prestigeOf.applyAsInt(uuid));
     }
 
     // Everything goes, for a full reset

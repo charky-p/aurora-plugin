@@ -307,9 +307,12 @@ public class CosmeticManager implements Listener, LoadoutData {
     }
 
     // The player's name in the colour they chose, for chat and the tab list
+    // Prestige 10's milestone makes it gold until they pick a colour
     public Component coloredName(Player player) {
+        org.charky.aurora.features.player.PlayerData data = players.get(player);
+        boolean gold = data != null && data.getPrestige() >= org.charky.aurora.features.player.Milestones.GOLD_NAME;
         return Component.text(player.getName(),
-                color(player.getUniqueId(), Slot.NAME_COLOR, Cosmetics.DEFAULT_NAME_COLOR));
+                color(player.getUniqueId(), Slot.NAME_COLOR, gold ? "gold" : Cosmetics.DEFAULT_NAME_COLOR));
     }
 
     // " [ONE] [TWO]", empty with none worn

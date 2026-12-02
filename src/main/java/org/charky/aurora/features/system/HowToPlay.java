@@ -16,7 +16,7 @@ public final class HowToPlay {
             "<yellow>3. <white>Fight. <gray>Some upgrades also cost what mobs drop. Each zone has its own.",
             "<yellow>4. <white>Move on. <gray>Max a zone and the next one waits. Levels open new regions.",
             "<yellow>5. <white>Pets. <gray>Pets drop while you mine and ride your Aurora Wisp, adding Fortune and boosts. Feed them Coins.",
-            "<yellow>6. <white>Prestige. <gray>From level 35, start again for prestige tokens and upgrades kept for good. Each prestige opens more regions.",
+            "<yellow>6. <white>Prestige. <gray>At level 300 (the end of the Overworld), start again for prestige tokens, upgrades and free milestones kept for good. The 5th prestige opens the Duneworld.",
             "",
             "<gradient:#7F7FD5:#91EAE4><b>COMMANDS</b></gradient>",
             "<white>/a <dark_gray>- <gray>this menu: profile, wisp, prestige, quests, boosters and more",

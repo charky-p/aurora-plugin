@@ -119,6 +119,13 @@ public class SpawnerManager {
         return spawn(mob, spawnLocation, GAUNTLET);
     }
 
+    // What a mob another mob summoned is tagged with (an evoker's vexes): its kill pays nothing
+    public static final String SUMMONED = "summoned";
+
+    public LivingEntity spawnSummon(String mob, Location spawnLocation) {
+        return spawn(mob, spawnLocation, SUMMONED);
+    }
+
     private LivingEntity spawn(String mob, Location spawnLocation, String spawner) {
         MobData data = registry.getMob(mob);
         if (data == null) return null;

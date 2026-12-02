@@ -2,6 +2,7 @@ id,display,entity,health,defence,attack,attack_cooldown,damage,density,respawn,e
 quarry_pillager,<gray><b>Quarry Pillager,PILLAGER,6400,569,76,,2.48,37,,hand:CROSSBOW,,pillager_ration:100:1-2,,,,
 quarry_vindicator,<gray><b>Quarry Vindicator,VINDICATOR,6400,569,77,,2.49,38,,,,iron_tag:100:1-2,,,,
 quarry_evoker,<light_purple><b>Quarry Evoker,EVOKER,6400,569,78,,2.5,38,,,,spell_page:100:1-2,,,,
+quarry_evoker_vex,<light_purple>Quarry Vex,VEX,800,569,78,,1.2,38,,,,,,,,
 quarry_ravager,<dark_red><b>Raid Ravager,RAVAGER,30000,891,85,,2.62,42,240,,SCALE:1.3|KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:48,ravager_horn:100:1-2,,,,pillager_captain
 pillager_captain,<gray><b>Pillager Captain,PILLAGER,15000,920,86,,2.63,43,,head:WHITE_BANNER|hand:CROSSBOW,,captain_banner:100:1-2,,,,
 overworld_golem,<white><b>The Overworld Golem,IRON_GOLEM,150000,950,96,,2.74,46,300,,SCALE:2.5|KNOCKBACK_RESISTANCE:1|FOLLOW_RANGE:64,golem_shard:100:2-4,,,,

@@ -73,8 +73,8 @@ public class MobDeathListener implements Listener {
                 DataKeys.SPAWNER_KEY,
                 PersistentDataType.STRING
         );
-        // The gauntlet pays for its own kills, see RunManager
-        if (spawnerName == null || spawnerName.equals(SpawnerManager.GAUNTLET)) return;
+        // The gauntlet pays for its own kills, see RunManager, and summons pay nothing
+        if (spawnerName == null || spawnerName.equals(SpawnerManager.GAUNTLET) || spawnerName.equals(SpawnerManager.SUMMONED)) return;
 
         Player killer = victim.getKiller();
         if (killer == null) return;

@@ -594,6 +594,7 @@ public class Aurora extends JavaPlugin {
                 new ToolBinding(),
                 perkManager,
                 new MobDeathListener(this),
+                new org.charky.aurora.features.spawner.EvokerSummons(registry, spawnerManager),
                 new LeftoverMobListener(),
                 new BowListener(),
                 new TraderListener(this),

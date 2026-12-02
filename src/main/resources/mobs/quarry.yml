@@ -68,6 +68,15 @@ items:
       - id: spell_page
         max: 2
 
+  quarry_evoker_vex:
+    display: "<light_purple>Quarry Vex"
+    entity: VEX
+    health: 800.0
+    defence: 569.0
+    attack: 78.0
+    damage: 1.2
+    density: 38
+
   quarry_ravager:
     display: "<dark_red><b>Raid Ravager"
     entity: RAVAGER

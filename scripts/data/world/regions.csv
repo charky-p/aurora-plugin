@@ -1,13 +1,13 @@
 id,name,world,stage,released,after,portal,tag,gate_trader,rise,gap,level,prestige
 origin_isles,Origin Isles,overworld,1,yes,,,,,,,0,0
-gormak,Gormak,duneworld,2,yes,quarry,origin_isles,gormak,gate_trader,,,300,5
+gormak,Gormak,duneworld,2,,quarry,origin_isles,gormak,gate_trader,,,300,5
 verdant,Verdant Groves,overworld,2,yes,origin_isles,,,,,,50,0
-khorvath,Khorvath,duneworld,3,yes,gormak,,,,10,,315,5
-elderwood,Elderwood Roots,elderworld,3,yes,duat,verdant,elderwood,elderwood_gate_trader,,,355,10
+khorvath,Khorvath,duneworld,3,,gormak,,,,10,,315,5
+elderwood,Elderwood Roots,elderworld,3,,duat,verdant,elderwood,elderwood_gate_trader,,,355,10
 marsh,Sunken Marsh,overworld,3,yes,verdant,,,,,,90,0
 peaks,Emerald Peaks,overworld,4,yes,marsh,,,,,,160,0
-duat,The Duat,duneworld,5,yes,khorvath,,,,,20,335,5
-elderheart,Elderwood Heart,elderworld,5,yes,elderwood,,,,20,,375,10
-skyisles,Cloud Isles,skyworld,5,yes,elderheart,peaks,sky,sky_gate_trader,,,395,15
-kingdom,Sky Kingdom,skyworld,6,yes,skyisles,,,,,,415,15
+duat,The Duat,duneworld,5,,khorvath,,,,,20,335,5
+elderheart,Elderwood Heart,elderworld,5,,elderwood,,,,20,,375,10
+skyisles,Cloud Isles,skyworld,5,,elderheart,peaks,sky,sky_gate_trader,,,395,15
+kingdom,Sky Kingdom,skyworld,6,,skyisles,,,,,,415,15
 quarry,Ironbound Quarry,overworld,6,yes,peaks,,,,,20,220,0

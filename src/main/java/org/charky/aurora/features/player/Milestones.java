@@ -3,8 +3,8 @@ package org.charky.aurora.features.player;
 import java.util.List;
 
 // Prestige milestones: free and kept for good, by how many times a player has prestiged.
-// Strong early so the next run is much easier, and the World Key (the Duneworld, see
-// regions.csv prestige) comes at WORLD_KEY. Fortune, XP and Coins add up as percents
+// Strong early so the next run is much easier, and the World Key (the Caverns, the
+// next world on the main line, not built yet) comes at WORLD_KEY. Fortune, XP and Coins add up as percents
 public final class Milestones {
     public static final int WORLD_KEY = 5;
     public static final int GOLD_NAME = 10;
@@ -18,7 +18,7 @@ public final class Milestones {
             new Milestone(2, 0, 50, 0, List.of("+50% XP and Coins")),
             new Milestone(3, 50, 0, 0, List.of("+50% Fortune")),
             new Milestone(4, 0, 0, 1, List.of("+1 wisp slot")),
-            new Milestone(5, 0, 50, 0, List.of("+50% XP and Coins", "the World Key (the Duneworld)")),
+            new Milestone(5, 0, 50, 0, List.of("+50% XP and Coins", "the World Key (the Caverns)")),
             new Milestone(6, 50, 0, 0, List.of("+50% Fortune")),
             new Milestone(7, 0, 50, 0, List.of("+50% XP and Coins")),
             new Milestone(8, 0, 0, 1, List.of("+1 wisp slot")),

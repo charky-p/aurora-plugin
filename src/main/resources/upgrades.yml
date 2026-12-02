@@ -524,7 +524,7 @@ items:
     name: "Abandoned City"
     realm: gormak
     region: gormak
-    released: true
+    released: false
     level: 300
     prestige: 5
     before: [cobble, coal, copper, iron, gold, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -633,7 +633,7 @@ items:
     name: "The Dunes"
     realm: gormak
     region: gormak
-    released: true
+    released: false
     level: 300
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -778,7 +778,7 @@ items:
     name: "Sun Temple"
     realm: gormak
     region: gormak
-    released: true
+    released: false
     level: 300
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -919,7 +919,7 @@ items:
     name: "Royal Tomb"
     realm: gormak
     region: gormak
-    released: true
+    released: false
     level: 300
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -1732,7 +1732,7 @@ items:
     name: "Howling Canyons"
     realm: khorvath
     region: khorvath
-    released: true
+    released: false
     level: 315
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -1891,7 +1891,7 @@ items:
     name: "Ancient Ruins"
     realm: khorvath
     region: khorvath
-    released: true
+    released: false
     level: 315
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -2034,7 +2034,7 @@ items:
     name: "Catacombs"
     realm: khorvath
     region: khorvath
-    released: true
+    released: false
     level: 315
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -2177,7 +2177,7 @@ items:
     name: "Sanctuary of the Sun"
     realm: khorvath
     region: khorvath
-    released: true
+    released: false
     level: 315
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -2320,7 +2320,7 @@ items:
     name: "Jungle Floor"
     realm: elderwood
     region: elderwood
-    released: true
+    released: false
     level: 355
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -2431,7 +2431,7 @@ items:
     name: "Bamboo Thicket"
     realm: elderwood
     region: elderwood
-    released: true
+    released: false
     level: 355
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -2542,7 +2542,7 @@ items:
     name: "Amber Hollow"
     realm: elderwood
     region: elderwood
-    released: true
+    released: false
     level: 355
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -2653,7 +2653,7 @@ items:
     name: "Treant Grove"
     realm: elderwood
     region: elderwood
-    released: true
+    released: false
     level: 355
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -4601,7 +4601,7 @@ items:
     name: "Ashen River"
     realm: duat
     region: duat
-    released: true
+    released: false
     level: 335
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -4750,7 +4750,7 @@ items:
     name: "Hall of Judgement"
     realm: duat
     region: duat
-    released: true
+    released: false
     level: 335
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -4903,7 +4903,7 @@ items:
     name: "Solar Forge"
     realm: duat
     region: duat
-    released: true
+    released: false
     level: 335
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -5056,7 +5056,7 @@ items:
     name: "Throne of Night"
     realm: duat
     region: duat
-    released: true
+    released: false
     level: 335
     prestige: 5
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -5219,7 +5219,7 @@ items:
     name: "Root Cellar"
     realm: elderheart
     region: elderheart
-    released: true
+    released: false
     level: 375
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -5362,7 +5362,7 @@ items:
     name: "Vine Halls"
     realm: elderheart
     region: elderheart
-    released: true
+    released: false
     level: 375
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -5513,7 +5513,7 @@ items:
     name: "Hive Chambers"
     realm: elderheart
     region: elderheart
-    released: true
+    released: false
     level: 375
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -5674,7 +5674,7 @@ items:
     name: "Upper Canopy"
     realm: elderheart
     region: elderheart
-    released: true
+    released: false
     level: 375
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -5801,7 +5801,7 @@ items:
     name: "The Crown"
     realm: elderheart
     region: elderheart
-    released: true
+    released: false
     level: 375
     prestige: 10
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -5928,7 +5928,7 @@ items:
     name: "Cloudbank"
     realm: skyisles
     region: skyisles
-    released: true
+    released: false
     level: 395
     prestige: 15
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -6053,7 +6053,7 @@ items:
     name: "Skyshard Spires"
     realm: skyisles
     region: skyisles
-    released: true
+    released: false
     level: 395
     prestige: 15
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -6142,7 +6142,7 @@ items:
     name: "Storm Front"
     realm: skyisles
     region: skyisles
-    released: true
+    released: false
     level: 395
     prestige: 15
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -6233,7 +6233,7 @@ items:
     name: "Sky Harbour"
     realm: skyisles
     region: skyisles
-    released: true
+    released: false
     level: 395
     prestige: 15
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -6362,7 +6362,7 @@ items:
     name: "Outer Walls"
     realm: kingdom
     region: kingdom
-    released: true
+    released: false
     level: 415
     prestige: 15
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, sky_harbour, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -6487,7 +6487,7 @@ items:
     name: "Gilded Gardens"
     realm: kingdom
     region: kingdom
-    released: true
+    released: false
     level: 415
     prestige: 15
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -6658,7 +6658,7 @@ items:
     name: "Royal Treasury"
     realm: kingdom
     region: kingdom
-    released: true
+    released: false
     level: 415
     prestige: 15
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gilded_gardens, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]
@@ -6793,7 +6793,7 @@ items:
     name: "Throne Room"
     realm: kingdom
     region: kingdom
-    released: true
+    released: false
     level: 415
     prestige: 15
     before: [cobble, coal, copper, iron, gold, city, dunes, temple, tomb, oak, birch, spruce, darkoak, canyons, ruins, catacombs, sanctuary, jungle, bamboo, amber, treehouse, mudflats, slime_hollow, fens, sunken_ruins, glowmire, foothills, stony_crags, frozen_slopes, redstone_grotto, emerald_depths, arachne_cave, ashen, judgement, forge, throne, root_cellar, vine_halls, hive_chambers, upper_canopy, the_crown, cloudbank, skyshard_spires, storm_front, sky_harbour, outer_walls, gilded_gardens, royal_treasury, gravel_pits, pale_woods, maple_grove, pillager_camp, tuff_cutting, precious_seams, diamond_depths, golems_rest]

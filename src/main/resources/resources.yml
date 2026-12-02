@@ -21,7 +21,7 @@ items:
     region: "origin_isles"
     lore:
       - "<dark_gray>Origin Isles"
-    collection: 120
+    collection: 160
 
   coal:
     display: "<dark_gray><b>Coal"
@@ -30,7 +30,7 @@ items:
     region: "origin_isles"
     lore:
       - "<dark_gray>Origin Isles"
-    collection: 800
+    collection: 640
 
   copper:
     display: "<#D94110><b>Copper Ingot"
@@ -39,7 +39,7 @@ items:
     region: "origin_isles"
     lore:
       - "<dark_gray>Origin Isles"
-    collection: 640
+    collection: 400
 
   iron:
     display: "<white><b>Iron Ingot"
@@ -48,7 +48,7 @@ items:
     region: "origin_isles"
     lore:
       - "<dark_gray>Origin Isles"
-    collection: 1200
+    collection: 1000
 
   gold:
     display: "<gold><b>Gold Ingot"
@@ -57,7 +57,7 @@ items:
     region: "origin_isles"
     lore:
       - "<dark_gray>Origin Isles"
-    collection: 3200
+    collection: 1600
 
   feather:
     display: "<white>Feather"
@@ -66,7 +66,7 @@ items:
     region: "origin_isles"
     lore:
       - "<dark_gray>Dropped by chickens"
-    collection: 16
+    collection: 20
 
   wool:
     display: "<white>Tuft of Wool"
@@ -84,7 +84,7 @@ items:
     region: "origin_isles"
     lore:
       - "<dark_gray>Dropped by cows"
-    collection: 100
+    collection: 80
 
   carved_brick:
     display: "<gray>Carved Brick"
@@ -93,7 +93,7 @@ items:
     region: "gormak_city"
     lore:
       - "<dark_gray>Gormak - Abandoned City"
-    collection: 1600
+    collection: 20000
 
   tattered_cloth:
     display: "<gray>Tattered Cloth"
@@ -102,7 +102,7 @@ items:
     region: "gormak_city"
     lore:
       - "<dark_gray>Dropped by Hollowed Serfs"
-    collection: 300
+    collection: 1600
 
   ancient_scrap:
     display: "<gray><b>Ancient Scrap"
@@ -111,7 +111,7 @@ items:
     region: "gormak_city"
     lore:
       - "<dark_gray>Dropped by Scavenger Husks"
-    collection: 320
+    collection: 3200
 
   sunbaked_sand:
     display: "<yellow>Sunbaked Sandstone"
@@ -120,7 +120,7 @@ items:
     region: "gormak_dunes"
     lore:
       - "<dark_gray>Gormak - The Dunes"
-    collection: 3200
+    collection: 20000
 
   ancient_flesh:
     display: "<dark_red>Ancient Flesh"
@@ -129,7 +129,7 @@ items:
     region: "gormak_dunes"
     lore:
       - "<dark_gray>Dropped by Dune Scouts"
-    collection: 250
+    collection: 2000
 
   ancient_bone:
     display: "<white><b>Ancient Bone"
@@ -138,7 +138,7 @@ items:
     region: "gormak_dunes"
     lore:
       - "<dark_gray>Dropped by Sand Stalkers"
-    collection: 120
+    collection: 1600
 
   crimson_sand:
     display: "<#B4462A>Crimson Sandstone"
@@ -147,7 +147,7 @@ items:
     region: "khorvath_canyons"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 100000
+    collection: 20000
 
   canyon_sand:
     display: "<#D9894A>Canyon Sand"
@@ -156,7 +156,7 @@ items:
     region: "khorvath_canyons"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 250
+    collection: 1200
 
   scarab_shell:
     display: "<dark_purple><b>Scarab Shell"
@@ -174,7 +174,7 @@ items:
     region: "khorvath_canyons"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 2500
+    collection: 2000
 
   raw_gold:
     display: "<gold>Raw Gold"
@@ -183,7 +183,7 @@ items:
     region: "gormak_temple"
     lore:
       - "<dark_gray>Gormak - Sun Temple"
-    collection: 6000
+    collection: 40000
 
   ancient_nugget:
     display: "<gold><b>Ancient Nugget"
@@ -192,7 +192,7 @@ items:
     region: "gormak_temple"
     lore:
       - "<dark_gray>Dropped by Tomb Guards"
-    collection: 150
+    collection: 3200
 
   vizier_scroll:
     display: "<yellow><b>Vizier Scroll"
@@ -201,7 +201,7 @@ items:
     region: "gormak_temple"
     lore:
       - "<dark_gray>Dropped by Vizier Mages"
-    collection: 320
+    collection: 2000
 
   eternal_soul:
     display: "<dark_purple><b>Eternal Soul"
@@ -210,7 +210,7 @@ items:
     region: "khorvath_catacombs"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 1000
+    collection: 4000
 
   royal_seal:
     display: "<gold><b>Royal Seal"
@@ -219,7 +219,7 @@ items:
     region: "khorvath_catacombs"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 1000
+    collection: 2000
 
   ancient_heart:
     display: "<dark_red><b>Ancient Heart"
@@ -247,7 +247,7 @@ items:
     region: "verdant_oak"
     lore:
       - "<dark_gray>Verdant Groves - Oak Grove"
-    collection: 200
+    collection: 600
 
   tin:
     display: "<#7BA05B><b>Tin"
@@ -256,7 +256,7 @@ items:
     region: "verdant_oak"
     lore:
       - "<dark_gray>Verdant Groves - Oak Grove"
-    collection: 5000
+    collection: 2500
 
   horsehair:
     display: "<#7BA05B>Horsehair"
@@ -265,7 +265,7 @@ items:
     region: "verdant_oak"
     lore:
       - "<dark_gray>Dropped by Grove Horses"
-    collection: 800
+    collection: 400
 
   birch_log:
     display: "<#D9D3B0>Birch Log"
@@ -274,7 +274,7 @@ items:
     region: "verdant_birch"
     lore:
       - "<dark_gray>Verdant Groves - Birch Hollow"
-    collection: 320
+    collection: 400
 
   bronze:
     display: "<#D9D3B0><b>Bronze"
@@ -283,7 +283,7 @@ items:
     region: "verdant_birch"
     lore:
       - "<dark_gray>Verdant Groves - Birch Hollow"
-    collection: 5000
+    collection: 3200
 
   fox_fur:
     display: "<#D9D3B0>Fox Fur"
@@ -292,7 +292,7 @@ items:
     region: "verdant_birch"
     lore:
       - "<dark_gray>Dropped by Hollow Foxs"
-    collection: 500
+    collection: 200
 
   spruce_log:
     display: "<#4F7A4A>Spruce Log"
@@ -301,7 +301,7 @@ items:
     region: "verdant_spruce"
     lore:
       - "<dark_gray>Verdant Groves - Spruce Ridge"
-    collection: 400
+    collection: 500
 
   lead:
     display: "<#4F7A4A><b>Lead"
@@ -310,7 +310,7 @@ items:
     region: "verdant_spruce"
     lore:
       - "<dark_gray>Verdant Groves - Spruce Ridge"
-    collection: 8000
+    collection: 5000
 
   wolf_pelt:
     display: "<#4F7A4A>Wolf Pelt"
@@ -319,7 +319,7 @@ items:
     region: "verdant_spruce"
     lore:
       - "<dark_gray>Dropped by Ridge Wolfs"
-    collection: 800
+    collection: 200
 
   dark_oak_log:
     display: "<#6B4F35>Dark Oak Log"
@@ -337,7 +337,7 @@ items:
     region: "verdant_darkoak"
     lore:
       - "<dark_gray>Verdant Groves - Dark Oak Thicket"
-    collection: 25000
+    collection: 10000
 
   ancient_seed:
     display: "<#6B4F35>Ancient Seed"
@@ -346,7 +346,7 @@ items:
     region: "verdant_darkoak"
     lore:
       - "<dark_gray>Dropped by Thicket Sniffers"
-    collection: 1600
+    collection: 750
 
   tree_sap:
     display: "<gold>Tree Sap"
@@ -373,7 +373,7 @@ items:
     region: "khorvath_canyons"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 48
+    collection: 32
 
   relic_stone:
     display: "<#B4462A>Relic Stone"
@@ -382,7 +382,7 @@ items:
     region: "khorvath_ruins"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 40000
+    collection: 32000
 
   relic_shard:
     display: "<#E07B39><b>Relic Shard"
@@ -391,7 +391,7 @@ items:
     region: "khorvath_ruins"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 400
+    collection: 2000
 
   ossuary_bone:
     display: "<white>Ossuary Bone"
@@ -409,7 +409,7 @@ items:
     region: "khorvath_sanctuary"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 300
+    collection: 7500
 
   sphinx_claw:
     display: "<gold><b>Sphinx Claw"
@@ -418,7 +418,7 @@ items:
     region: "khorvath_sanctuary"
     lore:
       - "<dark_gray>Khorvath"
-    collection: 160
+    collection: 2500
 
   solar_core:
     display: "<gold><b>Solar Core"
@@ -436,7 +436,7 @@ items:
     region: "elderwood_jungle"
     lore:
       - "<dark_gray>Elderwood Roots"
-    collection: 6400
+    collection: 8000
 
   panda_fur:
     display: "<white>Panda Fur"
@@ -445,7 +445,7 @@ items:
     region: "elderwood_jungle"
     lore:
       - "<dark_gray>Elderwood Roots"
-    collection: 3200
+    collection: 2500
 
   bamboo:
     display: "<#7BA05B>Bamboo"
@@ -454,7 +454,7 @@ items:
     region: "elderwood_bamboo"
     lore:
       - "<dark_gray>Elderwood Roots"
-    collection: 6400
+    collection: 8000
 
   ocelot_whisker:
     display: "<yellow>Ocelot Whisker"
@@ -463,7 +463,7 @@ items:
     region: "elderwood_bamboo"
     lore:
       - "<dark_gray>Elderwood Roots"
-    collection: 4000
+    collection: 2500
 
   elderbark:
     display: "<#6B4F35>Elderbark"
@@ -472,7 +472,7 @@ items:
     region: "elderwood_amber"
     lore:
       - "<dark_gray>Elderwood Roots"
-    collection: 2500
+    collection: 4000
 
   amber:
     display: "<gold><b>Amber"
@@ -481,7 +481,7 @@ items:
     region: "elderwood_amber"
     lore:
       - "<dark_gray>Elderwood Roots"
-    collection: 250
+    collection: 800
 
   royal_jelly:
     display: "<yellow><b>Royal Jelly"
@@ -490,7 +490,7 @@ items:
     region: "elderwood_amber"
     lore:
       - "<dark_gray>Elderwood Roots"
-    collection: 1200
+    collection: 4000
 
   packed_mud:
     display: "<#8B6B4A>Packed Mud"
@@ -499,7 +499,7 @@ items:
     region: "marsh_mudflats"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 120000
+    collection: 7500
 
   mud:
     display: "<#5C4A3A>Mud"
@@ -508,7 +508,7 @@ items:
     region: "marsh_mudflats"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 1000
+    collection: 800
 
   frog_leg:
     display: "<#7BA05B>Frog Leg"
@@ -517,7 +517,7 @@ items:
     region: "marsh_mudflats"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 2000
+    collection: 150
 
   bog_slime:
     display: "<#7BC96F>Bog Slime"
@@ -526,7 +526,7 @@ items:
     region: "marsh_slime"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 3200
+    collection: 500
 
   mangrove_log:
     display: "<#7A3B2E>Mangrove Log"
@@ -535,7 +535,7 @@ items:
     region: "marsh_slime"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 3200
+    collection: 1500
 
   swamp_gel:
     display: "<#8FD16F>Swamp Gel"
@@ -544,7 +544,7 @@ items:
     region: "marsh_slime"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 3200
+    collection: 300
 
   bog_stone:
     display: "<#6B7F5A>Bog Stone"
@@ -553,7 +553,7 @@ items:
     region: "marsh_fens"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 160000
+    collection: 6400
 
   fen_soil:
     display: "<#6B4F35>Fen Soil"
@@ -562,7 +562,7 @@ items:
     region: "marsh_fens"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 6400
+    collection: 640
 
   moss:
     display: "<#5A8F3A>Bog Moss"
@@ -571,7 +571,7 @@ items:
     region: "marsh_fens"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 500
+    collection: 320
 
   bog_rag:
     display: "<#4E6B3A>Bog Rag"
@@ -580,7 +580,7 @@ items:
     region: "marsh_fens"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 3200
+    collection: 800
 
   verdigris:
     display: "<#4FB39A><b>Verdigris"
@@ -589,7 +589,7 @@ items:
     region: "marsh_ruins"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 200000
+    collection: 5000
 
   mangrove_leaves:
     display: "<#4F7F3A>Mangrove Leaves"
@@ -598,7 +598,7 @@ items:
     region: "marsh_ruins"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 1200
+    collection: 320
 
   poison_quill:
     display: "<dark_green>Poison Quill"
@@ -607,7 +607,7 @@ items:
     region: "marsh_ruins"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 8000
+    collection: 640
 
   ochre_froglight:
     display: "<#F2B94E><b>Ochre Froglight"
@@ -616,7 +616,7 @@ items:
     region: "marsh_glowmire"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 3200
+    collection: 200
 
   verdant_froglight:
     display: "<#9BD86B><b>Verdant Froglight"
@@ -625,7 +625,7 @@ items:
     region: "marsh_glowmire"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 6400
+    collection: 500
 
   pearlescent_froglight:
     display: "<#E7B8E6><b>Pearlescent Froglight"
@@ -634,7 +634,7 @@ items:
     region: "marsh_glowmire"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 4800
+    collection: 320
 
   mushroom_stem:
     display: "<#D9CFC1>Mushroom Stem"
@@ -643,7 +643,7 @@ items:
     region: "marsh_ruins"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 2000
+    collection: 640
 
   red_mushroom:
     display: "<#C8382E>Red Mushroom Block"
@@ -652,7 +652,7 @@ items:
     region: "marsh_glowmire"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 3200
+    collection: 400
 
   brown_mushroom:
     display: "<#8D6A4F>Brown Mushroom Block"
@@ -661,7 +661,7 @@ items:
     region: "marsh_glowmire"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 4000
+    collection: 400
 
   wisp_dust:
     display: "<aqua>Wisp Dust"
@@ -670,7 +670,7 @@ items:
     region: "marsh_glowmire"
     lore:
       - "<dark_gray>Sunken Marsh"
-    collection: 5000
+    collection: 320
 
   hydra_fang:
     display: "<dark_green><b>Hydra Fang"
@@ -688,7 +688,7 @@ items:
     region: "peaks_foothills"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 20000
+    collection: 1600
 
   pumpkin:
     display: "<gold>Pumpkin"
@@ -697,7 +697,7 @@ items:
     region: "peaks_foothills"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 32000
+    collection: 3200
 
   pork:
     display: "<#F2A3A3>Mountain Pork"
@@ -706,7 +706,7 @@ items:
     region: "peaks_foothills"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 15000
+    collection: 1000
 
   melon:
     display: "<green>Melon"
@@ -715,7 +715,7 @@ items:
     region: "peaks_crags"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 32000
+    collection: 3000
 
   calcite:
     display: "<white>Calcite"
@@ -724,7 +724,7 @@ items:
     region: "peaks_crags"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 1200000
+    collection: 32000
 
   goat_hide:
     display: "<white>Goat Hide"
@@ -733,7 +733,7 @@ items:
     region: "peaks_crags"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 20000
+    collection: 1000
 
   snow:
     display: "<white>Packed Snow"
@@ -742,7 +742,7 @@ items:
     region: "peaks_slopes"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 30000
+    collection: 3000
 
   packed_ice:
     display: "<#A5C8FF><b>Packed Ice"
@@ -751,7 +751,7 @@ items:
     region: "peaks_slopes"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 2000000
+    collection: 40000
 
   frost_arrow:
     display: "<aqua>Frost Arrow"
@@ -760,7 +760,7 @@ items:
     region: "peaks_slopes"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 30000
+    collection: 2000
 
   redstone:
     display: "<red><b>Redstone"
@@ -769,7 +769,7 @@ items:
     region: "peaks_grotto"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 1500000
+    collection: 48000
 
   lapis:
     display: "<blue><b>Lapis"
@@ -778,7 +778,7 @@ items:
     region: "peaks_depths"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 320000
+    collection: 6000
 
   spider_silk:
     display: "<white>Frost Silk"
@@ -787,7 +787,7 @@ items:
     region: "peaks_grotto"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 40000
+    collection: 2000
 
   emerald:
     display: "<green><b>Emerald"
@@ -796,7 +796,7 @@ items:
     region: "peaks_depths"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 1500000
+    collection: 32000
 
   venom_sac:
     display: "<dark_green>Venom Sac"
@@ -805,7 +805,7 @@ items:
     region: "peaks_depths"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 50000
+    collection: 2500
 
   rider_bone:
     display: "<white>Rider Bone"
@@ -814,7 +814,7 @@ items:
     region: "peaks_arachne"
     lore:
       - "<dark_gray>Emerald Peaks"
-    collection: 120000
+    collection: 7500
     essence: 0.007477
 
   arachne_eye:
@@ -833,7 +833,7 @@ items:
     region: "duat_ashen"
     lore:
       - "<dark_gray>The Duat"
-    collection: 1600000
+    collection: 80000
 
   ash:
     display: "<gray>River Ash"
@@ -842,7 +842,7 @@ items:
     region: "duat_ashen"
     lore:
       - "<dark_gray>The Duat"
-    collection: 2000
+    collection: 400
 
   scale_gold:
     display: "<gold><b>Scale Gold"
@@ -851,7 +851,7 @@ items:
     region: "duat_judgement"
     lore:
       - "<dark_gray>The Duat"
-    collection: 800000
+    collection: 64000
 
   solar_slag:
     display: "<red>Solar Slag"
@@ -860,7 +860,7 @@ items:
     region: "duat_forge"
     lore:
       - "<dark_gray>The Duat"
-    collection: 800000
+    collection: 50000
 
   nightstone:
     display: "<dark_gray><b>Nightstone"
@@ -869,7 +869,7 @@ items:
     region: "duat_throne"
     lore:
       - "<dark_gray>The Duat"
-    collection: 800000
+    collection: 64000
 
   sol_heart:
     display: "<gold><b>Heart of Sol"
@@ -887,7 +887,7 @@ items:
     region: "duat_ashen"
     lore:
       - "<dark_gray>The Duat"
-    collection: 1000
+    collection: 1200
 
   sobek_sigil:
     display: "<gold>Sigil of Sobek"
@@ -896,7 +896,7 @@ items:
     region: "duat_ashen"
     lore:
       - "<dark_gray>The Duat"
-    collection: 1600
+    collection: 2500
 
   osiris_sigil:
     display: "<gold>Sigil of Osiris"
@@ -905,7 +905,7 @@ items:
     region: "duat_ashen"
     lore:
       - "<dark_gray>The Duat"
-    collection: 750
+    collection: 1600
 
   thoth_sigil:
     display: "<gold>Sigil of Thoth"
@@ -914,7 +914,7 @@ items:
     region: "duat_judgement"
     lore:
       - "<dark_gray>The Duat"
-    collection: 1200
+    collection: 2000
 
   maat_sigil:
     display: "<gold>Sigil of Ma'at"
@@ -923,7 +923,7 @@ items:
     region: "duat_judgement"
     lore:
       - "<dark_gray>The Duat"
-    collection: 2000
+    collection: 3200
 
   horus_sigil:
     display: "<gold>Sigil of Horus"
@@ -932,7 +932,7 @@ items:
     region: "duat_judgement"
     lore:
       - "<dark_gray>The Duat"
-    collection: 3200
+    collection: 1600
 
   sekhmet_sigil:
     display: "<gold>Sigil of Sekhmet"
@@ -941,7 +941,7 @@ items:
     region: "duat_forge"
     lore:
       - "<dark_gray>The Duat"
-    collection: 800
+    collection: 2000
 
   ptah_sigil:
     display: "<gold>Sigil of Ptah"
@@ -950,7 +950,7 @@ items:
     region: "duat_forge"
     lore:
       - "<dark_gray>The Duat"
-    collection: 1200
+    collection: 3200
 
   khnum_sigil:
     display: "<gold>Sigil of Khnum"
@@ -959,7 +959,7 @@ items:
     region: "duat_forge"
     lore:
       - "<dark_gray>The Duat"
-    collection: 500
+    collection: 1600
 
   set_sigil:
     display: "<gold>Sigil of Set"
@@ -968,7 +968,7 @@ items:
     region: "duat_throne"
     lore:
       - "<dark_gray>The Duat"
-    collection: 640
+    collection: 2000
 
   apep_sigil:
     display: "<gold>Sigil of Apep"
@@ -977,7 +977,7 @@ items:
     region: "duat_throne"
     lore:
       - "<dark_gray>The Duat"
-    collection: 1000
+    collection: 3200
 
   nephthys_sigil:
     display: "<gold>Sigil of Nephthys"
@@ -995,7 +995,7 @@ items:
     region: "elderheart_cellar"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 16000
+    collection: 2500
 
   sapling_twig:
     display: "<#7BA05B>Sapling Twig"
@@ -1004,7 +1004,7 @@ items:
     region: "elderheart_cellar"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 16000
+    collection: 8000
 
   elder_vine:
     display: "<#3A7D2C>Elder Vine"
@@ -1013,7 +1013,7 @@ items:
     region: "elderheart_vines"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 100000
+    collection: 6000
 
   canopy_silk:
     display: "<white>Canopy Silk"
@@ -1022,7 +1022,7 @@ items:
     region: "elderheart_vines"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 12000
+    collection: 8000
 
   wax_comb:
     display: "<gold>Wax Comb"
@@ -1031,7 +1031,7 @@ items:
     region: "elderheart_hive"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 50000
+    collection: 3200
 
   beeswax:
     display: "<#E8A33D><b>Beeswax"
@@ -1040,7 +1040,7 @@ items:
     region: "elderheart_hive"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 320000
+    collection: 30000
 
   hive_stinger:
     display: "<yellow>Hive Stinger"
@@ -1049,7 +1049,7 @@ items:
     region: "elderheart_hive"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 8000
+    collection: 6400
 
   sentry_arrowhead:
     display: "<gray>Sentry Arrowhead"
@@ -1058,7 +1058,7 @@ items:
     region: "elderheart_canopy"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 25000
+    collection: 8000
 
   canopy_bark:
     display: "<dark_green>Canopy Bark"
@@ -1067,7 +1067,7 @@ items:
     region: "elderheart_canopy"
     lore:
       - "<dark_gray>Elderwood Heart"
-    collection: 6400
+    collection: 12000
 
   elder_heart:
     display: "<dark_green><b>Elder Heart"
@@ -1085,7 +1085,7 @@ items:
     region: "skyisles_cloudbank"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 320000
+    collection: 80000
 
   cloud_dust:
     display: "<white>Cloud Dust"
@@ -1094,7 +1094,7 @@ items:
     region: "skyisles_cloudbank"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 40000
+    collection: 6000
 
   cloud_fleece:
     display: "<white>Cloud Fleece"
@@ -1103,7 +1103,7 @@ items:
     region: "skyisles_cloudbank"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 12000
+    collection: 1600
 
   skyshard:
     display: "<aqua><b>Skyshard"
@@ -1112,7 +1112,7 @@ items:
     region: "skyisles_spires"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 320000
+    collection: 120000
 
   phantom_veil:
     display: "<gray>Phantom Veil"
@@ -1121,7 +1121,7 @@ items:
     region: "skyisles_spires"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 2500
+    collection: 6400
 
   storm_copper:
     display: "<#4FB39A><b>Storm Copper"
@@ -1130,7 +1130,7 @@ items:
     region: "skyisles_storm"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 400000
+    collection: 160000
 
   storm_essence:
     display: "<aqua>Storm Essence"
@@ -1139,7 +1139,7 @@ items:
     region: "skyisles_storm"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 1600
+    collection: 6400
 
   pirate_doubloon:
     display: "<gold>Pirate Doubloon"
@@ -1148,7 +1148,7 @@ items:
     region: "skyisles_harbour"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 4000
+    collection: 7500
 
   captain_compass:
     display: "<gold><b>Captain's Compass"
@@ -1157,7 +1157,7 @@ items:
     region: "skyisles_harbour"
     lore:
       - "<dark_gray>Cloud Isles"
-    collection: 320
+    collection: 3200
 
   royal_quartz:
     display: "<white><b>Royal Quartz"
@@ -1166,7 +1166,7 @@ items:
     region: "kingdom_walls"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 320000
+    collection: 100000
 
   guard_insignia:
     display: "<gold>Guard Insignia"
@@ -1175,7 +1175,7 @@ items:
     region: "kingdom_walls"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 1000
+    collection: 12000
 
   cherry_log:
     display: "<light_purple>Cherry Log"
@@ -1184,7 +1184,7 @@ items:
     region: "kingdom_gardens"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 1000
+    collection: 6400
 
   sunpetal:
     display: "<yellow><b>Sunpetal"
@@ -1193,7 +1193,7 @@ items:
     region: "kingdom_gardens"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 160000
+    collection: 50000
 
   golden_pollen:
     display: "<yellow>Golden Pollen"
@@ -1202,7 +1202,7 @@ items:
     region: "kingdom_gardens"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 500
+    collection: 10000
 
   gardener_seed:
     display: "<green>Gardener's Seed"
@@ -1211,7 +1211,7 @@ items:
     region: "kingdom_gardens"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 400
+    collection: 5000
 
   celestine:
     display: "<aqua><b>Celestine"
@@ -1220,7 +1220,7 @@ items:
     region: "kingdom_treasury"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 200000
+    collection: 100000
 
   aurium:
     display: "<gold><b>Aurium"
@@ -1238,7 +1238,7 @@ items:
     region: "kingdom_treasury"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 320
+    collection: 12000
 
   crossbow_bolt:
     display: "<gray>Crossbow Bolt"
@@ -1247,7 +1247,7 @@ items:
     region: "kingdom_treasury"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 2000
+    collection: 6400
 
   throne_seal:
     display: "<gold><b>Throne Seal"
@@ -1256,7 +1256,7 @@ items:
     region: "kingdom_throne"
     lore:
       - "<dark_gray>Sky Kingdom"
-    collection: 640
+    collection: 25000
 
   kings_crown:
     display: "<gold><b>King's Crown"
@@ -1274,25 +1274,25 @@ items:
     region: "quarry_gravel"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 16000
+    collection: 4000
 
   tungsten:
     display: "<dark_gray><b>Tungsten"
     material: IRON_NUGGET
     world: "overworld"
-    region: "quarry_gravel"
+    region: "quarry_tuff"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 25000
+    collection: 80000
 
   pillager_ration:
     display: "<gray>Pillager Ration"
     material: BREAD
     world: "overworld"
-    region: "quarry_gravel"
+    region: "quarry_camp"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 1000
+    collection: 40
 
   pale_log:
     display: "<white>Pale Log"
@@ -1301,25 +1301,25 @@ items:
     region: "quarry_pale"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 2500
+    collection: 8000
 
   platinum:
     display: "<white><b>Platinum"
     material: IRON_INGOT
     world: "overworld"
-    region: "quarry_pale"
+    region: "quarry_precious"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 5000
+    collection: 100000
 
   iron_tag:
     display: "<gray>Iron Tag"
     material: IRON_NUGGET
     world: "overworld"
-    region: "quarry_pale"
+    region: "quarry_camp"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 400
+    collection: 80
 
   maple:
     display: "<red>Maple Log"
@@ -1328,7 +1328,7 @@ items:
     region: "quarry_maple"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 2500
+    collection: 6400
 
   clay:
     display: "<gray>Clay"
@@ -1337,16 +1337,16 @@ items:
     region: "quarry_maple"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 32000
+    collection: 3200
 
   titanium:
     display: "<aqua><b>Titanium"
     material: NETHERITE_SCRAP
     world: "overworld"
-    region: "quarry_maple"
+    region: "quarry_precious"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 3000
+    collection: 100000
 
   diamond:
     display: "<aqua><b>Diamond"
@@ -1355,34 +1355,25 @@ items:
     region: "quarry_diamond"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 64000
+    collection: 80000
 
   ravager_horn:
     display: "<gray><b>Ravager Horn"
     material: GOAT_HORN
     world: "overworld"
-    region: "quarry_diamond"
+    region: "quarry_camp"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 80
+    collection: 8
 
   captain_banner:
     display: "<gray><b>Captain's Banner"
     material: WHITE_BANNER
     world: "overworld"
-    region: "quarry_pit"
+    region: "quarry_camp"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 320
-
-  warden_plate:
-    display: "<gray><b>Warden Plate"
-    material: IRON_BLOCK
-    world: "overworld"
-    region: "quarry_pit"
-    lore:
-      - "<dark_gray>Ironbound Quarry"
-    collection: 48
+    collection: 8
 
   golem_shard:
     display: "<white><b>Golem Core Shard"
@@ -1391,7 +1382,115 @@ items:
     region: "quarry_golem"
     lore:
       - "<dark_gray>Ironbound Quarry"
-    collection: 24
+    collection: 32
+
+  quarry_sand:
+    display: "<#E3D59A>Quarry Sand"
+    material: SAND
+    world: "overworld"
+    region: "quarry_gravel"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 3200
+
+  andesite:
+    display: "<gray>Andesite"
+    material: ANDESITE
+    world: "overworld"
+    region: "quarry_gravel"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 64000
+
+  pale_leaves:
+    display: "<white>Pale Leaves"
+    material: PALE_OAK_LEAVES
+    world: "overworld"
+    region: "quarry_pale"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 3200
+
+  granite:
+    display: "<#C0745A>Granite"
+    material: GRANITE
+    world: "overworld"
+    region: "quarry_pale"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 30000
+
+  diorite:
+    display: "<white>Diorite"
+    material: DIORITE
+    world: "overworld"
+    region: "quarry_pale"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 25000
+
+  maple_leaves:
+    display: "<red>Maple Leaves"
+    material: CHERRY_LEAVES
+    world: "overworld"
+    region: "quarry_maple"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 3200
+
+  magnetite:
+    display: "<dark_gray><b>Magnetite"
+    material: RAW_IRON
+    world: "overworld"
+    region: "quarry_maple"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 40000
+
+  plundered_hay:
+    display: "<yellow>Plundered Hay"
+    material: WHEAT
+    world: "overworld"
+    region: "quarry_camp"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 1200
+
+  practice_target:
+    display: "<red>Practice Target"
+    material: TARGET
+    world: "overworld"
+    region: "quarry_camp"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 1200
+
+  spell_page:
+    display: "<light_purple><b>Spell Page"
+    material: PAPER
+    world: "overworld"
+    region: "quarry_camp"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 80
+
+  tuff:
+    display: "<gray>Tuff"
+    material: TUFF
+    world: "overworld"
+    region: "quarry_tuff"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 100000
+
+  grit:
+    display: "<dark_gray>Grit"
+    material: GUNPOWDER
+    world: "overworld"
+    region: "quarry_diamond"
+    lore:
+      - "<dark_gray>Ironbound Quarry"
+    collection: 10000
 
   tomb_dust:
     display: "<gray>Tomb Dust"
@@ -1400,7 +1499,7 @@ items:
     region: "gormak_tomb"
     lore:
       - "<dark_gray>Gormak"
-    collection: 500
+    collection: 6400
 
   guardian_sigil:
     display: "<gold><b>Guardian Sigil"
@@ -1409,7 +1508,7 @@ items:
     region: "gormak_tomb"
     lore:
       - "<dark_gray>Gormak"
-    collection: 500
+    collection: 6400
 
   pond_weed:
     display: "<dark_gray>Pond Weed"

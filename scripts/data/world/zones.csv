@@ -48,9 +48,11 @@ outer_walls,Outer Walls,kingdom,overworld,kingdom,,46,,20,royal_quartz,royal_gua
 gilded_gardens,Gilded Gardens,kingdom,overworld,kingdom,,47,,20,cherry_log|sunpetal,garden_bee|gardener,1,1,outer_walls
 royal_treasury,Royal Treasury,kingdom,overworld,kingdom,,48,,22,celestine|aurium,treasury_knight|crossbowman,1,1,gilded_gardens
 throne_room,Throne Room,kingdom,overworld,kingdom,,49,,28,,throne_guard,1,1,royal_treasury
-gravel_pits,Gravel Pits,quarry,overworld,quarry,,50,,18,gravel|tungsten,quarry_pillager,1,0.5,
-pale_woods,Pale Woods,quarry,overworld,quarry,,51,,20,pale_log|platinum,quarry_vindicator,1,0.5,gravel_pits
-maple_grove,Maple Grove,quarry,overworld,quarry,,52,,20,maple|clay|titanium,quarry_pillager|quarry_vindicator,1,0.5,pale_woods
-diamond_depths,Diamond Depths,quarry,overworld,quarry,,53,,22,diamond,quarry_ravager,1,0.5,maple_grove
-quarry_pit,The Quarry Pit,quarry,overworld,quarry,,54,,20,,pillager_captain|quarry_warden,1,0.5,diamond_depths
-golems_rest,Golem Rest,quarry,overworld,quarry,7,55,,20,,overworld_golem,1,0.5,quarry_pit
+gravel_pits,Gravel Pits,quarry,overworld,quarry,,50,,18,gravel|quarry_sand|andesite,,1,0.5,
+pale_woods,Pale Woods,quarry,overworld,quarry,,51,,20,pale_log|pale_leaves|granite|diorite,,1,0.5,gravel_pits
+maple_grove,Maple Grove,quarry,overworld,quarry,,52,,20,maple|maple_leaves|clay|magnetite,,1,0.5,pale_woods
+pillager_camp,Pillager Camp,quarry,overworld,quarry,,53,,20,plundered_hay|practice_target,quarry_pillager|quarry_vindicator|quarry_evoker|quarry_ravager|pillager_captain,1,0.5,maple_grove
+tuff_cutting,Tuff Cutting,quarry,overworld,quarry,,54,,20,tuff|tungsten,,1,0.5,pillager_camp
+precious_seams,Precious Seams,quarry,overworld,quarry,,55,,22,platinum|titanium,,1,0.5,tuff_cutting
+diamond_depths,Diamond Depths,quarry,overworld,quarry,,56,,22,diamond|grit,,1,0.5,precious_seams
+golems_rest,Golem's Rest,quarry,overworld,quarry,7,57,,20,,overworld_golem,1,0.5,diamond_depths

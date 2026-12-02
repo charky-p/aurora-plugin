@@ -80,10 +80,15 @@ maple_trader,<red><b>Maple Shop,VILLAGER,upgrades:maple_grove,fletcher,savanna
 maple_axe_trader,<red><b>Maple Axe Shop,VILLAGER,upgrades:maple_grove@axe,fletcher,savanna
 maple_shovel_trader,<red><b>Maple Shovel Shop,VILLAGER,upgrades:maple_grove@shovel,mason,savanna
 diamond_trader,<aqua><b>Diamond Shop,VILLAGER,upgrades:diamond_depths,toolsmith,savanna
-pit_trader,<gray><b>Pit Shop,VILLAGER,upgrades:quarry_pit,weaponsmith,savanna
 elderwood_gate_trader,<dark_green><b>Elderwood Gate,VILLAGER,elderwood_gate_shop,cartographer,taiga
 sky_gate_trader,<aqua><b>Sky Gate,VILLAGER,sky_gate_shop,cartographer,snow
 core_trader,<white><b>Core Shop,VILLAGER,core,mason,savanna
+pale_hoe_trader,<white><b>Pale Hoe Shop,VILLAGER,upgrades:pale_woods@hoe,farmer,savanna
+maple_hoe_trader,<red><b>Maple Hoe Shop,VILLAGER,upgrades:maple_grove@hoe,farmer,savanna
+camp_trader,<dark_red><b>Camp Shop,VILLAGER,upgrades:pillager_camp,weaponsmith,savanna
+tuff_trader,<gray><b>Tuff Shop,VILLAGER,upgrades:tuff_cutting,mason,savanna
+precious_trader,<aqua><b>Precious Shop,VILLAGER,upgrades:precious_seams,toolsmith,savanna
+diamond_shovel_trader,<aqua><b>Diamond Shovel Shop,VILLAGER,upgrades:diamond_depths@shovel,mason,savanna
 golem_trader,<white><b>Golem Shop,VILLAGER,upgrades:golems_rest,weaponsmith,savanna
 essence_trader,<gold><b>Essence Shop,VILLAGER,exchange,cleric,savanna
 fish_merchant,<aqua><b>Fish Merchant,VILLAGER,fish_merchant,fisherman,plains

@@ -16,6 +16,8 @@ public class MobModel {
     public EquipmentModel equip = new EquipmentModel();
     public List<AttributeEntry> attributes = new ArrayList<>();
     public boolean glowing = false;
+    // Another mob's id that rides this one whenever it spawns (the Raid Ravager's captain)
+    public String rider;
     public List<BlockModel.IndependentPoolModel> independent = new ArrayList<>();
     public BlockModel.CumulativeLootPoolModel choices;
 

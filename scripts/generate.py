@@ -488,6 +488,7 @@ def mob_schema(region):
             ("equip",      PairMap(value=str)),
             ("attributes", PairList("attr", "value", value=float)),
             ("glowing",    Bool(default=False)),
+            ("rider",      Str()),
         ] + loot_fields()),
     }
 

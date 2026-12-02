@@ -185,7 +185,14 @@ public class SpawnerManager {
             living.setPersistent(false);
         });
 
-        return spawned instanceof LivingEntity living ? living : null;
+        if (!(spawned instanceof LivingEntity living)) return null;
+        // A mob with a rider gets it on its back, spawned like any mob of the same spawner
+        String rider = registry.getMobRider(mob);
+        if (rider != null && !rider.equalsIgnoreCase(mob)) {
+            LivingEntity passenger = spawn(rider, spawnLocation.clone().add(0, living.getHeight(), 0), spawner);
+            if (passenger != null) living.addPassenger(passenger);
+        }
+        return living;
     }
 
     public void setMob(String spawnerName, String mobName) {

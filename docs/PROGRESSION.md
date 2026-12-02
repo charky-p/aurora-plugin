@@ -126,12 +126,14 @@ A zone is priced for a player who has finished every released region of every ea
 | Royal Treasury | 22.0 | celestine, aurium | treasury knight, crossbowman | 25 | 221,000 knight crest, 151,000 crossbow bolt, 3,370,000 celestine |
 | Throne Room | 28.0 | - | throne guard, sky king (boss) | 23 | 574,000 throne seal |
 | **Ironbound Quarry** (stage 6) | | | | | |
-| Gravel Pits | 18.0 | gravel, tungsten | quarry pillager | 29 | 2,251,000 tungsten, 35,300 gravel, 111,500 pillager ration |
-| Pale Woods | 20.0 | pale log, platinum | quarry vindicator | 29 | 152,300 pale log, 1,500,000 platinum, 130,700 iron tag, 3,200 gravel |
-| Maple Grove | 20.0 | maple, clay, titanium | quarry pillager, quarry vindicator | 34 | 145,900 maple, 72,400 clay, 130,700 iron tag, 730,000 titanium |
-| Diamond Depths | 22.0 | diamond | quarry ravager | 24 | 3,970,000 diamond, 214,000 ravager horn, 7,500 maple, 3,200 clay, 3,200 gravel, 10,000 pale log |
-| The Quarry Pit | 20.0 | - | pillager captain, quarry warden | 25 | 161,100 captain banner, 70,400 warden plate |
-| Golem Rest | 20.0 | - | overworld golem | 24 | 7,130 golem shard |
+| Gravel Pits | 18.0 | gravel, quarry sand, andesite | - | 19 | 68,400 andesite, 4,200 gravel, 3,800 quarry sand |
+| Pale Woods | 20.0 | pale log, pale leaves, granite, diorite | - | 24 | 30,500 granite, 27,500 diorite, 8,700 pale log, 4,000 pale leaves |
+| Maple Grove | 20.0 | maple, maple leaves, clay, magnetite | - | 30 | 44,900 magnetite, 6,500 maple, 3,300 clay, 3,200 maple leaves |
+| Pillager Camp | 20.0 | plundered hay, practice target | pillager, vindicator, evoker, ravager, pillager captain | 24 | 1,400 plundered hay, 1,400 practice target, 87 iron tag, 87 spell page, 43 pillager ration, 10 ravager horn, 8 captain banner |
+| Tuff Cutting | 20.0 | tuff, tungsten | - | 11 | 105,000 tuff, 88,900 tungsten |
+| Precious Seams | 22.0 | platinum, titanium | - | 10 | 119,600 platinum, 102,100 titanium |
+| Diamond Depths | 22.0 | diamond, grit | - | 16 | 93,700 diamond, 10,400 grit |
+| Golem's Rest | 20.0 | - | overworld golem | 16 | 39 golem shard |
 
 The zones add up to about 10.5 hours of real play.
 

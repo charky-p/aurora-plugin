@@ -33,7 +33,14 @@ public class MobLoader {
     }
 
     public void load(Map<String, MobModel> data, Map<String, MobData> mobs, Map<String, Component> armory) {
+        load(data, mobs, armory, new java.util.HashMap<>());
+    }
+
+    // As above, also noting each mob's rider (the rider column) in riders
+    public void load(Map<String, MobModel> data, Map<String, MobData> mobs, Map<String, Component> armory,
+                     Map<String, String> riders) {
         data.forEach((id, model) -> {
+            if (model.rider != null && !model.rider.isBlank()) riders.put(id.toLowerCase(), model.rider.toLowerCase());
             EntityType type = entityType(model.entity);
             if (type == null || type.getEntityClass() == null) {
                 logger.severe("Mob '" + id + "': unknown entity '" + model.entity + "', skipped");

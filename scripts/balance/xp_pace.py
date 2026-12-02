@@ -29,8 +29,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".." / "src"))
 
 # The level a player should be at after this many minutes on the main line
 # (the Overworld, then the Duneworld, Elderwood and Sky World), straight between the points
-LEVEL_AT = [(0, 0), (18, 40), (42, 60), (103, 100), (174, 130), (320, 175), (348, 185), (396, 200), (469, 215),
-            (518, 230), (591, 245), (664, 260), (773, 275)]
+LEVEL_AT = [(0, 0), (18, 40), (42, 60), (103, 100), (174, 130), (371, 175), (399, 185), (447, 200), (520, 215),
+            (569, 230), (642, 245), (715, 260), (824, 275)]
 # A kill gives this many blocks' worth of the zone's block XP
 MIN_KILL_XP = 10
 MAIN_LINE = ["origin_isles", "verdant", "marsh", "peaks", "quarry", "gormak", "khorvath", "duat", "elderwood",

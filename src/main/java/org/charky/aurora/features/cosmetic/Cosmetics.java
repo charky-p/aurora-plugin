@@ -197,8 +197,10 @@ public final class Cosmetics {
         zone("gravel", "<#8A8D91>", "gravel_pits");
         zone("pale", "<#8A8D91>", "pale_woods");
         zone("maple", "<#8A8D91>", "maple_grove");
+        zone("camp", "<#8A8D91>", "pillager_camp");
+        zone("tuff", "<#8A8D91>", "tuff_cutting");
+        zone("precious", "<#8A8D91>", "precious_seams");
         zone("diamond", "<#8A8D91>", "diamond_depths");
-        zone("pit", "<#8A8D91>", "quarry_pit");
         zone("golem", "<#8A8D91>", "golems_rest");
 
         // One for every world, by the regions its zones have in zones.csv, earned by

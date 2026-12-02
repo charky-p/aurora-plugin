@@ -54,6 +54,8 @@ public class DataRegistry {
     // The Aurora Wisp's pets, in wisp_pets.csv order, and its upgrade levels
     private final Map<String, PetModel> pets = new LinkedHashMap<>();
     private final List<WispModel> wispLevels = new ArrayList<>();
+    // Mob id -> the mob that rides it, from the mobs CSVs' rider column
+    private final Map<String, String> mobRiders = new HashMap<>();
     // What prestige tokens buy, in prestige_upgrades.csv order
     private final Map<String, org.charky.aurora.core.models.PrestigeUpgradeModel> prestigeUpgrades = new LinkedHashMap<>();
     // In pet_rarities.csv order, the first is what bought pets are
@@ -148,7 +150,8 @@ public class DataRegistry {
         loadBlocks(loot);
 
         MobLoader mobLoader = new MobLoader(plugin.getLogger(), items, loot, this::isResource);
-        for (String file : MOB_FILES) mobLoader.load(yaml.load("mobs/" + file + ".yml", MobModel.class), mobs, armory);
+        mobRiders.clear();
+        for (String file : MOB_FILES) mobLoader.load(yaml.load("mobs/" + file + ".yml", MobModel.class), mobs, armory, mobRiders);
 
         yaml.load("icons.yml", IconModel.class).forEach((id, model) -> icons.put(id, itemFactory.createIcon(model)));
         guis.putAll(new GuiLoader(plugin.getLogger(), items, icons, actions, backpackManager)
@@ -491,6 +494,11 @@ public class DataRegistry {
 
     // A mob from the files, or a variant made on the fly (a gauntlet mob on its floor,
     // see GauntletData.variant) for an id the files do not have
+    // The mob that rides this one when it spawns, null for none (mobs rider column)
+    public String getMobRider(String id) {
+        return id == null ? null : mobRiders.get(id.toLowerCase());
+    }
+
     public MobData getMob(String id) {
         MobData mob = mobs.get(id);
         return mob != null || id == null ? mob : mobVariants.apply(id);

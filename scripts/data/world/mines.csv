@@ -73,3 +73,14 @@ maple,axe,maple_log:70|stripped_maple_log:30
 clay,shovel,clay:100
 titanium,pick,titanium:100
 diamond,pick,diamond_ore:70|deepslate_diamond_ore:30
+quarry_sand,shovel,quarry_sand:100
+andesite,pick,andesite:100
+pale_leaves,hoe,pale_leaves:100
+granite,pick,granite:100
+diorite,pick,diorite:100
+maple_leaves,hoe,maple_leaves:100
+magnetite,pick,magnetite_ore:70|magnetite_rich:30
+plundered_hay,hoe,plundered_hay:100
+practice_target,hoe,practice_target:100
+tuff,pick,tuff:70|chiseled_tuff:30
+grit,shovel,grit:100

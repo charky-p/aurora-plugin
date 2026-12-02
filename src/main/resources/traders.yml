@@ -577,13 +577,6 @@ items:
     profession: toolsmith
     biome: savanna
 
-  pit_trader:
-    display: "<gray><b>Pit Shop"
-    entity: VILLAGER
-    gui: upgrades:quarry_pit
-    profession: weaponsmith
-    biome: savanna
-
   elderwood_gate_trader:
     display: "<dark_green><b>Elderwood Gate"
     entity: VILLAGER
@@ -602,6 +595,48 @@ items:
     display: "<white><b>Core Shop"
     entity: VILLAGER
     gui: core
+    profession: mason
+    biome: savanna
+
+  pale_hoe_trader:
+    display: "<white><b>Pale Hoe Shop"
+    entity: VILLAGER
+    gui: upgrades:pale_woods@hoe
+    profession: farmer
+    biome: savanna
+
+  maple_hoe_trader:
+    display: "<red><b>Maple Hoe Shop"
+    entity: VILLAGER
+    gui: upgrades:maple_grove@hoe
+    profession: farmer
+    biome: savanna
+
+  camp_trader:
+    display: "<dark_red><b>Camp Shop"
+    entity: VILLAGER
+    gui: upgrades:pillager_camp
+    profession: weaponsmith
+    biome: savanna
+
+  tuff_trader:
+    display: "<gray><b>Tuff Shop"
+    entity: VILLAGER
+    gui: upgrades:tuff_cutting
+    profession: mason
+    biome: savanna
+
+  precious_trader:
+    display: "<aqua><b>Precious Shop"
+    entity: VILLAGER
+    gui: upgrades:precious_seams
+    profession: toolsmith
+    biome: savanna
+
+  diamond_shovel_trader:
+    display: "<aqua><b>Diamond Shovel Shop"
+    entity: VILLAGER
+    gui: upgrades:diamond_depths@shovel
     profession: mason
     biome: savanna
 

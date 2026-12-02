@@ -6,7 +6,7 @@ import java.util.List;
 // Strong early so the next run is much easier, and the World Key (the Caverns, the
 // next world on the main line, not built yet) comes at WORLD_KEY. Fortune, XP and Coins add up as percents
 public final class Milestones {
-    public static final int WORLD_KEY = 5;
+    public static final int WORLD_KEY = 1;
     public static final int GOLD_NAME = 10;
 
     // fortune and xpCoins in percent, slots more wisp slots
@@ -14,11 +14,11 @@ public final class Milestones {
     }
 
     public static final List<Milestone> ALL = List.of(
-            new Milestone(1, 100, 0, 1, List.of("+100% Fortune", "+1 wisp slot", "the ✦ star")),
+            new Milestone(1, 100, 0, 1, List.of("+100% Fortune", "+1 wisp slot", "the ✦ star", "the World Key (the Caverns)")),
             new Milestone(2, 0, 50, 0, List.of("+50% XP and Coins")),
             new Milestone(3, 50, 0, 0, List.of("+50% Fortune")),
             new Milestone(4, 0, 0, 1, List.of("+1 wisp slot")),
-            new Milestone(5, 0, 50, 0, List.of("+50% XP and Coins", "the World Key (the Caverns)")),
+            new Milestone(5, 0, 50, 0, List.of("+50% XP and Coins")),
             new Milestone(6, 50, 0, 0, List.of("+50% Fortune")),
             new Milestone(7, 0, 50, 0, List.of("+50% XP and Coins")),
             new Milestone(8, 0, 0, 1, List.of("+1 wisp slot")),

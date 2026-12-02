@@ -29,6 +29,12 @@ Custom ores are a concrete (ore) and its glazed terracotta (rich block). Taken t
 
 After that, new ores need another family: stained glass with concrete powder is one option, or terracotta with glazed terracotta (yellow and light blue terracotta are partly used).
 
+## Main line (decided 2026-12-02)
+
+**Overworld → Caverns → Nether → End.** That is the one main progression. The first prestige is at level 300, the end of the Ironbound Quarry, and going deeper than that means the Caverns.
+
+The other worlds (the Duneworld's Gormak, Khorvath and the Duat; Elderwood; Sky World) are off the main line. Each one either becomes a **side world** or comes **after the End**; not decided yet. The tables and sections below are from before this and still show them as lines that lead into the Nether and End.
+
 ## Where things stand
 
 | Stage | Overworld line | Gormak line (duneworld) | Elderwood line (elderworld) | Sky line (skyworld) |
